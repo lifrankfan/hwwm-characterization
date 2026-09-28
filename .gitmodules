@@ -1,0 +1,6 @@
+[submodule "tdmpc2"]
+	path = tdmpc2
+	url = https://github.com/nicklashansen/tdmpc2.git
+[submodule "dino_wm"]
+	path = dino_wm
+	url = https://github.com/gaoyuezhou/dino_wm.git

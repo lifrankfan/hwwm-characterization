@@ -1,0 +1,42 @@
+# ── Data, checkpoints, experiment outputs ───────────────────────────────
+# Large artifacts live outside git. Point the repos at them via env vars
+# (DATASET_DIR for dino_wm) or config paths (ckpt_base_path, work_dir).
+data/
+datasets/
+checkpoints/
+ckpt/
+outputs/
+plan_outputs/
+logs/
+runs/
+results/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.hdf5
+*.h5
+*.npz
+*.zip
+*.tar.gz
+*.mp4
+*.gif
+
+# ── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ── Tooling / editors / OS ──────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+.DS_Store
+.env
