@@ -29,6 +29,39 @@ Kernel-busy times come from intrusive Nsight captures. They cannot be subtracted
 
 ![Candidate and iteration scaling](experiments/tdmpc2/reachv2/2026-10-18-completion/figure06_scaling.png)
 
+## Roofline and stage bottlenecks
+
+**A40 counters support a mixed bottleneck picture: terminal Q contains compute-limited matrix multiplications and bandwidth-limited elementwise work; rollout sits near the ridge; smaller stages remain well below their roofs.** A stage's position relative to the ridge identifies its roofline ceiling, but does not by itself establish the resource that limits its execution.
+
+Separate hardware calibration measures **22.2 TFLOP/s compute throughput** and **562 GB/s DRAM bandwidth** on A40, giving a **39.5 FLOP/byte ridge point**. Arithmetic intensity (AI) is measured FLOPs divided by measured DRAM bytes. The applicable throughput roof is `min(compute throughput, AI × DRAM bandwidth)`. [Calibration data](experiments/tdmpc2/reachv2/2026-10-18-completion/roofs.csv).
+
+At **N=512, I=6**, the occurrence-weighted stage counters give:
+
+| Stage | AI (FLOP/byte) | Position relative to ridge | Achieved fraction of applicable roof |
+|---|---:|---|---:|
+| Encode observation | 0.47 | Bandwidth side | 6% |
+| Policy proposals | 11.64 | Bandwidth side | 8% |
+| Sample candidates | 2.87 | Bandwidth side | 2% |
+| Dynamics/reward rollout | 40.32 | Near ridge, slightly compute side | 25% |
+| Terminal Q evaluation | 22.55 | Bandwidth side | 45% |
+| Update distribution | 0.012 | Bandwidth side | 1% |
+| Select action | 0.10 | Bandwidth side | 1% |
+
+The achieved fraction divides measured replay FLOP/s by the applicable roof. Stage AI and throughput use summed FLOPs, bytes and replay kernel durations; they are not averages of individual kernel intensities. [Stage measurements](experiments/tdmpc2/reachv2/2026-10-18-completion/counter_stage_aggregates.csv).
+
+Individual kernels provide stronger evidence of the limiting resource:
+
+- **Large terminal-Q matrix multiplications reach about 18.3 TFLOP/s**, or **82% of calibrated compute throughput**, supporting a compute-limited classification for those kernels.
+- **Some terminal-Q elementwise kernels reach about 562–579 GB/s**, approximately the calibrated streaming bandwidth, supporting a bandwidth-limited classification under replay. Small excursions above the empirical calibration reflect differences between measurements and kernels.
+- **Dynamics matrix multiplications reach about 8.9–9.1 TFLOP/s**, roughly **40% of the compute ceiling**. Their arithmetic intensity places them on the compute side, but the measurements do not establish compute saturation.
+- **Encoding, proposals, sampling, distribution updates and action selection reach only about 1–8% of their applicable roofs.** Low arithmetic intensity alone does not demonstrate DRAM-bandwidth saturation; these data do not establish a single compute-versus-memory bottleneck for those stages.
+
+[Kernel measurements](experiments/tdmpc2/reachv2/2026-10-18-completion/counter_kernels.csv) show why a whole-stage binary label can hide a mixture of kernel bottlenecks. Rollout AI stays close to the ridge across the measured N values; the candidate sweep does not demonstrate a latency crossover into compute or bandwidth saturation.
+
+![Measured roofline and stage positions](experiments/tdmpc2/reachv2/2026-10-18-completion/figure05_roofline.png)
+
+These points use **cold-cache kernel replay**, pairing replay traffic with replay duration; they exclude host gaps and do not automatically describe native execution with warm caches. FLOP counts cover scalar FP32 arithmetic and exclude integer, special-function and tensor operations. A100's workload counter probe failed, so its calibrated roof has no measured workload points and cannot support the same stage classifications. A40 N=1024 counter coverage is partial, as detailed below.
+
 ## Shapes and workload
 
 The seed-1 checkpoint processes a 39-value state and produces a 4-value action. The native baseline uses one environment, N=512 candidates, I=6 iterations, H=3 latent transitions, 24 policy proposals, 64 elites, eager execution and strict FP32. All five Q networks execute. Inputs are 64 saved real environment observations; replay timing excludes simulator stepping.
