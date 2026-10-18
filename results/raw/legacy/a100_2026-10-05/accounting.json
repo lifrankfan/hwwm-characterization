@@ -1,0 +1,14 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "final_jobs": [
+    {"job_id": 22682137, "model": "DINO-WM", "state": "COMPLETED", "elapsed_seconds": 569},
+    {"job_id": 22682138, "model": "TD-MPC2", "state": "COMPLETED", "elapsed_seconds": 152}
+  ],
+  "development_jobs": [
+    {"job_id": 22681897, "model": "DINO-WM", "state": "FAILED", "elapsed_seconds": 97, "reason": "profiler eval chaining bug"},
+    {"job_id": 22681898, "model": "TD-MPC2", "state": "COMPLETED", "elapsed_seconds": 161, "reason": "preliminary memory methodology"},
+    {"job_id": 22682058, "model": "DINO-WM", "state": "COMPLETED", "elapsed_seconds": 273, "reason": "preliminary memory methodology"}
+  ],
+  "total_a100_gpu_wall_seconds": 1252,
+  "total_a100_gpu_wall_hms": "00:20:52"
+}

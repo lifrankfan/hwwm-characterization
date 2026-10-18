@@ -1,0 +1,31 @@
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH', 'CPATH', 'CC', 'CXX']
+Using cache found in /projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Traceback (most recent call last):
+  File "/u/vpal/hwwm-characterization/profiling/characterize_dino_wm.py", line 286, in <module>
+    main()
+  File "/u/vpal/hwwm-characterization/profiling/characterize_dino_wm.py", line 151, in main
+    model, config, payload, encoder_source, load_seconds = load_model(args, device)
+  File "/u/vpal/hwwm-characterization/profiling/characterize_dino_wm.py", line 134, in load_model
+    for parameter in model.parameters():
+AttributeError: 'NoneType' object has no attribute 'parameters'
+JOB_SCRIPT_WALL_SECONDS=93
+JOB_EXIT_STATUS=1

@@ -1,0 +1,26 @@
+{
+  "model": "TD-MPC2 Cheetah Run 5M",
+  "checkpoint": "/projects/bikd/models/vpal/tdmpc2/cheetah-run-1.pt",
+  "checkpoint_bytes": 31499938,
+  "gpu": "NVIDIA A40",
+  "torch_version": "2.7.1+cu126",
+  "parameter_count": 4958826,
+  "trainable_parameter_count": 4958826,
+  "input": {
+    "batch_size": 1,
+    "observation_dim": 17,
+    "action_dim": 6,
+    "rollout_horizon": 3
+  },
+  "world_model_rollout": {
+    "mean_ms": 1.374942209839821,
+    "median_ms": 1.3701119422912598,
+    "p95_ms": 1.385472059249878,
+    "min_ms": 1.3486080169677734,
+    "max_ms": 4.398079872131348,
+    "repeats": 1000
+  },
+  "peak_cuda_memory_bytes": 73417728,
+  "checkpoint_and_model_load_seconds": 3.7706537850317545,
+  "python_process_seconds": 28.891118658997584
+}

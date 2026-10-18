@@ -1,6 +1,5 @@
-# ── Data, checkpoints, experiment outputs ───────────────────────────────
-# Large artifacts live outside git. Point the repos at them via env vars
-# (DATASET_DIR for dino_wm) or config paths (ckpt_base_path, work_dir).
+# Data, checkpoints, and generated experiment outputs
+# Curated, documented profiling results under results/ are intentionally tracked.
 data/
 datasets/
 checkpoints/
@@ -9,7 +8,6 @@ outputs/
 plan_outputs/
 logs/
 runs/
-results/
 wandb/
 *.pt
 *.pth
@@ -22,7 +20,13 @@ wandb/
 *.mp4
 *.gif
 
-# ── Python ──────────────────────────────────────────────────────────────
+# Large profiler databases should remain in project storage. Commit summaries,
+# manifests, exported tables, and small text/JSON/CSV measurements instead.
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+
+# Python
 __pycache__/
 *.py[cod]
 *.so
@@ -34,7 +38,7 @@ dist/
 .venv/
 venv/
 
-# ── Tooling / editors / OS ──────────────────────────────────────────────
+# Tooling, editors, and OS files
 .idea/
 .vscode/
 *.swp
