@@ -80,6 +80,7 @@ def make_figures(out,t):
     for d in DEVICES:
         for metric,ls in [('max_leaf_peak_bytes','-'),('reserved_bytes','--')]:axs[0].plot([256,512,1024],[avg(t['capacity'],metric,device=d,num_samples=n)/1e6 for n in (256,512,1024)],marker='o',ls=ls,label=d.upper()+' '+metric)
         measured=[n for n in (256,512,1024) if any(r['device']==d and r['num_samples']==n and r['dram_bytes_per_call'] is not None for r in agg)]
+        if not measured:continue
         coverage={n:sum(r['kernel_busy_ms_per_call']*r['kernel_time_coverage'] for r in agg if r['device']==d and r['num_samples']==n)/sum(r['kernel_busy_ms_per_call'] for r in agg if r['device']==d and r['num_samples']==n) for n in measured}
         full=[n for n in measured if coverage[n]>=.95];partial=[n for n in measured if coverage[n]<.95]
         for metric,ls in [('dram_bytes_per_call','-'),('l2_bytes_per_call','--')]:

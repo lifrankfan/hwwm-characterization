@@ -8,7 +8,7 @@
   "analysis_command": "python profiling/tdmpc2/reachv2/analyze_completion.py",
   "analysis_source_hashes": {
     "profiling/tdmpc2/reachv2/analyze_completion.py": "a6723bd28c52770bbdc652d4bc47f43872545ee0ac9b94fb33532df9f133b73d",
-    "profiling/tdmpc2/reachv2/completion_figures.py": "5addbedb9cca9930a8c18cb3c49be2fe91d3fbb9eedaa39727825637ca2b570f",
+    "profiling/tdmpc2/reachv2/completion_figures.py": "3453863d520d1029b3a749990def8bafeba4805bf894bc1f71c922468875a573",
     "profiling/tdmpc2/reachv2/completion_metrics.py": "2fe559aeed61ed6a51108cef3066bdb21d1d66a7518b6dfa6bdc2d1d494d4623",
     "profiling/tdmpc2/reachv2/completion_report.py": "40dda0c0c60dd2f6c222a14e72c4ea6146a43f615e74202a08f600ed8e758145",
     "profiling/tdmpc2/reachv2/run_completion.py": "8463777934a6f6ed38e2b8d1e9f47eb055647fdd0dbb48c167417066984f8a5e",
