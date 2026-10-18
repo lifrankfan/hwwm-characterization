@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "raw_reports": [
+    "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n256/planner_init/capture.ncu-rep"
+  ],
+  "operations": [
+    {
+      "command": [
+        "/usr/local/cuda/bin/ncu",
+        "--import",
+        "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n256/planner_init/capture.ncu-rep",
+        "--page",
+        "raw",
+        "--csv"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "reason": null,
+  "roofline_status": "pending_counter_import_and_nsys_matching"
+}

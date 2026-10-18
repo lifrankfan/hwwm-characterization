@@ -55,3 +55,23 @@ python profiling/tdmpc2/reachv2/analyze_candidates.py
 ```
 
 Use `--raw`, `--output`, and `--jobs` for a different study. Results are separate from the initial study under `experiments/tdmpc2/reachv2/2026-10-18-candidates/`. Capture-time modified-source hashes and exact commands are preserved in each device's `source_hashes.json` and `phases.json`.
+
+## Core completion pass and requirement audit
+
+The [main report](../../../experiments/tdmpc2/reachv2/2026-10-18-completion/report.md) adds warmup convergence; three-process native/CPU/NumPy boundary timing; three-process I=3/6/12 clean timing and stages; exact ATen shapes/strides/dtypes; resident/live memory; strict-FP32 compute/DRAM roofs; baseline energy; and the already measured `inference_mode` runtime experiment. The supplement validates every iteration's candidate values, elite indices/actions, weights, mean and standard deviation, then collects bounded stage counters. **Precision sensitivity and task quality are deferred by explicit user instruction.**
+
+```bash
+source /u/mbove/setup_tdmpc2.sh
+sbatch --partition=gpuA100x4 profiling/tdmpc2/reachv2/completion_capture.sbatch /absolute/fresh/a100
+sbatch --partition=gpuA40x4 profiling/tdmpc2/reachv2/completion_capture.sbatch /absolute/fresh/a40
+# Each supplement follows its corresponding completion allocation.
+sbatch --partition=gpuA100x4 --dependency=afterany:JOB_ID profiling/tdmpc2/reachv2/supplement_capture.sbatch /absolute/fresh/a100-supplement
+sbatch --partition=gpuA40x4 --dependency=afterany:JOB_ID profiling/tdmpc2/reachv2/supplement_capture.sbatch /absolute/fresh/a40-supplement
+python profiling/tdmpc2/reachv2/analyze_completion.py
+```
+
+Completion jobs have one-hour allocation limits and 55-minute runner limits; supplements have 25-minute limits and a 15-minute counter phase. `PYTHON_BIN`, `CHECKPOINT`, and `INPUT_BANK` override deployment defaults. The supplement expects its main output as a sibling without the `-supplement` suffix. It skips successful existing counter captures, skips the suite after a failed probe, and stops on driver-resource failure. Always use fresh output directories.
+
+The original main jobs were stopped after the user deferred precision and quality; the queued supplement was narrowed before it ran. Captured source versions and `scope_change.json` preserve that history. Raw precision/quality files are retained but excluded from the current report. Legacy quality files used hand-body distance, which is not the native Reach TCP distance; no quality conclusion is drawn from them.
+
+The CPU suite includes direct per-iteration source-algorithm equivalence and counter-unit/FMA tests. Offline analysis exports nine applicable PNG/PDF figures, source tables, achieved counter coverage, physical/account budgets, a requirement audit and a common stage summary. Figure 9 is deferred. Counter replay rates use replay time with replay traffic; native kernel time and clean latency remain separate.

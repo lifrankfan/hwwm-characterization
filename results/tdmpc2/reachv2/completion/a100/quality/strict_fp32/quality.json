@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "episodes": [
+    {
+      "seed": 1,
+      "steps": 100,
+      "return_value": 1870.8882973799027,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.045997192344057636
+    },
+    {
+      "seed": 2,
+      "steps": 100,
+      "return_value": 1874.3359022934278,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.04564826207352083
+    },
+    {
+      "seed": 3,
+      "steps": 100,
+      "return_value": 1838.423012619457,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.03875095854902767
+    },
+    {
+      "seed": 4,
+      "steps": 100,
+      "return_value": 1858.7630505162906,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.06208223651141964
+    },
+    {
+      "seed": 5,
+      "steps": 100,
+      "return_value": 1870.655863056065,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.054666906728920925
+    },
+    {
+      "seed": 6,
+      "steps": 100,
+      "return_value": 1891.288471982923,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.04866197599949385
+    },
+    {
+      "seed": 7,
+      "steps": 100,
+      "return_value": 1835.2794515434057,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.031239364651818802
+    },
+    {
+      "seed": 8,
+      "steps": 100,
+      "return_value": 1862.9495296908367,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.054280580830796996
+    },
+    {
+      "seed": 9,
+      "steps": 100,
+      "return_value": 1896.1926668054284,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.052592570452893964
+    },
+    {
+      "seed": 10,
+      "steps": 100,
+      "return_value": 1873.0975307809813,
+      "final_success": 1.0,
+      "any_success": true,
+      "final_distance": 0.04399998631383178
+    }
+  ],
+  "mean_return": 1867.187377666872,
+  "final_success_rate": 1.0,
+  "mean_final_distance": 0.04779200344557821,
+  "environment": {
+    "environment_id": "reach-v2-goal-observable",
+    "versions": {
+      "mujoco-py": "2.1.2.14",
+      "mujoco": "3.1.2",
+      "metaworld": "0.1.0",
+      "gym": "0.21.0",
+      "gymnasium": "0.29.1"
+    },
+    "source_hashes": {
+      "/u/mbove/CS598_HSA/hwwm-characterization/tdmpc2/tdmpc2/envs/metaworld.py": "d90a0ad93dd32054c2c9a80569449680905821b7c50a6e530cf5f012f5b8f9f0",
+      "/u/mbove/CS598_HSA/hwwm-characterization/profiling/tdmpc2/reachv2/profiling/reach_environment.py": "91a397890393453b832e4b09a8fcf76218bd73a6d0f9c2b068b986a7ae7dbd4a",
+      "/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/metaworld/envs/mujoco/sawyer_xyz/v2/sawyer_reach_v2.py": "01a92f09ee46bd113a7d4bc706398149146721f6bcec43965e1f257bcd919631",
+      "/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/metaworld/envs/mujoco/sawyer_xyz/sawyer_xyz_env.py": "37d8daee700aee7c889c06553625cfbeea55e471b089a03439bc175f03e65429",
+      "/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/metaworld/envs/mujoco/mujoco_env.py": "c8c76045f57661b851e805b31d8b4e39864f691b002cf2bfafbcaeae1cacd3db"
+    },
+    "adapter_change": "Omit redundant assignment to read-only Timeout.max_episode_steps; original failure recorded in environment-preflight.log.",
+    "observation_shape": [
+      39
+    ],
+    "action_shape": [
+      4
+    ],
+    "action_repeat": 2,
+    "timeout_decisions": 100,
+    "rendering": "disabled; state observation",
+    "camera": "corner2 (native wrapper; not rendered)",
+    "action_delivery": "CPU float32 tensor.numpy(), native MetaWorldWrapper copies action twice and steps simulator",
+    "action_normalization": "native planner clamps [-1,1]; environment uses normalized action directly"
+  },
+  "variant": "native",
+  "quality_tolerance": "Pilot criterion: no decrease in paired final-success count and mean final-distance increase <=0.01 m relative to strict FP32 native; 10 seeds do not establish statistical equivalence.",
+  "seed_protocol": "Fresh environment per seed 1..10; reset Python/NumPy/CPU/CUDA RNG before construction; one 100-decision episode per seed."
+}

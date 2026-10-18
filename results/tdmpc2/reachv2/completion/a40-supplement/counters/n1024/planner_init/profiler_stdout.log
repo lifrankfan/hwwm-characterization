@@ -1,0 +1,12 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2956396 (/u/mbove/miniconda3/envs/tdmpc2/bin/python3.11)
+Episode length: 100
+Discount factor: 0.95
+==PROF== Profiling "elementwise_kernel" - 0 (1/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 1 (2/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 2 (3/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 3 (4/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 4 (5/128): 0%....50%....100% - 9 passes
+complete: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n1024/planner_init/summary.json
+==PROF== Disconnected from process 2956396
+==PROF== Report: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n1024/planner_init/capture.ncu-rep

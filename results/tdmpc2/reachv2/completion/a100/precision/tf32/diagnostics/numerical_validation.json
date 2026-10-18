@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "finite": true,
+  "reference_precision": "strict_fp32",
+  "tested_precision": "tf32",
+  "components": [
+    {
+      "component": "encode",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        1,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "max_rel_error_floor_1e_6": 0.0
+    },
+    {
+      "component": "dynamics",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.0002657771110534668,
+      "rms_error": 2.8444894269341603e-05,
+      "max_rel_error_floor_1e_6": 0.0014500311808660626
+    },
+    {
+      "component": "reward_logits",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        101
+      ],
+      "finite": true,
+      "max_abs_error": 0.0363922119140625,
+      "rms_error": 0.0046695079654455185,
+      "max_rel_error_floor_1e_6": 2.317030429840088
+    },
+    {
+      "component": "policy",
+      "tensor": "output.0",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.0015930570662021637,
+      "rms_error": 0.00046040909364819527,
+      "max_rel_error_floor_1e_6": 0.28818508982658386
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.mean",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.0006764531135559082,
+      "rms_error": 0.00033827294828370214,
+      "max_rel_error_floor_1e_6": 0.0008659883169457316
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.log_std",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.00030612945556640625,
+      "rms_error": 0.00019794830586761236,
+      "max_rel_error_floor_1e_6": 0.014406893402338028
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.action_prob",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [],
+      "finite": true,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "max_rel_error_floor_1e_6": 0.0
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.02172374725341797,
+      "rms_error": 0.004746780730783939,
+      "max_rel_error_floor_1e_6": 0.0015020653372630477
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.scaled_entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.000934600830078125,
+      "rms_error": 0.0009270025184378028,
+      "max_rel_error_floor_1e_6": 4.173555862507783e-05
+    },
+    {
+      "component": "terminal_q",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.020782470703125,
+      "rms_error": 0.010151881724596024,
+      "max_rel_error_floor_1e_6": 6.935817509656772e-05
+    }
+  ],
+  "planner_action_max_abs_error": 0.0915830135345459,
+  "interpretation": "Fixed-input module error/dtype diagnostics; no action-similarity or task-success claim. Nonfinite outputs reject this precision cohort.",
+  "compile": false
+}

@@ -23,7 +23,7 @@ PROFILE_DEFAULTS = {
     "ncu_kernel_regex": None, "profiler_child": False, "overwrite": False,
 }
 MODES = {"collect_inputs", "validate", "clean", "memory", "stages", "power",
-         "nsys", "ncu", "microbench", "dry_run", "shapes", "calibrate"}
+         "nsys", "ncu", "microbench", "dry_run", "shapes", "calibrate", "warmup", "boundaries", "census", "capacity", "optimization", "roofs"}
 PRECISIONS = {"strict_fp32", "tf32", "bf16_autocast", "fp16_autocast"}
 
 

@@ -1,0 +1,6 @@
+{
+  "agent_construction_ms": 221.034033,
+  "checkpoint_load_ms": 24.446463,
+  "startup_to_loaded_ms": 3741.644768,
+  "timing_scope": "build_runtime_entry_to_checkpoint_loaded; Python imports before entry excluded"
+}

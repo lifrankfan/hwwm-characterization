@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "finite": true,
+  "reference_precision": "strict_fp32",
+  "tested_precision": "bf16_autocast",
+  "components": [
+    {
+      "component": "encode",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        1,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.008290082216262817,
+      "rms_error": 0.0015305025735870004,
+      "max_rel_error_floor_1e_6": 0.0660369023680687
+    },
+    {
+      "component": "dynamics",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.0051819682121276855,
+      "rms_error": 0.0005100103444419801,
+      "max_rel_error_floor_1e_6": 0.040337685495615005
+    },
+    {
+      "component": "reward_logits",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        101
+      ],
+      "finite": true,
+      "max_abs_error": 0.5410842895507812,
+      "rms_error": 0.07337795943021774,
+      "max_rel_error_floor_1e_6": 79.26412963867188
+    },
+    {
+      "component": "policy",
+      "tensor": "output.0",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.07570016384124756,
+      "rms_error": 0.011265706270933151,
+      "max_rel_error_floor_1e_6": 8.04214859008789
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.mean",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.007929325103759766,
+      "rms_error": 0.003983248490840197,
+      "max_rel_error_floor_1e_6": 0.01015105377882719
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.log_std",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.02124786376953125,
+      "rms_error": 0.014739402569830418,
+      "max_rel_error_floor_1e_6": 1.0
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.action_prob",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [],
+      "finite": true,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "max_rel_error_floor_1e_6": 0.0
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.4637327194213867,
+      "rms_error": 0.11676599830389023,
+      "max_rel_error_floor_1e_6": 0.03206430375576019
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.scaled_entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.28079986572265625,
+      "rms_error": 0.19579926133155823,
+      "max_rel_error_floor_1e_6": 0.008695741184055805
+    },
+    {
+      "component": "terminal_q",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.247772216796875,
+      "rms_error": 0.08944299817085266,
+      "max_rel_error_floor_1e_6": 0.0008270274265669286
+    }
+  ],
+  "planner_action_max_abs_error": 0.2781199514865875,
+  "interpretation": "Fixed-input module error/dtype diagnostics; no action-similarity or task-success claim. Nonfinite outputs reject this precision cohort.",
+  "compile": false
+}

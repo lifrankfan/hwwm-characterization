@@ -1,0 +1,9 @@
+Processing [/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a100/iterations/i6/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+98.0,26676842,4092,6519.3,5821.0,4007,112722,2646.8,cudaLaunchKernel
+1.3,366940,21,17473.3,15319.0,10539,46427,7785.7,cudaMemcpyAsync
+0.5,123154,168,733.1,475.5,360,1994,403.0,cudaStreamIsCapturing
+0.1,25288,3,8429.3,6543.0,6162,12583,3602.2,cudaDeviceSynchronize
+0.1,18936,1,18936.0,18936.0,18936,18936,0.0,cuProfilerStart
+0.1,16681,3,5560.3,5270.0,4708,6703,1028.7,cudaStreamSynchronize
+

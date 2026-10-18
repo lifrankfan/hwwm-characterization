@@ -1,0 +1,85 @@
+{
+  "status": "complete",
+  "validation": [
+    {
+      "t0": true,
+      "action_equal": true,
+      "mean_equal": true
+    },
+    {
+      "t0": false,
+      "action_equal": true,
+      "mean_equal": true
+    }
+  ],
+  "summary": {
+    "native_gpu:True": {
+      "count": 100,
+      "mean": 25.81363754,
+      "median": 25.76703,
+      "std": 0.247658454064187,
+      "min": 25.497785,
+      "max": 27.123612,
+      "p95": 26.118167,
+      "p99": 27.081583,
+      "percentile_method": "nearest_rank"
+    },
+    "native_gpu:False": {
+      "count": 100,
+      "mean": 25.79133226,
+      "median": 25.72162,
+      "std": 0.26973515936250425,
+      "min": 25.490041,
+      "max": 27.900047,
+      "p95": 26.104482,
+      "p99": 26.22083,
+      "percentile_method": "nearest_rank"
+    },
+    "cpu_action:True": {
+      "count": 100,
+      "mean": 25.84548494,
+      "median": 25.805266500000002,
+      "std": 0.21545885810646512,
+      "min": 25.585119,
+      "max": 27.344166,
+      "p95": 26.129319,
+      "p99": 26.293306,
+      "percentile_method": "nearest_rank"
+    },
+    "cpu_action:False": {
+      "count": 100,
+      "mean": 25.86384493,
+      "median": 25.848958500000002,
+      "std": 0.1692744956800117,
+      "min": 25.576122,
+      "max": 26.417809,
+      "p95": 26.177209,
+      "p99": 26.382092,
+      "percentile_method": "nearest_rank"
+    },
+    "deployment_numpy:True": {
+      "count": 100,
+      "mean": 25.87551978,
+      "median": 25.8686655,
+      "std": 0.2258932870470498,
+      "min": 25.578005,
+      "max": 27.492414,
+      "p95": 26.138255,
+      "p99": 26.273188,
+      "percentile_method": "nearest_rank"
+    },
+    "deployment_numpy:False": {
+      "count": 100,
+      "mean": 25.88608794,
+      "median": 25.875939,
+      "std": 0.16557285061428953,
+      "min": 25.608362,
+      "max": 26.595823,
+      "p95": 26.172269,
+      "p99": 26.329895,
+      "percentile_method": "nearest_rank"
+    }
+  },
+  "normalization": "Native state unchanged and action clamped [-1,1], one physical action; NumPy conversion shares CPU storage.",
+  "delivery": "deployment_numpy ends at environment-call-ready NumPy array; actual wrapper delivery and simulator measured separately in quality pass"
+}

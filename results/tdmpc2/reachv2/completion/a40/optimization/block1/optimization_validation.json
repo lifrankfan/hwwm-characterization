@@ -1,0 +1,6 @@
+{
+  "actions_equal": true,
+  "mean_equal": true,
+  "cuda_rng_equal": true,
+  "cpu_rng_equal": true
+}

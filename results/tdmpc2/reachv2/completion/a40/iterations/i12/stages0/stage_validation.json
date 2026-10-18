@@ -1,0 +1,574 @@
+{
+  "status": "complete",
+  "t0": false,
+  "eval_mode": true,
+  "atol": 1e-06,
+  "rtol": 1e-05,
+  "checks": [
+    {
+      "name": "action",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "prev_mean",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "0:encode",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "1:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "2:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "3:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "4:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "5:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "6:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "7:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "8:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "9:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "10:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "11:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "12:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "13:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "14:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "15:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "16:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "17:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "18:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "19:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "20:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "21:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "22:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "23:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "24:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "25:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "26:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "27:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "28:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "29:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "30:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "31:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "32:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "33:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "34:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "35:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "36:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "37:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "38:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "39:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "40:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "41:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "42:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "43:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "44:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "45:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "46:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "47:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "48:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "49:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "50:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "51:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "52:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "53:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "54:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "55:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "56:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "57:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "58:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "59:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "60:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "61:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "62:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "63:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "64:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "65:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "66:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "67:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "68:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "69:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "70:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "71:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "72:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "73:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "74:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "75:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "76:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "77:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "78:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "79:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "80:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "81:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "82:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "83:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "84:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "85:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "86:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "87:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "88:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "89:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "90:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "91:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "92:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "93:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "94:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "95:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "96:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "97:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "98:reward",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "99:next",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "100:pi",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "101:Q",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "cpu_rng",
+      "passed": true
+    },
+    {
+      "name": "python_rng",
+      "passed": true
+    },
+    {
+      "name": "numpy_rng",
+      "passed": true
+    },
+    {
+      "name": "cuda_rng",
+      "passed": true
+    },
+    {
+      "name": "logical_call_counts",
+      "passed": true
+    }
+  ],
+  "expected_counts": {
+    "encode": 1,
+    "prior_policy": 3,
+    "prior_dynamics": 2,
+    "rollout_reward": 36,
+    "rollout_dynamics": 36,
+    "rollout_termination": 0,
+    "terminal_policy": 12,
+    "terminal_q": 12,
+    "sample_actions": 12,
+    "elite_select": 12,
+    "distribution_update": 12
+  },
+  "observed_counts": {
+    "encode": 1,
+    "prior_policy": 3,
+    "prior_dynamics": 2,
+    "sample_actions": 12,
+    "rollout_reward": 36,
+    "rollout_dynamics": 36,
+    "terminal_policy": 12,
+    "terminal_q": 12,
+    "elite_select": 12,
+    "distribution_update": 12
+  }
+}

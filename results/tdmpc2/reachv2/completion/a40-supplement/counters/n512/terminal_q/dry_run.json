@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "dry_run": true,
+  "compile": false,
+  "execution_mode": "eager",
+  "configuration": {
+    "task": "mw-reach",
+    "obs": "state",
+    "episodic": false,
+    "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+    "eval_episodes": 10,
+    "eval_freq": 50000,
+    "steps": 10000000,
+    "batch_size": 256,
+    "reward_coef": 0.1,
+    "value_coef": 0.1,
+    "termination_coef": 1,
+    "consistency_coef": 20,
+    "rho": 0.5,
+    "lr": 0.0003,
+    "enc_lr_scale": 0.3,
+    "grad_clip_norm": 20,
+    "tau": 0.01,
+    "discount_denom": 5,
+    "discount_min": 0.95,
+    "discount_max": 0.995,
+    "buffer_size": 1000000,
+    "exp_name": "default",
+    "data_dir": "???",
+    "mpc": true,
+    "iterations": 6,
+    "num_samples": 512,
+    "num_elites": 64,
+    "num_pi_trajs": 24,
+    "horizon": 3,
+    "min_std": 0.05,
+    "max_std": 2,
+    "temperature": 0.5,
+    "log_std_min": -10,
+    "log_std_max": 2,
+    "entropy_coef": 0.0001,
+    "num_bins": 101,
+    "vmin": -10,
+    "vmax": 10,
+    "model_size": 5,
+    "num_enc_layers": 2,
+    "enc_dim": 256,
+    "num_channels": 32,
+    "mlp_dim": 512,
+    "latent_dim": 512,
+    "task_dim": 0,
+    "num_q": 5,
+    "dropout": 0.01,
+    "simnorm_dim": 8,
+    "wandb_project": "???",
+    "wandb_entity": "???",
+    "wandb_silent": false,
+    "enable_wandb": true,
+    "save_csv": true,
+    "compile": false,
+    "save_video": false,
+    "save_agent": true,
+    "seed": 1,
+    "work_dir": "/u/mbove/CS598_HSA/hwwm-characterization/logs/mw-reach/1/default",
+    "task_title": "Mw Reach",
+    "multitask": false,
+    "tasks": [
+      "mw-reach"
+    ],
+    "obs_shape": {
+      "state": [
+        39
+      ]
+    },
+    "action_dim": 4,
+    "episode_length": 100,
+    "obs_shapes": "???",
+    "action_dims": "???",
+    "episode_lengths": "???",
+    "seed_steps": 1000,
+    "bin_size": 0.2
+  },
+  "options": {
+    "mode": "ncu",
+    "dry_run": false,
+    "precision": "strict_fp32",
+    "input_bank": "/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+    "output_dir": "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n512/terminal_q",
+    "eval_mode": true,
+    "t0": false,
+    "warmup_calls": 20,
+    "measured_calls": 100,
+    "input_count": 64,
+    "input_seed": 1,
+    "power_interval_ms": 100,
+    "power_idle_seconds": 10.0,
+    "power_block_seconds": 10.0,
+    "power_blocks": 3,
+    "power_max_calls": 100000,
+    "event_timing": false,
+    "capture_calls": 1,
+    "capture_stage": "terminal_q",
+    "capture_iteration": 0,
+    "capture_step": null,
+    "ncu_launch_count": 128,
+    "ncu_kernel_regex": null,
+    "profiler_child": false,
+    "overwrite": false,
+    "ncu_metrics": "gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum,l1tex__t_bytes.sum,smsp__sass_inst_executed_op_local_ld.sum,smsp__sass_inst_executed_op_local_st.sum,lts__t_sector_hit_rate.pct,smsp__sass_thread_inst_executed_op_fadd_pred_on.sum,smsp__sass_thread_inst_executed_op_fmul_pred_on.sum,smsp__sass_thread_inst_executed_op_ffma_pred_on.sum,sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,launch__registers_per_thread,launch__grid_size,launch__block_size,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct"
+  },
+  "checkpoint_sha256": "e8e638d163d67da3d7d28d23efff56d797a0d73a9f7cdb7940493c0db50b9ab7",
+  "input_fixture": {
+    "schema_version": 1,
+    "input_kind": "real_environment_trajectory",
+    "task": "mw-reach",
+    "obs": "state",
+    "count": 64,
+    "collection_seed": 1,
+    "checkpoint_sha256": "e8e638d163d67da3d7d28d23efff56d797a0d73a9f7cdb7940493c0db50b9ab7",
+    "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+    "architecture": {
+      "model_size": 5,
+      "num_enc_layers": 2,
+      "enc_dim": 256,
+      "num_channels": 32,
+      "mlp_dim": 512,
+      "latent_dim": 512,
+      "num_q": 5,
+      "num_bins": 101,
+      "simnorm_dim": 8,
+      "episodic": false,
+      "obs": "state"
+    },
+    "environment": {
+      "obs_shape": {
+        "state": [
+          39
+        ]
+      },
+      "action_dim": 4,
+      "episode_length": 100,
+      "action_repeat": 2,
+      "action_repeat_source": "local envs/metaworld.py MetaWorldWrapper.step",
+      "timeout_steps": 100
+    },
+    "collection_configuration": {
+      "task": "mw-reach",
+      "obs": "state",
+      "episodic": false,
+      "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+      "eval_episodes": 10,
+      "eval_freq": 50000,
+      "steps": 10000000,
+      "batch_size": 256,
+      "reward_coef": 0.1,
+      "value_coef": 0.1,
+      "termination_coef": 1,
+      "consistency_coef": 20,
+      "rho": 0.5,
+      "lr": 0.0003,
+      "enc_lr_scale": 0.3,
+      "grad_clip_norm": 20,
+      "tau": 0.01,
+      "discount_denom": 5,
+      "discount_min": 0.95,
+      "discount_max": 0.995,
+      "buffer_size": 1000000,
+      "exp_name": "default",
+      "data_dir": "???",
+      "mpc": true,
+      "iterations": 6,
+      "num_samples": 512,
+      "num_elites": 64,
+      "num_pi_trajs": 24,
+      "horizon": 3,
+      "min_std": 0.05,
+      "max_std": 2,
+      "temperature": 0.5,
+      "log_std_min": -10,
+      "log_std_max": 2,
+      "entropy_coef": 0.0001,
+      "num_bins": 101,
+      "vmin": -10,
+      "vmax": 10,
+      "model_size": 5,
+      "num_enc_layers": 2,
+      "enc_dim": 256,
+      "num_channels": 32,
+      "mlp_dim": 512,
+      "latent_dim": 512,
+      "task_dim": 0,
+      "num_q": 5,
+      "dropout": 0.01,
+      "simnorm_dim": 8,
+      "wandb_project": "???",
+      "wandb_entity": "???",
+      "wandb_silent": false,
+      "enable_wandb": true,
+      "save_csv": true,
+      "compile": false,
+      "save_video": false,
+      "save_agent": true,
+      "seed": 1,
+      "work_dir": "/u/mbove/CS598_HSA/tdmpc2/tdmpc2/logs/mw-reach/1/default",
+      "task_title": "Mw Reach",
+      "multitask": false,
+      "tasks": [
+        "mw-reach"
+      ],
+      "obs_shape": {
+        "state": [
+          39
+        ]
+      },
+      "action_dim": 4,
+      "episode_length": 100,
+      "obs_shapes": "???",
+      "action_dims": "???",
+      "episode_lengths": "???",
+      "seed_steps": 1000,
+      "bin_size": 0.2
+    },
+    "collection_policy": "original agent.act eval_mode=true strict_fp32 compile=false",
+    "compile": false,
+    "execution_mode": "eager",
+    "observation_order": [
+      {
+        "input_id": 0,
+        "episode": 0,
+        "step": 0,
+        "t0": true
+      },
+      {
+        "input_id": 1,
+        "episode": 0,
+        "step": 1,
+        "t0": false
+      },
+      {
+        "input_id": 2,
+        "episode": 0,
+        "step": 2,
+        "t0": false
+      },
+      {
+        "input_id": 3,
+        "episode": 0,
+        "step": 3,
+        "t0": false
+      },
+      {
+        "input_id": 4,
+        "episode": 0,
+        "step": 4,
+        "t0": false
+      },
+      {
+        "input_id": 5,
+        "episode": 0,
+        "step": 5,
+        "t0": false
+      },
+      {
+        "input_id": 6,
+        "episode": 0,
+        "step": 6,
+        "t0": false
+      },
+      {
+        "input_id": 7,
+        "episode": 0,
+        "step": 7,
+        "t0": false
+      },
+      {
+        "input_id": 8,
+        "episode": 0,
+        "step": 8,
+        "t0": false
+      },
+      {
+        "input_id": 9,
+        "episode": 0,
+        "step": 9,
+        "t0": false
+      },
+      {
+        "input_id": 10,
+        "episode": 0,
+        "step": 10,
+        "t0": false
+      },
+      {
+        "input_id": 11,
+        "episode": 0,
+        "step": 11,
+        "t0": false
+      },
+      {
+        "input_id": 12,
+        "episode": 0,
+        "step": 12,
+        "t0": false
+      },
+      {
+        "input_id": 13,
+        "episode": 0,
+        "step": 13,
+        "t0": false
+      },
+      {
+        "input_id": 14,
+        "episode": 0,
+        "step": 14,
+        "t0": false
+      },
+      {
+        "input_id": 15,
+        "episode": 0,
+        "step": 15,
+        "t0": false
+      },
+      {
+        "input_id": 16,
+        "episode": 0,
+        "step": 16,
+        "t0": false
+      },
+      {
+        "input_id": 17,
+        "episode": 0,
+        "step": 17,
+        "t0": false
+      },
+      {
+        "input_id": 18,
+        "episode": 0,
+        "step": 18,
+        "t0": false
+      },
+      {
+        "input_id": 19,
+        "episode": 0,
+        "step": 19,
+        "t0": false
+      },
+      {
+        "input_id": 20,
+        "episode": 0,
+        "step": 20,
+        "t0": false
+      },
+      {
+        "input_id": 21,
+        "episode": 0,
+        "step": 21,
+        "t0": false
+      },
+      {
+        "input_id": 22,
+        "episode": 0,
+        "step": 22,
+        "t0": false
+      },
+      {
+        "input_id": 23,
+        "episode": 0,
+        "step": 23,
+        "t0": false
+      },
+      {
+        "input_id": 24,
+        "episode": 0,
+        "step": 24,
+        "t0": false
+      },
+      {
+        "input_id": 25,
+        "episode": 0,
+        "step": 25,
+        "t0": false
+      },
+      {
+        "input_id": 26,
+        "episode": 0,
+        "step": 26,
+        "t0": false
+      },
+      {
+        "input_id": 27,
+        "episode": 0,
+        "step": 27,
+        "t0": false
+      },
+      {
+        "input_id": 28,
+        "episode": 0,
+        "step": 28,
+        "t0": false
+      },
+      {
+        "input_id": 29,
+        "episode": 0,
+        "step": 29,
+        "t0": false
+      },
+      {
+        "input_id": 30,
+        "episode": 0,
+        "step": 30,
+        "t0": false
+      },
+      {
+        "input_id": 31,
+        "episode": 0,
+        "step": 31,
+        "t0": false
+      },
+      {
+        "input_id": 32,
+        "episode": 0,
+        "step": 32,
+        "t0": false
+      },
+      {
+        "input_id": 33,
+        "episode": 0,
+        "step": 33,
+        "t0": false
+      },
+      {
+        "input_id": 34,
+        "episode": 0,
+        "step": 34,
+        "t0": false
+      },
+      {
+        "input_id": 35,
+        "episode": 0,
+        "step": 35,
+        "t0": false
+      },
+      {
+        "input_id": 36,
+        "episode": 0,
+        "step": 36,
+        "t0": false
+      },
+      {
+        "input_id": 37,
+        "episode": 0,
+        "step": 37,
+        "t0": false
+      },
+      {
+        "input_id": 38,
+        "episode": 0,
+        "step": 38,
+        "t0": false
+      },
+      {
+        "input_id": 39,
+        "episode": 0,
+        "step": 39,
+        "t0": false
+      },
+      {
+        "input_id": 40,
+        "episode": 0,
+        "step": 40,
+        "t0": false
+      },
+      {
+        "input_id": 41,
+        "episode": 0,
+        "step": 41,
+        "t0": false
+      },
+      {
+        "input_id": 42,
+        "episode": 0,
+        "step": 42,
+        "t0": false
+      },
+      {
+        "input_id": 43,
+        "episode": 0,
+        "step": 43,
+        "t0": false
+      },
+      {
+        "input_id": 44,
+        "episode": 0,
+        "step": 44,
+        "t0": false
+      },
+      {
+        "input_id": 45,
+        "episode": 0,
+        "step": 45,
+        "t0": false
+      },
+      {
+        "input_id": 46,
+        "episode": 0,
+        "step": 46,
+        "t0": false
+      },
+      {
+        "input_id": 47,
+        "episode": 0,
+        "step": 47,
+        "t0": false
+      },
+      {
+        "input_id": 48,
+        "episode": 0,
+        "step": 48,
+        "t0": false
+      },
+      {
+        "input_id": 49,
+        "episode": 0,
+        "step": 49,
+        "t0": false
+      },
+      {
+        "input_id": 50,
+        "episode": 0,
+        "step": 50,
+        "t0": false
+      },
+      {
+        "input_id": 51,
+        "episode": 0,
+        "step": 51,
+        "t0": false
+      },
+      {
+        "input_id": 52,
+        "episode": 0,
+        "step": 52,
+        "t0": false
+      },
+      {
+        "input_id": 53,
+        "episode": 0,
+        "step": 53,
+        "t0": false
+      },
+      {
+        "input_id": 54,
+        "episode": 0,
+        "step": 54,
+        "t0": false
+      },
+      {
+        "input_id": 55,
+        "episode": 0,
+        "step": 55,
+        "t0": false
+      },
+      {
+        "input_id": 56,
+        "episode": 0,
+        "step": 56,
+        "t0": false
+      },
+      {
+        "input_id": 57,
+        "episode": 0,
+        "step": 57,
+        "t0": false
+      },
+      {
+        "input_id": 58,
+        "episode": 0,
+        "step": 58,
+        "t0": false
+      },
+      {
+        "input_id": 59,
+        "episode": 0,
+        "step": 59,
+        "t0": false
+      },
+      {
+        "input_id": 60,
+        "episode": 0,
+        "step": 60,
+        "t0": false
+      },
+      {
+        "input_id": 61,
+        "episode": 0,
+        "step": 61,
+        "t0": false
+      },
+      {
+        "input_id": 62,
+        "episode": 0,
+        "step": 62,
+        "t0": false
+      },
+      {
+        "input_id": 63,
+        "episode": 0,
+        "step": 63,
+        "t0": false
+      }
+    ],
+    "observation_shape": [
+      39
+    ],
+    "observation_dtype": "torch.float32",
+    "observation_content_sha256": "f090661a0e917fd77543fdc9afd337b09104ad2ccd6e8e4a553dcb0afcdaac6c",
+    "file_sha256": "6c414a5fbce473ed2acaf092b9498af0d1da7f8477da6a4f2bb524cb27b8fc59",
+    "git_revision": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
+    "git_status": " M tdmpc2/config.yaml\n M tdmpc2/envs/metaworld.py\n?? benchmark_results/\n?? checkpoints/\n?? tdmpc2/README.md\n?? tdmpc2/analyze_planner_profiles.py\n?? tdmpc2/benchmark_reach.py\n?? tdmpc2/core.nano.1791183554.98276.817920.gpua027.delta.ncsa.illinois.edu\n?? tdmpc2/evaluate_latency.py\n?? tdmpc2/output.txt\n?? tdmpc2/plot_reach_latency.py\n?? tdmpc2/profile_planner.py\n?? tdmpc2/profiling/\n?? tdmpc2/run_benchmarks.sh\n?? tdmpc2/run_planner_sweep.py\n?? tdmpc2/run_reach_all.slurm\n?? tdmpc2/run_tdmpc2_benchmarks.py",
+    "source_sha256": {
+      "tdmpc2/README.md": "3ac052ff0daa542fc9a506ea7f9b5dd737853aa66eb168853305533073c10489",
+      "tdmpc2/analyze_planner_profiles.py": "f1a4d47ffc0edf80a8b824dc861b0a94bf996698f99505300c62a0dee8f2038f",
+      "tdmpc2/benchmark_reach.py": "60be60e8753d4c0f0d34a16e9ef79654994c71bad15c469335f8ce808fc41c0a",
+      "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+      "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+      "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+      "tdmpc2/config.yaml": "d04eaad63058154a337d51f06b631b63ad77574e9d6d053b7d3f73221c97fed8",
+      "tdmpc2/core.nano.1791183554.98276.817920.gpua027.delta.ncsa.illinois.edu": "8c78813c70afbd7023e0d5e22f522aa3043a077ea4e44d93ee62a0769451017c",
+      "tdmpc2/envs/metaworld.py": "d40f1ed210129e7236d08735060e1b923add14a1a10524b8f324bbe20afaa209",
+      "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+      "tdmpc2/evaluate_latency.py": "f777bb48f6f959221a3f3bca2c1e13e9134b1027f3f2394d21f7f8d91ed09acd",
+      "tdmpc2/output.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tdmpc2/plot_reach_latency.py": "548a8b7012eff9387fcc700b24237d6305056c9f7e50ab5e7f0b078f996f7350",
+      "tdmpc2/profile_planner.py": "d47303dce56fa9fc18990c1114d5486ba8dcf035b2f23acacddf55a1eb847265",
+      "tdmpc2/profiling/__init__.py": "342163b65fb3b1dd11a06077e695699743e5e94e2166a7a87d800df6ccb44684",
+      "tdmpc2/profiling/analysis.py": "389a388cef9ba6b3c4f1e7f9ec851c684c7c4942169da88c0caa47d81a46bc8a",
+      "tdmpc2/profiling/collector.py": "7ecc03e44fc9ec21d144b7c90c02032070421f3e1cbc6b53ac6f1facca0d26f2",
+      "tdmpc2/profiling/common.py": "bfe5f4e64b1224782908a7bd883725401fe1d6f804e334899a327d708201d112",
+      "tdmpc2/profiling/power.py": "f9ece30c604cc9c9836c6d66b58d1736e33c123df0bf530d604622220f42ddf7",
+      "tdmpc2/profiling/profilers.py": "c62f4870775bae2182027ca828ff1da201b7ddb2d4b96b30e79c2998745f5b7a",
+      "tdmpc2/profiling/runtime.py": "bcca8892812d433de724089ed8ff8aa8bde6ba397ad29fec5b210f3e9dc91ba0",
+      "tdmpc2/profiling/stages.py": "95c51a7901a1a8514106c9cfbf7e1ad3bec25cd60b4593dda8a40b68b4532bf4",
+      "tdmpc2/run_benchmarks.sh": "8042398776d123a935cb3921c9467ec48c49f6e5941426ff167d8f0e75d981fa",
+      "tdmpc2/run_planner_sweep.py": "32dd4b38fbee78ab937ef50fb9ad57db7f6c2eafa7b1316fc42144fcc0291e82",
+      "tdmpc2/run_reach_all.slurm": "6c54ab0ea3ccf6220089332d6e084ee6cee61e7f20c7734f810042b043314a34",
+      "tdmpc2/run_tdmpc2_benchmarks.py": "a42eda5d0bdfc720c8c25922d7ff5ec05a7396914f14a66c43d793b940725abb",
+      "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+    }
+  },
+  "cuda_initialized": false,
+  "validation_scope": "configuration_paths_fixture_sidecar_and_file_hash; tensor/checkpoint shapes checked on GPU run",
+  "launch_command": [
+    "/u/mbove/CS598_HSA/hwwm-characterization/profiling/tdmpc2/reachv2/profile_planner.py",
+    "task=\"mw-reach\"",
+    "model_size=5",
+    "compile=false",
+    "save_video=false",
+    "seed=1",
+    "checkpoint=\"/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt\"",
+    "+profile_input_bank=\"/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt\"",
+    "+profile_warmup_calls=20",
+    "num_samples=512",
+    "+profile_capture_stage=\"terminal_q\"",
+    "+profile_capture_iteration=0",
+    "+profile_capture_step=null",
+    "+profile_ncu_launch_count=128",
+    "+profile_ncu_metrics=\"gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum,l1tex__t_bytes.sum,smsp__sass_inst_executed_op_local_ld.sum,smsp__sass_inst_executed_op_local_st.sum,lts__t_sector_hit_rate.pct,smsp__sass_thread_inst_executed_op_fadd_pred_on.sum,smsp__sass_thread_inst_executed_op_fmul_pred_on.sum,smsp__sass_thread_inst_executed_op_ffma_pred_on.sum,sm__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,launch__registers_per_thread,launch__grid_size,launch__block_size,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct\"",
+    "+profile_mode=\"ncu\"",
+    "+profile_output_dir=\"/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n512/terminal_q\"",
+    "hydra.run.dir=.",
+    "hydra.output_subdir=null",
+    "hydra/launcher=basic",
+    "hydra.job.chdir=false",
+    "hydra/job_logging=disabled",
+    "hydra/hydra_logging=disabled"
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "status": "complete",
+  "precision": "strict_fp32",
+  "math_flags": {
+    "name": "strict_fp32",
+    "parameter_dtype": "float32",
+    "autocast_dtype": null,
+    "tf32_settings": {
+      "api": "allow_tf32",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "float32_matmul_precision": "highest"
+    },
+    "cudnn_benchmark": false
+  },
+  "gemm": [
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "block": 0,
+      "seconds": 0.00618782704671224,
+      "analytic_flops": 137438953472,
+      "flops_per_second": 22211182121682.77
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "block": 1,
+      "seconds": 0.006192332967122396,
+      "analytic_flops": 137438953472,
+      "flops_per_second": 22195019906345.33
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "block": 2,
+      "seconds": 0.0062087168375651045,
+      "analytic_flops": 137438953472,
+      "flops_per_second": 22136450585158.26
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1,
+      "N_gemm": 256,
+      "K_gemm": 39,
+      "block": 0,
+      "seconds": 1.3038933277130127e-05,
+      "analytic_flops": 19968,
+      "flops_per_second": 1531413619.1664724
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1,
+      "N_gemm": 256,
+      "K_gemm": 39,
+      "block": 1,
+      "seconds": 1.2731732924779257e-05,
+      "analytic_flops": 19968,
+      "flops_per_second": 1568364661.587983
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1,
+      "N_gemm": 256,
+      "K_gemm": 39,
+      "block": 2,
+      "seconds": 1.2902399897575379e-05,
+      "analytic_flops": 19968,
+      "flops_per_second": 1547619059.904692
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 256,
+      "block": 0,
+      "seconds": 7.987200220425924e-06,
+      "analytic_flops": 262144,
+      "flops_per_second": 32820511914.752148
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 256,
+      "block": 1,
+      "seconds": 8.29440007607142e-06,
+      "analytic_flops": 262144,
+      "flops_per_second": 31604937981.742798
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 256,
+      "block": 2,
+      "seconds": 7.91893353064855e-06,
+      "analytic_flops": 262144,
+      "flops_per_second": 33103447451.027
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 1.1844266454378764e-05,
+      "analytic_flops": 12681216,
+      "flops_per_second": 1070662843397.2642
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 1.1468799908955892e-05,
+      "analytic_flops": 12681216,
+      "flops_per_second": 1105714294491.906
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 1.129813293615977e-05,
+      "analytic_flops": 12681216,
+      "flops_per_second": 1122416957886.348
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 256,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 1.641813317934672e-05,
+      "analytic_flops": 135266304,
+      "flops_per_second": 8238835836108.272
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 256,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 1.6759467124938966e-05,
+      "analytic_flops": 135266304,
+      "flops_per_second": 8071038475842.507
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 256,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 1.693013310432434e-05,
+      "analytic_flops": 135266304,
+      "flops_per_second": 7989677527428.884
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 2.6897066831588746e-05,
+      "analytic_flops": 270532608,
+      "flops_per_second": 10058071004317.77
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 2.7306665976842246e-05,
+      "analytic_flops": 270532608,
+      "flops_per_second": 9907200250276.93
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 2.727253238360087e-05,
+      "analytic_flops": 270532608,
+      "flops_per_second": 9919599844812.094
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1024,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 4.802560011545817e-05,
+      "analytic_flops": 541065216,
+      "flops_per_second": 11266183341784.945
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1024,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 4.8162134488423664e-05,
+      "analytic_flops": 541065216,
+      "flops_per_second": 11234244946723.684
+    },
+    {
+      "precision": "strict_fp32",
+      "storage_dtype": "torch.float32",
+      "M_gemm": 1024,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 4.7991466522216795e-05,
+      "analytic_flops": 541065216,
+      "flops_per_second": 11274196335499.01
+    }
+  ],
+  "empirical_compute_flop_s": 22211182121682.77,
+  "streaming_copy_read_write_byte_s": 561717096737.3928,
+  "stream_buffer_bytes": 268435456,
+  "empirical_ridge_flop_byte": 39.541581074692964,
+  "bandwidth_blocks": [
+    561115890023.1823,
+    561276078481.6588,
+    561717096737.3928
+  ],
+  "work_count": "Analytic GEMM work with FMA=2; copy read+write bytes; empirical throughput ceilings, not theoretical peaks or measured workload traffic.",
+  "accumulation": "FP32 accumulation for FP32/TF32 and BF16 GEMM; actual native strict-FP32 kernel instruction counters are collected separately."
+}

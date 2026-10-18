@@ -1,0 +1,10 @@
+[
+  "/usr/local/cuda/bin/ncu",
+  "--import",
+  "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n1024/sample_actions/capture.ncu-rep",
+  "--page",
+  "raw",
+  "--csv",
+  "--print-kernel-base",
+  "mangled"
+]

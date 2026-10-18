@@ -101,8 +101,12 @@ def build_profiler_command(tool, python_command, output_dir, options):
             raise ProfilerUnavailable("No requested NCU sections discovered; inspect profiler_discovery.json")
         argv = [exe, "--export", str(output_dir / "capture"), "--profile-from-start", "off",
                 "--nvtx", "--nvtx-include", f"tdmpc2.stage.{stage}/", "--launch-count", str(count)]
-        for section in sections:
-            argv += ["--section", section]
+        if options.get("ncu_metrics"):
+            argv += ["--metrics", options["ncu_metrics"]]
+            sections = []
+        else:
+            for section in sections:
+                argv += ["--section", section]
         for flag, value in (("--replay-mode", "kernel"), ("--cache-control", "all"), ("--clock-control", "none")):
             if flag in help_text:
                 argv += [flag, value]
@@ -135,9 +139,9 @@ def export_profiler_artifacts(tool, output_dir, options=None):
             operations.append(("nsys_export", [executable, "export", "--type", "sqlite", "--output", str(output_dir / "capture.sqlite"), str(reports[0])]))
             # SQLite is the authoritative lossless record for launch correlation;
             # stats are convenient raw summaries, never stage attribution.
-            operations.append(("nsys_kernel_stats", [executable, "stats", "--report", "cuda_gpu_kern_sum", "--format", "csv", str(reports[0])]))
-            operations.append(("nsys_api_stats", [executable, "stats", "--report", "cuda_api_sum", "--format", "csv", str(reports[0])]))
-            operations.append(("nsys_copy_stats", [executable, "stats", "--report", "cuda_gpu_mem_time_sum", "--format", "csv", str(reports[0])]))
+            operations.append(("nsys_kernel_stats", [executable, "stats", "--report", "cuda_gpu_kern_sum", "--format", "csv", str(output_dir / "capture.sqlite")]))
+            operations.append(("nsys_api_stats", [executable, "stats", "--report", "cuda_api_sum", "--format", "csv", str(output_dir / "capture.sqlite")]))
+            operations.append(("nsys_copy_stats", [executable, "stats", "--report", "cuda_gpu_mem_time_sum", "--format", "csv", str(output_dir / "capture.sqlite")]))
     elif tool == "ncu":
         reports = sorted(output_dir.glob("*.ncu-rep"))
         if reports:

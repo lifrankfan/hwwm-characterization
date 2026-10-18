@@ -1,0 +1,5 @@
+Project Summary for User 'mbove':
+
+Account                        Balance(Hours)   Deposited(Hours)  Project
+----------------------------  ----------------  ----------------  ----------------------
+*bikd-delta-gpu (mbove)                      7                10  Sub-Allocation

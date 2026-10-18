@@ -1,0 +1,260 @@
+{
+  "status": "complete",
+  "precision": "bf16_autocast",
+  "math_flags": {
+    "name": "bf16_autocast",
+    "parameter_dtype": "float32",
+    "autocast_dtype": "bfloat16",
+    "tf32_settings": {
+      "api": "allow_tf32",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "float32_matmul_precision": "highest"
+    },
+    "cudnn_benchmark": false
+  },
+  "gemm": [
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "block": 0,
+      "seconds": 0.0006573845545450847,
+      "analytic_flops": 137438953472,
+      "flops_per_second": 209069337759401.5
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "block": 1,
+      "seconds": 0.0006581077575683594,
+      "analytic_flops": 137438953472,
+      "flops_per_second": 208839588792909.56
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "block": 2,
+      "seconds": 0.000657801628112793,
+      "analytic_flops": 137438953472,
+      "flops_per_second": 208936779111214.66
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1,
+      "N_gemm": 256,
+      "K_gemm": 39,
+      "block": 0,
+      "seconds": 8.00320009390513e-06,
+      "analytic_flops": 19968,
+      "flops_per_second": 2495001969.9253445
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1,
+      "N_gemm": 256,
+      "K_gemm": 39,
+      "block": 1,
+      "seconds": 7.833600044250488e-06,
+      "analytic_flops": 19968,
+      "flops_per_second": 2549019593.4442196
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1,
+      "N_gemm": 256,
+      "K_gemm": 39,
+      "block": 2,
+      "seconds": 7.816533247629802e-06,
+      "analytic_flops": 19968,
+      "flops_per_second": 2554585180.8479
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 256,
+      "block": 0,
+      "seconds": 8.151466647783915e-06,
+      "analytic_flops": 262144,
+      "flops_per_second": 32159120723.54088
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 256,
+      "block": 1,
+      "seconds": 7.90826678276062e-06,
+      "analytic_flops": 262144,
+      "flops_per_second": 33148097705.991997
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 256,
+      "block": 2,
+      "seconds": 7.714133461316427e-06,
+      "analytic_flops": 262144,
+      "flops_per_second": 33982300321.164627
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 1.7400532960891724e-05,
+      "analytic_flops": 12681216,
+      "flops_per_second": 728783194658.546
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 1.1875200271606445e-05,
+      "analytic_flops": 12681216,
+      "flops_per_second": 1067873864015.644
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 1.1829333504041035e-05,
+      "analytic_flops": 12681216,
+      "flops_per_second": 1072014411941.9705
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 256,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 1.5036799510320028e-05,
+      "analytic_flops": 135266304,
+      "flops_per_second": 8995684481073.535
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 256,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 1.5382400155067443e-05,
+      "analytic_flops": 135266304,
+      "flops_per_second": 8793575946302.44
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 256,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 1.5361066659291586e-05,
+      "analytic_flops": 135266304,
+      "flops_per_second": 8805788491138.424
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 1.5141333142916361e-05,
+      "analytic_flops": 270532608,
+      "flops_per_second": 17867159083449.96
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 1.549013356367747e-05,
+      "analytic_flops": 270532608,
+      "flops_per_second": 17464833785188.717
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 1.5480533242225648e-05,
+      "analytic_flops": 270532608,
+      "flops_per_second": 17475664679436.154
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1024,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 0,
+      "seconds": 1.9191465775171917e-05,
+      "analytic_flops": 541065216,
+      "flops_per_second": 28193011536407.938
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1024,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 1,
+      "seconds": 1.9603200753529867e-05,
+      "analytic_flops": 541065216,
+      "flops_per_second": 27600860839144.99
+    },
+    {
+      "precision": "bf16_autocast",
+      "storage_dtype": "torch.bfloat16",
+      "M_gemm": 1024,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "block": 2,
+      "seconds": 1.9686400890350343e-05,
+      "analytic_flops": 541065216,
+      "flops_per_second": 27484212020959.77
+    }
+  ],
+  "empirical_compute_flop_s": 209069337759401.5,
+  "streaming_copy_read_write_byte_s": 1379675032943.945,
+  "stream_buffer_bytes": 268435456,
+  "empirical_ridge_flop_byte": 151.53520413665106,
+  "bandwidth_blocks": [
+    1378681083502.8765,
+    1379417876593.8826,
+    1379675032943.945
+  ],
+  "work_count": "Analytic GEMM work with FMA=2; copy read+write bytes; empirical throughput ceilings, not theoretical peaks or measured workload traffic.",
+  "accumulation": "FP32 accumulation for FP32/TF32 and BF16 GEMM; actual native strict-FP32 kernel instruction counters are collected separately."
+}

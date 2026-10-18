@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "unique_parameter_buffer_bytes": 31445388,
+  "resident_allocated_bytes": 39968256,
+  "planner_state_bytes": 48,
+  "max_leaf_peak_bytes": 55243264,
+  "reserved_bytes": 98566144,
+  "device_free_bytes": 41772384256,
+  "device_total_bytes": 42405855232,
+  "limitation": "PyTorch allocator separates resident/live/temporary tensors but cannot label opaque cuBLAS workspace allocations individually; device-used includes context and other processes. Per-leaf peaks are not additive."
+}

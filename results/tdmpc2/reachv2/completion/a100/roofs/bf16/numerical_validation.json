@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "finite": true,
+  "reference_precision": "strict_fp32",
+  "tested_precision": "bf16_autocast",
+  "components": [
+    {
+      "component": "encode",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        1,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.008289992809295654,
+      "rms_error": 0.0015304976841434836,
+      "max_rel_error_floor_1e_6": 0.0660361498594284
+    },
+    {
+      "component": "dynamics",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.0051822662353515625,
+      "rms_error": 0.0005100555717945099,
+      "max_rel_error_floor_1e_6": 0.04034457728266716
+    },
+    {
+      "component": "reward_logits",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        101
+      ],
+      "finite": true,
+      "max_abs_error": 0.5410919189453125,
+      "rms_error": 0.073330819606781,
+      "max_rel_error_floor_1e_6": 80.50566101074219
+    },
+    {
+      "component": "policy",
+      "tensor": "output.0",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.07570230960845947,
+      "rms_error": 0.011264990083873272,
+      "max_rel_error_floor_1e_6": 8.03746223449707
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.mean",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.007928252220153809,
+      "rms_error": 0.003982712514698505,
+      "max_rel_error_floor_1e_6": 0.010149667039513588
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.log_std",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.021248817443847656,
+      "rms_error": 0.014739889651536942,
+      "max_rel_error_floor_1e_6": 1.0
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.action_prob",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [],
+      "finite": true,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "max_rel_error_floor_1e_6": 0.0
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.4637327194213867,
+      "rms_error": 0.11676318943500519,
+      "max_rel_error_floor_1e_6": 0.03206430375576019
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.scaled_entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.2808074951171875,
+      "rms_error": 0.19580687582492828,
+      "max_rel_error_floor_1e_6": 0.00869625061750412
+    },
+    {
+      "component": "terminal_q",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.247772216796875,
+      "rms_error": 0.08944402635097504,
+      "max_rel_error_floor_1e_6": 0.0008270274265669286
+    }
+  ],
+  "planner_action_max_abs_error": 0.00792539119720459,
+  "interpretation": "Fixed-input module error/dtype diagnostics; no action-similarity or task-success claim. Nonfinite outputs reject this precision cohort.",
+  "compile": false
+}

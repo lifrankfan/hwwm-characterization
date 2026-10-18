@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "compile": false,
+  "execution_mode": "eager",
+  "measurement_kind": "in_call_stage",
+  "main_groups": [
+    "encode_observation",
+    "prepare_proposals",
+    "sample_candidates",
+    "rollout_and_score",
+    "estimate_tail",
+    "update_distribution",
+    "select_action"
+  ],
+  "wall_ms": {
+    "count": 30,
+    "mean": 17.4497239,
+    "median": 17.454849000000003,
+    "std": 0.15048856765178617,
+    "min": 17.209149,
+    "max": 17.808913,
+    "p95": 17.683737,
+    "p99": 17.808913,
+    "percentile_method": "nearest_rank"
+  },
+  "clean_reference_wall_ms": {
+    "count": 30,
+    "mean": 14.181130466666666,
+    "median": 14.170233499999998,
+    "std": 0.08754646110444811,
+    "min": 14.055027,
+    "max": 14.383022,
+    "p95": 14.332117,
+    "p99": 14.383022,
+    "percentile_method": "nearest_rank"
+  },
+  "logical_calls_per_decision": {
+    "encode": 1,
+    "prior_policy": 3,
+    "prior_dynamics": 2,
+    "rollout_reward": 9,
+    "rollout_dynamics": 9,
+    "rollout_termination": 0,
+    "terminal_policy": 3,
+    "terminal_q": 3,
+    "sample_actions": 3,
+    "elite_select": 3,
+    "distribution_update": 3
+  },
+  "inactive_stages": [
+    "rollout_termination"
+  ],
+  "q_instrumentation": "terminal_q includes full original Q and final return assembly; no Q split",
+  "timing_caveat": "Event intervals include GPU idle/launch gaps; host and CUDA times are different clock domains. Leaves alone are additive."
+}

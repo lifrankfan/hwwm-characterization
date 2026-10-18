@@ -111,12 +111,17 @@ def execute(cfg):
             result = _launch_profiler(cfg, output_dir, options)
         else:
             ctx = build_runtime(cfg, output_dir, options)
-            ctx.warmup()
+            if options["mode"] != "warmup":
+                ctx.warmup()
             from profiling.collector import numerical_validation, run_clean, run_memory, run_microbench
-            numerical_validation(ctx)
+            if options["mode"] != "warmup":
+                numerical_validation(ctx)
             atomic_json(output_dir / "metadata.json", ctx.metadata)
             metadata.update(ctx.metadata)
-            if options["mode"] in {"shapes", "calibrate"}:
+            if options["mode"] in {"warmup", "boundaries", "census", "capacity", "optimization", "roofs"}:
+                from profiling import completion
+                result = getattr(completion, "run_" + options["mode"])(ctx)
+            elif options["mode"] in {"shapes", "calibrate"}:
                 from profiling.extras import run_shapes, run_calibrate
                 result = (run_shapes if options["mode"] == "shapes" else run_calibrate)(ctx)
             elif options["mode"] == "clean":

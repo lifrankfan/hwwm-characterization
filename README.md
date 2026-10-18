@@ -1,100 +1,76 @@
 # TD-MPC2 Reach-v2 hardware characterization
 
-This branch, `tdmpc2-profiling-mjbove2`, profiles the TD-MPC2 Reach-v2 planner on NVIDIA A100 and A40 GPUs. It includes the profiling harness, raw captures, reproducible analysis scripts, figures, and validation results from October 18, 2026.
+This branch, `tdmpc2-profiling-mjbove2`, profiles TD-MPC2 Reach-v2 on NVIDIA A100 and A40 GPUs. **Rollout scoring and terminal value estimation account for about 80% of measured stage time.** Repeated small neural operations and launch/submission gaps are the main optimization targets.
 
-The study follows the [four-task characterization plan](docs/profiling/FOUR_TASK_CHARACTERIZATION_AGENT_PLAN.md), scoped to **TD-MPC2 Reach-v2**. Other tasks in that plan were not measured here. See the [detailed results report](experiments/tdmpc2/reachv2/2026-10-18/report.md) for the full analysis.
+The [main results report](experiments/tdmpc2/reachv2/2026-10-18-completion/report.md) combines latency, stage breakdown, candidate/iteration scaling, measured shapes, timelines, memory, and bounded hardware counters. It follows the [characterization plan](docs/profiling/FOUR_TASK_CHARACTERIZATION_AGENT_PLAN.md) for the requested Reach-v2 task. **Precision sensitivity and task quality are deferred at the user's request**; other tasks in the template are outside this branch's scope. See the [requirement audit](experiments/tdmpc2/reachv2/2026-10-18-completion/requirements_audit.md).
 
-## Workload and measurement boundary
+## Main results
 
-The baseline uses the seed-1 Reach checkpoint, 64 saved real environment observations, and eager execution (`compile=false`) with strict FP32. Each observation has 39 state values; the planner returns a 4-value action. Planning uses one environment, 512 candidates, 6 iterations, horizon 3, 24 policy proposals, and 64 elites. All five Q networks execute, although two outputs are aggregated.
-
-Clean latency measures **CPU observation → GPU planning → CPU action**, including H2D/D2H transfers. It excludes simulator stepping, NumPy conversion, environment delivery, setup, warmup, validation, and file I/O. Replay calls carry the planner's previous mean after an untimed bootstrap; they are not closed-loop task evaluations.
-
-## Initial baseline results
-
-Each GPU has three independent baseline processes with 100 measured calls per process. The latency columns below are averages of the three block percentiles.
+Clean latency measures **CPU observation → GPU planning → CPU action**, including transfers. Each number is the mean of three independent 100-call block medians. Stage percentages come from separate instrumented passes and include gaps/overhead; they are not fractions of clean GPU kernel time.
 
 | Metric | A100 | A40 |
-| --- | ---: | ---: |
-| Clean p50 latency | 25.057 ms | 25.753 ms |
-| Clean p95 latency | 25.356 ms | 26.031 ms |
-| Block p50 range | 24.918–25.241 ms | 25.565–26.013 ms |
-| Rollout/scoring share of instrumented stage intervals | 47.0% | 47.3% |
-| Peak allocated GPU memory, separate memory pass | 70,393,344 bytes | 70,393,344 bytes |
-| GPU energy per decision | 3.489 J | 3.605 J |
-| GPU energy above model-resident idle per decision | 1.568 J | 1.401 J |
+|---|---:|---:|
+| Baseline latency, N=512 / I=6 | 25.093 ms | 25.488 ms |
+| Rollout/scoring stage share | 46.9% | 47.4% |
+| Terminal-value stage share | 32.6% | 32.3% |
+| I=3 latency, N=512 | 13.946 ms | 14.232 ms |
+| I=12 latency, N=512 | 47.154 ms | 48.563 ms |
+| `inference_mode` runtime experiment | 23.258 ms | 23.974 ms |
+| Measured runtime reduction | 7.3% | 5.9% |
 
-A40's mean block median is about **2.8% slower** than A100's. At the measured replay latencies and this site's allocation rates, its projected billed cost per decision is **0.514× A100**, excluding allocation startup and idle time. This is a cost candidate, conditional on task-quality validation.
+**More iterations add serial work and nearly proportional latency. More candidates increase GPU work with little change in whole-call latency over the tested range.** The independent [candidate study](experiments/tdmpc2/reachv2/2026-10-18-candidates/report.md) holds I=6 and all other settings fixed:
 
-Rollout/scoring is the largest instrumented stage on both devices. Stage instrumentation adds about 5.7–5.8 ms per call; event intervals include launch gaps and must not be treated as clean kernel execution time or divided by clean latency to infer stage shares.
+| GPU | N=256 latency | N=512 latency | N=1024 latency | Kernel-busy time, N=256 → 1024 |
+|---|---:|---:|---:|---:|
+| A100 | 24.916 ms | 25.040 ms | 24.755 ms | 10.151 → 14.064 ms |
+| A40 | 25.590 ms | 25.692 ms | 25.700 ms | 6.833 → 14.178 ms |
 
-![Exclusive instrumented stage intervals](experiments/tdmpc2/reachv2/2026-10-18/stages.png)
+Kernel-busy times come from intrusive Nsight captures. They cannot be subtracted from clean latency to estimate CPU overhead. The small nonmonotonic latency differences are not evidence of a speedup.
 
-## Candidate-count follow-up: stages and shapes at every N
+![Candidate and iteration scaling](experiments/tdmpc2/reachv2/2026-10-18-completion/figure06_scaling.png)
 
-The [completed follow-up report](experiments/tdmpc2/reachv2/2026-10-18-candidates/report.md) adds the previously missing detailed measurements at **N=256 and 1,024**, with fresh N=512 controls. Each device/N pair has three independent 100-call clean blocks, three independent 30-call stage blocks, a shape trace, a memory pass, and three Nsight timeline calls. Candidate order rotates between blocks; I=6, H=3, proposal count, elites, checkpoint, inputs, and precision stay fixed.
+## Shapes and workload
 
-| GPU | N | Mean block median latency | Kernel-busy time per profiler call | Rollout + tail share of instrumented stages |
-| --- | ---: | ---: | ---: | ---: |
-| A100 | 256 | 24.916 ms | 10.151 ms | 79.5% |
-| A100 | 512 | 25.040 ms | 10.466 ms | 79.5% |
-| A100 | 1,024 | 24.755 ms | 14.064 ms | 80.5% |
-| A40 | 256 | 25.590 ms | 6.833 ms | 79.6% |
-| A40 | 512 | 25.692 ms | 8.826 ms | 79.7% |
-| A40 | 1,024 | 25.700 ms | 14.178 ms | 81.2% |
+The seed-1 checkpoint processes a 39-value state and produces a 4-value action. The native baseline uses one environment, N=512 candidates, I=6 iterations, H=3 latent transitions, 24 policy proposals, 64 elites, eager execution and strict FP32. All five Q networks execute. Inputs are 64 saved real environment observations; replay timing excludes simulator stepping.
 
-**The GPU does more work as N grows, even though whole-call latency stays almost flat.** Rollout/scoring and terminal-value estimation remain the main targets. Measured dynamics/reward input matrices scale as `[N,516] × [516,512]`; hidden matrices are `[N,512] × [512,512]`. The five-network Q ensemble uses `[5,N,516] × [5,516,512]`. Encoder and proposal dimensions stay fixed. Peak allocated memory increases from 55.24 MB at N=256 to 99.03 MB at N=1,024 on both GPUs.
+| Region | Measured matrix shapes |
+|---|---|
+| Encoder | `[1,39] × [39,256]`, then `[1,256] × [256,512]` |
+| Policy proposals | Matrix row count 24 |
+| Candidate dynamics/reward | `[N,516] × [516,512]`; hidden `[N,512] × [512,512]` |
+| Reward output | `[N,512] × [512,101]` |
+| Five-network terminal Q | `[5,N,516] × [5,516,512]`, followed by hidden/output layers |
 
-![Candidate stage scaling with independent block ranges](experiments/tdmpc2/reachv2/2026-10-18-candidates/stage_ranges.png)
+The census records actual strides, dtypes, reductions, top-k and gather sizes. N=256/512/1024 peak allocated memory grows from about **55.24 to 99.03 MB**; resident parameters/buffers occupy **31.45 MB**. The CPU boundary transfers one 156-byte observation to the GPU and one 16-byte action back per call.
 
-The growing kernel execution time within nearly unchanged elapsed time supports investigating runtime launches and dependencies. Kernel timings are from intrusive captures, so subtracting them from clean-call latency would not measure clean CPU overhead. No compute-versus-bandwidth saturation conclusion is established. Block ranges and stage overhead are reported in the follow-up; the small nonmonotonic latency differences are not a demonstrated speedup.
+## Validation and limits
 
-The initial iteration sweep remains separate: increasing iterations from 3 to 12 raises median latency from 13.62 to 46.99 ms on A100 and from 14.22 to 49.74 ms on A40. Those nonbaseline iteration points each have one 100-call block.
+- **38 CPU tests passed**, including native planner equivalence, stage taxonomy, statistics, profiler construction, counter units/FMA accounting, and per-iteration search-state checks. [Test log](experiments/tdmpc2/reachv2/2026-10-18-completion/cpu-tests.txt).
+- **142 completion analysis checks passed**, covering repeated clean/stage timing, boundaries, warmup convergence, census/memory, timeline attribution, matched configurations, and exact values/elites/distributions at every iteration across the N/I configurations. [Validation](experiments/tdmpc2/reachv2/2026-10-18-completion/validation.json).
+- The earlier candidate study passed **110 checks**, including **96 native/staged cases** and **1,800 finite clean calls**. [Candidate validation](experiments/tdmpc2/reachv2/2026-10-18-candidates/validation.json).
+- The runtime experiment passed exact 64-step action, planner-state and CPU/CUDA RNG comparisons in each independent process. Its task quality is deferred.
+- A100 timing/shapes/memory/timelines completed, but its counter probe failed because a **driver profiling resource was unavailable**. A40 reaches 100% kernel-time coverage in all seven groups at N=256/512. At N=1024, rollout coverage is 98.3%, while tail/update/action counters were not reached within the bounded capture. Unmatched families are reported explicitly; cold replay traffic is paired with replay duration. [Coverage](experiments/tdmpc2/reachv2/2026-10-18-completion/counter_coverage.csv).
 
-## Captures and tests completed
+The completion study verifies 200-call warmup convergence per branch. The older candidate sweep retains its original recorded 20-call warmup. Findings apply to this checkpoint, replay trajectory and GPU/host/software combination. Timeline gaps support investigating runtime overhead but do not alone establish CPU-compute or bandwidth saturation. Unmeasured fusion/custom-hardware speedups remain hypotheses.
 
-- **CPU tests: 36 passed.** Coverage includes native-source planner equivalence on CPU fixtures, stage taxonomy, timing/statistics and analysis, profiler command construction, and power/sweep handling. See the [test log](experiments/tdmpc2/reachv2/2026-10-18/cpu-tests.txt).
-- **GPU equivalence: 16 cases passed per device.** Checks cover first-step and warm-start behavior, evaluation and exploration, disabled proposals, and alternate horizons. They compare actions, planner state, intermediate outputs, RNG state, and logical invocation counts.
-- **Baseline validation:** all 600 clean baseline calls returned finite actions; stage validation and expected module counts passed; device comparison configurations matched. See [handoff validation](experiments/tdmpc2/reachv2/2026-10-18/handoff_validation.json).
-- **Performance captures:** clean baseline and first-step calls, exclusive stages, memory, operator shapes, candidate/iteration sweeps, empirical GEMM/copy calibration, and three power blocks per device completed.
-- **Nsight Systems:** 1,364 kernels per device, all mapped to stages. A40's optional stats export hit a timestamp check and was recovered from the exported SQLite file without another GPU run.
-
-Both Slurm jobs completed and released their GPUs. Total allocation was **0.1297 physical GPU-hours**, or **0.0976 account hours** under the site's billing rules. See the [budget ledger](experiments/tdmpc2/reachv2/2026-10-18/budget.csv).
-
-The candidate follow-up also passed **110/110 saved validation checks**, including all **96 native/staged equivalence cases** (16 per device/N pair), all **1,800 finite clean calls**, complete stage captures, measured candidate shapes, and identical configurations except N. The 36 CPU tests were rerun successfully. See the [follow-up validation](experiments/tdmpc2/reachv2/2026-10-18-candidates/validation.json) and [test log](experiments/tdmpc2/reachv2/2026-10-18-candidates/cpu-tests.txt).
-
-Both follow-up jobs completed in about five minutes each, using **0.1675 physical GPU-hours**. Total usage across the initial and follow-up studies is **0.2972 physical GPU-hours**; the [follow-up budget](experiments/tdmpc2/reachv2/2026-10-18-candidates/budget.csv) records actual Slurm usage.
-
-## Limitations
-
-A100's Nsight Compute probe failed because a driver profiling resource was unavailable. A40 captured one concatenation-copy kernel; this is far below the plan's major-stage counter-coverage target. **No neural-kernel or stage DRAM roofline is established.** Timeline busy fractions come from intrusive profiler captures and cannot establish a CPU-compute bottleneck.
-
-Current measurements use one checkpoint and one replay trajectory. Twenty warmups per branch were used, but warmup convergence was not proven. An earlier 10-episode evaluation reported 100% final success, but its checkpoint-hash/precision provenance is insufficient for a matched comparison. **New closed-loop quality, precision-quality tradeoffs, and a validated deployment recommendation remain unmeasured.**
-
-## Files and reproduction
+## Artifacts and reproduction
 
 | Location | Contents |
-| --- | --- |
-| [Detailed report and figures](experiments/tdmpc2/reachv2/2026-10-18/) | Results report, source CSV/JSON tables, PNG/PDF figures, speaker notes, test evidence, and budget |
-| [Candidate follow-up](experiments/tdmpc2/reachv2/2026-10-18-candidates/) | Stage/shape scaling report, independent-block tables, kernel mappings, plots, notes, and manifest |
-| [Candidate raw captures](results/tdmpc2/reachv2/candidate-scaling/) | All six device/N configurations, exact commands, and capture-time source hashes |
-| [Study manifest](experiments/tdmpc2/reachv2/2026-10-18/manifest.json) | Resolved workload, source/asset hashes, hardware/software metadata, commands, and limitations |
-| [Raw A100 captures](results/tdmpc2/reachv2/a100/2026-10-18/) / [raw A40 captures](results/tdmpc2/reachv2/a40/2026-10-18/) | Calls, stages, operator traces, Nsight reports, memory/power data, and process logs |
-| [Harness instructions](profiling/tdmpc2/reachv2/README.md) | Environment setup, input paths, Slurm launch commands, and measurement boundaries |
-| [TD-MPC2 source](tdmpc2/) | Pinned upstream source submodule |
+|---|---|
+| [Main performance report](experiments/tdmpc2/reachv2/2026-10-18-completion/report.md) | Results, nine applicable PNG/PDF figures, source tables and speaker notes; precision/quality Figure 9 deferred |
+| [Main manifest](experiments/tdmpc2/reachv2/2026-10-18-completion/manifest.json) | Sources/assets, exact configuration, commands, hardware/software and artifact hashes |
+| [Budget](experiments/tdmpc2/reachv2/2026-10-18-completion/budget.csv) | Actual scheduler allocations; includes stopped jobs and out-of-scope work already incurred |
+| [Raw completion captures](results/tdmpc2/reachv2/completion/) | Timing, stages, shapes, memory, power, timelines, counters, validation and logs |
+| [Candidate study](experiments/tdmpc2/reachv2/2026-10-18-candidates/) | Independent N scaling measurements and original report |
+| [Initial baseline](experiments/tdmpc2/reachv2/2026-10-18/) | Preserved original captures/report |
+| [Harness instructions](profiling/tdmpc2/reachv2/README.md) | Setup, external checkpoint/input assets, launch commands and boundaries |
 
-With the TD-MPC2 Python environment activated, run the CPU tests from the harness directory:
+With the TD-MPC2 environment activated, regenerate the main report from the repository root:
 
 ```bash
+python profiling/tdmpc2/reachv2/analyze_completion.py
 cd profiling/tdmpc2/reachv2
 python -m unittest discover -s profiling/tests -v
 ```
 
-Regenerate the report and figures from the repository root:
-
-```bash
-python profiling/tdmpc2/reachv2/summarize_study.py
-python profiling/tdmpc2/reachv2/analyze_candidates.py
-```
-
-Analysis requires NumPy and Matplotlib. The summary script also queries this deployment's `accounts` and `sacct` commands for the recorded jobs. GPU reruns require the external checkpoint/replay assets and a compatible CUDA environment; the harness instructions document their paths. Use fresh output directories for new captures.
+Analysis uses NumPy/Matplotlib and this deployment's `sacct`/`accounts` commands. GPU reruns need the external checkpoint/replay assets and a compatible CUDA environment. Use fresh output directories. Already collected precision/quality artifacts are retained for provenance and excluded from the main analysis.

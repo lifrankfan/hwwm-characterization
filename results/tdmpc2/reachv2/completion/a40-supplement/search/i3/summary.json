@@ -1,0 +1,539 @@
+{
+  "status": "complete",
+  "cases": [
+    {
+      "t0": true,
+      "eval_mode": true,
+      "checks": [
+        {
+          "name": "iteration_count",
+          "passed": true
+        },
+        {
+          "name": "action",
+          "passed": true
+        },
+        {
+          "name": "prev_mean",
+          "passed": true
+        },
+        {
+          "name": "CPU_RNG",
+          "passed": true
+        },
+        {
+          "name": "CUDA_RNG",
+          "passed": true
+        },
+        {
+          "name": "iteration0:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "status": "complete"
+    },
+    {
+      "t0": true,
+      "eval_mode": false,
+      "checks": [
+        {
+          "name": "iteration_count",
+          "passed": true
+        },
+        {
+          "name": "action",
+          "passed": true
+        },
+        {
+          "name": "prev_mean",
+          "passed": true
+        },
+        {
+          "name": "CPU_RNG",
+          "passed": true
+        },
+        {
+          "name": "CUDA_RNG",
+          "passed": true
+        },
+        {
+          "name": "iteration0:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "status": "complete"
+    },
+    {
+      "t0": false,
+      "eval_mode": true,
+      "checks": [
+        {
+          "name": "iteration_count",
+          "passed": true
+        },
+        {
+          "name": "action",
+          "passed": true
+        },
+        {
+          "name": "prev_mean",
+          "passed": true
+        },
+        {
+          "name": "CPU_RNG",
+          "passed": true
+        },
+        {
+          "name": "CUDA_RNG",
+          "passed": true
+        },
+        {
+          "name": "iteration0:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "status": "complete"
+    },
+    {
+      "t0": false,
+      "eval_mode": false,
+      "checks": [
+        {
+          "name": "iteration_count",
+          "passed": true
+        },
+        {
+          "name": "action",
+          "passed": true
+        },
+        {
+          "name": "prev_mean",
+          "passed": true
+        },
+        {
+          "name": "CPU_RNG",
+          "passed": true
+        },
+        {
+          "name": "CUDA_RNG",
+          "passed": true
+        },
+        {
+          "name": "iteration0:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration0:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration1:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_idxs",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_value",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:elite_actions",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:score",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:mean",
+          "passed": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "name": "iteration2:std",
+          "passed": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "status": "complete"
+    }
+  ],
+  "mode": "search_validation",
+  "variant": "native_vs_staged",
+  "scope": "Every iteration: candidate values, elite indices/values/actions, normalized weights, mean and std; exact equality. Untimed Python line trace, RNG/planner restored.",
+  "source_sha256": {
+    "/u/mbove/CS598_HSA/hwwm-characterization/profiling/tdmpc2/reachv2/supplement_search.py": "df6787f997221f491079ebdc357bfa0b75c25b6bc17cc2f684da7628cc7f4454"
+  }
+}

@@ -1,0 +1,27 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2954680 (/u/mbove/miniconda3/envs/tdmpc2/bin/python3.11)
+Episode length: 100
+Discount factor: 0.95
+==PROF== Profiling "reduce_kernel" - 0 (1/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 1 (2/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 2 (3/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 3 (4/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 4 (5/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 5 (6/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 6 (7/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 7 (8/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 8 (9/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 9 (10/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 10 (11/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 11 (12/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 12 (13/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 13 (14/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 14 (15/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 15 (16/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 16 (17/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 17 (18/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 18 (19/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 19 (20/128): 0%....50%....100% - 9 passes
+complete: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n256/distribution_update/summary.json
+==PROF== Disconnected from process 2954680
+==PROF== Report: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/completion/a40-supplement/counters/n256/distribution_update/capture.ncu-rep

@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "finite": true,
+  "reference_precision": "strict_fp32",
+  "tested_precision": "tf32",
+  "components": [
+    {
+      "component": "encode",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        1,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "max_rel_error_floor_1e_6": 0.0
+    },
+    {
+      "component": "dynamics",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        512
+      ],
+      "finite": true,
+      "max_abs_error": 0.00026604533195495605,
+      "rms_error": 2.8447157092159614e-05,
+      "max_rel_error_floor_1e_6": 0.0014495729701593518
+    },
+    {
+      "component": "reward_logits",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        101
+      ],
+      "finite": true,
+      "max_abs_error": 0.03452110290527344,
+      "rms_error": 0.0031403459142893553,
+      "max_rel_error_floor_1e_6": 2.394376754760742
+    },
+    {
+      "component": "policy",
+      "tensor": "output.0",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.0015902034938335419,
+      "rms_error": 0.00045960748684592545,
+      "max_rel_error_floor_1e_6": 0.28781595826148987
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.mean",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.0006753802299499512,
+      "rms_error": 0.0003377360990270972,
+      "max_rel_error_floor_1e_6": 0.0008646160131320357
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.log_std",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        4
+      ],
+      "finite": true,
+      "max_abs_error": 0.00030517578125,
+      "rms_error": 0.00019783455354627222,
+      "max_rel_error_floor_1e_6": 0.014362657442688942
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.action_prob",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [],
+      "finite": true,
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "max_rel_error_floor_1e_6": 0.0
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.02172374725341797,
+      "rms_error": 0.0047418950125575066,
+      "max_rel_error_floor_1e_6": 0.0015020653372630477
+    },
+    {
+      "component": "policy",
+      "tensor": "output.1.scaled_entropy",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.000926971435546875,
+      "rms_error": 0.0009193395962938666,
+      "max_rel_error_floor_1e_6": 4.122138489037752e-05
+    },
+    {
+      "component": "terminal_q",
+      "tensor": "output",
+      "reference_dtype": "torch.float32",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        512,
+        1
+      ],
+      "finite": true,
+      "max_abs_error": 0.0208740234375,
+      "rms_error": 0.01015464961528778,
+      "max_rel_error_floor_1e_6": 6.966374348849058e-05
+    }
+  ],
+  "planner_action_max_abs_error": 0.2679292559623718,
+  "interpretation": "Fixed-input module error/dtype diagnostics; no action-similarity or task-success claim. Nonfinite outputs reject this precision cohort.",
+  "compile": false
+}
