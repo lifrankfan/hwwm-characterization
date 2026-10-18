@@ -1,0 +1,7 @@
+
+WARNING: Existing SQLite export found: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/a40/2026-10-18/nsys/capture.sqlite
+         File is older than input file: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/a40/2026-10-18/nsys/capture.nsys-rep
+         Use --force-export=true to update export file.
+
+usage: nsys stats [<args>] <input-file>
+Try 'nsys stats --help' for more information.

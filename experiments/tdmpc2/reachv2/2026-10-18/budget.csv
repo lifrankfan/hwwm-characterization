@@ -1,0 +1,11 @@
+phase,task,job_id,gpu,state,requested_seconds,actual_seconds,gpu_count,physical_gpu_hours,charge_amount,charge_unit,remaining_balance,reserve_gpu_hours
+entire_capture_allocation,tdmpc2-reachv2,22994226,gpuA100x4,COMPLETED,1500,236,1,0.06555555555555556,0.06555555555555556,account hours (1000 expanded billing units),"Project Summary for User 'mbove':
+
+Account                        Balance(Hours)   Deposited(Hours)  Project
+----------------------------  ----------------  ----------------  ----------------------
+*bikd-delta-gpu (mbove)                      8                10  Sub-Allocation",2
+entire_capture_allocation,tdmpc2-reachv2,22994227,gpuA40x4,COMPLETED,1500,231,1,0.06416666666666666,0.03208333333333334,account hours (1000 expanded billing units),"Project Summary for User 'mbove':
+
+Account                        Balance(Hours)   Deposited(Hours)  Project
+----------------------------  ----------------  ----------------  ----------------------
+*bikd-delta-gpu (mbove)                      8                10  Sub-Allocation",2

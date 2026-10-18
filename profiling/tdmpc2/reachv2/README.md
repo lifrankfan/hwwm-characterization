@@ -1,0 +1,28 @@
+# Reach-v2 characterization
+
+This harness was adapted from the existing neighboring TD-MPC2 checkout's eager profiling implementation. The model source remains the repository's pinned `tdmpc2` submodule. `TDMPC2_ROOT` can override that source root; checkpoints and real replay inputs are explicit arguments. The original core Cartesian sweep is available for compatibility but is **not used** by this study.
+
+The study follows `docs/profiling/FOUR_TASK_CHARACTERIZATION_AGENT_PLAN.md`, scoped to Reach-v2. `capture.sbatch` contains this deployment's environment and asset paths. `run_study.py` runs validation, empirical calibration, three independent 100-call clean blocks, first-step calls, exclusive stages, memory, operator shapes, Nsight Systems, one bounded counter probe, one-variable candidate/iteration sweeps, and power. Each process is capped at four minutes, the workflow at 23 minutes, and the allocation at 25 minutes. No training is performed.
+
+CPU validation, from this directory:
+
+```bash
+/u/mbove/miniconda3/envs/tdmpc2/bin/python -m unittest discover -s profiling/tests -v
+```
+
+Launch from the repository root (use new output directories for a new study):
+
+```bash
+sbatch --partition=gpuA100x4 --output=results/tdmpc2/reachv2/a100/2026-10-18/slurm-%j.out profiling/tdmpc2/reachv2/capture.sbatch "$PWD/results/tdmpc2/reachv2/a100/2026-10-18"
+sbatch --partition=gpuA40x4 --output=results/tdmpc2/reachv2/a40/2026-10-18/slurm-%j.out profiling/tdmpc2/reachv2/capture.sbatch "$PWD/results/tdmpc2/reachv2/a40/2026-10-18"
+```
+
+Clean timings include CPU observation → GPU planning → CPU normalized physical action. They exclude environment stepping and NumPy conversion/delivery. Native GPU planning and transfer leaves are reported separately in intrusive stage captures; their event sums must not be substituted for clean latency. Replay warm-start state follows the prior replay decision, with a bootstrap before each block, and is not a closed-loop quality evaluation.
+
+Raw artifacts are under ignored `results/`; durable manifests, tables, notes and figures are under `experiments/`. To regenerate the study summary after collection:
+
+```bash
+/u/mbove/miniconda3/envs/tdmpc2/bin/python profiling/tdmpc2/reachv2/summarize_study.py
+```
+
+`analyze_planner_profiles.py` also supports Nsight SQLite import, kernel selection, and detailed per-device reports. Counter coverage, unavailable capabilities and quality limitations must remain explicit. Calibration uses analytic GEMM work and streaming-copy bytes; it does not establish planner DRAM traffic.

@@ -1,0 +1,1 @@
+Implementation modules for the Reach-v2 characterization harness. See [../README.md](../README.md) for this branch's environment, launch commands, measurement boundaries, and artifact layout. The modules originate from the neighboring eager TD-MPC2 profiler; the study uses the pinned source submodule and explicit checkpoint/replay-bank paths.

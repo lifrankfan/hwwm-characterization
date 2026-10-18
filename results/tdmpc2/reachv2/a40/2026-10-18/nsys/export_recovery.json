@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "nsys",
+      "stats",
+      "--report",
+      "cuda_gpu_kern_sum",
+      "--format",
+      "csv",
+      "results/tdmpc2/reachv2/a40/2026-10-18/nsys/capture.sqlite"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "nsys",
+      "stats",
+      "--report",
+      "cuda_api_sum",
+      "--format",
+      "csv",
+      "results/tdmpc2/reachv2/a40/2026-10-18/nsys/capture.sqlite"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "nsys",
+      "stats",
+      "--report",
+      "cuda_gpu_mem_time_sum",
+      "--format",
+      "csv",
+      "results/tdmpc2/reachv2/a40/2026-10-18/nsys/capture.sqlite"
+    ],
+    "returncode": 0,
+    "stderr": ""
+  }
+]

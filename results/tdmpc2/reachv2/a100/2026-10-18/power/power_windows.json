@@ -1,0 +1,18 @@
+{
+  "idle_windows": [
+    {
+      "phase": "idle_before",
+      "start_monotonic_ns": 1143354534543253,
+      "end_monotonic_ns": 1143364534610088
+    },
+    {
+      "phase": "idle_after",
+      "start_monotonic_ns": 1143397436187249,
+      "end_monotonic_ns": 1143407436251800
+    }
+  ],
+  "gpu_uuid": "GPU-454d8a50-c446-08c0-b2a8-20fe492a268f",
+  "backend": "nvidia-smi",
+  "clock": "monotonic_ns",
+  "sampling_interval_ms": 100.0
+}
