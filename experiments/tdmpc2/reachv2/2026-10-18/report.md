@@ -1,5 +1,7 @@
 # TD-MPC2 Reach-v2 characterization
 
+The [candidate-count follow-up](../2026-10-18-candidates/report.md) adds three independent clean and stage blocks, shapes, memory, and timelines at N=256,512,1024 on both GPUs. The results below remain the original captures.
+
 Branch: `tdmpc2-profiling-mjbove2` (captured before renaming from `profile/tdmpc2-reachv2`). Eager strict FP32, N=512, I=6, H=3, 24 proposals, 64 elites. One environment; state 39 → action 4.
 
 ## Clean deployment-adjacent latency

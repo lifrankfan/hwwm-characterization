@@ -26,3 +26,32 @@ Raw artifacts are under ignored `results/`; durable manifests, tables, notes and
 ```
 
 `analyze_planner_profiles.py` also supports Nsight SQLite import, kernel selection, and detailed per-device reports. Counter coverage, unavailable capabilities and quality limitations must remain explicit. Calibration uses analytic GEMM work and streaming-copy bytes; it does not establish planner DRAM traffic.
+
+## Candidate-count follow-up
+
+The follow-up captures **N=256,512,1024 on both devices**, including a fresh N=512 control in each allocation. Other planner settings, checkpoint, replay bank, precision, and CPU-thread count are held fixed. Every device/N pair has:
+
+- The 16-case native/staged equivalence suite.
+- Three independent clean processes with 100 measured calls each.
+- Three independent stage processes with 30 measured calls each and a matched clean reference to quantify instrumentation overhead.
+- One operator/shape trace, one separate memory pass, and three Nsight timeline calls in one capture.
+
+Candidate order rotates between the independent clean/stage blocks. Stage shares use exclusive event intervals, not clean latency. Block ranges show observed variation, not confidence intervals. The Nsight calls share a process and are not independent blocks.
+
+Launch from the repository root with fresh output paths:
+
+```bash
+mkdir -p results/tdmpc2/reachv2/candidate-scaling
+sbatch --partition=gpuA100x4 --output=results/tdmpc2/reachv2/candidate-scaling/a100-%j.out profiling/tdmpc2/reachv2/candidate_capture.sbatch "$PWD/results/tdmpc2/reachv2/candidate-scaling/a100"
+sbatch --partition=gpuA40x4 --output=results/tdmpc2/reachv2/candidate-scaling/a40-%j.out profiling/tdmpc2/reachv2/candidate_capture.sbatch "$PWD/results/tdmpc2/reachv2/candidate-scaling/a40"
+```
+
+The allocation cap is 20 minutes per device; the runner budget is 18 minutes. `PYTHON_BIN`, `CHECKPOINT`, and `INPUT_BANK` environment variables override this site's defaults. The runner stops if correctness, clean timing, stage attribution, shapes, or memory fail. Nsight failures remain in the phase ledger and are checked during analysis. If optional stats export encounters the known SQLite timestamp check, analysis recovers stats directly from SQLite without rerunning the workload.
+
+Regenerate the candidate report and figures:
+
+```bash
+python profiling/tdmpc2/reachv2/analyze_candidates.py
+```
+
+Use `--raw`, `--output`, and `--jobs` for a different study. Results are separate from the initial study under `experiments/tdmpc2/reachv2/2026-10-18-candidates/`. Capture-time modified-source hashes and exact commands are preserved in each device's `source_hashes.json` and `phases.json`.

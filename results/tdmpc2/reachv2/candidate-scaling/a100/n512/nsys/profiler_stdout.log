@@ -1,0 +1,10 @@
+Episode length: 100
+Discount factor: 0.95
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-d6a2.qdstrm'
+[1/1] [0%                          ] capture.nsys-repProcessing events...
+[1/1] [0%                          ] capture.nsys-rep[1/1] [9%                          ] capture.nsys-rep[1/1] [==18%                       ] capture.nsys-rep[1/1] [=============58%            ] capture.nsys-rep[1/1] [=============59%            ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+complete: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/summary.json
+Generated:
+	/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture.nsys-rep

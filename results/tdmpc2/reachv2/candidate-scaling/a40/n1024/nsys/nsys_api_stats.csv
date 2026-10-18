@@ -1,0 +1,15 @@
+
+NOTICE: Existing SQLite export found: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture.sqlite
+        It is assumed file was previously exported from: /u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+95.5,27790235,4092,6791.4,6202.0,4138,116267,3174.6,cudaLaunchKernel
+2.7,791271,108,7326.6,7088.5,6742,15569,1158.9,cudaMemsetAsync
+1.2,347822,21,16563.0,15549.0,10219,36849,5618.7,cudaMemcpyAsync
+0.4,120132,168,715.1,486.0,361,1703,369.1,cudaStreamIsCapturing
+0.1,22863,3,7621.0,5791.0,5731,11341,3221.8,cudaDeviceSynchronize
+0.1,16671,1,16671.0,16671.0,16671,16671,0.0,cuProfilerStart
+0.1,15890,3,5296.7,5220.0,4669,6001,669.3,cudaStreamSynchronize
+

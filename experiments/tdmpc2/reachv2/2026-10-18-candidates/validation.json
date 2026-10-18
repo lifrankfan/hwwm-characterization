@@ -1,0 +1,442 @@
+[
+  {
+    "check": "a100 N=256: 16 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 0: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 0: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 0: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 0: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 1: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 1: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 1: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 1: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 2: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 2: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 2: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256 block 2: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256: candidate dimension in shape trace",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256: separate memory capture",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256: timeline native/staged equivalence",
+    "passed": true
+  },
+  {
+    "check": "a100 N=256: three mapped timeline calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512: 16 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 0: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 0: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 0: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 0: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 1: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 1: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 1: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 1: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 2: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 2: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 2: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512 block 2: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512: candidate dimension in shape trace",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512: separate memory capture",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512: timeline native/staged equivalence",
+    "passed": true
+  },
+  {
+    "check": "a100 N=512: three mapped timeline calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024: 16 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 0: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 0: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 0: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 0: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 1: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 1: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 1: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 1: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 2: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 2: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 2: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024 block 2: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024: candidate dimension in shape trace",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024: separate memory capture",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024: timeline native/staged equivalence",
+    "passed": true
+  },
+  {
+    "check": "a100 N=1024: three mapped timeline calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256: 16 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 0: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 0: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 0: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 0: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 1: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 1: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 1: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 1: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 2: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 2: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 2: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256 block 2: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256: candidate dimension in shape trace",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256: separate memory capture",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256: timeline native/staged equivalence",
+    "passed": true
+  },
+  {
+    "check": "a40 N=256: three mapped timeline calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512: 16 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 0: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 0: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 0: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 0: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 1: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 1: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 1: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 1: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 2: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 2: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 2: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512 block 2: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512: candidate dimension in shape trace",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512: separate memory capture",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512: timeline native/staged equivalence",
+    "passed": true
+  },
+  {
+    "check": "a40 N=512: three mapped timeline calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024: 16 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 0: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 0: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 0: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 0: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 1: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 1: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 1: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 1: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 2: executed candidates",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 2: 100 finite clean calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 2: stage equivalence/counts",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024 block 2: 30 complete stage calls",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024: candidate dimension in shape trace",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024: separate memory capture",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024: timeline native/staged equivalence",
+    "passed": true
+  },
+  {
+    "check": "a40 N=1024: three mapped timeline calls",
+    "passed": true
+  },
+  {
+    "check": "All 18 clean configs match except num_samples",
+    "passed": true
+  },
+  {
+    "check": "Identical checkpoint_sha256 across clean captures",
+    "passed": true
+  },
+  {
+    "check": "Identical input_sha256 across clean captures",
+    "passed": true
+  },
+  {
+    "check": "Identical precision across clean captures",
+    "passed": true
+  },
+  {
+    "check": "Identical t0 across clean captures",
+    "passed": true
+  },
+  {
+    "check": "Identical eval_mode across clean captures",
+    "passed": true
+  },
+  {
+    "check": "Identical state_policy across clean captures",
+    "passed": true
+  },
+  {
+    "check": "Identical source_sha256 across clean captures",
+    "passed": true
+  }
+]
