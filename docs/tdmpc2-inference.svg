@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1080" viewBox="0 0 1280 1080" role="img" aria-labelledby="title desc">
+<title id="title">TD-MPC2 inference: actor-only and MPC execution</title>
+<desc id="desc">Fixed-layout flowchart separating observation encoding, actor-only execution, and MPC. Actor proposals occur once; planning repeats candidate sampling, horizon rollout, terminal actor and critic, and elite refitting. Labels have explicit line breaks; feedback arrows route outside text boxes.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#0f172a">
+<rect x="30" y="105" width="280" height="62" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<rect x="340" y="105" width="280" height="62" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<rect x="650" y="105" width="280" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="960" y="105" width="280" height="62" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<rect x="30" y="263" width="420" height="95" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+<rect x="510" y="263" width="420" height="95" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="30" y="410" width="900" height="362" rx="10" fill="#fffafd" stroke="#be185d" stroke-dasharray="5 4"/>
+<rect x="60" y="453" width="840" height="62" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="60" y="566" width="246" height="77" rx="8" fill="#fef3c7" stroke="#b45309"/>
+<rect x="348" y="566" width="246" height="77" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+<rect x="636" y="566" width="264" height="77" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+<rect x="60" y="685" width="246" height="64" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+<rect x="348" y="685" width="246" height="64" rx="8" fill="#ffedd5" stroke="#c2410c"/>
+<rect x="636" y="685" width="264" height="64" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="60" y="827" width="840" height="62" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="60" y="917" width="840" height="62" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<rect x="975" y="263" width="265" height="92" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+<rect x="975" y="388" width="265" height="93" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<polyline points="310,136 335,136" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="620,136 645,136" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="930,136 955,136" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="1100,167 1100,198 15,198 15,310 25,310" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="1100,167 1100,258" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="450,310 505,310" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="720,358 720,386 920,386 920,484 905,484" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="60,484 45,484 45,605 55,605" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="306,605 343,605" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="594,605 631,605" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="768,643 768,661 185,661 185,681" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="306,717 343,717" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="594,717 631,717" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="768,749 768,786 15,786 15,484 55,484" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="768,749 955,749 955,841 905,841" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="480,889 480,913" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="1107,355 1107,384" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="30" y="36" font-size="28" font-weight="700">
+<tspan x="30" dy="0">TD-MPC2 inference</tspan>
+</text>
+<text x="30" y="67" font-size="18">
+<tspan x="30" dy="0">The planner calls fixed-weight networks. Repeated calls reuse the same components and layers.</tspan>
+</text>
+<text x="42" y="133" font-size="17">
+<tspan x="42" dy="0">CPU observation</tspan>
+</text>
+<text x="352" y="133" font-size="17">
+<tspan x="352" dy="0">Transfer to GPU</tspan>
+</text>
+<text x="662" y="133" font-size="17">
+<tspan x="662" dy="0">Encoder</tspan>
+</text>
+<text x="972" y="133" font-size="17">
+<tspan x="972" dy="0">MPC enabled?</tspan>
+</text>
+<text x="500" y="222" font-size="16" font-weight="700">
+<tspan x="500" dy="0">Yes: MPC</tspan>
+</text>
+<text x="1130" y="222" font-size="16" font-weight="700">
+<tspan x="1130" dy="0">No</tspan>
+</text>
+<text x="30" y="246" font-size="19" font-weight="700">
+<tspan x="30" dy="0">Before search: once per planning call</tspan>
+</text>
+<text x="42" y="291" font-size="17">
+<tspan x="42" dy="0">Actor + dynamics</tspan>
+<tspan x="42" dy="23">Generate proposal trajectories</tspan>
+<tspan x="42" dy="23">H actor calls; H−1 dynamics calls</tspan>
+</text>
+<text x="522" y="291" font-size="17">
+<tspan x="522" dy="0">Planner initialization</tspan>
+<tspan x="522" dy="23">Search distribution / warm start</tspan>
+</text>
+<text x="48" y="436" font-size="19" font-weight="700">
+<tspan x="48" dy="0">Planning loop: repeat K search iterations</tspan>
+</text>
+<text x="72" y="481" font-size="17">
+<tspan x="72" dy="0">Planner: sample remaining candidate sequences</tspan>
+</text>
+<text x="60" y="548" font-size="17" font-weight="700">
+<tspan x="60" dy="0">Imagined rollout: repeat H steps per candidate batch</tspan>
+</text>
+<text x="72" y="594" font-size="17">
+<tspan x="72" dy="0">Reward</tspan>
+<tspan x="72" dy="23">Current state + action</tspan>
+</text>
+<text x="360" y="594" font-size="17">
+<tspan x="360" dy="0">Dynamics</tspan>
+<tspan x="360" dy="23">Predict next state</tspan>
+</text>
+<text x="648" y="594" font-size="17">
+<tspan x="648" dy="0">Optional termination</tspan>
+<tspan x="648" dy="23">Evaluate next state</tspan>
+</text>
+<text x="72" y="713" font-size="17">
+<tspan x="72" dy="0">Actor: terminal action</tspan>
+</text>
+<text x="360" y="713" font-size="17">
+<tspan x="360" dy="0">Critic: terminal Q</tspan>
+</text>
+<text x="648" y="713" font-size="17">
+<tspan x="648" dy="0">Planner: elites + refit</tspan>
+</text>
+<text x="60" y="811" font-size="16" font-weight="700">
+<tspan x="60" dy="0">After K iterations</tspan>
+</text>
+<text x="72" y="855" font-size="17">
+<tspan x="72" dy="0">Planner: select a final elite; return its first action; store the search mean</tspan>
+</text>
+<text x="72" y="945" font-size="17">
+<tspan x="72" dy="0">Return action to CPU; execute in the environment; obtain a new observation</tspan>
+</text>
+<text x="987" y="291" font-size="17">
+<tspan x="987" dy="0">Actor-only mode</tspan>
+<tspan x="987" dy="23">Direct action selection</tspan>
+</text>
+<text x="987" y="416" font-size="17">
+<tspan x="987" dy="0">Return action to CPU</tspan>
+<tspan x="987" dy="23">Execute; observe again</tspan>
+</text>
+<text x="975" y="515" font-size="16">
+<tspan x="975" dy="0">No action-search loop.</tspan>
+<tspan x="975" dy="23">Dynamics, reward and critic</tspan>
+<tspan x="975" dy="23">are not called for ordinary</tspan>
+<tspan x="975" dy="23">actor-only action selection.</tspan>
+</text>
+<text x="30" y="1016" font-size="17">
+<tspan x="30" dy="0">The environment starts the next real control step. It does not advance during imagined rollout or action search.</tspan>
+</text>
+<text x="30" y="1045" font-size="17">
+<tspan x="30" dy="0">Benchmark: t0=True disables warm starts; environment execution is outside the measured interval.</tspan>
+</text>
+</g></svg>

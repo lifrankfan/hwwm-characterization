@@ -1,0 +1,747 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="1310" viewBox="0 0 1850 1310" role="img" aria-labelledby="title desc">
+<title id="title">World-model comparison</title>
+<desc id="desc">Model families are columns and the ten common components are rows organized into five functional categories. Each component has its own consistent color. Policy actors are purple and online planners pink. Filled cells indicate present components, dashed colored cells optional or variant-specific components, white outlined cells external components, and gray cells absence.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#0f172a}.title{font-size:28px;font-weight:700}.note{font-size:17px}.model{font-size:17px;font-weight:700}.component{font-size:17px;font-weight:700}.group{font-size:16px;font-weight:700}.cell{font-size:16px}.status{font-size:12px;font-weight:700;letter-spacing:0.4px}</style>
+<text x="18" y="36" class="title">
+<tspan x="18" dy="0">World-model comparison</tspan>
+</text>
+<text x="18" y="65" class="note">
+<tspan x="18" dy="0">Read across a row: the same component keeps the same color. Read down a column: the building blocks of one model.</tspan>
+</text>
+<rect x="18" y="86" width="28" height="22" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="56" y="103" class="note">
+<tspan x="56" dy="0">Present</tspan>
+</text>
+<rect x="288" y="86" width="28" height="22" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="5 4"/>
+<text x="326" y="103" class="note">
+<tspan x="326" dy="0">Optional / variant</tspan>
+</text>
+<rect x="558" y="86" width="28" height="22" rx="5" fill="white" stroke="#1d4ed8"/>
+<text x="596" y="103" class="note">
+<tspan x="596" dy="0">External</tspan>
+</text>
+<rect x="828" y="86" width="28" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="866" y="103" class="note">
+<tspan x="866" dy="0">Absent</tspan>
+</text>
+<text x="18" y="134" class="note">
+<tspan x="18" dy="0">Colors distinguish functional roles, not matching implementations or compatible checkpoints. MPC = model predictive control.</tspan>
+</text>
+<rect x="344" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="351" y="172" class="model">
+<tspan x="351" dy="0">DINO-WM</tspan>
+</text>
+<rect x="530" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="537" y="172" class="model">
+<tspan x="537" dy="0">TD-MPC2</tspan>
+</text>
+<rect x="716" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="723" y="172" class="model">
+<tspan x="723" dy="0">DreamerV3</tspan>
+</text>
+<rect x="902" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="909" y="172" class="model">
+<tspan x="909" dy="0">V-JEPA 2-AC</tspan>
+</text>
+<rect x="1088" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1095" y="172" class="model">
+<tspan x="1095" dy="0">Cosmos Predict2.5</tspan>
+</text>
+<rect x="1274" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1281" y="172" class="model">
+<tspan x="1281" dy="0">Cosmos Transfer2.5</tspan>
+</text>
+<rect x="1460" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1467" y="172" class="model">
+<tspan x="1467" dy="0">Cosmos Reason</tspan>
+</text>
+<rect x="1646" y="148" width="181" height="38" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1653" y="172" class="model">
+<tspan x="1653" dy="0">Cosmos 3</tspan>
+</text>
+<rect x="18" y="190" width="105" height="198" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="26" y="217" class="group">
+<tspan x="26" dy="0">1.</tspan>
+<tspan x="26" dy="20">Representati</tspan>
+<tspan x="26" dy="20">on</tspan>
+</text>
+<rect x="18" y="394" width="105" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="26" y="421" class="group">
+<tspan x="26" dy="0">2.</tspan>
+<tspan x="26" dy="20">Dynamics</tspan>
+</text>
+<rect x="18" y="496" width="105" height="300" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="26" y="523" class="group">
+<tspan x="26" dy="0">3.</tspan>
+<tspan x="26" dy="20">Objective</tspan>
+</text>
+<rect x="18" y="802" width="105" height="198" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="26" y="829" class="group">
+<tspan x="26" dy="0">4.</tspan>
+<tspan x="26" dy="20">Action</tspan>
+<tspan x="26" dy="20">selection</tspan>
+</text>
+<rect x="18" y="1006" width="105" height="198" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="26" y="1033" class="group">
+<tspan x="26" dy="0">5.</tspan>
+<tspan x="26" dy="20">Decoder and</tspan>
+<tspan x="26" dy="20">training</tspan>
+</text>
+<rect x="128" y="190" width="211" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="138" y="219" class="component">
+<tspan x="138" dy="0">Encoder</tspan>
+</text>
+<rect x="344" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="353" y="208" class="status">
+<tspan x="353" dy="0">PRESENT</tspan>
+</text>
+<text x="353" y="231" class="cell">
+<tspan x="353" dy="0">DINOv2 patch encoder</tspan>
+</text>
+<rect x="530" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="539" y="208" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="231" class="cell">
+<tspan x="539" dy="0">MLP / CNN encoder</tspan>
+</text>
+<rect x="716" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="725" y="208" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="231" class="cell">
+<tspan x="725" dy="0">Learned encoder</tspan>
+</text>
+<rect x="902" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="911" y="208" class="status">
+<tspan x="911" dy="0">PRESENT</tspan>
+</text>
+<text x="911" y="231" class="cell">
+<tspan x="911" dy="0">Pretrained video</tspan>
+<tspan x="911" dy="20">encoder</tspan>
+</text>
+<rect x="1088" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1097" y="208" class="status">
+<tspan x="1097" dy="0">PRESENT</tspan>
+</text>
+<text x="1097" y="231" class="cell">
+<tspan x="1097" dy="0">Video tokenizer /</tspan>
+<tspan x="1097" dy="20">encoder</tspan>
+</text>
+<rect x="1274" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1283" y="208" class="status">
+<tspan x="1283" dy="0">PRESENT</tspan>
+</text>
+<text x="1283" y="231" class="cell">
+<tspan x="1283" dy="0">Video / control</tspan>
+<tspan x="1283" dy="20">encoders</tspan>
+</text>
+<rect x="1460" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1469" y="208" class="status">
+<tspan x="1469" dy="0">PRESENT</tspan>
+</text>
+<text x="1469" y="231" class="cell">
+<tspan x="1469" dy="0">Vision-language</tspan>
+<tspan x="1469" dy="20">encoder</tspan>
+</text>
+<rect x="1646" y="190" width="181" height="96" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1655" y="208" class="status">
+<tspan x="1655" dy="0">PRESENT</tspan>
+</text>
+<text x="1655" y="231" class="cell">
+<tspan x="1655" dy="0">Multimodal encoder</tspan>
+</text>
+<rect x="128" y="292" width="211" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="138" y="321" class="component">
+<tspan x="138" dy="0">State estimator /</tspan>
+<tspan x="138" dy="20">memory</tspan>
+</text>
+<rect x="344" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="353" y="310" class="status">
+<tspan x="353" dy="0">PRESENT</tspan>
+</text>
+<text x="353" y="333" class="cell">
+<tspan x="353" dy="0">Feature and action</tspan>
+<tspan x="353" dy="20">history</tspan>
+</text>
+<rect x="530" y="292" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="539" y="310" class="status">
+<tspan x="539" dy="0">ABSENT</tspan>
+</text>
+<text x="539" y="333" class="cell">
+<tspan x="539" dy="0">No explicit recurrent</tspan>
+<tspan x="539" dy="20">memory</tspan>
+</text>
+<rect x="716" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="725" y="310" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="333" class="cell">
+<tspan x="725" dy="0">Recurrent belief +</tspan>
+<tspan x="725" dy="20">stochastic state</tspan>
+</text>
+<rect x="902" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="911" y="310" class="status">
+<tspan x="911" dy="0">PRESENT</tspan>
+</text>
+<text x="911" y="333" class="cell">
+<tspan x="911" dy="0">Latent video history +</tspan>
+<tspan x="911" dy="20">robot state</tspan>
+</text>
+<rect x="1088" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="1097" y="310" class="status">
+<tspan x="1097" dy="0">PRESENT</tspan>
+</text>
+<text x="1097" y="333" class="cell">
+<tspan x="1097" dy="0">Video context</tspan>
+</text>
+<rect x="1274" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="1283" y="310" class="status">
+<tspan x="1283" dy="0">PRESENT</tspan>
+</text>
+<text x="1283" y="333" class="cell">
+<tspan x="1283" dy="0">Video / control</tspan>
+<tspan x="1283" dy="20">context</tspan>
+</text>
+<rect x="1460" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="1469" y="310" class="status">
+<tspan x="1469" dy="0">PRESENT</tspan>
+</text>
+<text x="1469" y="333" class="cell">
+<tspan x="1469" dy="0">Video / text context</tspan>
+</text>
+<rect x="1646" y="292" width="181" height="96" rx="5" fill="#e0f2fe" stroke="#0369a1" stroke-dasharray="5 4"/>
+<text x="1655" y="310" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="333" class="cell">
+<tspan x="1655" dy="0">Context / state</tspan>
+<tspan x="1655" dy="20">handling depends on</tspan>
+<tspan x="1655" dy="20">variant</tspan>
+</text>
+<rect x="128" y="394" width="211" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="138" y="423" class="component">
+<tspan x="138" dy="0">Dynamics model</tspan>
+</text>
+<rect x="344" y="394" width="181" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="353" y="412" class="status">
+<tspan x="353" dy="0">PRESENT</tspan>
+</text>
+<text x="353" y="435" class="cell">
+<tspan x="353" dy="0">Action-conditioned</tspan>
+<tspan x="353" dy="20">transformer</tspan>
+</text>
+<rect x="530" y="394" width="181" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="539" y="412" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="435" class="cell">
+<tspan x="539" dy="0">Action-conditioned MLP</tspan>
+</text>
+<rect x="716" y="394" width="181" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="725" y="412" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="435" class="cell">
+<tspan x="725" dy="0">Recurrent state-space</tspan>
+<tspan x="725" dy="20">model</tspan>
+</text>
+<rect x="902" y="394" width="181" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="911" y="412" class="status">
+<tspan x="911" dy="0">PRESENT</tspan>
+</text>
+<text x="911" y="435" class="cell">
+<tspan x="911" dy="0">Action-conditioned</tspan>
+<tspan x="911" dy="20">latent predictor</tspan>
+</text>
+<rect x="1088" y="394" width="181" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-dasharray="5 4"/>
+<text x="1097" y="412" class="status">
+<tspan x="1097" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1097" y="435" class="cell">
+<tspan x="1097" dy="0">Video flow model;</tspan>
+<tspan x="1097" dy="20">actions need post-</tspan>
+<tspan x="1097" dy="20">training</tspan>
+</text>
+<rect x="1274" y="394" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1283" y="412" class="status">
+<tspan x="1283" dy="0">ABSENT</tspan>
+</text>
+<text x="1283" y="435" class="cell">
+<tspan x="1283" dy="0">Video generation, not</tspan>
+<tspan x="1283" dy="20">robot-action dynamics</tspan>
+</text>
+<rect x="1460" y="394" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1469" y="412" class="status">
+<tspan x="1469" dy="0">ABSENT</tspan>
+</text>
+<text x="1469" y="435" class="cell">
+<tspan x="1469" dy="0">Reasoning VLM, not</tspan>
+<tspan x="1469" dy="20">explicit dynamics</tspan>
+<tspan x="1469" dy="20">rollout</tspan>
+</text>
+<rect x="1646" y="394" width="181" height="96" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-dasharray="5 4"/>
+<text x="1655" y="412" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="435" class="cell">
+<tspan x="1655" dy="0">Multimodal prediction;</tspan>
+<tspan x="1655" dy="20">depends on variant</tspan>
+</text>
+<rect x="128" y="496" width="211" height="96" rx="5" fill="#fef3c7" stroke="#b45309"/>
+<text x="138" y="525" class="component">
+<tspan x="138" dy="0">Reward model / goal</tspan>
+<tspan x="138" dy="20">cost</tspan>
+</text>
+<rect x="344" y="496" width="181" height="96" rx="5" fill="#fef3c7" stroke="#b45309"/>
+<text x="353" y="514" class="status">
+<tspan x="353" dy="0">PRESENT</tspan>
+</text>
+<text x="353" y="537" class="cell">
+<tspan x="353" dy="0">Goal-feature cost</tspan>
+</text>
+<rect x="530" y="496" width="181" height="96" rx="5" fill="#fef3c7" stroke="#b45309"/>
+<text x="539" y="514" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="537" class="cell">
+<tspan x="539" dy="0">Learned reward model</tspan>
+</text>
+<rect x="716" y="496" width="181" height="96" rx="5" fill="#fef3c7" stroke="#b45309"/>
+<text x="725" y="514" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="537" class="cell">
+<tspan x="725" dy="0">Learned reward model</tspan>
+</text>
+<rect x="902" y="496" width="181" height="96" rx="5" fill="#fef3c7" stroke="#b45309"/>
+<text x="911" y="514" class="status">
+<tspan x="911" dy="0">PRESENT</tspan>
+</text>
+<text x="911" y="537" class="cell">
+<tspan x="911" dy="0">Goal-feature cost</tspan>
+</text>
+<rect x="1088" y="496" width="181" height="96" rx="5" fill="white" stroke="#b45309"/>
+<text x="1097" y="514" class="status">
+<tspan x="1097" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1097" y="537" class="cell">
+<tspan x="1097" dy="0">Supply control reward</tspan>
+<tspan x="1097" dy="20">/ goal cost</tspan>
+</text>
+<rect x="1274" y="496" width="181" height="96" rx="5" fill="white" stroke="#b45309"/>
+<text x="1283" y="514" class="status">
+<tspan x="1283" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1283" y="537" class="cell">
+<tspan x="1283" dy="0">Supply control reward</tspan>
+<tspan x="1283" dy="20">/ goal cost</tspan>
+</text>
+<rect x="1460" y="496" width="181" height="96" rx="5" fill="white" stroke="#b45309"/>
+<text x="1469" y="514" class="status">
+<tspan x="1469" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1469" y="537" class="cell">
+<tspan x="1469" dy="0">Task criteria; add</tspan>
+<tspan x="1469" dy="20">control score if</tspan>
+<tspan x="1469" dy="20">needed</tspan>
+</text>
+<rect x="1646" y="496" width="181" height="96" rx="5" fill="#fef3c7" stroke="#b45309" stroke-dasharray="5 4"/>
+<text x="1655" y="514" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="537" class="cell">
+<tspan x="1655" dy="0">Task-conditioned</tspan>
+<tspan x="1655" dy="20">objective; variant-</tspan>
+<tspan x="1655" dy="20">specific</tspan>
+</text>
+<rect x="128" y="598" width="211" height="96" rx="5" fill="#ffe4e6" stroke="#be123c"/>
+<text x="138" y="627" class="component">
+<tspan x="138" dy="0">Termination /</tspan>
+<tspan x="138" dy="20">continuation predictor</tspan>
+</text>
+<rect x="344" y="598" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="353" y="616" class="status">
+<tspan x="353" dy="0">ABSENT</tspan>
+</text>
+<text x="353" y="639" class="cell">
+<tspan x="353" dy="0">Not required</tspan>
+</text>
+<rect x="530" y="598" width="181" height="96" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-dasharray="5 4"/>
+<text x="539" y="616" class="status">
+<tspan x="539" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="539" y="639" class="cell">
+<tspan x="539" dy="0">Termination head</tspan>
+</text>
+<rect x="716" y="598" width="181" height="96" rx="5" fill="#ffe4e6" stroke="#be123c"/>
+<text x="725" y="616" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="639" class="cell">
+<tspan x="725" dy="0">Continuation head</tspan>
+</text>
+<rect x="902" y="598" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="911" y="616" class="status">
+<tspan x="911" dy="0">ABSENT</tspan>
+</text>
+<text x="911" y="639" class="cell">
+<tspan x="911" dy="0">Not required</tspan>
+</text>
+<rect x="1088" y="598" width="181" height="96" rx="5" fill="white" stroke="#be123c"/>
+<text x="1097" y="616" class="status">
+<tspan x="1097" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1097" y="639" class="cell">
+<tspan x="1097" dy="0">Supply if needed</tspan>
+</text>
+<rect x="1274" y="598" width="181" height="96" rx="5" fill="white" stroke="#be123c"/>
+<text x="1283" y="616" class="status">
+<tspan x="1283" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1283" y="639" class="cell">
+<tspan x="1283" dy="0">Supply if needed</tspan>
+</text>
+<rect x="1460" y="598" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1469" y="616" class="status">
+<tspan x="1469" dy="0">ABSENT</tspan>
+</text>
+<text x="1469" y="639" class="cell">
+<tspan x="1469" dy="0">No standard ending</tspan>
+<tspan x="1469" dy="20">head</tspan>
+</text>
+<rect x="1646" y="598" width="181" height="96" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-dasharray="5 4"/>
+<text x="1655" y="616" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="639" class="cell">
+<tspan x="1655" dy="0">No universal ending</tspan>
+<tspan x="1655" dy="20">head assumed</tspan>
+</text>
+<rect x="128" y="700" width="211" height="96" rx="5" fill="#ffedd5" stroke="#c2410c"/>
+<text x="138" y="729" class="component">
+<tspan x="138" dy="0">Value function / critic</tspan>
+</text>
+<rect x="344" y="700" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="353" y="718" class="status">
+<tspan x="353" dy="0">ABSENT</tspan>
+</text>
+<text x="353" y="741" class="cell">
+<tspan x="353" dy="0">Not required</tspan>
+</text>
+<rect x="530" y="700" width="181" height="96" rx="5" fill="#ffedd5" stroke="#c2410c"/>
+<text x="539" y="718" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="741" class="cell">
+<tspan x="539" dy="0">Q ensemble</tspan>
+</text>
+<rect x="716" y="700" width="181" height="96" rx="5" fill="#ffedd5" stroke="#c2410c"/>
+<text x="725" y="718" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="741" class="cell">
+<tspan x="725" dy="0">V critic for actor</tspan>
+<tspan x="725" dy="20">learning</tspan>
+</text>
+<rect x="902" y="700" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="911" y="718" class="status">
+<tspan x="911" dy="0">ABSENT</tspan>
+</text>
+<text x="911" y="741" class="cell">
+<tspan x="911" dy="0">Not required</tspan>
+</text>
+<rect x="1088" y="700" width="181" height="96" rx="5" fill="white" stroke="#c2410c"/>
+<text x="1097" y="718" class="status">
+<tspan x="1097" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1097" y="741" class="cell">
+<tspan x="1097" dy="0">Supply if needed</tspan>
+</text>
+<rect x="1274" y="700" width="181" height="96" rx="5" fill="white" stroke="#c2410c"/>
+<text x="1283" y="718" class="status">
+<tspan x="1283" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1283" y="741" class="cell">
+<tspan x="1283" dy="0">Supply if needed</tspan>
+</text>
+<rect x="1460" y="700" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1469" y="718" class="status">
+<tspan x="1469" dy="0">ABSENT</tspan>
+</text>
+<text x="1469" y="741" class="cell">
+<tspan x="1469" dy="0">No standard value</tspan>
+<tspan x="1469" dy="20">critic</tspan>
+</text>
+<rect x="1646" y="700" width="181" height="96" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="5 4"/>
+<text x="1655" y="718" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="741" class="cell">
+<tspan x="1655" dy="0">No universal critic</tspan>
+<tspan x="1655" dy="20">assumed</tspan>
+</text>
+<rect x="128" y="802" width="211" height="96" rx="5" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="138" y="831" class="component">
+<tspan x="138" dy="0">Policy / actor</tspan>
+</text>
+<rect x="344" y="802" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="353" y="820" class="status">
+<tspan x="353" dy="0">ABSENT</tspan>
+</text>
+<text x="353" y="843" class="cell">
+<tspan x="353" dy="0">Not required</tspan>
+</text>
+<rect x="530" y="802" width="181" height="96" rx="5" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="539" y="820" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="843" class="cell">
+<tspan x="539" dy="0">Proposal actor; direct</tspan>
+<tspan x="539" dy="20">mode available</tspan>
+</text>
+<rect x="716" y="802" width="181" height="96" rx="5" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="725" y="820" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="843" class="cell">
+<tspan x="725" dy="0">Actor learned in</tspan>
+<tspan x="725" dy="20">imagination</tspan>
+</text>
+<rect x="902" y="802" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="911" y="820" class="status">
+<tspan x="911" dy="0">ABSENT</tspan>
+</text>
+<text x="911" y="843" class="cell">
+<tspan x="911" dy="0">Not required</tspan>
+</text>
+<rect x="1088" y="802" width="181" height="96" rx="5" fill="white" stroke="#6d28d9"/>
+<text x="1097" y="820" class="status">
+<tspan x="1097" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1097" y="843" class="cell">
+<tspan x="1097" dy="0">Add actor if desired</tspan>
+</text>
+<rect x="1274" y="802" width="181" height="96" rx="5" fill="white" stroke="#6d28d9"/>
+<text x="1283" y="820" class="status">
+<tspan x="1283" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1283" y="843" class="cell">
+<tspan x="1283" dy="0">Add actor for control</tspan>
+</text>
+<rect x="1460" y="802" width="181" height="96" rx="5" fill="white" stroke="#6d28d9"/>
+<text x="1469" y="820" class="status">
+<tspan x="1469" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1469" y="843" class="cell">
+<tspan x="1469" dy="0">Connect reasoning to</tspan>
+<tspan x="1469" dy="20">executable controller</tspan>
+</text>
+<rect x="1646" y="802" width="181" height="96" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-dasharray="5 4"/>
+<text x="1655" y="820" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="843" class="cell">
+<tspan x="1655" dy="0">Action generation /</tspan>
+<tspan x="1655" dy="20">post-trained policy</tspan>
+</text>
+<rect x="128" y="904" width="211" height="96" rx="5" fill="#fce7f3" stroke="#be185d"/>
+<text x="138" y="933" class="component">
+<tspan x="138" dy="0">Online planner</tspan>
+</text>
+<rect x="344" y="904" width="181" height="96" rx="5" fill="#fce7f3" stroke="#be185d"/>
+<text x="353" y="922" class="status">
+<tspan x="353" dy="0">PRESENT</tspan>
+</text>
+<text x="353" y="945" class="cell">
+<tspan x="353" dy="0">CEM with MPC</tspan>
+</text>
+<rect x="530" y="904" width="181" height="96" rx="5" fill="#fce7f3" stroke="#be185d"/>
+<text x="539" y="922" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="945" class="cell">
+<tspan x="539" dy="0">MPPI with MPC</tspan>
+</text>
+<rect x="716" y="904" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="725" y="922" class="status">
+<tspan x="725" dy="0">ABSENT</tspan>
+</text>
+<text x="725" y="945" class="cell">
+<tspan x="725" dy="0">No online search</tspan>
+</text>
+<rect x="902" y="904" width="181" height="96" rx="5" fill="#fce7f3" stroke="#be185d"/>
+<text x="911" y="922" class="status">
+<tspan x="911" dy="0">PRESENT</tspan>
+</text>
+<text x="911" y="945" class="cell">
+<tspan x="911" dy="0">Goal-directed MPC</tspan>
+</text>
+<rect x="1088" y="904" width="181" height="96" rx="5" fill="white" stroke="#be185d"/>
+<text x="1097" y="922" class="status">
+<tspan x="1097" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1097" y="945" class="cell">
+<tspan x="1097" dy="0">Add planner for MPC if</tspan>
+<tspan x="1097" dy="20">desired</tspan>
+</text>
+<rect x="1274" y="904" width="181" height="96" rx="5" fill="white" stroke="#be185d"/>
+<text x="1283" y="922" class="status">
+<tspan x="1283" dy="0">EXTERNAL</tspan>
+</text>
+<text x="1283" y="945" class="cell">
+<tspan x="1283" dy="0">Add planner if used</tspan>
+<tspan x="1283" dy="20">for control</tspan>
+</text>
+<rect x="1460" y="904" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1469" y="922" class="status">
+<tspan x="1469" dy="0">ABSENT</tspan>
+</text>
+<text x="1469" y="945" class="cell">
+<tspan x="1469" dy="0">Task reasoning is not</tspan>
+<tspan x="1469" dy="20">MPC search</tspan>
+</text>
+<rect x="1646" y="904" width="181" height="96" rx="5" fill="#fce7f3" stroke="#be185d" stroke-dasharray="5 4"/>
+<text x="1655" y="922" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="945" class="cell">
+<tspan x="1655" dy="0">No universal online</tspan>
+<tspan x="1655" dy="20">planner assumed</tspan>
+</text>
+<rect x="128" y="1006" width="211" height="96" rx="5" fill="#e2e8f0" stroke="#475569"/>
+<text x="138" y="1035" class="component">
+<tspan x="138" dy="0">Decoder / observation</tspan>
+<tspan x="138" dy="20">predictor</tspan>
+</text>
+<rect x="344" y="1006" width="181" height="96" rx="5" fill="#e2e8f0" stroke="#475569" stroke-dasharray="5 4"/>
+<text x="353" y="1024" class="status">
+<tspan x="353" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="353" y="1047" class="cell">
+<tspan x="353" dy="0">Visualization decoder</tspan>
+</text>
+<rect x="530" y="1006" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="539" y="1024" class="status">
+<tspan x="539" dy="0">ABSENT</tspan>
+</text>
+<text x="539" y="1047" class="cell">
+<tspan x="539" dy="0">No observation decoder</tspan>
+</text>
+<rect x="716" y="1006" width="181" height="96" rx="5" fill="#e2e8f0" stroke="#475569"/>
+<text x="725" y="1024" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="1047" class="cell">
+<tspan x="725" dy="0">Observation</tspan>
+<tspan x="725" dy="20">reconstruction</tspan>
+</text>
+<rect x="902" y="1006" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="911" y="1024" class="status">
+<tspan x="911" dy="0">ABSENT</tspan>
+</text>
+<text x="911" y="1047" class="cell">
+<tspan x="911" dy="0">Not required</tspan>
+</text>
+<rect x="1088" y="1006" width="181" height="96" rx="5" fill="#e2e8f0" stroke="#475569"/>
+<text x="1097" y="1024" class="status">
+<tspan x="1097" dy="0">PRESENT</tspan>
+</text>
+<text x="1097" y="1047" class="cell">
+<tspan x="1097" dy="0">Video decoder</tspan>
+</text>
+<rect x="1274" y="1006" width="181" height="96" rx="5" fill="#e2e8f0" stroke="#475569"/>
+<text x="1283" y="1024" class="status">
+<tspan x="1283" dy="0">PRESENT</tspan>
+</text>
+<text x="1283" y="1047" class="cell">
+<tspan x="1283" dy="0">Video decoder</tspan>
+</text>
+<rect x="1460" y="1006" width="181" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1469" y="1024" class="status">
+<tspan x="1469" dy="0">ABSENT</tspan>
+</text>
+<text x="1469" y="1047" class="cell">
+<tspan x="1469" dy="0">Text output is not an</tspan>
+<tspan x="1469" dy="20">observation decoder</tspan>
+</text>
+<rect x="1646" y="1006" width="181" height="96" rx="5" fill="#e2e8f0" stroke="#475569" stroke-dasharray="5 4"/>
+<text x="1655" y="1024" class="status">
+<tspan x="1655" dy="0">OPTIONAL / VARIANT</tspan>
+</text>
+<text x="1655" y="1047" class="cell">
+<tspan x="1655" dy="0">Video / other outputs</tspan>
+<tspan x="1655" dy="20">depend on variant</tspan>
+</text>
+<rect x="128" y="1108" width="211" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="138" y="1137" class="component">
+<tspan x="138" dy="0">Replay buffer / dataset</tspan>
+</text>
+<rect x="344" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="353" y="1126" class="status">
+<tspan x="353" dy="0">PRESENT</tspan>
+</text>
+<text x="353" y="1149" class="cell">
+<tspan x="353" dy="0">Offline trajectories</tspan>
+</text>
+<rect x="530" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="539" y="1126" class="status">
+<tspan x="539" dy="0">PRESENT</tspan>
+</text>
+<text x="539" y="1149" class="cell">
+<tspan x="539" dy="0">Replay buffer</tspan>
+</text>
+<rect x="716" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="725" y="1126" class="status">
+<tspan x="725" dy="0">PRESENT</tspan>
+</text>
+<text x="725" y="1149" class="cell">
+<tspan x="725" dy="0">Replay buffer</tspan>
+</text>
+<rect x="902" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="911" y="1126" class="status">
+<tspan x="911" dy="0">PRESENT</tspan>
+</text>
+<text x="911" y="1149" class="cell">
+<tspan x="911" dy="0">Video + robot datasets</tspan>
+</text>
+<rect x="1088" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1097" y="1126" class="status">
+<tspan x="1097" dy="0">PRESENT</tspan>
+</text>
+<text x="1097" y="1149" class="cell">
+<tspan x="1097" dy="0">Video dataset</tspan>
+</text>
+<rect x="1274" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1283" y="1126" class="status">
+<tspan x="1283" dy="0">PRESENT</tspan>
+</text>
+<text x="1283" y="1149" class="cell">
+<tspan x="1283" dy="0">Video / control</tspan>
+<tspan x="1283" dy="20">dataset</tspan>
+</text>
+<rect x="1460" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1469" y="1126" class="status">
+<tspan x="1469" dy="0">PRESENT</tspan>
+</text>
+<text x="1469" y="1149" class="cell">
+<tspan x="1469" dy="0">Reasoning dataset</tspan>
+</text>
+<rect x="1646" y="1108" width="181" height="96" rx="5" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1655" y="1126" class="status">
+<tspan x="1655" dy="0">PRESENT</tspan>
+</text>
+<text x="1655" y="1149" class="cell">
+<tspan x="1655" dy="0">Multimodal datasets</tspan>
+</text>
+<text x="18" y="1238" class="note">
+<tspan x="18" dy="0">Context may be input history rather than a separate recurrent network. Cosmos rows distinguish generation, reasoning, and control variants.</tspan>
+</text>
+<text x="18" y="1264" class="note">
+<tspan x="18" dy="0">The narrow latent world-model core is Representation + Dynamics. Objective may be external; Action selection outputs real actions.</tspan>
+</text>
+<text x="18" y="1290" class="note">
+<tspan x="18" dy="0">Dataset cells describe learning resources; they are not required during frozen inference. Sources and scope are in the primer.</tspan>
+</text>
+</svg>
