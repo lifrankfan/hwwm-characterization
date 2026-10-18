@@ -1,6 +1,6 @@
 # TD-MPC2 Reach-v2 characterization
 
-Branch: `profile/tdmpc2-reachv2`. Eager strict FP32, N=512, I=6, H=3, 24 proposals, 64 elites. One environment; state 39 → action 4.
+Branch: `tdmpc2-profiling-mjbove2` (captured before renaming from `profile/tdmpc2-reachv2`). Eager strict FP32, N=512, I=6, H=3, 24 proposals, 64 elites. One environment; state 39 → action 4.
 
 ## Clean deployment-adjacent latency
 
