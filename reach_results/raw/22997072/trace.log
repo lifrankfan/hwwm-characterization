@@ -1,0 +1,45 @@
+REPO_ROOT/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+REPO_ROOT/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+REPO_ROOT/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+WARNING:2026-10-19 00:46:33 1216083:1216083 init.cpp:107] function cbapi->getCuptiStatus() failed with error CUPTI_ERROR_MULTIPLE_SUBSCRIBERS_NOT_SUPPORTED (39)
+WARNING:2026-10-19 00:46:33 1216083:1216083 init.cpp:108] CUPTI initialization failed - CUDA profiler activities will be missing
+INFO:2026-10-19 00:46:33 1216083:1216083 init.cpp:110] If you see CUPTI_ERROR_INSUFFICIENT_PRIVILEGES, refer to https://developer.nvidia.com/nvidia-development-tools-solutions-err-nvgpuctrperm-cupti
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-62bb.qdstrm'
+
+[1/1] [0%                          ] timeline.nsys-repProcessing events...
+
+[1/1] [0%                          ] timeline.nsys-rep
+[1/1] [7%                          ] timeline.nsys-rep
+[1/1] [8%                          ] timeline.nsys-rep
+[1/1] [9%                          ] timeline.nsys-rep
+[1/1] [10%                         ] timeline.nsys-rep
+[1/1] [11%                         ] timeline.nsys-rep
+[1/1] [12%                         ] timeline.nsys-rep
+[1/1] [13%                         ] timeline.nsys-rep
+[1/1] [14%                         ] timeline.nsys-rep
+[1/1] [=15%                        ] timeline.nsys-rep
+[1/1] [=16%                        ] timeline.nsys-rep
+[1/1] [=17%                        ] timeline.nsys-rep
+[1/1] [========41%                 ] timeline.nsys-rep
+[1/1] [=============58%            ] timeline.nsys-rep
+[1/1] [========================100%] timeline.nsys-rep
+[1/1] [========================100%] timeline.nsys-rep
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Generated:
+	reach_results/raw/22997072/timeline.nsys-rep

@@ -1,0 +1,79 @@
+ckpt_base_path: ./
+training:
+  seed: 0
+  epochs: 1
+  batch_size: 4
+  save_every_x_epoch: 1
+  reconstruct_every_x_batch: 500
+  num_reconstruct_samples: 1
+  encoder_lr: 1.0e-06
+  decoder_lr: 0.0003
+  predictor_lr: 0.0005
+  action_encoder_lr: 0.0005
+img_size: 224
+frameskip: 1
+concat_dim: 1
+normalize_action: true
+action_emb_dim: 10
+num_action_repeat: 1
+proprio_emb_dim: 10
+num_proprio_repeat: 1
+num_hist: 3
+num_pred: 1
+has_predictor: true
+has_decoder: false
+debug: false
+model:
+  _target_: models.visual_world_model.VWorldModel
+  image_size: 224
+  num_hist: 3
+  num_pred: 1
+  train_encoder: false
+  train_predictor: true
+  train_decoder: false
+plan_settings:
+  plan_cfg_path: null
+  planner:
+  - cem
+  goal_source:
+  - dset
+  goal_H:
+  - 5
+  alpha:
+  - 1
+env:
+  name: reach-v3
+  args: []
+  kwargs: {}
+  dataset:
+    _target_: datasets.reach_v3_dset.load_reach_v3_slice_train_val
+    n_rollout: null
+    normalize_action: true
+    data_path: REPO_ROOT/data/reach-v3-pilot-v1
+    transform:
+      _target_: datasets.img_transforms.default_transform
+      img_size: 224
+  decoder_path: null
+  num_workers: 0
+encoder:
+  _target_: models.dino.DinoV2Encoder
+  name: dinov2_vits14
+  feature_key: x_norm_patchtokens
+action_encoder:
+  _target_: models.proprio.ProprioceptiveEmbedding
+  num_frames: 1
+  tubelet_size: 1
+  use_3d_pos: false
+proprio_encoder:
+  _target_: models.proprio.ProprioceptiveEmbedding
+  num_frames: 1
+  tubelet_size: 1
+  use_3d_pos: false
+predictor:
+  _target_: models.vit.ViTPredictor
+  depth: 6
+  heads: 16
+  mlp_dim: 2048
+  dropout: 0.1
+  emb_dropout: 0
+  pool: mean

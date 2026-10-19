@@ -1,0 +1,10 @@
+{
+  "samples": 300,
+  "iterations": 1,
+  "horizon": 5,
+  "activities": [
+    "CPU"
+  ],
+  "gpu_operator_times": null,
+  "reason": "GPU kernel timing comes from the separate full-baseline Nsight capture"
+}

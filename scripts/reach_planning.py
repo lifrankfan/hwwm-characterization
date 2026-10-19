@@ -49,7 +49,7 @@ def transform_observations(observations, transform, proprio_mean, proprio_std):
 @torch.no_grad()
 def plan_cem(model, current, goal_features, previous_actions, horizon=5,
              num_samples=16, iterations=2, topk=4, alpha=1.0, generator=None,
-             timings=None):
+             timings=None, audit=None):
     if horizon < 1 or iterations < 1 or not 2 <= topk <= num_samples:
         raise ValueError("Need horizon>=1, iterations>=1 and 2<=topk<=num_samples")
     with measure_stage(timings, "candidate_preparation"):
@@ -79,8 +79,14 @@ def plan_cem(model, current, goal_features, previous_actions, horizon=5,
                 if not torch.isfinite(costs).all():
                     raise RuntimeError("Non-finite candidate costs")
             with measure_stage(timings, "elite_selection_and_distribution_update"):
-                elite = future[costs.topk(topk, largest=False).indices]
+                elite_indices = costs.topk(topk, largest=False).indices
+                elite = future[elite_indices]
                 mu = elite.mean(0).clamp(-1, 1)
                 sigma = elite.std(0, unbiased=False).clamp_min(0.05)
+            if audit is not None:
+                # Diagnostic-only observer; no copies or callbacks in normal timing.
+                audit(costs=costs, elite_indices=elite_indices, mu=mu, sigma=sigma,
+                      predicted_visual=predicted["visual"][:, -1:],
+                      predicted_proprio=predicted["proprio"][:, -1:])
     with measure_stage(timings, "action_selection_and_return"):
         return mu.cpu().numpy()

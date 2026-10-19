@@ -1,0 +1,14 @@
+{
+  "job": "interactive-22996001-22996465-22997072",
+  "scheduler_state": "22996001: COMPLETED; 22996465: COMPLETED; 22997072: COMPLETED",
+  "report_status": "reviewed; partial hardware characterization",
+  "results": "reach_results/RESULTS.md",
+  "missing": [
+    "one GPU only",
+    "closed-loop quality not measured",
+    "precision sensitivity not measured",
+    "counter-based DRAM roofline and >=95% stage coverage not established"
+  ],
+  "counter_status": "failed: unavailable driver profiling resource",
+  "gpu_allocations_released": true
+}
