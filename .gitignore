@@ -40,3 +40,14 @@ venv/
 *.swp
 .DS_Store
 .env
+
+# Local environments, caches, and recovery snapshots
+.envs/
+.cache/
+.local/
+.recovery/
+
+# Crash dumps and local scheduler output
+/core
+/core.*
+/slurm-*.out
