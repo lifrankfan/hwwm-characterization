@@ -58,3 +58,18 @@ def source_files():
     files += list((ROOT/'dino_wm').rglob('*.py'))
     files += [ROOT/'characerization_plan.md']
     return sorted(p for p in files if p.is_file())
+
+def action_contract(metadata, normalize_action):
+    """The Reach dataset's physical-action convention is independent of the flag.
+
+    The existing loader also uses normalize_action for proprioception statistics;
+    rejecting or changing that flag would reject/change the trained workload.
+    """
+    scaling = metadata.get('action_scaling')
+    if scaling != 'identity':
+        raise ValueError('This physical-action adapter requires dataset metadata '
+                         f'action_scaling="identity"; found {scaling!r}. '
+                         'Do not change the checkpoint normalization flag to bypass this check.')
+    return dict(action_scaling=scaling, normalize_action_config=bool(normalize_action),
+                physical_action_conversion='identity; native CEM controls already in environment units',
+                proprioception_normalization='existing Reach loader behavior preserved')

@@ -47,8 +47,12 @@ REACH_NEW_PREPARED="$PWD/reach_new_results/prepared-v2" sbatch experiments/reach
 Custom assets: `prepare --checkpoint /path/model_best.pth --config /path/hydra.yaml`.
 Dataset location comes from that configuration. `HWWM_ROOT` overrides the checkout
 root for the launcher; `REACH_PYTHON` overrides its interpreter; `NCU` selects a
-site-installed Nsight Compute executable. The suite intentionally rejects
-normalized-action variants without a verified physical-action adapter.
+site-installed Nsight Compute executable. The suite requires dataset metadata
+`action_scaling: identity` for its physical-action adapter. The trained Reach
+configuration's `normalize_action: true` is supported and preserved: that flag
+does not by itself imply nonidentity physical actions, and the existing loader
+also uses it to select proprioception normalization. Do not change it to bypass
+an action-scaling check.
 
 ## Four-hour budget and one-hour reserve
 

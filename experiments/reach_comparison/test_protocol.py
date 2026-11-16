@@ -4,12 +4,24 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from protocol import PHASES, PLANNED_SECONDS, converged, quantile, dump
+from protocol import PHASES, PLANNED_SECONDS, converged, quantile, dump, action_contract
 from report import counters, rows, union, energy
 from unittest.mock import patch
 from report import analyze
 
 class ProtocolTests(unittest.TestCase):
+    def test_reach_identity_actions_allow_normalization_flag(self):
+        for flag in [True, False]:
+            result=action_contract({'action_scaling':'identity'},flag)
+            self.assertEqual(result['action_scaling'],'identity')
+            self.assertEqual(result['normalize_action_config'],flag)
+
+    def test_unverified_or_nonidentity_action_scaling_rejected(self):
+        for metadata in [{},{'action_scaling':'standardized'}]:
+            for flag in [True,False]:
+                with self.assertRaisesRegex(ValueError,'dataset metadata'):
+                    action_contract(metadata,flag)
+
     def test_budget(self):
         self.assertEqual(PLANNED_SECONDS,13080)
         self.assertLess(PLANNED_SECONDS+5*len(PHASES),14280)

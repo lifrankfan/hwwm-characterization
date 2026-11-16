@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 import json
-from protocol import ROOT, CONFIGS, PHASES, PLANNED_SECONDS, digest, dump, source_files
+from protocol import ROOT, CONFIGS, PHASES, PLANNED_SECONDS, digest, dump, source_files, action_contract
 
 HERE = Path(__file__).resolve().parent
 
@@ -31,8 +31,6 @@ def prepare(a):
     cfg = OmegaConf.load(config)
     if cfg.env.name != 'reach-v3' or cfg.frameskip != 1 or cfg.num_pred != 1:
         raise ValueError('Requires task-trained Reach-v3, frameskip=1, num_pred=1')
-    if cfg.normalize_action:
-        raise ValueError('This physical-action adapter requires the existing identity-action Reach configuration')
     data = Path(cfg.env.dataset.data_path).resolve()
     episodes = sorted((data/'val').glob('episode_*.npz'))
     if not episodes or not (ROOT/'dino_wm/models/visual_world_model.py').is_file():
@@ -49,6 +47,8 @@ def prepare(a):
     metadata = data/'metadata.json'
     if not metadata.is_file():
         raise FileNotFoundError('Dataset metadata.json is required for verified camera/image settings')
+    dataset_metadata = json.loads(metadata.read_text())
+    action_scaling = action_contract(dataset_metadata, cfg.normalize_action)
     files.append(metadata)
     a.prepared.mkdir(parents=True, exist_ok=False)
     hashes = {str(p): digest(p) for p in files}
@@ -62,7 +62,7 @@ def prepare(a):
     dump(a.prepared/'manifest.json', dict(
         schema_version=1, task='Reach-v3', model='DINO-WM', root=ROOT,
         checkpoint=ckpt, config_path=config, resolved_config=OmegaConf.to_container(cfg, resolve=True),
-        data_metadata=json.loads(metadata.read_text()), source_and_asset_sha256=hashes,
+        data_metadata=dataset_metadata, action_contract=action_scaling, source_and_asset_sha256=hashes,
         fixture=str(episodes[0]), fixture_indices=list(range(cfg.num_hist))+[-1],
         revisions={p: command(['git', '-C', str(ROOT/p), 'rev-parse', 'HEAD']) for p in ['.', 'dino_wm']},
         packages={d.metadata['Name']:d.version for d in importlib.metadata.distributions()},
