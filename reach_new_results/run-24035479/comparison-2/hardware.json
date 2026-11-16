@@ -1,0 +1,30 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "device_properties": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-40GB', major=8, minor=0, total_memory=40441MB, multi_processor_count=108, uuid=a2d4e6b6-1f92-b77e-e83e-5f5bcdf42907, L2_cache_size=40MB)",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "job": "24035479",
+  "block": 2,
+  "phase": "comparison",
+  "cpu_affinity": [
+    32,
+    33,
+    34,
+    35
+  ],
+  "startup_and_load_seconds": 3.149974153842777,
+  "weights_bytes": 168717104,
+  "buffers_bytes": 8297856,
+  "precision": "FP32; TF32 disabled",
+  "fixture": "/u/tandreas/hwwm-characterization/data/reach-v3-pilot-v1/val/episode_00000.npz",
+  "indices": [
+    0,
+    1,
+    2,
+    64
+  ],
+  "encoder_image_size": 196,
+  "patch_size": 14,
+  "encoder_width": 384,
+  "conditioning_width": 404
+}

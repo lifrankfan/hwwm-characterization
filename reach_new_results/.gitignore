@@ -1,4 +1,0 @@
-# New raw studies remain local; no old reach_results files are modified.
-*
-!.gitignore
-!README.md

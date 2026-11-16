@@ -1,0 +1,58 @@
+{
+  "requested": [
+    {
+      "seed": 41000,
+      "config": "native",
+      "cached": false
+    },
+    {
+      "seed": 41000,
+      "config": "comparison",
+      "cached": false
+    },
+    {
+      "seed": 41000,
+      "config": "comparison",
+      "cached": true
+    },
+    {
+      "seed": 41001,
+      "config": "native",
+      "cached": false
+    },
+    {
+      "seed": 41001,
+      "config": "comparison",
+      "cached": false
+    },
+    {
+      "seed": 41001,
+      "config": "comparison",
+      "cached": true
+    },
+    {
+      "seed": 41002,
+      "config": "native",
+      "cached": false
+    },
+    {
+      "seed": 41002,
+      "config": "comparison",
+      "cached": false
+    },
+    {
+      "seed": 41002,
+      "config": "comparison",
+      "cached": true
+    }
+  ],
+  "max_actions": 10,
+  "goal_settle_steps": 1,
+  "success": "info.success; terminate at first success",
+  "distance": "info.obj_to_target meters",
+  "pilot": true,
+  "quality_tolerance": "No population noninferiority claim from this three-seed pilot",
+  "action_deadline_seconds": 1,
+  "deadline_scope": "diagnostic 1 Hz target, not an environment guarantee",
+  "note": "All configs get same ten-action budget; early exhaustion is failure, wall timeout is censored."
+}
