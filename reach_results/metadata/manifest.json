@@ -883,5 +883,11 @@
     "hardware_FLOPs": null,
     "source": "reach_results/raw/22997072/counters.log"
   },
-  "trace_attribution": "Correlate each GPU launch/copy to its CPU CUDA API and choose the innermost same-thread enclosing NVTX range; each event assigned exactly once."
+  "trace_attribution": "Correlate each GPU launch/copy to its CPU CUDA API and choose the innermost same-thread enclosing NVTX range; each event assigned exactly once.",
+  "iterations_executed": 10,
+  "num_patches": 196,
+  "supplied_action_length": 7,
+  "verified_invocation_evidence": "tables/verified-invocation-counts.csv",
+  "scope_status": "Partial characterization: see PLAN_AUDIT.md",
+  "audit_date": "2026-11-15"
 }

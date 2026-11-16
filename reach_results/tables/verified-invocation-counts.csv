@@ -1,0 +1,11 @@
+decision,iterations_executed,predictor_calls,candidate_history_encodes,action_encodes,initial_action_encodes,future_action_encodes
+3,10,50,10,50,10,40
+4,10,50,10,50,10,40
+5,10,50,10,50,10,40
+6,10,50,10,50,10,40
+7,10,50,10,50,10,40
+8,10,50,10,50,10,40
+9,10,50,10,50,10,40
+10,10,50,10,50,10,40
+11,10,50,10,50,10,40
+12,10,50,10,50,10,40

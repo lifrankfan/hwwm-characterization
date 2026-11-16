@@ -38,3 +38,17 @@ Observation: the first 8 kernel names account for 95.05% of GPU kernel time. Int
 Observation: GPU kernels and copies fill 99.841% of the device-activity envelope. Interpretation: most of the apparent kernel-only gaps contain copy work. Hardware implication and limit: evaluate intermediate-copy reduction before blaming host launch latency, while retaining the distinction between envelope utilization and SM occupancy. Source: timeline-summary.json and transfers.csv.
 
 Observation: counter profiling failed with exit 9 because a driver profiling resource was unavailable. Interpretation: all counter-derived metrics and the measured DRAM roofline remain missing. Hardware implication and limit: a later bounded capture requires the resource conflict to be resolved; blindly retrying is not justified. Source: counter-coverage.json.
+
+
+<!-- RECOVERED AUDIT NOTES -->
+## Audit additions — 2026-11-15
+
+**Shapes and work.** Observation: predictor attention is [300,16,588,588], while candidate DINO encodes 900 frames with 197 attention tokens each. Interpretation: batch-one task input still produces large batched GEMMs and materialized attention intermediates. Hardware implication/limit: use shape-specific launch evidence; analytic FLOPs do not identify compute versus bandwidth saturation. Sources: tables/attention-reduction-shapes.csv and tables/analytic-matmul-work.csv.
+
+**Per-stage kernel selection.** Observation: global top-eight coverage is 96.64% in prediction but only 84.59% in history encoding. Interpretation: a global Pareto is insufficient for the plan's per-major-stage coverage target. Hardware implication/limit: select seven history-encoding kernel names and eight prediction names for a future representative capture, with occurrence/shape coverage verified separately. Sources: tables/per-stage-kernel-coverage.csv and tables/per-stage-kernel-ranking.csv.
+
+**Capacity and telemetry.** Observation: model weights occupy 168,717,104 bytes and buffers 8,297,856 bytes; the baseline allocator peak is about 18.296 GiB. Interpretation: resident weights are a small part of the peak, but the remainder cannot be partitioned exactly into activations and workspace from allocator statistics. Hardware implication/limit: respect candidate-dependent capacity without treating allocated bytes as DRAM traffic. Sources: tables/hardware-state.csv, tables/memory.csv and tables/telemetry-summary.csv.
+
+**Recommendation bounds.** Observation: completely eliminating the measured history-encoding group gives an ideal 1.129× speedup ceiling; halving prediction gives 1.793×. Interpretation: prediction has the larger theoretical whole-call opportunity, while reuse still deserves correctness-preserving investigation. Hardware implication/limit: neither change is implemented or quality-validated, so no cheapest or deployable improvement is established. Source: tables/optimization-bounds.csv.
+
+**Quality and limitations.** Observation: the separate N=16/I=2 historical evaluation recovered one success among two completed trials, with a third trial missing. Interpretation: this is censored development context, not a success-rate estimate for N=300/I=10. Hardware implication/limit: require matched paired quality before recommending precision or deployment changes. Source: historical/README.md.

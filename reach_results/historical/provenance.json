@@ -1,0 +1,12 @@
+{
+  "closed-loop-eval-recovered.json": {
+    "original_sha256": "ceccdb155a421e59e71c21586afb3ba9e7bce22135227d772428cfd181655282",
+    "packaged_sha256": "2312bb52965b90a5707a98b73dd42867a8d7894f06e12aaf24614c6dae31b7f2",
+    "scope": "Separate development experiment, not this characterization"
+  },
+  "action-replay-validation.json": {
+    "original_sha256": "901c6bf87f3d68073316f4f2288afbaf3f4ada14913d4f4d04bc08df8e9c1c41",
+    "packaged_sha256": "901c6bf87f3d68073316f4f2288afbaf3f4ada14913d4f4d04bc08df8e9c1c41",
+    "scope": "Separate development experiment, not this characterization"
+  }
+}

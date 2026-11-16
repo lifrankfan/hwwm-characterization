@@ -29,18 +29,32 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/03-kernel-families.pdf",
       "original_sha256": "70a9118c52e513f24c938956f2c8ae14582d5de2524b5ca2cef564bfbca8da9f",
-      "packaged_sha256": "70a9118c52e513f24c938956f2c8ae14582d5de2524b5ca2cef564bfbca8da9f",
-      "bytes": 17021,
-      "text_paths_normalized": false
+      "packaged_sha256": "bf77958a9de9b9b845cadd719f36710fb731bf270b97d370755ceca831eef395",
+      "bytes": 18005,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "70a9118c52e513f24c938956f2c8ae14582d5de2524b5ca2cef564bfbca8da9f",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "figures/03-kernel-families.png",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/03-kernel-families.png",
       "original_sha256": "0e0643f702aef1a993ab8eae38dc16c2a7df3ebe8b0af6f25d710d0e4fcc04ac",
-      "packaged_sha256": "0e0643f702aef1a993ab8eae38dc16c2a7df3ebe8b0af6f25d710d0e4fcc04ac",
-      "bytes": 56452,
-      "text_paths_normalized": false
+      "packaged_sha256": "719f56ce096ba3c939af5502e19fac406293384c5fe73147b101d115852eb67e",
+      "bytes": 61647,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "0e0643f702aef1a993ab8eae38dc16c2a7df3ebe8b0af6f25d710d0e4fcc04ac",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "figures/04-timeline.pdf",
@@ -65,18 +79,32 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/06-scaling-energy.pdf",
       "original_sha256": "75d1b8d4c9a23609bab40962d5f7cc70f1b1368cf6e972fbb9a7afc3a15d9424",
-      "packaged_sha256": "75d1b8d4c9a23609bab40962d5f7cc70f1b1368cf6e972fbb9a7afc3a15d9424",
-      "bytes": 19517,
-      "text_paths_normalized": false
+      "packaged_sha256": "fb6e60418692bc92f051a29459ea61abd29cd48371b208bb64f908564b7bf0a0",
+      "bytes": 17215,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "75d1b8d4c9a23609bab40962d5f7cc70f1b1368cf6e972fbb9a7afc3a15d9424",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "figures/06-scaling-energy.png",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/06-scaling-energy.png",
       "original_sha256": "66cf81f1c7ab20de64215a9c3e1c616fc8e0a9161610f396b7a3702f4d0cdd94",
-      "packaged_sha256": "66cf81f1c7ab20de64215a9c3e1c616fc8e0a9161610f396b7a3702f4d0cdd94",
-      "bytes": 90524,
-      "text_paths_normalized": false
+      "packaged_sha256": "4b8caf062e76d73df2171a354488142751c50c7ae038480468b43e050efa1e76",
+      "bytes": 98524,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "66cf81f1c7ab20de64215a9c3e1c616fc8e0a9161610f396b7a3702f4d0cdd94",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "figures/07-memory.pdf",
@@ -101,9 +129,16 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/RESULTS.md",
       "original_sha256": "be888e48e225218ae8bc9f7db6c5a155b2173e392bc4c8cd55d081162b5120ed",
-      "packaged_sha256": "17d4e5f8f14daf0b344fbe7b38a43fcad46e5e693b08fb579051ad59d7ce2438",
-      "bytes": 8694,
-      "text_paths_normalized": true
+      "packaged_sha256": "4d3cde3b9ca5b27b952b3399f20df67b05f75e9151971dc748683fff9a13c88c",
+      "bytes": 9036,
+      "text_paths_normalized": true,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "17d4e5f8f14daf0b344fbe7b38a43fcad46e5e693b08fb579051ad59d7ce2438",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "code/analysis/finish-reach-characterization.py",
@@ -164,27 +199,48 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/clean-latency.pdf",
       "original_sha256": "f6d76054c15086bf54b8d4f5783c37356879e87621e8a0bd60d5a0b45eb4b4e9",
-      "packaged_sha256": "f6d76054c15086bf54b8d4f5783c37356879e87621e8a0bd60d5a0b45eb4b4e9",
-      "bytes": 21004,
-      "text_paths_normalized": false
+      "packaged_sha256": "289cbd5bc7c22a1a4bf62dfe52dd00452bcad3e3c9a363404fc82ad352feb85e",
+      "bytes": 18328,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "f6d76054c15086bf54b8d4f5783c37356879e87621e8a0bd60d5a0b45eb4b4e9",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "figures/clean-latency.png",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/clean-latency.png",
       "original_sha256": "21f4155a3abcc08165025533df0d70f587ce8dd1ac684ae13d3aaa5616c3930c",
-      "packaged_sha256": "21f4155a3abcc08165025533df0d70f587ce8dd1ac684ae13d3aaa5616c3930c",
-      "bytes": 102429,
-      "text_paths_normalized": false
+      "packaged_sha256": "a1f58c3005b6b6fdbbb1cba0bf05403998f76914e8426ad1e0513bae4ee023f3",
+      "bytes": 82643,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "21f4155a3abcc08165025533df0d70f587ce8dd1ac684ae13d3aaa5616c3930c",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "metadata/completion.json",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/completion.json",
       "original_sha256": "ebfbcff02212fea273d5c4597d846d8a33c1fb6e9609ef204ca7d1cd21046701",
-      "packaged_sha256": "9b68f4c93e01f13738b5547cae18799facd5b4025224a743d31d2d3d315a7379",
-      "bytes": 549,
-      "text_paths_normalized": true
+      "packaged_sha256": "c3be7dc2b46c0f1b85b1ae65b940674d3d1bd698ae576b992592c403bc97121b",
+      "bytes": 790,
+      "text_paths_normalized": true,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "9b68f4c93e01f13738b5547cae18799facd5b4025224a743d31d2d3d315a7379",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "metadata/counter-coverage.json",
@@ -200,9 +256,16 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/findings.json",
       "original_sha256": "894ead7edf2e1cb81d32f1ede1698252ed2d704b599bc9291a684883ecc6dd12",
-      "packaged_sha256": "894ead7edf2e1cb81d32f1ede1698252ed2d704b599bc9291a684883ecc6dd12",
-      "bytes": 555,
-      "text_paths_normalized": false
+      "packaged_sha256": "b2ea71c13d1a61581fb7316cdafe3d5c2b7100550b927a593b5a41feb17cef1c",
+      "bytes": 670,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "894ead7edf2e1cb81d32f1ede1698252ed2d704b599bc9291a684883ecc6dd12",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "tables/gemm-shapes.csv",
@@ -236,27 +299,58 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/kernel-families.csv",
       "original_sha256": "c7d95db1740da7d3ca0241fc9bcd92c117926f4739601a0414967df312ba208c",
-      "packaged_sha256": "ba7ad4b49c6fb1a00c2533d027378003fbbf1b43f5d7c1caa6738d8e4f482747",
-      "bytes": 238,
-      "text_paths_normalized": false
+      "packaged_sha256": "c5c602f64cea42ee90192b12d8aae92ff117b49793dce12140ed1c21cde0d59a",
+      "bytes": 227,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "ba7ad4b49c6fb1a00c2533d027378003fbbf1b43f5d7c1caa6738d8e4f482747",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        },
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "701abfc19c49d105a29f504f0c6d0ed4029f2c8fdea8cbe90232963641606985",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "tables/kernel-ranking.csv",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/kernel-ranking.csv",
       "original_sha256": "8a32d2eec82e0d4be2f55b6bd4de68eee9f7bc4f6cf26c01c05c06d7bcc2c1d3",
-      "packaged_sha256": "2c7c8ad71cb11e88a38c767920c585416dc54c1227206940248f3c71df04238f",
-      "bytes": 13796,
-      "text_paths_normalized": false
+      "packaged_sha256": "5ec6c02cdd8d166f9d5671f47c628a01dbd76fd4700ab30f433d1d14a64aea77",
+      "bytes": 13803,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "2c7c8ad71cb11e88a38c767920c585416dc54c1227206940248f3c71df04238f",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        },
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "8451e89022308171ed5f09a7e206c570f89ee543f2fe2e7b7dfc103400a1de0a",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "metadata/manifest.json",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/manifest.json",
       "original_sha256": "892eac55653068fb3d0dcc116cdbd2841df0bdfec80ede8736f65d39c5b2d3d6",
-      "packaged_sha256": "82f8248cc1e0e893c031d3a5eff81712f8e837dff76599c4098944989aec5a6d",
-      "bytes": 23468,
-      "text_paths_normalized": true
+      "packaged_sha256": "4b27909dce08d8a95eaae01ca16e53b9c3686dd4f368005d17056c6d7807851e",
+      "bytes": 23720,
+      "text_paths_normalized": true,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "82f8248cc1e0e893c031d3a5eff81712f8e837dff76599c4098944989aec5a6d",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "tables/memory.csv",
@@ -272,9 +366,21 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/presentation_notes.md",
       "original_sha256": "fb4e8787155e8a560f243b9cea2289006ace2314f4be1ed3e4ec083a362c8ae4",
-      "packaged_sha256": "eeb72fb2f3c92c664ec464d773add38f910100dafdc4a7199c5d7f06b9f84c64",
-      "bytes": 7304,
-      "text_paths_normalized": true
+      "packaged_sha256": "034b576a7bcb48e1e8743e1cb88c7044645b5a0b5869c17333d54e3cb51295d5",
+      "bytes": 9782,
+      "text_paths_normalized": true,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "eeb72fb2f3c92c664ec464d773add38f910100dafdc4a7199c5d7f06b9f84c64",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        },
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "4344f25643543421c36d3a5d957e23d8bf3bb74d28647ae6154615d74b374f0e",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "profiler/nsys_cuda_api_sum.csv",
@@ -416,9 +522,21 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/stage_summary.csv",
       "original_sha256": "ed513f9eca8bfc01ec060110b2acdd3d2a631de579afff6f313acde5158f218f",
-      "packaged_sha256": "48e8e77df0c8722f39388ec606869bba31f6edd9e5a68eafeaa1538d392fe00b",
-      "bytes": 2162,
-      "text_paths_normalized": false
+      "packaged_sha256": "ad378e740beb4c4d942f2e8f6dd10d63ca0925e985d166098b2ece740276c15e",
+      "bytes": 2832,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "48e8e77df0c8722f39388ec606869bba31f6edd9e5a68eafeaa1538d392fe00b",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        },
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "8b79f75cd354581c269d46e4635fab853e312d43469c9f698bc534d4945b7d24",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "tables/stages.csv",
@@ -434,18 +552,42 @@
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/summary.csv",
       "original_sha256": "52678777e96b7e8bfc604f1e20576793d4b34b3784329dbaa210e34ee8f5a107",
-      "packaged_sha256": "008cd2241c4a960751e3552917dc6279d095370549f9eed3629e4a101f35c950",
-      "bytes": 1293,
-      "text_paths_normalized": false
+      "packaged_sha256": "74df829a7042c15535fa416b382032b0ed1b3ff4581a7de484e860abfeed3f54",
+      "bytes": 1864,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "008cd2241c4a960751e3552917dc6279d095370549f9eed3629e4a101f35c950",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        },
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "47acdf7908ded63193b6d4f5b077ef06b37b8cbc37470350f7f8f14abf69a096",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "tables/timeline-events.csv",
       "kind": "derived-report",
       "original_repo_path": "outputs/dino-wm/reach-v3/a100/interactive-22996001-22996465-22997072-report/timeline-events.csv",
       "original_sha256": "0722a22f9fdf75b4d71ef25e2278eadd5d2f8297a1a08e314b8e573fd929a326",
-      "packaged_sha256": "7737d46b1f502673d5874f3c463db7aa4fc4d054217ef6014150f3f623920e98",
-      "bytes": 4057113,
-      "text_paths_normalized": false
+      "packaged_sha256": "336ff8ea384a49735fa7c64c84891ccca63b584c5a8a30c4fe2e5a3c44120dac",
+      "bytes": 4057330,
+      "text_paths_normalized": false,
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "7737d46b1f502673d5874f3c463db7aa4fc4d054217ef6014150f3f623920e98",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        },
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "4119cb61f3c79e4dbc5df4333ce2416061dc4fb69e82973d0cda8ed3152aa019",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
     },
     {
       "path": "metadata/timeline-summary.json",
@@ -995,6 +1137,412 @@
       "packaged_sha256": "a0559191cea5bda1c967ac6d45f5dba3029fbee5617003be79f6ba97e4b6d1bf",
       "bytes": 3707,
       "text_paths_normalized": true
+    },
+    {
+      "path": "PLAN_AUDIT.md",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "b64006d16888e287616934a4484ffac21dcc503be25fc43e95203400d30b6260",
+      "bytes": 11634,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "README.md",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "0d64b3a05beb47a9cb040ae4999230954f413d332b75195b90f0f004520a0466",
+      "bytes": 6015,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "code/audit/audit-reach-results.py",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "a13249cdfc0641e6b2e18e2a8272ba3d707a3085e2f28fd6558757498a0b3bb2",
+      "bytes": 50370,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "6df74d9af43a87a9897d4a420d148d75d05efae103edcbbc7411dd79da7886b4",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "figures/03-shapes.pdf",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "ea6a5f6569ec0d91b2b4a6425351abde1b0b1aae0081ca0a3e059619bb2a6ff2",
+      "bytes": 22836,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/03-shapes.png",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "26c2e016796754fd5fdc20b07d6884d97edc556ee10ae350a257332135737923",
+      "bytes": 112285,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/03-stage-coverage.pdf",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "4c73a253b4c235e283b92ef2c6906730bad874ef93963dbbef08102cea80edb1",
+      "bytes": 18076,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/03-stage-coverage.png",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "71885f8ba764a3050e656415043dbf1adf3d826a1a4760ce34b855101c9e22e6",
+      "bytes": 79283,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/04-iteration-timeline.pdf",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "32f2512cf6ee62b52bc9302aa7e9575a98a5b6db327fc809b3c9d4c741e5eae6",
+      "bytes": 51982,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/04-iteration-timeline.png",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "8e0cfbaa1c5fdfe39f0bcd786b05f475fdde5f2d9395ae40014df2aaeed8d7ef",
+      "bytes": 47087,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/10-recommendations.pdf",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "62e0ce68dca34bb41743b16ab361c14afedc1ce32e11fa14331e0bfb6b43bd1a",
+      "bytes": 23411,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "figures/10-recommendations.png",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "8b6280f32001bec1cb27013fabfcc0ead89d609d17c446b8f182eb6997a2aa1b",
+      "bytes": 130609,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "historical/README.md",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "c17fea44e5a8619621f42dee6b45d88ea59cdc374598dd8daf895755b9a26e6a",
+      "bytes": 1380,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "historical/action-replay-validation.json",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "901c6bf87f3d68073316f4f2288afbaf3f4ada14913d4f4d04bc08df8e9c1c41",
+      "bytes": 712,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "historical/closed-loop-eval-recovered.json",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "2312bb52965b90a5707a98b73dd42867a8d7894f06e12aaf24614c6dae31b7f2",
+      "bytes": 71153,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "historical/provenance.json",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "a58914fc59bb82008088f30b0a4e7489ba7ff5e8fd2792ccc275410b75a6ff9d",
+      "bytes": 601,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "metadata/plan-audit.json",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "5fb295cbf808cafd8fb191a675cf3d310be563d2168649750d37a18de512388b",
+      "bytes": 2675,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "tables/analytic-matmul-rates.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "1fd060968d1ba43fd1c3bb14716226afa0e890dcf115cc92b311e72f92afb8e5",
+      "bytes": 936,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "4da5dde4e5141e331e1cff16757d90b953840b9b94b5443c5f30dc2991627051",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/analytic-matmul-work.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "f0bc0fe7508be47b5996ffa51f23b8c528f4e16565febf49f9b49f693cb7c579",
+      "bytes": 3385,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "55ca2c80f2528c38850538ed0b36449c8fe61c6416c4f76ef46458b1e3908eec",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/attention-reduction-shapes.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "5e61dcb1002b7452659a592cf24513274e074dc39c06d2ff317e1992f4e302f9",
+      "bytes": 1251,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "7a78b7380f258767ed8d922e965039604c53b121f25aeb2b75162493cfbe37ce",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/cpu-api-summary.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "b524a680f7f9c89c0eaca6d6b57caa8c2a1a1b5770ac45d509f8993bc824ef34",
+      "bytes": 979,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "b2b6fe9702a3cc38d84ccdea573683b18031d4a4662951b7bc81e4f81bb4cb54",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/energy-blocks.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "928844c7cc74475cbfecfda3ad00562976231573e5fe739d684adf796ace25dd",
+      "bytes": 1904,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "2b10f89671e994b135e36081c4acb2ac6650176e8490a66d112341d1127425eb",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/hardware-recommendations.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "0beb2a3e5e1e3b76c47047f95bf044f4ca6ebbc9a606757b4e008c1597e5afd8",
+      "bytes": 660,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
+    },
+    {
+      "path": "tables/hardware-state.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "d07035eccc37ac7cd018e1b4fecd96d863a9b59786d563ac0245a3994edff759",
+      "bytes": 2782,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "38bd093abb670453a696977f257841196d4d78beecc2b9e93cab0ea06b241200",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/kernel-duration-distribution.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "0605dd4d6503bd9b1750302feed945d3732070fa749c7acde94bbd0994e561c4",
+      "bytes": 963,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "99946ef5e83cad5b2d9ce149084b0d86cd9a0e2a7fef892d18ac80c0293bdd4d",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/kernel-launch-resources.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "be0bba966fb6cb21939319c544d9e16b1251423813957e599c111cd73644e782",
+      "bytes": 31925,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "8f176a1146cb579b39583a838956ec892e85e80e81fdda6754451082b1f20fee",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/optimization-bounds.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "36d265d1676d13940e5b36b4778006a43a86afe8204b067699516766aafc9ec1",
+      "bytes": 389,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "9493b48c4ff53f6016bc5521532d3b1486605ff6917b5e61d7d1777c768066d8",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/per-stage-kernel-coverage.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "243972197dd2ff97aa9d65a48d6e8eb27fcdd006eb971f4c6441b62daa2f8e51",
+      "bytes": 817,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "2335ff21ebe74208cf8a9c9ce79a8fc7be2aff07988d32701fdc7d0ac93ecf2e",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/per-stage-kernel-ranking.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "50d1c79ec9fd2707abad502dde5e95825890efbc2f374fe892051331861c477e",
+      "bytes": 23705,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "93c6e09003b7e2986cef144ce24f67ccdce704e495a247ab17b53c1389368183",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/plan-checklist.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "8fe5214e0571cb9fd22fcace3a38e16e9fbd79eaf5b89e72a6d4c6620244857c",
+      "bytes": 4250,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "d3c124a160ff45254b6c9eb93366e2d2029fd12ef317a382fe9cd5323c530035",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/plan-question-audit.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "59d8e4d31099a689a5fb96dcdabcf827de3a8252f120f71addaa64ca7b4b3206",
+      "bytes": 2613,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "0862b6d12ccd756bbd1f85403523fe327d10fd6f51643bcd0131c11b10e4859f",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/scaling-normalized.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "0e072cdc08d29bd26a1dc81cf38208c2d0eca9dab7a458fac6b6b2f4e126db25",
+      "bytes": 944,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "761f20890049f4bf7ed3f4ebcb1298a047e5f96bc3aae84442b974786ef6a074",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/startup-warmup.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "804963c79da8b23046c01a37e1b795e415577e9a62b2e9f9b02470dc892719d1",
+      "bytes": 2753,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "eaccc466e3597217bfb45a2454527a794250e951a3755c70efd97be7c74b1f96",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/telemetry-summary.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "ef27f3caa849af356743d611853e207606a92459a01b726ed6f21716e17e0e83",
+      "bytes": 3357,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "2be1dec9bb7ee0cb7412469fe0b7ae022d12e964425e9ca10fc3cbee10eb1387",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "tables/verified-invocation-counts.csv",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "87fd73d4edbde158d5b537afb9b94cdc0608faf85911e6d3b98bf739f08f12fe",
+      "bytes": 334,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15",
+      "audit_revisions": [
+        {
+          "date": "2026-11-15",
+          "previous_packaged_sha256": "1e91a1251d1c4cb16be7f8fff0893d1d4b9b0fae7ab8b298be7f41d0b21ed076",
+          "reason": "Plan audit: derived-data correction, recovered evidence or documentation update"
+        }
+      ]
+    },
+    {
+      "path": "code/audit/test-audit-reach-results.py",
+      "kind": "audit-derived-or-documentation",
+      "packaged_sha256": "9b9a1a9e7277d8076b429648d5ad154dbeaba6812c6d6499030b4bdb1043ba1c",
+      "bytes": 2812,
+      "derivation": "code/audit/audit-reach-results.py; PLAN_AUDIT.md",
+      "added_by_audit": "2026-11-15"
     }
   ],
   "packaging_notes": [
@@ -1002,5 +1550,6 @@
     "Native binary profiler artifacts preserved byte-for-byte and may retain original machine paths.",
     "Checkpoints, datasets, private account balance output and environment directories are not distributed.",
     "Original and packaged digests distinguish path normalization from the original measurements."
-  ]
+  ],
+  "audit_note": "2026-11-15: preserved all original raw measurement files; revised derived claims/figures and recovered additional data. See audit_revisions on changed exported artifacts."
 }

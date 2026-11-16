@@ -7,9 +7,10 @@
   "history_encoding_stage_share": 0.11390090134055239,
   "mean_instrumented_seconds": 51.824697414397086,
   "mean_paired_instrumentation_overhead_percent": 0.04681208584581542,
-  "gemm_kernel_time_share": 0.7333406378270239,
+  "gemm_kernel_time_share": 0.7319192850918335,
   "kernel_names_covering_95_percent": 8,
   "kernel_time_covered_by_top_names": 0.9504592477600577,
   "physical_gpu_hours": 1.4983333333333333,
-  "site_charge_hours": 2.9966666666666666
+  "site_charge_hours": 2.9966666666666666,
+  "kernel_family_rule": "Convolution has precedence over gemm substrings; dense GEMM includes attention matmuls."
 }

@@ -1,0 +1,10 @@
+operator,input_shapes,census_invocations,scope
+aten::_softmax,"[[1, 6, 197, 197], [], []]",12,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::_softmax,"[[900, 6, 197, 197], [], []]",12,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::masked_fill,"[[300, 16, 588, 588], [1, 1, 588, 588], []]",30,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::_softmax,"[[300, 16, 588, 588], [], []]",30,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::mean,"[[300, 75264], [], [], []]",1,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::mean,"[[300, 10], [], [], []]",1,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::topk,"[[300], [], [], [], []]",1,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::mean,"[[30, 5, 4], [], [], []]",1,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"
+aten::std,"[[30, 5, 4], [], [], []]",1,"CPU operator census, one iteration at N=300 H=5; parent aliases excluded where listed"

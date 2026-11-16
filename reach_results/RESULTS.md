@@ -2,11 +2,14 @@
 
 Job **interactive-22996001-22996465-22997072** — scheduler state **22996001: COMPLETED; 22996465: COMPLETED; 22997072: COMPLETED**. This is the Reach-only application of `characerization_plan.md`.
 
+<!-- PLAN AUDIT LINK -->
+**2026-11-15 audit:** see [PLAN_AUDIT.md](PLAN_AUDIT.md) for answers to all six plan questions, recovered evidence, corrected classification and remaining experiments.
+
 ## Main findings
 
 - Baseline medians span **51.8204–51.8226 s** across three ten-call processes. Native/staged GPU equivalence passed at N=300, I=10, H=5, including 50 predictor calls.
 - Prediction consumes **88.42%** and candidate-history encoding **11.39%** of the separate instrumented pass. Mean paired instrumentation overhead is **0.047%**.
-- Captured matrix-multiplication kernel names account for **73.33%** of summed GPU kernel time. The top **8 kernel names** cover **95.05%** of kernel time; this is timeline coverage, not hardware-counter coverage.
+- Captured matrix-multiplication kernel names account for **73.19%** of summed GPU kernel time. The top **8 kernel names** cover **95.05%** of kernel time; this is timeline coverage, not hardware-counter coverage.
 - Including copies, device activity fills **99.841%** of its captured first-to-last-event envelope. Kernel-only coverage is lower because it excludes copies. Neither fraction is SM occupancy or proof of compute/bandwidth saturation.
 - The counter probe **failed with exit 9**: a driver profiling resource was unavailable. The tool suggests possible concurrent profiling such as DCGM, but the responsible process is not identified. No usable counter capture was produced; hardware-counter FLOPs, DRAM traffic, occupancy/stalls and a measured DRAM roofline remain unavailable. No further GPU job was launched.
 
@@ -16,16 +19,16 @@ Baseline: one environment, 300 samples, 30 elites, 10 CEM iterations, five futur
 
 ## Clean latency, energy and memory
 
-| Block | N | I | Calls | Median s | p95 s | Median GPU J | Above-idle J |
+| Block / context | N | I | Calls | Median s | p95 s | Median GPU J | Above-idle J |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| clean-0 | 300 | 10 | 10 | 51.8214 | 51.8235 | 16984.417067192873 | 12603.534163071901 |
-| clean-1 | 300 | 10 | 10 | 51.8226 | 51.8262 | 16951.491860418213 | 12452.186082811593 |
-| clean-2 | 300 | 10 | 10 | 51.8204 | 51.8276 | 17011.173649157055 | 12549.639783811683 |
-| counter-input | 300 | 1 | 1 | 5.3358 | 5.3358 | 1939.8768833680099 | Unavailable |
-| scaling | 150 | 10 | 10 | 25.9346 | 25.9423 | 9656.16082378597 | 6606.384223029747 |
-| scaling | 450 | 10 | 10 | 77.6822 | 77.7027 | 28725.126008443105 | 19590.163612646877 |
-| stages | 300 | 10 | 10 | 51.8010 | 51.8021 | 18964.284283177738 | Unavailable |
-| trace | 300 | 10 | 1 | 51.8031 | 51.8031 | 18791.079053893478 | Unavailable |
+| clean-0 — primary clean baseline | 300 | 10 | 10 | 51.8214 | 51.8235 | 16984.42 | 12603.53 |
+| clean-1 — primary clean baseline | 300 | 10 | 10 | 51.8226 | 51.8262 | 16951.49 | 12452.19 |
+| clean-2 — primary clean baseline | 300 | 10 | 10 | 51.8204 | 51.8276 | 17011.17 | 12549.64 |
+| counter-input — Nsight Compute process diagnostic | 300 | 1 | 1 | 5.3358 | Not estimated | 1939.88 | Unavailable |
+| scaling — clean candidate sweep | 150 | 10 | 10 | 25.9346 | 25.9423 | 9656.16 | 6606.38 |
+| scaling — clean candidate sweep | 450 | 10 | 10 | 77.6822 | 77.7027 | 28725.13 | 19590.16 |
+| stages — paired clean reference in instrumented process | 300 | 10 | 10 | 51.8010 | 51.8021 | 18964.28 | Unavailable |
+| trace — Nsight process diagnostic | 300 | 10 | 1 | 51.8031 | Not estimated | 18791.08 | Unavailable |
 
 Baseline inference comes from clean-* blocks only; trace/counter phases are diagnostic. Percentiles use interpolation. Small diagnostic samples do not establish tail latency. Block uncertainty is in [uncertainty.json](metadata/uncertainty.json); memory peaks in [memory.csv](tables/memory.csv). GPU energy excludes CPU/system energy.
 
@@ -68,7 +71,7 @@ Baseline runs were on gpua001; scaling, stages and traces were on gpua021. Hardw
 
 ## Budget and completion
 
-Actual physical GPU-hours: **1.4983333333333333**. Site charge hours: **2.9966666666666666**. See [budget.json](metadata/budget.json), [slurm-accounting.txt](metadata/slurm-accounting.txt), and `remaining-allocation.txt`; phase failures/timeouts are retained in the ledger.
+Actual physical GPU-hours: **1.4983333333333333**. Site charge hours: **2.9966666666666666**. See [budget.json](metadata/budget.json), [slurm-accounting.txt](metadata/slurm-accounting.txt), and the phase ledger; phase failures/timeouts are retained in the ledger.
 
 ## Plan coverage and missing measurements
 
@@ -91,4 +94,4 @@ Prediction is the largest measured stage (88.42% of the instrumented pass), so p
 
 ## Presentation and reproduction
 
-Speaker notes are in [presentation_notes.md](presentation_notes.md); every figure retains CSV/JSON source. Scripts: [report-reach-characterization.py](code/analysis/report-reach-characterization.py) and [finish-reach-characterization.py](code/analysis/finish-reach-characterization.py). Raw measurements remain in the sibling job directory. No measured graph is fabricated for an unavailable result.
+Speaker notes are in [presentation_notes.md](presentation_notes.md); every figure retains CSV/JSON source. Scripts: [report-reach-characterization.py](code/analysis/report-reach-characterization.py) and [finish-reach-characterization.py](code/analysis/finish-reach-characterization.py). Raw measurements are preserved in [raw/](raw/), grouped by job ID. No measured graph is fabricated for an unavailable result.

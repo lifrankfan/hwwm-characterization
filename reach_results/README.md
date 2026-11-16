@@ -8,6 +8,9 @@ It covers Reach-v3 only, using the task-specific DINO-WM checkpoint and CEM plan
 Start with the **[results report](RESULTS.md)** and
 **[presentation notes](presentation_notes.md)**.
 
+<!-- PLAN AUDIT LINK -->
+Read the **[plan-coverage audit](PLAN_AUDIT.md)** for the six-question assessment, recovered measurements and corrections. No new GPU work was needed.
+
 ## Main findings
 
 | Measurement | Result |
@@ -78,11 +81,10 @@ provided. Unknown counter-derived quantities remain null rather than zero.
 
 [manifest.json](metadata/manifest.json) records the checkpoint/configuration,
 input and source hashes, frozen settings, jobs and validation results.
-[export-manifest.json](metadata/export-manifest.json) records both the original
-and packaged SHA-256 for each exported artifact.
+[export-manifest.json](metadata/export-manifest.json) records original/package hashes and subsequent audit revisions; newly derived files are identified separately.
 
 Text copies replace machine-specific repository prefixes with `REPO_ROOT` or
-paths under `reach_results/`. Scientific numeric measurements are unchanged.
+paths under `reach_results/`. Original raw numeric measurements are unchanged; derived summaries and classifications corrected by the audit are documented in PLAN_AUDIT.md.
 PNG/PDF and binary profiler artifacts are copied byte-for-byte; native profiler
 files may retain machine paths from capture. Code snapshots are provenance
 archives, not relocated executable entrypoints. Use the repository's `scripts/`

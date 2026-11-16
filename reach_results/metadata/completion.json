@@ -4,11 +4,15 @@
   "report_status": "reviewed; partial hardware characterization",
   "results": "reach_results/RESULTS.md",
   "missing": [
-    "one GPU only",
-    "closed-loop quality not measured",
-    "precision sensitivity not measured",
-    "counter-based DRAM roofline and >=95% stage coverage not established"
+    "Measured hardware-resource bottleneck and counter-based DRAM roofline",
+    "Paired closed-loop quality at the characterized N=300 configuration",
+    "Precision sensitivity",
+    "Validated optimization with before/after performance and quality",
+    "Controlled iteration/horizon sensitivity"
   ],
   "counter_status": "failed: unavailable driver profiling resource",
-  "gpu_allocations_released": true
+  "gpu_allocations_released": true,
+  "plan_audit": "reach_results/PLAN_AUDIT.md",
+  "plan_audit_date": "2026-11-15",
+  "plan_questions_complete": false
 }
