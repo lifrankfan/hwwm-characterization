@@ -18,8 +18,16 @@ See [initial ReachV3 results](docs/reach-v3-results.md) for the observed learned
 reach, validation limits, measured stage/kernel breakdown, and accounting.
 
 The [Reach parameter sweep](docs/reach-sweep.md) prepares CPU-only preflight,
-15 fixed-fixture configurations, stage timings, and CSV output for future bounded
-GPU profiling. Setup does not submit a job or run GPU inference.
+a nine-cell samples/iterations grid matching the PushT experiment, stage timings,
+power/energy analysis, and CSV output for future bounded GPU profiling. Setup does not submit a job or run GPU inference.
+
+## Reach-v3 characterization results
+
+The collected **Reach-v3 / DINO-WM A100 results** are published in
+[`reach_results/`](reach_results/README.md): the reviewed report, figures, tables,
+raw measurements, profiler artifacts, provenance, and presentation notes.
+The results explicitly identify the failed hardware-counter capture and other
+unmeasured portions of the characterization plan.
 
 ## Setup
 
