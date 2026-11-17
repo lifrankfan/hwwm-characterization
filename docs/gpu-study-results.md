@@ -239,6 +239,10 @@ Exact scores, actions, planner state, and RNG checks establish equivalence for t
 
 The measured limiting structure differs between these two fixed workloads. Small, dependent TD-MPC2 operations expose substantial submission cost in eager execution; larger DINO prediction windows already do substantial GPU work, with an additional avoidable repetition of initial encoding. Operator family alone does not predict either regime.
 
+![Paired optimization effects for both models on both GPUs](../results/research-summary/optimization-summary.png)
+
+Each pair is normalized to its own native latency at the baseline configuration; whiskers show the range of process-block ratios. The [source CSV](../results/research-summary/optimization-summary.csv) is derived from the four paired tables in sections [4](#4-td-mpc2-dispatch-intervention-and-residual-scaling) and [5](#5-dino-wm-reuse-intervention). The remaining share is not an additive decomposition, and the absolute latencies are not a model ranking.
+
 | Mechanism | Evidence and controlled change | Whole-decision effect | Residual and inference limit |
 | --- | --- | --- | --- |
 | TD-MPC2 execution overhead | Native graph replay, exact fixture parity, and reduction from 1,147 individual launch APIs to one graph launch plus two individual launches in the A40 captures | A40 paired 17.62 → 3.51 ms (80.09% lower); H200 10.61 → 3.10 ms (70.81% lower) | Remaining graph latency includes GPU work, copies, synchronization, and host boundary costs. The reduction is not an exact additive measurement of CPU launch time. |
