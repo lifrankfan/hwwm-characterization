@@ -247,7 +247,7 @@ def analyze(run):
             phat=successes/n; z=1.96; den=1+z*z/n
             center=(phat+z*z/(2*n))/den
             half=z*((phat*(1-phat)/n+z*z/(4*n*n))**.5)/den
-        quality_summary.append(dict(config=name,cached=cached,requested=3,complete=n,successes=successes,
+        quality_summary.append(dict(config=name,cached=cached,requested=3 if protocol.exists() else 0,complete=n,successes=successes,
               success_rate=successes/n if n else None,Wilson95_low=center-half if n else None,
               Wilson95_high=center+half if n else None,note='Completed episodes only; censored/missing not imputed'))
     table(out/'quality-summary.csv',quality_summary)

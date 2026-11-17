@@ -21,6 +21,16 @@ PHASES = [(f'native-{b}', 'native', 1500, b) for b in range(3)] + [
     ('counter-predict', 'counter-predict', 450, 0), ('quality', 'quality', 3000, 0)]
 PLANNED_SECONDS = sum(p[2] for p in PHASES)  # 13080; 1320 seconds outer margin.
 
+# Prioritize replicated, workload-matched comparisons within 2.5 GPU hours.
+A40_SHORT_PHASES = [(f'comparison-{b}', 'comparison', 1200, b) for b in range(3)] + [
+    ('native-0', 'native', 2400, 0), ('diagnostics', 'diagnostics', 1200, 0),
+    ('timeline', 'timeline', 900, 0), ('calibrate', 'calibrate', 180, 0)]
+
+def phase_plan(profile):
+    if profile == 'full': return PHASES
+    if profile == 'a40-short': return A40_SHORT_PHASES
+    raise ValueError(f'Unknown profile: {profile}')
+
 def digest(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:

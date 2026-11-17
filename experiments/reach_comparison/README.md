@@ -3,9 +3,58 @@
 This is a **new, separate measurement suite**. Existing `scripts/reach-*`,
 `reach_results`, checkpoints, and training setup are unchanged. The suite imports
 the existing fixture loader and CEM planner; it does not train or replace them.
-All new measurements go to `reach_new_results/run-JOB_ID/`.
+Full-profile measurements go to `reach_new_results/run-JOB_ID/`.
+A40-short measurements go to `reach_a40/run-JOB_ID/`.
 
 ## Run on the GPU server
+
+### A40 profile: maximum 2.5 allocated GPU hours
+
+Use this separate profile for the shorter A40 budget. Transfer the updated suite
+to the server, then freeze a new prepared directory (code changes invalidate the
+old preparation hashes). From the repository root:
+
+```bash
+CUDA_VISIBLE_DEVICES='' .venv/reach/bin/python experiments/reach_comparison/study.py prepare --profile a40-short
+sbatch experiments/reach_comparison/run-a40-short.sbatch
+```
+
+Preparation defaults to `reach_a40/prepared-v1/`, results to
+`reach_a40/run-JOB_ID/`, and the scheduler log to `reach_a40/slurm-JOB_ID.log`.
+Run preparation before submission so the log's parent directory exists.
+For a subsequent frozen setup, use `--prepared reach_a40/prepared-v2` and set
+`REACH_A40_PREPARED="$PWD/reach_a40/prepared-v2"` when submitting.
+
+After the A40 job finishes, generate its report with:
+
+```bash
+CUDA_VISIBLE_DEVICES='' .venv/reach/bin/python experiments/reach_comparison/report.py reach_a40/run-JOB_ID
+```
+
+| Scheduled measurement | Phase cap |
+|---|---:|
+| Three supplementary processes: N16/64/256, I1/3/6, reuse parity and ten pairs/process, separate memory | 3 × 20 min = 60 min |
+| One native process: unchanged N300/E30/I10/H5, warmup, ten clean calls, memory and separate energy | 40 min |
+| Stage equivalence, shapes, attribution, stream spans and diagnostic memory | 20 min |
+| Full native timeline | 15 min |
+| Compute/copy calibration | 3 min |
+| **Phase caps** | **138 min** |
+| **Allocation overhead margin** | **12 min** |
+| **Slurm hard allocation cap** | **150 min** |
+
+The matched supplementary comparisons run first. All CEM configurations, clean
+sample counts and correctness checks remain unchanged. Native baseline coverage
+is reduced to **one process**, so it cannot provide three-process uncertainty on
+A40. Live quality and all counter phases are explicitly `not_scheduled`; do not
+interpret missing quality as failed episodes. There is no automatic reserve.
+The original four-hour profile remains the default for `run.sbatch`.
+
+Slurm limits allocation duration to 2.5 hours even if the A40 is slower than
+expected. Completing every scheduled phase is not guaranteed; individual timeouts
+retain partial records. Increasing the sbatch time alone does not extend internal
+phase limits. Afterward use the same CPU-only `report.py` command shown below.
+
+### Original full profile
 
 Copy/commit this new directory and `reach_new_results/{README.md,.gitignore}` to
 your Reach branch on the server first. Submit from the repository root. The

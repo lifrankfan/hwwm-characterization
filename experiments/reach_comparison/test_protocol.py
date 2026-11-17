@@ -4,12 +4,21 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from protocol import PHASES, PLANNED_SECONDS, converged, quantile, dump, action_contract
+from protocol import PHASES, PLANNED_SECONDS, converged, quantile, dump, action_contract, phase_plan
 from report import counters, rows, union, energy
 from unittest.mock import patch
 from report import analyze
 
 class ProtocolTests(unittest.TestCase):
+    def test_a40_short_budget_preserves_comparison_replication(self):
+        phases=phase_plan('a40-short')
+        self.assertEqual(sum(p[2] for p in phases),8280)
+        self.assertLess(sum(p[2]+5 for p in phases),8880)
+        self.assertEqual([p[3] for p in phases if p[1]=='comparison'],[0,1,2])
+        self.assertEqual(sum(p[1]=='native' for p in phases),1)
+        self.assertFalse(any(p[1]=='quality' or p[1].startswith('counter') for p in phases))
+        self.assertEqual(phase_plan('full'),PHASES)
+
     def test_reach_identity_actions_allow_normalization_flag(self):
         for flag in [True, False]:
             result=action_contract({'action_scaling':'identity'},flag)

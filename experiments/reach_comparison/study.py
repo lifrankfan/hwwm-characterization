@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 import json
-from protocol import ROOT, CONFIGS, PHASES, PLANNED_SECONDS, digest, dump, source_files, action_contract
+from protocol import ROOT, CONFIGS, PHASES, PLANNED_SECONDS, digest, dump, source_files, action_contract, phase_plan
 
 HERE = Path(__file__).resolve().parent
 
@@ -66,8 +66,11 @@ def prepare(a):
         fixture=str(episodes[0]), fixture_indices=list(range(cfg.num_hist))+[-1],
         revisions={p: command(['git', '-C', str(ROOT/p), 'rev-parse', 'HEAD']) for p in ['.', 'dino_wm']},
         packages={d.metadata['Name']:d.version for d in importlib.metadata.distributions()},
-        configs=CONFIGS, phases=PHASES, planned_phase_cap_seconds=PLANNED_SECONDS,
-        normal_hard_cap_seconds=14400, reserve_seconds=3600,
+        configs=CONFIGS, profile=a.profile, phases=phase_plan(a.profile),
+        planned_phase_cap_seconds=sum(p[2] for p in phase_plan(a.profile)),
+        normal_hard_cap_seconds=9000 if a.profile=='a40-short' else 14400,
+        reserve_seconds=0 if a.profile=='a40-short' else 3600,
+        quality_scheduled=a.profile=='full', counters_scheduled=a.profile=='full',
         boundary='CPU observations/goal -> CPU physical first action [4]; identity action scale; full sequence also retained',
         sequence_D2H_payload_bytes='horizon * 4 * 4; analytic payload, not measured bus traffic',
         horizon_semantics='additional future controls; supplied length=history_frames-1+horizon',
@@ -81,8 +84,8 @@ def prepare(a):
         scope='Reach-v3 on one GPU; other three plan workloads and second GPU not collected',
         tools={t: command([os.environ.get('NCU','ncu') if t=='ncu' else t, '--version']) for t in ['nsys','ncu']},
         billing={'status':'user must verify remaining site allocation before submission','charge':None},
-        commands={'launch':'sbatch experiments/reach_comparison/run.sbatch',
-                  'report':'python experiments/reach_comparison/report.py reach_new_results/RUN_ID'}))
+        commands={'launch':'sbatch experiments/reach_comparison/'+('run-a40-short.sbatch' if a.profile=='a40-short' else 'run.sbatch'),
+                  'report':'python experiments/reach_comparison/report.py '+('reach_a40' if a.profile=='a40-short' else 'reach_new_results')+'/run-JOB_ID'}))
     print(a.prepared)
 
 def bounded(argv, log, seconds):
@@ -107,6 +110,8 @@ def run(a):
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('CUDA_VISIBLE_DEVICES'):
         raise RuntimeError('Use the one-GPU Slurm launcher')
     manifest = json.loads((a.prepared/'manifest.json').read_text())
+    if manifest.get('profile','full') != a.profile:
+        raise RuntimeError('Prepared profile differs from run profile; prepare a matching new directory.')
     for name, expected in manifest['source_and_asset_sha256'].items():
         if digest(name) != expected:
             raise RuntimeError(f'Frozen source/asset changed: {name}. Prepare a new directory.')
@@ -116,14 +121,16 @@ def run(a):
     a.output.mkdir(parents=True, exist_ok=False)
     shutil.copytree(a.prepared, a.output/'prepared')
     started = time.monotonic()
-    cap = 3600 if a.only else 14280  # outer launcher leaves allocation/setup margin
+    cap = 3600 if a.only else (8880 if a.profile=='a40-short' else 14280)
     dump(a.output/'allocation.json', dict(job=os.environ['SLURM_JOB_ID'], host=os.uname().nodename,
-         start_unix=time.time(), cap_seconds=cap, gpu_count=1, mode='reserve' if a.only else 'normal',
+         start_unix=time.time(), cap_seconds=cap, gpu_count=1, profile=a.profile, mode='reserve' if a.only else 'normal',
          scheduler=command(['scontrol','show','job',os.environ['SLURM_JOB_ID']]),
          nvidia_smi=command(['nvidia-smi','-q']), billing_charge=None))
-    phases = [p for p in PHASES if not a.only or p[0] == a.only]
+    phases = [p for p in phase_plan(a.profile) if not a.only or p[0] == a.only]
     probe_ok = False
-    outcomes = []
+    selected={p[0] for p in phase_plan(a.profile)}
+    outcomes = [dict(phase=p[0],status='not_scheduled',reason='Omitted by a40-short budget profile')
+                for p in PHASES if p[0] not in selected]
     for label, kind, requested, block in phases:
         remaining = cap-(time.monotonic()-started)-10
         seconds = min(requested, int(remaining))
@@ -181,20 +188,24 @@ def run(a):
     changed=[p for p,h in manifest['source_and_asset_sha256'].items() if not Path(p).exists() or digest(p)!=h]
     dump(a.output/'completion.json', dict(elapsed_seconds=time.monotonic()-started,
          source_consistent=not changed, changed_files=changed,
-         status='complete' if not changed and all(x['status']=='complete' for x in outcomes) else 'partial',
+         status='complete' if not changed and all(x['status'] in ['complete','not_scheduled'] for x in outcomes) else 'partial',
          note='Complete phase execution does not imply all scientific questions resolved. Run CPU report.'))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode', choices=['prepare','run','plan'])
-    p.add_argument('--prepared',type=Path,default=ROOT/'reach_new_results/prepared-v1')
+    p.add_argument('--prepared',type=Path,help='Defaults to reach_a40/prepared-v1 for a40-short; reach_new_results/prepared-v1 for full')
     p.add_argument('--checkpoint',type=Path,default=ROOT/'outputs/reach-v3-continuation-v1/model/checkpoints/model_best.pth')
     p.add_argument('--config',type=Path)
     p.add_argument('--output',type=Path)
     p.add_argument('--only',choices=[x[0] for x in PHASES],help='Explicit one-phase reserve run, <=1 additional GPU hour')
+    p.add_argument('--profile',choices=['full','a40-short'],default='full')
     a=p.parse_args()
+    if a.prepared is None:
+        a.prepared=ROOT/('reach_a40' if a.profile=='a40-short' else 'reach_new_results')/'prepared-v1'
+    if a.only and a.profile=='a40-short': p.error('a40-short has no reserve; --only is supported for full profile only')
     if a.mode=='prepare': prepare(a)
-    elif a.mode=='plan': print(json.dumps(dict(configs=CONFIGS,phases=PHASES,phase_caps=PLANNED_SECONDS),indent=2))
+    elif a.mode=='plan': print(json.dumps(dict(configs=CONFIGS,profile=a.profile,phases=phase_plan(a.profile),phase_caps=sum(p[2] for p in phase_plan(a.profile))),indent=2))
     else:
         if a.output is None: p.error('--output required')
         run(a)
