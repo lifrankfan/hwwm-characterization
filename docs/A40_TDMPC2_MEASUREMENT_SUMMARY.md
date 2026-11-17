@@ -2,6 +2,18 @@
 
 **Decision energy, stage energy, stage shapes, decision latency, and stage latency are available—with distinct measurement boundaries.** This document consolidates the native baseline from October 18, 2026 and the isolated-stage energy / native shape follow-up from November 17, 2026.
 
+## Coverage status and planned sweep
+
+**The numbers below describe only N=512, I=6, H=3.** They do not establish energy, shapes or latency for the full parameter grid.
+
+The requested next implementation must collect all **64 combinations** of:
+
+- **Candidates N:** 128, 256, 512, 1024.
+- **Iterations I:** 1, 3, 6, 12.
+- **Horizon H:** 1, 3, 5, 10.
+
+Each configuration requires native decision energy/latency, all seven stages' isolated energy and instrumented latency, and a fresh stage-shape census. The full sweep is **pending**. See the [implementation directions](profiling/STAGE_HARDWARE_CHARACTERIZATION.md#required-implementation-full-candidate--iteration--horizon-sweep) for parameterization, validation, coverage tracking, reporting and budget requirements.
+
 ## Workload
 
 | Setting | Value |
