@@ -4,6 +4,8 @@ This branch, `tdmpc2-profiling-mjbove2`, profiles TD-MPC2 Reach-v2 on NVIDIA A10
 
 The [main results report](experiments/tdmpc2/reachv2/2026-10-18-completion/report.md) combines latency, stage breakdown, candidate/iteration scaling, measured shapes, timelines, memory, and bounded hardware counters. It follows the [characterization plan](docs/profiling/FOUR_TASK_CHARACTERIZATION_AGENT_PLAN.md) for the requested Reach-v2 task. **Precision sensitivity and task quality are deferred at the user's request**; other tasks in the template are outside this branch's scope. See the [requirement audit](experiments/tdmpc2/reachv2/2026-10-18-completion/requirements_audit.md).
 
+For the A40-only overview, see the [consolidated energy, latency, and stage-shape summary](docs/A40_TDMPC2_MEASUREMENT_SUMMARY.md).
+
 ## Main results
 
 Clean latency measures **CPU observation → GPU planning → CPU action**, including transfers. Each number is the mean of three independent 100-call block medians. Stage percentages come from separate instrumented passes and include gaps/overhead; they are not fractions of clean GPU kernel time.

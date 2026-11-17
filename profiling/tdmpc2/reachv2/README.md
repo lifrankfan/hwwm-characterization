@@ -75,3 +75,35 @@ Completion jobs have one-hour allocation limits and 55-minute runner limits; sup
 The original main jobs were stopped after the user deferred precision and quality; the queued supplement was narrowed before it ran. Captured source versions and `scope_change.json` preserve that history. Raw precision/quality files are retained but excluded from the current report. Legacy quality files used hand-body distance, which is not the native Reach TCP distance; no quality conclusion is drawn from them.
 
 The CPU suite includes direct per-iteration source-algorithm equivalence and counter-unit/FMA tests. Offline analysis exports nine applicable PNG/PDF figures, source tables, achieved counter coverage, physical/account budgets, a requirement audit and a common stage summary. Figure 9 is deferred. Counter replay rates use replay time with replay traffic; native kernel time and clean latency remain separate.
+
+## A40 stage energy and shape follow-up
+
+`run_stage_energy.py` captures all native ATen operator shapes and measures the
+seven reporting groups as sustained isolated fixtures. It extracts the group
+operations from `profiling/stages.py`, captures inputs from one real replay
+decision, and requires exact outputs and RNG/planner state at all 27 group
+occurrences before measuring energy. Proposal preparation excludes comparison
+of candidate slots that are deliberately uninitialized until sampling.
+
+Each energy bundle executes all occurrences of one group from the captured
+decision. Three consecutive blocks per group are integrated using the existing
+power sampler with resident idle baselines. These are **isolated-stage energy
+estimates**, not additive native stage energy. Fixed inputs, resident fixtures,
+cache reuse, dependencies and Python dispatch differ from the native planner.
+The full shape census comes from a separate native staged pass.
+
+Submit from the repository root with a fresh output path:
+
+```bash
+sbatch --output=results/tdmpc2/reachv2/stage-energy/a40-%j.log \
+  profiling/tdmpc2/reachv2/stage_energy_capture.sbatch \
+  "$PWD/results/tdmpc2/reachv2/stage-energy/UNIQUE_RUN_ID"
+```
+
+The batch script requests one A40 for at most 12 minutes and uses the existing
+external TD-MPC2 checkout (same pinned base revision; modified source hashes
+are recorded). It never allocates A100s. Confirm current accounting before a
+rerun. The log parent directory must exist. Raw power, integration windows,
+validation, extracted stage operations, metadata and shapes remain under the
+chosen output path. Successful completion automatically writes durable CSVs,
+JSON and `report.md` under `experiments/tdmpc2/reachv2/stage-energy/UNIQUE_RUN_ID/`.

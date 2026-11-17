@@ -12,6 +12,38 @@ The highest-priority additions are:
 4. Small sweeps that expose changes in parallelism, cache reuse, and bottlenecks; separate serial iteration count from candidate batch size.
 5. Precision/quality checks and transfer-aware estimates before recommending TPUs or separate accelerators for individual stages.
 
+## Current follow-up directions: A40 TD-MPC2 (2026-11-17)
+
+This follow-up targets **A40 only, TD-MPC2 Reach-v2 on `tdmpc2-profiling-mjbove2`**. The broader multi-device/model sections below are historical planning context, not additional work requested for this follow-up. Preserve the existing precision/task-quality deferrals.
+
+**Native in-call stage energy remains unresolved; the isolated-stage follow-up is complete.** A40 job `24083156` completed on 2026-11-17 with 27 exact stage output/RNG checks, a fresh native shape census, and 21 valid power blocks (three per group). See the [stage-energy report](../../experiments/tdmpc2/reachv2/stage-energy/a40-2026-11-17-run5/report.md), [energy summary](../../experiments/tdmpc2/reachv2/stage-energy/a40-2026-11-17-run5/stage_energy_summary.csv), and [measured shape summary](../../experiments/tdmpc2/reachv2/stage-energy/a40-2026-11-17-run5/stage_shapes_summary.csv). Energy is measured for fixed-input isolated stage bundles; it is not additive native decision energy.
+
+The earlier completion study's [energy.csv](../../experiments/tdmpc2/reachv2/2026-10-18-completion/energy.csv) records three whole-decision power blocks: A40 averages **3.738 J/decision total GPU energy**, or **1.507 J/decision above model-resident idle**. These are amortized block measurements, not per-stage observations. Raw power captures live in `results/tdmpc2/reachv2/completion/a40/precision/strict_fp32/power/`; the recorded polling interval is 100 ms. Neither these traces nor stage time shares establish stage energy.
+
+Collection protocol (implemented for the isolated-stage follow-up; native attribution remains pending):
+
+1. Establish a feasible energy measurement method for all seven groups below on one A40. Verify telemetry resolution and timestamp alignment before claiming native in-call attribution; increasing polling frequency alone does not demonstrate improved sensor resolution.
+2. If native stages cannot be resolved, measure sustained repetitions of each stage using representative captured inputs, native shapes, precision and operation order. Validate outputs and RNG/planner-state handling against the native stage, warm the fixture, and record repetition counts. Label these results `isolated_component`: cache reuse, launch gaps and state evolution differ from native planning, so they are not an additive decomposition of whole-decision energy.
+3. Collect at least three valid sustained blocks per fixture with model-resident idle baselines before/after. Retain raw timestamped power, integration boundaries, duration, sample gaps, total joules, above-idle joules, repetitions, average watts, variability, GPU identity/clocks and measurement limitations. Choose block duration from observed telemetry behavior. Report J/stage invocation; any invocation-count scaling to J/decision must be explicitly labeled an isolated-stage estimate.
+4. Produce `stage_energy.csv` with stage/configuration, measurement kind, shapes, invocation count, energy units, method, uncertainty/variation and validity status. Keep unsupported native attribution null with a reason. Do not estimate stage energy by multiplying whole-device average power or decision energy by stage-time shares. Keep transfer groups separate.
+5. Recheck the actual remaining allocation before GPU work, use fresh output paths, and retain the budget/phase caps below. Report missing measurements honestly if the method cannot resolve them.
+
+Baseline shape reference: **N=512, I=6, H=3, P=24 proposals, E=64 elites, latent width 512, action width 4, five Q networks, strict FP32**. A stage contains multiple operations, so it does not have a single matrix shape. Neural widths below follow the saved shape census and model; planner tensor extents and repetition counts follow the validated stage implementation and baseline configuration.
+
+| Reporting stage | Representative shapes | Repetitions per decision |
+| --- | --- | --- |
+| Encode observation | `[1,39] → [1,256] → [1,512]` | 1 encoder |
+| Prepare proposals | Actor `[24,512] → [24,512] → [24,512] → [24,8]`, producing actions `[24,4]`; dynamics `[24,516] → [24,512] → [24,512] → [24,512]`; proposal bank `[3,24,4]`; initialized mean/std `[3,4]` | 3 actors, 2 dynamics; initialization once |
+| Sample candidates | Gaussian draws `[3,488,4]`; insert 24 proposals into action bank `[3,512,4]` | 6 |
+| Roll out and score | Latent/action concatenation `[512,516]`; dynamics `516→512→512→512`, reward `516→512→512→101`, both at batch 512; decoded reward/return `[512,1]` | 18 dynamics and 18 rewards |
+| Estimate tail | Actor at batch 512: `512→512→512→8`, action `[512,4]`; Q ensemble logical input `[5,512,516]`, hidden `[5,512,512]`, logits `[5,512,101]`; aggregate value `[512,1]` | 6 terminal actors and 6 full five-network Q evaluations |
+| Update distribution | Top-k over `[512]` selects 64; elite actions `[3,64,4]`, values/weights `[64,1]`; reduce elite dimension to mean/std `[3,4]` | 6 |
+| Select action | Sample among 64 elites; select sequence `[3,4]`, return first action `[4]`; save mean `[3,4]` | 1 |
+
+Boundary transfers are observation `[39]` (156 bytes) and action `[4]` (16 bytes). Weight multiplication for a layer `K→D` at batch `B` is `[B,K] × [K,D]`; Q weights carry an additional ensemble dimension. Logical dimensions do not specify physical strides or materialization.
+
+Sources: [completion report](../../experiments/tdmpc2/reachv2/2026-10-18-completion/report.md), [stage implementation](../../profiling/tdmpc2/reachv2/profiling/stages.py), and raw `results/tdmpc2/reachv2/completion/a40/iterations/i6/shapes/operators.csv` (shapes/strides/dtypes). Existing stage latency is in [stage_summary.csv](../../experiments/tdmpc2/reachv2/2026-10-18-completion/stage_summary.csv); its instrumented intervals are distinct from clean decision latency.
+
 ## 1. What the existing implementations establish
 
 | Property | TD-MPC2 Reach-v2 | DINO-WM PushT |

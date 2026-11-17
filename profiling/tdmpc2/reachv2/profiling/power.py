@@ -230,6 +230,19 @@ def run_power(ctx):
             for i in range(calls):
                 ctx.call(call_offset + i)
             torch.cuda.synchronize()
+            # Small isolated fixtures can accelerate after the short pilot.
+            # Extend the actual workload, never pad a power window with idle.
+            completed_calls = calls
+            while (options.get("power_enforce_duration", False)
+                   and (time.monotonic_ns() - start) / 1e9 < block_seconds):
+                extra = min(target_max - completed_calls, max(1, calls // 20))
+                if extra <= 0:
+                    raise RuntimeError("Power duration target exceeds maximum call count.")
+                for i in range(extra):
+                    ctx.call(call_offset + completed_calls + i)
+                completed_calls += extra
+                torch.cuda.synchronize()
+            calls = completed_calls
             end = time.monotonic_ns()
             duration = (end - start) / 1e9
             blocks.append({"block_id": block_id, "start_monotonic_ns": start,
