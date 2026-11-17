@@ -1,16 +1,37 @@
 # GPU characterization results
 
-## Study status
+## 1. Study status
 
 The planned collections and bounded scientific follow-up have ended. Both models have supported intervention findings, but the original full-success criteria are not met: a stable full native TD-MPC2 H200 scaling grid was not obtained. The randomized host-control experiment completed all 42 processes and did not resolve this instability. This report closes the analysis with that negative result and bounded, workload-specific conclusions; it does not declare every research-plan requirement passed. The [research plan](gpu-research-plan.md) defines the scope and the [execution protocol](gpu-study-protocol.md) defines measurement boundaries. No further batches are scheduled under the stopped protocols.
 
-## Findings supported so far
+## 2. Summary of findings
 
-TD-MPC2's eager decision latency can hide substantial GPU work behind dispatch overhead. On A40, increasing candidates from 64 to 1,024 changes eager latency little, while graph replay exposes a clear increase in execution cost. Removing dispatch overhead also leaves a measurable cost for sequential planning iterations.
+Each finding is scoped to the fixed workloads in [section 3](#3-workload-and-clean-baselines): one checkpoint and one replay observation per model, single environment, FP32. The findings identify implementation costs and residual workload costs; they do not establish that either planner is inherently unsuitable for GPUs. Latencies are mean block medians. The Data column links the primary retained files; the linked sections give full source lists, sibling blocks, and caveats.
 
-DINO-WM repeats initial-observation encoding across planning iterations. Caching those full-batch features within a decision removes repeated encoder execution while preserving predictor work. Prediction remains the dominant measured kernel region after this intervention. These findings identify implementation costs and residual workload costs; they do not establish that either planner is inherently unsuitable for GPUs.
+### 2.1 Supported findings
 
-## Workload and clean baselines
+| # | Finding | Key evidence | Sections | Data |
+| --- | --- | --- | --- | --- |
+| F1 | TD-MPC2 eager decision latency is largely submission overhead. | Exact graph replay: A40 17.62 → 3.51 ms (80.09% lower); H200 10.61 → 3.10 ms (70.81% lower). A40 launches fall from 1,147 individual launch APIs to one graph launch plus two. | [4](#4-td-mpc2-dispatch-intervention-and-residual-scaling), [9](#9-exact-intervention-validation) | [A40 paired CSV](../results/research-summary/tdmpc2-a40-paired.csv), [H200 paired CSV](../results/research-summary/tdmpc2-h200-paired.csv), [exact validation](../results/study-tdmpc2-jbPZ7fVL/first_step-0.json) |
+| F2 | Eager TD-MPC2 hides added candidate work; graph replay exposes it. | A40, 64 → 1,024 candidates: eager 17.62 → 18.06 ms, graph 3.51 → 9.66 ms. | [4](#4-td-mpc2-dispatch-intervention-and-residual-scaling) | [A40 paired CSV](../results/research-summary/tdmpc2-a40-paired.csv), [high-candidate raw block](../results/study-tdmpc2-kGWg4mlE/first_step-0.json) |
+| F3 | DINO-WM repeats initial-observation encoding at every planning iteration; within-decision caching removes it. | A40 3091.21 → 2765.42 ms (10.54% lower); H200 847.56 → 739.27 ms (12.78% lower). Predictor kernel count stays 1,044; peak allocation rises about 56 MiB. Most cost remains. | [5](#5-dino-wm-reuse-intervention), [9](#9-exact-intervention-validation) | [A40 paired CSV](../results/research-summary/dino-a40-paired.csv), [H200 paired CSV](../results/research-summary/dino-h200-paired.csv), [native profile](../results/study-dino-xGYFkRqf/first_step-0.json), [cached profile](../results/study-dino-pp79VVT3/first_step-0.json), [exact validation](../results/study-dino-OUBlM4BI/first_step-0.json) |
+| F4 | DINO-WM pays directly for candidates and for dependent depth. | H200: 16× candidates gives about 14.68× latency and 1177.80 → 15729.48 MiB; iterations 1 → 6 give 285.52 → 1697.15 ms; horizon 3 → 7 gives 396.22 → 1305.64 ms. | [6](#6-dino-scaling-across-candidates-and-serial-depth) | [H200 grid summary](../results/study-dino-kU4hlLxt/grid-summary.csv) |
+| F5 | Added dependent work costs latency in both planners after the interventions. | A40 TD-MPC2 graph, iterations 3 → 6: 3.51 → 6.34 ms. Native call counts give 9 dependent DINO predictions and 15 dependent TD-MPC2 transitions per baseline decision. | [4](#4-td-mpc2-dispatch-intervention-and-residual-scaling), [6](#6-dino-scaling-across-candidates-and-serial-depth), [8](#8-measured-shapes-and-sequential-dependencies) | [six-iteration raw block](../results/study-tdmpc2-61smAS0i/first_step-0.json), [DINO stage map](../results/research-summary/dino-h200-first_step-stages.json), [TD-MPC2 stage map](../results/research-summary/tdmpc2-a40-first_step-stages.json) |
+| F6 | Platform ratios are consistent within each model. | A40 / H200: DINO-WM 3.50–3.61; eager TD-MPC2 1.53–1.56. These are platform ratios, not isolated GPU speedups. | [7](#7-matched-gpu-platform-comparisons) | [DINO cross-GPU CSV](../results/research-summary/dino-cross-gpu.csv), [TD-MPC2 cross-GPU CSV](../results/research-summary/tdmpc2-cross-gpu.csv) |
+| F7 | TD-MPC2 dynamics execute more efficiently at larger batch. | A40 counter fixtures, 16× candidates: replay time grows about 3.19×, occupancy 15.77% → 32.54%, scalar rate 1.728 → 8.082 TFLOP/s. | [10](#10-bounded-counter-evidence) | [64-candidate counters](../results/counter-tdmpc2-next-VHVl81wH/summary.json), [1,024-candidate counters](../results/counter-tdmpc2-next-3oiapLdi/summary.json) |
+| F8 | The DINO-WM predictor mixes efficient matrix kernels with costly attention intermediates. | A40 early-window capture: one GEMM at 22.49 TFLOP/s against a 22.59 reference; 117.208 GB of DRAM traffic; `[64,16,588,588]` attention scores, about 1.416 GB. | [8](#8-measured-shapes-and-sequential-dependencies), [10](#10-bounded-counter-evidence) | [predictor counters](../results/counter-dino-predict-ZWqjBHFu/summary.json), [DINO A40 stage map](../results/research-summary/dino-a40-first_step-stages.json) |
+| F9 | Both intervention effects are robust to call order. | The optimized call is faster in all 360 retained pairs across four model/device combinations. | [15](#15-scientific-follow-up-stability-beyond-warmup) | [order sensitivity CSV](../results/research-summary/paired-order-sensitivity.csv) |
+| F10 | Negative result: warmup convergence did not predict measurement-window stationarity for eager TD-MPC2 on H200, and single-thread pinning did not remedy it. | 20 of 21 blocks pass warmup, four also pass the measured-window diagnostic. Under pinning, 10 of 21 processes and 1 of 7 configurations pass both gates. Cause unidentified. | [14](#14-remaining-evidence), [15](#15-scientific-follow-up-stability-beyond-warmup) | [measured-window diagnostic](../results/study-tdmpc2-zqPp5mIo/measured-stability.json), [host-control analysis](../results/host-stability-bCryy8jo/host-analysis.json), [per-process CSV](../results/host-stability-bCryy8jo/host-blocks.csv) |
+
+### 2.2 Not established
+
+- A complete stable native TD-MPC2 scaling curve on H200, or the cause of its timing variability.
+- A pure serialization penalty at fixed arithmetic, or a whole-planner compute or bandwidth bound.
+- Any benefit from changing attention execution; it was not tested.
+- A model ranking, a universal architectural GPU mismatch, task quality, or energy efficiency.
+- Publication-level novelty; see [section 13](#13-related-work-and-contribution-assessment) and [section 16](#16-final-scientific-disposition).
+
+## 3. Workload and clean baselines
 
 Each model uses one fixed checkpoint, one environment, 64 candidates, eight elites, horizon five, and three planning iterations. DINO-WM uses PushT validation episode zero, three history frames, and fixed goal frame 40. TD-MPC2 uses the cheetah-run reset observation, its 5M model, and 24 policy proposals. The boundary is CPU inputs to the first physical CPU action. There are no simulator steps inside timing.
 
@@ -33,7 +54,7 @@ Sources: [DINO A40 block zero](../results/study-dino-xGYFkRqf/first_step-0.json)
 
 The separate semantic-instrumentation pass adds approximately 0.66% wall time for DINO on A40 and 0.17% on H200 in baseline block zero. TD-MPC2's corresponding overhead is 33.69% and 36.63%. These are descriptive comparisons against each process's clean timing, not corrected stage estimates. They explain why profiler or instrumented durations cannot replace clean decision latency. Each linked baseline report retains `attribution.relative_overhead`, raw pass samples, setup duration, and the cold first-call duration separately.
 
-## TD-MPC2 dispatch intervention and residual scaling
+## 4. TD-MPC2 dispatch intervention and residual scaling
 
 Graph replay captures the native GPU planner, preserves neural arithmetic and RNG behavior, and includes an additional static-input copy in the measured path. It retains the CPU observation/action boundary. In each process, 30 eager/optimized pairs alternate their order and restore the same observation, planner state, and RNG before each call.
 
@@ -55,7 +76,7 @@ The same intervention works on H200: paired mean block medians decrease from 10.
 
 The extended H200 eager sweep covers candidate and horizon axes whose blocks passed the original warmup gate; later clean-window stability was not an acceptance criterion for that collection. Candidate levels 64 / 256 / 1,024 have mean block medians 11.27 / 12.04 / 11.37 ms and separate-pass peak allocations 65.61 / 76.62 / 118.58 MiB. The nonmonotonic latency does not establish that more candidates are faster; eager dispatch and process variation obscure this added GPU work. Horizon levels 3 / 5 / 7 give 8.45 / 11.27 / 13.71 ms, consistent with additional dependent rollout work. Three versus six iterations give 11.27 versus 20.02 ms with nearly unchanged peak allocation. The one-iteration point remains nonconverged and is excluded from accepted timing claims. The [source table](../results/study-tdmpc2-zG2rlnxp/grid-summary.csv) explicitly marks validity, and each accepted configuration retains a validated stage map. This is still an incomplete iteration sweep.
 
-## DINO-WM reuse intervention
+## 5. DINO-WM reuse intervention
 
 The intervention caches the original full-candidate-batch initial-observation embeddings only within one decision. It preserves encoder batch size and arithmetic, and leaves candidate sampling, prediction, scoring, and refitting unchanged. The normal three-iteration planner computes those same features three times; the intervention computes them once.
 
@@ -71,7 +92,7 @@ Sources: [native DINO block zero](../results/study-dino-xGYFkRqf/first_step-0.js
 
 On H200, the completed paired study reduces mean block medians from 847.56 ms native to 739.27 ms cached, approximately 12.78%. All six first-step/warm-start timing blocks pass convergence, and the dedicated five-seed checks preserve every iteration score, action, planner state, and RNG exactly. See the [paired source table](../results/research-summary/dino-h200-paired.csv), [paired figure](../results/research-summary/dino-h200-paired.png), and [raw first-step block zero](../results/study-dino-NqZVxLRx/first_step-0.json). This confirms within-decision encoder reuse on both tested platforms.
 
-## DINO scaling across candidates and serial depth
+## 6. DINO scaling across candidates and serial depth
 
 The complete H200 grid contains seven configurations, each with three independent processes and 30 measured calls. All convergence, replay, and source-consistency gates passed. Each axis changes one setting from the 64-candidate, horizon-five, three-iteration baseline. This grid uses a separate allocation from the initial baseline table.
 
@@ -89,7 +110,7 @@ The [memory curves](../results/study-dino-kU4hlLxt/memory.png) show a much stron
 
 The 256-candidate capture contains 2,472 kernels versus 2,094 at 64 candidates, despite nine predictor invocations in both. Predictor regions account for the 378 extra launches. Kernel launch count can therefore change with tensor size even when native model-call counts stay fixed; the data do not isolate a single backend cause. Shape/dependency maps are retained in each configuration's `stage-map` directory.
 
-## Matched GPU platform comparisons
+## 7. Matched GPU platform comparisons
 
 Matched DINO native first-step points show a consistent platform difference across candidate count and sequential depth. Each entry contains three independent processes and 30 measured calls per process, with passing gates. The comparison checks identical checkpoint, workload, FP32 settings, and PyTorch/CUDA versions across devices.
 
@@ -115,7 +136,7 @@ For TD-MPC2, all three preselected H200 points pass their original warmup gates;
 
 The [source CSV](../results/research-summary/tdmpc2-cross-gpu.csv) and [comparison manifest](../results/research-summary/tdmpc2-cross-gpu.json) retain all block ranges and verify matched workload, weights, arithmetic, and software. Eager latency stays nearly flat across candidate endpoints on both platforms, while increasing iterations extends latency. Host submission cost remains a confound, so these platform ratios do not isolate a GPU hardware speedup.
 
-## Measured shapes and sequential dependencies
+## 8. Measured shapes and sequential dependencies
 
 The native call counts agree on A40 and H200. At the baseline settings, the shape maps below are measured within native decisions and checked against a separate attribution pass. `N` is candidates, `H` is horizon, `I` is planning iterations, and DINO history length `M` is three.
 
@@ -173,13 +194,13 @@ flowchart LR
 
 Measured maps and matrix censuses: [DINO A40](../results/research-summary/dino-a40-first_step-stages.json), [DINO H200](../results/research-summary/dino-h200-first_step-stages.json), [TD-MPC2 A40](../results/research-summary/tdmpc2-a40-first_step-stages.json), and [TD-MPC2 H200](../results/research-summary/tdmpc2-h200-first_step-stages.json). Each has a sibling CSV. Increasing candidates changes parallel matrix work; increasing horizon or iterations extends these dependency chains. The scaling studies test their resulting latency effects.
 
-## Exact intervention validation
+## 9. Exact intervention validation
 
 On A40, both interventions match eager execution exactly for every iteration's score outputs, selected physical actions, CPU/CUDA Torch RNG state, and full returned DINO action plans or TD-MPC2 previous means. Checks use five RNG seeds and both first-step and restored warm-start cases. Tolerances are zero. These checks establish equivalence on the replay fixtures; they are not a task-success evaluation over control trajectories.
 
 Sources: [DINO first-step validation](../results/study-dino-OUBlM4BI/first_step-0.json), [DINO warm-start validation](../results/study-dino-OUBlM4BI/warm_start-0.json), [TD-MPC2 first-step validation](../results/study-tdmpc2-jbPZ7fVL/first_step-0.json), and [TD-MPC2 warm-start validation](../results/study-tdmpc2-jbPZ7fVL/warm_start-0.json). H200 TD-MPC2 also passes these checks for [first-step](../results/study-tdmpc2-mGceRQnl/first_step-0.json) and [warm-start](../results/study-tdmpc2-mGceRQnl/warm_start-0.json). H200 DINO also passes these checks for [first-step](../results/study-dino-wINqgZVY/first_step-0.json) and [warm-start](../results/study-dino-wINqgZVY/warm_start-0.json).
 
-## Bounded counter evidence
+## 10. Bounded counter evidence
 
 The A40 TD-MPC2 dynamics probe captures the first native candidate-batch invocation at 64 candidates, with latent width 512 and action width six. All 13 kernels in that fixture were collected. Counter replay uses cache-control all and unlocked clocks; this is one early invocation, not every invocation in the planner.
 
@@ -204,7 +225,7 @@ The DINO A40 predictor capture includes all 116 kernels of one prediction window
 
 This is a mixture of efficient matrix kernels and costly attention intermediates, rather than uniformly poor GPU execution. The traffic and kernel mix motivate attention-materialization tests, but no speedup from changing attention is claimed. The capture covers an early window; later windows have different input strides. See the [DINO fixture](../results/counter-dino-predict-ZWqjBHFu/fixture.json), [summary](../results/counter-dino-predict-ZWqjBHFu/summary.json), and [kernel table](../results/counter-dino-predict-ZWqjBHFu/kernels.csv). Both counter analyses have been checked against independent base-unit exports from the same Nsight reports.
 
-## Interpretation and limits
+## 11. Interpretation and limits
 
 At the tested single-environment FP32 boundary, TD-MPC2 exhibits two distinct costs. Native small-batch planning has substantial submission overhead: graph replay preserves behavior and sharply lowers decision latency on both GPUs. Residual graph latency increases with candidates and sequential iterations, and the dynamics counter captures show higher efficiency with larger batches. These results support improving execution and batching before attributing eager latency to an architectural mismatch.
 
@@ -214,7 +235,7 @@ The strongest portable result is the mechanism, not an absolute latency threshol
 
 Exact scores, actions, planner state, and RNG checks establish equivalence for the tested fixtures and five seeds. They do not establish task quality under arbitrary trajectories. Counter replay covers selected native invocations on A40 with controlled cache flushing, separately from latency timing; scalar instruction counts and empirical references do not prove a universal roofline. Process ranges are descriptive uncertainty, not confidence intervals. Failed warmup gates remain failed even when scheduler exit status is successful.
 
-## Answer to the research question
+## 12. Answer to the research question
 
 The measured limiting structure differs between these two fixed workloads. Small, dependent TD-MPC2 operations expose substantial submission cost in eager execution; larger DINO prediction windows already do substantial GPU work, with an additional avoidable repetition of initial encoding. Operator family alone does not predict either regime.
 
@@ -228,7 +249,7 @@ The measured limiting structure differs between these two fixed workloads. Small
 
 Intervention effects are paired estimates within their own allocations; do not subtract independent baseline tables or add percentages across models. The effects do not partition all decision time into disjoint mechanisms. In particular, execution overhead interacts with the GPU work it can overlap, and increasing horizon changes total work as well as dependency depth. The evidence supports mechanism-specific improvements before a claim of architectural mismatch. No alternative processor was measured.
 
-## Related work and contribution assessment
+## 13. Related work and contribution assessment
 
 This study applies established GPU analysis and optimization methods. NVIDIA's [CUDA Graphs demonstration](https://developer.nvidia.com/blog/cuda-graphs/) explains submission overhead for short dependent kernels and graph replay as a remedy. Thus neither observing launch overhead nor applying graph capture is a new technique. Our paired timings and native launch traces test the magnitude of that mechanism within the stated planning boundary.
 
@@ -249,7 +270,7 @@ This targeted review covers the nearest mechanisms found, not an exhaustive proo
 
 The candidate contribution is a reproducible mechanism study connecting actual shapes, layouts, repeated work, and dependent planner calls to whole-decision scaling and residual cost on two GPU platforms. The present evidence supports a useful characterization: execution overhead and avoidable encoding account for different fractions of the two measured workloads, while dependent prediction remains after those interventions. It does not yet establish a new optimization algorithm, universal GPU mismatch, or publication-level novelty. Feature reuse is an established optimization principle; its measured benefit here is a workload-specific finding. A [targeted primary-source and evidence review](characterization-review.md) supports presenting this as characterization; publication-level novelty is not established. The final timing diagnostic is complete but does not resolve the one-iteration convergence failure.
 
-## Remaining evidence
+## 14. Remaining evidence
 
 The extended H200 TD-MPC2 grid completed with 100 measured calls per process, 20-call warmup windows, a 300-call cap, and unchanged 2% median/5% p95 convergence thresholds. Nineteen of 21 blocks passed. Two of the three one-iteration blocks failed the median gate with final relative spans of 2.77% and 3.94%; their tail spans were within threshold. All three six-iteration blocks passed this extension, although process medians still vary. The [raw one-iteration block zero](../results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-0.json) and its siblings retain both warmup and clean samples. A successful Slurm exit does not make these timings stable. The strict grid analysis correctly rejects the collection, so a complete stable TD-MPC2 curve is not yet claimed.
 
@@ -257,8 +278,7 @@ The final [larger-window diagnostic](../results/study-tdmpc2-zqPp5mIo/grid-summa
 
 Retain the original grid, the 100-call extension, and this final diagnostic as separate evidence. Per the protocol, do not rerun blocks until they pass or relax the thresholds. Existing accepted extended-grid tables remain tied to their original collection; the diagnostic does not replace them selectively. The audit now checks the final diagnostic and still passes 25 of 26 requirements, explicitly leaving complete stable TD-MPC2 scaling unmet. Scheduler accounting confirms the original collection jobs are terminal with no unknown records; the separately declared host-policy follow-up below also completed successfully at the scheduler level. The [release review](characterization-review.md) checks the headline paired arithmetic, figure previews, and cited primary-source scope. Successful execution is not full study completion: the stable scaling requirement remains unmet.
 
-
-## Scientific follow-up: stability beyond warmup
+## 15. Scientific follow-up: stability beyond warmup
 
 A retrospective check of the final diagnostic divides each 300-call clean series
 into its three consecutive 100-call windows and applies the same span calculation
@@ -357,8 +377,7 @@ or allocations are stitched together to fabricate a passing curve.
 | Is the entire planner compute- or bandwidth-bound? | Not established; kernel-level mixed limits and separate replay coverage do not identify one whole-decision roofline. |
 | Are task quality, energy, or a universal architectural mismatch established? | Outside the collected evidence; no such claim is made. |
 
-
-## Final scientific disposition
+## 16. Final scientific disposition
 
 Collection and analysis are closed under the stated stopping rules. The retained
 original audit remains 25/26: artifact, parity, trace, intervention, counter, and

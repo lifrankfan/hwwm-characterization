@@ -2,7 +2,7 @@
 
 ## Current status
 
-All characterization and host-control jobs are terminal. The scientific host-control follow-up (job 23899297) completed on November 13, 2026 at 14:43:47 CST, exit `0:0`; all 42 processes passed integrity checks, but neither policy produced a complete stable grid. See [its frozen protocol](host-stability-protocol.md) and [final interpretation](gpu-study-results.md#final-scientific-disposition). Job 23817223
+All characterization and host-control jobs are terminal. The scientific host-control follow-up (job 23899297) completed on November 13, 2026 at 14:43:47 CST, exit `0:0`; all 42 processes passed integrity checks, but neither policy produced a complete stable grid. See [its frozen protocol](host-stability-protocol.md) and [final interpretation](gpu-study-results.md#16-final-scientific-disposition). Job 23817223
 completed on November 12 at 14:10:06 CST, exit `0:0`, after 6 minutes 34 seconds.
 Its final H200 TD-MPC2 diagnostic passed 20 of 21 process blocks. The one-iteration
 configuration remains invalid because block one failed the 2% median convergence

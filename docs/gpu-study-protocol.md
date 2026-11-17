@@ -102,7 +102,7 @@ The 100-call H200 TD-MPC2 extension still failed the median gate in two one-iter
 The final diagnostic has completed; it is not a pending collection request.
 Twenty of 21 blocks passed, with `iterations-1/first_step-1.json` still failing the
 median gate. Stop collection for this diagnostic and retain the failure. See the
-[results](gpu-study-results.md#remaining-evidence) and [run-data handoff](run-data.md).
+[results](gpu-study-results.md#14-remaining-evidence) and [run-data handoff](run-data.md).
 
 Changing a pending study's partition also changes the launcher's derived job name.
 Update both consistently; changing only the partition causes its startup guard to

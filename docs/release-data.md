@@ -74,4 +74,4 @@ recorded audit remains useful without those inputs but is not a new verification
 of files on the recipient's machine.
 
 The archive preserves the known one-iteration convergence failure: **25/26
-collection requirements pass**. See the [results](gpu-study-results.md#remaining-evidence).
+collection requirements pass**. See the [results](gpu-study-results.md#14-remaining-evidence).

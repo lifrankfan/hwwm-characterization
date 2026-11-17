@@ -75,7 +75,7 @@ commit should imply all research-plan requirements passed.
 
 The original warmup-only audit does not establish stationarity during clean timing.
 The retrospective diagnostic and paired-order sensitivity are now reported in
-[gpu-study-results.md](gpu-study-results.md#scientific-follow-up-stability-beyond-warmup).
+[gpu-study-results.md](gpu-study-results.md#15-scientific-follow-up-stability-beyond-warmup).
 The separately frozen [host-control experiment](host-stability-protocol.md) completed
 all 42 processes with validated source, protocol, affinity, workload, action, replay,
 and trace checks. Original policy: 8/21 processes passed both gates, 0/7 stable

@@ -77,7 +77,7 @@ Final disposition as of November 13, 2026:
 1. The stopped original diagnostic and all failures are retained. The single frozen
    [host-policy experiment](host-stability-protocol.md) also completed. All 42
    processes validated; neither policy achieved a stable full grid. See the
-   [final scientific disposition](gpu-study-results.md#final-scientific-disposition).
+   [final scientific disposition](gpu-study-results.md#16-final-scientific-disposition).
 2. Stage mechanisms, validated interventions, residual costs, descriptive timing
    envelopes, and post-warmup drift are synthesized in `gpu-study-results.md`.
 3. The targeted primary-source comparison is recorded in
