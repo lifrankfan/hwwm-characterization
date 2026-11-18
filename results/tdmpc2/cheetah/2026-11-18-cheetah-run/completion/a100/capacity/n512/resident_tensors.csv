@@ -1,0 +1,73 @@
+kind,name,shape,dtype,logical_bytes,storage_bytes,unique_storage
+parameter,_encoder.state.0.weight,"[256, 17]",torch.float32,17408,17408,True
+parameter,_encoder.state.0.bias,[256],torch.float32,1024,1024,True
+parameter,_encoder.state.0.ln.weight,[256],torch.float32,1024,1024,True
+parameter,_encoder.state.0.ln.bias,[256],torch.float32,1024,1024,True
+parameter,_encoder.state.1.weight,"[512, 256]",torch.float32,524288,524288,True
+parameter,_encoder.state.1.bias,[512],torch.float32,2048,2048,True
+parameter,_encoder.state.1.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_encoder.state.1.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_dynamics.0.weight,"[512, 518]",torch.float32,1060864,1060864,True
+parameter,_dynamics.0.bias,[512],torch.float32,2048,2048,True
+parameter,_dynamics.0.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_dynamics.0.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_dynamics.1.weight,"[512, 512]",torch.float32,1048576,1048576,True
+parameter,_dynamics.1.bias,[512],torch.float32,2048,2048,True
+parameter,_dynamics.1.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_dynamics.1.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_dynamics.2.weight,"[512, 512]",torch.float32,1048576,1048576,True
+parameter,_dynamics.2.bias,[512],torch.float32,2048,2048,True
+parameter,_dynamics.2.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_dynamics.2.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_reward.0.weight,"[512, 518]",torch.float32,1060864,1060864,True
+parameter,_reward.0.bias,[512],torch.float32,2048,2048,True
+parameter,_reward.0.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_reward.0.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_reward.1.weight,"[512, 512]",torch.float32,1048576,1048576,True
+parameter,_reward.1.bias,[512],torch.float32,2048,2048,True
+parameter,_reward.1.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_reward.1.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_reward.2.weight,"[101, 512]",torch.float32,206848,206848,True
+parameter,_reward.2.bias,[101],torch.float32,404,404,True
+parameter,_pi.0.weight,"[512, 512]",torch.float32,1048576,1048576,True
+parameter,_pi.0.bias,[512],torch.float32,2048,2048,True
+parameter,_pi.0.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_pi.0.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_pi.1.weight,"[512, 512]",torch.float32,1048576,1048576,True
+parameter,_pi.1.bias,[512],torch.float32,2048,2048,True
+parameter,_pi.1.ln.weight,[512],torch.float32,2048,2048,True
+parameter,_pi.1.ln.bias,[512],torch.float32,2048,2048,True
+parameter,_pi.2.weight,"[12, 512]",torch.float32,24576,24576,True
+parameter,_pi.2.bias,[12],torch.float32,48,48,True
+parameter,_Qs.params.0.weight,"[5, 512, 518]",torch.float32,5304320,5304320,True
+parameter,_Qs.params.0.bias,"[5, 512]",torch.float32,10240,10240,True
+parameter,_Qs.params.0.ln.weight,"[5, 512]",torch.float32,10240,10240,True
+parameter,_Qs.params.0.ln.bias,"[5, 512]",torch.float32,10240,10240,True
+parameter,_Qs.params.1.weight,"[5, 512, 512]",torch.float32,5242880,5242880,True
+parameter,_Qs.params.1.bias,"[5, 512]",torch.float32,10240,10240,True
+parameter,_Qs.params.1.ln.weight,"[5, 512]",torch.float32,10240,10240,True
+parameter,_Qs.params.1.ln.bias,"[5, 512]",torch.float32,10240,10240,True
+parameter,_Qs.params.2.weight,"[5, 101, 512]",torch.float32,1034240,1034240,True
+parameter,_Qs.params.2.bias,"[5, 101]",torch.float32,2020,2020,True
+buffer,log_std_min,[],torch.int64,8,8,True
+buffer,log_std_dif,[],torch.int64,8,8,True
+buffer,_detach_Qs_params.0.weight,"[5, 512, 518]",torch.float32,5304320,5304320,False
+buffer,_detach_Qs_params.0.bias,"[5, 512]",torch.float32,10240,10240,False
+buffer,_detach_Qs_params.0.ln.weight,"[5, 512]",torch.float32,10240,10240,False
+buffer,_detach_Qs_params.0.ln.bias,"[5, 512]",torch.float32,10240,10240,False
+buffer,_detach_Qs_params.1.weight,"[5, 512, 512]",torch.float32,5242880,5242880,False
+buffer,_detach_Qs_params.1.bias,"[5, 512]",torch.float32,10240,10240,False
+buffer,_detach_Qs_params.1.ln.weight,"[5, 512]",torch.float32,10240,10240,False
+buffer,_detach_Qs_params.1.ln.bias,"[5, 512]",torch.float32,10240,10240,False
+buffer,_detach_Qs_params.2.weight,"[5, 101, 512]",torch.float32,1034240,1034240,False
+buffer,_detach_Qs_params.2.bias,"[5, 101]",torch.float32,2020,2020,False
+buffer,_target_Qs_params.0.weight,"[5, 512, 518]",torch.float32,5304320,5304320,True
+buffer,_target_Qs_params.0.bias,"[5, 512]",torch.float32,10240,10240,True
+buffer,_target_Qs_params.0.ln.weight,"[5, 512]",torch.float32,10240,10240,True
+buffer,_target_Qs_params.0.ln.bias,"[5, 512]",torch.float32,10240,10240,True
+buffer,_target_Qs_params.1.weight,"[5, 512, 512]",torch.float32,5242880,5242880,True
+buffer,_target_Qs_params.1.bias,"[5, 512]",torch.float32,10240,10240,True
+buffer,_target_Qs_params.1.ln.weight,"[5, 512]",torch.float32,10240,10240,True
+buffer,_target_Qs_params.1.ln.bias,"[5, 512]",torch.float32,10240,10240,True
+buffer,_target_Qs_params.2.weight,"[5, 101, 512]",torch.float32,1034240,1034240,True
+buffer,_target_Qs_params.2.bias,"[5, 101]",torch.float32,2020,2020,True

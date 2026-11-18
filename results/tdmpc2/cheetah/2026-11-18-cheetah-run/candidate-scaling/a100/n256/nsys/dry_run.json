@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "dry_run": true,
+  "compile": false,
+  "execution_mode": "eager",
+  "configuration": {
+    "task": "cheetah-run",
+    "obs": "state",
+    "episodic": false,
+    "checkpoint": "/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+    "eval_episodes": 10,
+    "eval_freq": 50000,
+    "steps": 10000000,
+    "batch_size": 256,
+    "reward_coef": 0.1,
+    "value_coef": 0.1,
+    "termination_coef": 1,
+    "consistency_coef": 20,
+    "rho": 0.5,
+    "lr": 0.0003,
+    "enc_lr_scale": 0.3,
+    "grad_clip_norm": 20,
+    "tau": 0.01,
+    "discount_denom": 5,
+    "discount_min": 0.95,
+    "discount_max": 0.995,
+    "buffer_size": 1000000,
+    "exp_name": "default",
+    "data_dir": "???",
+    "mpc": true,
+    "iterations": 6,
+    "num_samples": 256,
+    "num_elites": 64,
+    "num_pi_trajs": 24,
+    "horizon": 3,
+    "min_std": 0.05,
+    "max_std": 2,
+    "temperature": 0.5,
+    "log_std_min": -10,
+    "log_std_max": 2,
+    "entropy_coef": 0.0001,
+    "num_bins": 101,
+    "vmin": -10,
+    "vmax": 10,
+    "model_size": 5,
+    "num_enc_layers": 2,
+    "enc_dim": 256,
+    "num_channels": 32,
+    "mlp_dim": 512,
+    "latent_dim": 512,
+    "task_dim": 0,
+    "num_q": 5,
+    "dropout": 0.01,
+    "simnorm_dim": 8,
+    "wandb_project": "???",
+    "wandb_entity": "???",
+    "wandb_silent": false,
+    "enable_wandb": true,
+    "save_csv": true,
+    "compile": false,
+    "save_video": false,
+    "save_agent": true,
+    "seed": 1,
+    "work_dir": "/u/czhu3/hwwm-characterization/logs/cheetah-run/1/default",
+    "task_title": "Cheetah Run",
+    "multitask": false,
+    "tasks": [
+      "cheetah-run"
+    ],
+    "obs_shape": {
+      "state": [
+        17
+      ]
+    },
+    "action_dim": 6,
+    "episode_length": 500,
+    "obs_shapes": "???",
+    "action_dims": "???",
+    "episode_lengths": "???",
+    "seed_steps": 2500,
+    "bin_size": 0.2
+  },
+  "options": {
+    "mode": "nsys",
+    "dry_run": false,
+    "precision": "strict_fp32",
+    "input_bank": "/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt",
+    "output_dir": "/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/candidate-scaling/a100/n256/nsys",
+    "eval_mode": true,
+    "t0": false,
+    "warmup_calls": 20,
+    "measured_calls": 100,
+    "input_count": 64,
+    "input_seed": 1,
+    "power_interval_ms": 100,
+    "power_idle_seconds": 10.0,
+    "power_block_seconds": 10.0,
+    "power_blocks": 3,
+    "power_max_calls": 100000,
+    "event_timing": false,
+    "capture_calls": 3,
+    "capture_stage": null,
+    "capture_iteration": null,
+    "capture_step": null,
+    "ncu_launch_count": 200,
+    "ncu_kernel_regex": null,
+    "profiler_child": false,
+    "overwrite": false
+  },
+  "checkpoint_sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+  "input_fixture": {
+    "schema_version": 1,
+    "input_kind": "real_environment_trajectory",
+    "task": "cheetah-run",
+    "obs": "state",
+    "count": 64,
+    "collection_seed": 1,
+    "checkpoint_sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+    "checkpoint": "/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+    "architecture": {
+      "model_size": 5,
+      "num_enc_layers": 2,
+      "enc_dim": 256,
+      "num_channels": 32,
+      "mlp_dim": 512,
+      "latent_dim": 512,
+      "num_q": 5,
+      "num_bins": 101,
+      "simnorm_dim": 8,
+      "episodic": false,
+      "obs": "state"
+    },
+    "environment": {
+      "obs_shape": {
+        "state": [
+          17
+        ]
+      },
+      "action_dim": 6,
+      "episode_length": 500,
+      "action_repeat": 2,
+      "action_repeat_source": "local envs/dmcontrol.py DMControlWrapper.step",
+      "timeout_steps": 500
+    },
+    "collection_configuration": {
+      "task": "cheetah-run",
+      "obs": "state",
+      "episodic": false,
+      "checkpoint": "/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+      "eval_episodes": 10,
+      "eval_freq": 50000,
+      "steps": 10000000,
+      "batch_size": 256,
+      "reward_coef": 0.1,
+      "value_coef": 0.1,
+      "termination_coef": 1,
+      "consistency_coef": 20,
+      "rho": 0.5,
+      "lr": 0.0003,
+      "enc_lr_scale": 0.3,
+      "grad_clip_norm": 20,
+      "tau": 0.01,
+      "discount_denom": 5,
+      "discount_min": 0.95,
+      "discount_max": 0.995,
+      "buffer_size": 1000000,
+      "exp_name": "default",
+      "data_dir": "???",
+      "mpc": true,
+      "iterations": 6,
+      "num_samples": 512,
+      "num_elites": 64,
+      "num_pi_trajs": 24,
+      "horizon": 3,
+      "min_std": 0.05,
+      "max_std": 2,
+      "temperature": 0.5,
+      "log_std_min": -10,
+      "log_std_max": 2,
+      "entropy_coef": 0.0001,
+      "num_bins": 101,
+      "vmin": -10,
+      "vmax": 10,
+      "model_size": 5,
+      "num_enc_layers": 2,
+      "enc_dim": 256,
+      "num_channels": 32,
+      "mlp_dim": 512,
+      "latent_dim": 512,
+      "task_dim": 0,
+      "num_q": 5,
+      "dropout": 0.01,
+      "simnorm_dim": 8,
+      "wandb_project": "???",
+      "wandb_entity": "???",
+      "wandb_silent": false,
+      "enable_wandb": true,
+      "save_csv": true,
+      "compile": false,
+      "save_video": false,
+      "save_agent": true,
+      "seed": 1,
+      "work_dir": "/u/czhu3/hwwm-characterization/logs/cheetah-run/1/default",
+      "task_title": "Cheetah Run",
+      "multitask": false,
+      "tasks": [
+        "cheetah-run"
+      ],
+      "obs_shape": {
+        "state": [
+          17
+        ]
+      },
+      "action_dim": 6,
+      "episode_length": 500,
+      "obs_shapes": "???",
+      "action_dims": "???",
+      "episode_lengths": "???",
+      "seed_steps": 2500,
+      "bin_size": 0.2
+    },
+    "collection_policy": "original agent.act eval_mode=true strict_fp32 compile=false",
+    "compile": false,
+    "execution_mode": "eager",
+    "observation_order": [
+      {
+        "input_id": 0,
+        "episode": 0,
+        "step": 0,
+        "t0": true
+      },
+      {
+        "input_id": 1,
+        "episode": 0,
+        "step": 1,
+        "t0": false
+      },
+      {
+        "input_id": 2,
+        "episode": 0,
+        "step": 2,
+        "t0": false
+      },
+      {
+        "input_id": 3,
+        "episode": 0,
+        "step": 3,
+        "t0": false
+      },
+      {
+        "input_id": 4,
+        "episode": 0,
+        "step": 4,
+        "t0": false
+      },
+      {
+        "input_id": 5,
+        "episode": 0,
+        "step": 5,
+        "t0": false
+      },
+      {
+        "input_id": 6,
+        "episode": 0,
+        "step": 6,
+        "t0": false
+      },
+      {
+        "input_id": 7,
+        "episode": 0,
+        "step": 7,
+        "t0": false
+      },
+      {
+        "input_id": 8,
+        "episode": 0,
+        "step": 8,
+        "t0": false
+      },
+      {
+        "input_id": 9,
+        "episode": 0,
+        "step": 9,
+        "t0": false
+      },
+      {
+        "input_id": 10,
+        "episode": 0,
+        "step": 10,
+        "t0": false
+      },
+      {
+        "input_id": 11,
+        "episode": 0,
+        "step": 11,
+        "t0": false
+      },
+      {
+        "input_id": 12,
+        "episode": 0,
+        "step": 12,
+        "t0": false
+      },
+      {
+        "input_id": 13,
+        "episode": 0,
+        "step": 13,
+        "t0": false
+      },
+      {
+        "input_id": 14,
+        "episode": 0,
+        "step": 14,
+        "t0": false
+      },
+      {
+        "input_id": 15,
+        "episode": 0,
+        "step": 15,
+        "t0": false
+      },
+      {
+        "input_id": 16,
+        "episode": 0,
+        "step": 16,
+        "t0": false
+      },
+      {
+        "input_id": 17,
+        "episode": 0,
+        "step": 17,
+        "t0": false
+      },
+      {
+        "input_id": 18,
+        "episode": 0,
+        "step": 18,
+        "t0": false
+      },
+      {
+        "input_id": 19,
+        "episode": 0,
+        "step": 19,
+        "t0": false
+      },
+      {
+        "input_id": 20,
+        "episode": 0,
+        "step": 20,
+        "t0": false
+      },
+      {
+        "input_id": 21,
+        "episode": 0,
+        "step": 21,
+        "t0": false
+      },
+      {
+        "input_id": 22,
+        "episode": 0,
+        "step": 22,
+        "t0": false
+      },
+      {
+        "input_id": 23,
+        "episode": 0,
+        "step": 23,
+        "t0": false
+      },
+      {
+        "input_id": 24,
+        "episode": 0,
+        "step": 24,
+        "t0": false
+      },
+      {
+        "input_id": 25,
+        "episode": 0,
+        "step": 25,
+        "t0": false
+      },
+      {
+        "input_id": 26,
+        "episode": 0,
+        "step": 26,
+        "t0": false
+      },
+      {
+        "input_id": 27,
+        "episode": 0,
+        "step": 27,
+        "t0": false
+      },
+      {
+        "input_id": 28,
+        "episode": 0,
+        "step": 28,
+        "t0": false
+      },
+      {
+        "input_id": 29,
+        "episode": 0,
+        "step": 29,
+        "t0": false
+      },
+      {
+        "input_id": 30,
+        "episode": 0,
+        "step": 30,
+        "t0": false
+      },
+      {
+        "input_id": 31,
+        "episode": 0,
+        "step": 31,
+        "t0": false
+      },
+      {
+        "input_id": 32,
+        "episode": 0,
+        "step": 32,
+        "t0": false
+      },
+      {
+        "input_id": 33,
+        "episode": 0,
+        "step": 33,
+        "t0": false
+      },
+      {
+        "input_id": 34,
+        "episode": 0,
+        "step": 34,
+        "t0": false
+      },
+      {
+        "input_id": 35,
+        "episode": 0,
+        "step": 35,
+        "t0": false
+      },
+      {
+        "input_id": 36,
+        "episode": 0,
+        "step": 36,
+        "t0": false
+      },
+      {
+        "input_id": 37,
+        "episode": 0,
+        "step": 37,
+        "t0": false
+      },
+      {
+        "input_id": 38,
+        "episode": 0,
+        "step": 38,
+        "t0": false
+      },
+      {
+        "input_id": 39,
+        "episode": 0,
+        "step": 39,
+        "t0": false
+      },
+      {
+        "input_id": 40,
+        "episode": 0,
+        "step": 40,
+        "t0": false
+      },
+      {
+        "input_id": 41,
+        "episode": 0,
+        "step": 41,
+        "t0": false
+      },
+      {
+        "input_id": 42,
+        "episode": 0,
+        "step": 42,
+        "t0": false
+      },
+      {
+        "input_id": 43,
+        "episode": 0,
+        "step": 43,
+        "t0": false
+      },
+      {
+        "input_id": 44,
+        "episode": 0,
+        "step": 44,
+        "t0": false
+      },
+      {
+        "input_id": 45,
+        "episode": 0,
+        "step": 45,
+        "t0": false
+      },
+      {
+        "input_id": 46,
+        "episode": 0,
+        "step": 46,
+        "t0": false
+      },
+      {
+        "input_id": 47,
+        "episode": 0,
+        "step": 47,
+        "t0": false
+      },
+      {
+        "input_id": 48,
+        "episode": 0,
+        "step": 48,
+        "t0": false
+      },
+      {
+        "input_id": 49,
+        "episode": 0,
+        "step": 49,
+        "t0": false
+      },
+      {
+        "input_id": 50,
+        "episode": 0,
+        "step": 50,
+        "t0": false
+      },
+      {
+        "input_id": 51,
+        "episode": 0,
+        "step": 51,
+        "t0": false
+      },
+      {
+        "input_id": 52,
+        "episode": 0,
+        "step": 52,
+        "t0": false
+      },
+      {
+        "input_id": 53,
+        "episode": 0,
+        "step": 53,
+        "t0": false
+      },
+      {
+        "input_id": 54,
+        "episode": 0,
+        "step": 54,
+        "t0": false
+      },
+      {
+        "input_id": 55,
+        "episode": 0,
+        "step": 55,
+        "t0": false
+      },
+      {
+        "input_id": 56,
+        "episode": 0,
+        "step": 56,
+        "t0": false
+      },
+      {
+        "input_id": 57,
+        "episode": 0,
+        "step": 57,
+        "t0": false
+      },
+      {
+        "input_id": 58,
+        "episode": 0,
+        "step": 58,
+        "t0": false
+      },
+      {
+        "input_id": 59,
+        "episode": 0,
+        "step": 59,
+        "t0": false
+      },
+      {
+        "input_id": 60,
+        "episode": 0,
+        "step": 60,
+        "t0": false
+      },
+      {
+        "input_id": 61,
+        "episode": 0,
+        "step": 61,
+        "t0": false
+      },
+      {
+        "input_id": 62,
+        "episode": 0,
+        "step": 62,
+        "t0": false
+      },
+      {
+        "input_id": 63,
+        "episode": 0,
+        "step": 63,
+        "t0": false
+      }
+    ],
+    "observation_shape": [
+      17
+    ],
+    "observation_dtype": "torch.float32",
+    "observation_content_sha256": "1f7f5ee18138c5cf7c1a0a1ed70a02214a3a4773bfc904568ceb402e3835ae83",
+    "file_sha256": "c16f972ebd968a0adbe596423609eba9efeeb878c8da5d57253786431c096750",
+    "git_revision": "83cd4790a45928b3a00a58ab385e913c9d8daf95",
+    "git_status": "?? checkpoints/\n?? eval_cheetah.slurm\n?? logs/\n?? outputs/\n?? results/20261013T151628675506Z-cheetah-run-upstream/\n?? results/20261013T161739128082Z-cheetah-jump-upstream/\n?? results/20261013T162839566866Z-dog-run-upstream/\n?? results/20261013T163319349622Z-dog-trot-upstream/\n?? results/20261013T163443270948Z-dog-trot-upstream/\n?? results/20261013T163600719369Z-finger-spin-upstream/\n?? results/20261013T163600802766Z-fish-swim-upstream/\n?? results/20261013T163659216583Z-humanoid-run-upstream/\n?? results/20261013T164039697364Z-pendulum-spin-upstream/\n?? results/20261013T164059941553Z-reacher-hard-upstream/\n?? results/20261013T173053650975Z-cheetah-run-compiled-pilot/\n?? results/20261017T160226590359Z-reacher-hard-upstream/\n?? results/20261017T164653529086Z-roofline-cheetah-run/\n?? results/20261017T174625451254Z-roofline-cheetah-run/",
+    "source_sha256": {
+      "eval_cheetah.slurm": "feb545eaeead4987adc75667276ba4b1132327e67c84d161333f8f91946a7557",
+      "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+      "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+      "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+      "tdmpc2/config.yaml": "6faefd9e920df68449edaa4213f807b889a92060451c8eeaa4d283170396d328",
+      "tdmpc2/envs/dmcontrol.py": "ec61b4b90b2c14f281446c4146146753b9fbd95657e205dd09f30a6ab47c85b2",
+      "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+      "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+    }
+  },
+  "cuda_initialized": false,
+  "validation_scope": "configuration_paths_fixture_sidecar_and_file_hash; tensor/checkpoint shapes checked on GPU run",
+  "launch_command": [
+    "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profile_planner.py",
+    "task=cheetah-run",
+    "model_size=5",
+    "compile=false",
+    "save_video=false",
+    "seed=1",
+    "iterations=6",
+    "horizon=3",
+    "num_pi_trajs=24",
+    "num_elites=64",
+    "checkpoint=/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+    "+profile_input_bank=/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt",
+    "+profile_precision=strict_fp32",
+    "+profile_warmup_calls=20",
+    "hydra.run.dir=.",
+    "hydra.output_subdir=null",
+    "hydra/job_logging=disabled",
+    "hydra/hydra_logging=disabled",
+    "num_samples=256",
+    "+profile_mode=nsys",
+    "+profile_output_dir=/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/candidate-scaling/a100/n256/nsys",
+    "+profile_capture_calls=3",
+    "hydra/launcher=basic",
+    "hydra.job.chdir=false"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "agent_construction_ms": 327.502554,
+  "checkpoint_load_ms": 24.361288,
+  "startup_to_loaded_ms": 4183.726183,
+  "timing_scope": "build_runtime_entry_to_checkpoint_loaded; Python imports before entry excluded",
+  "first_branch_calls": [
+    {
+      "t0": true,
+      "decision_wall_ms": 324.249912,
+      "finite": true,
+      "cohort": "cold_branch"
+    },
+    {
+      "t0": false,
+      "decision_wall_ms": 25.102847,
+      "finite": true,
+      "cohort": "cold_branch"
+    }
+  ],
+  "warmup_complete": true,
+  "warmup_calls_per_branch": 2,
+  "warmup_t0_branches": [
+    true,
+    false
+  ],
+  "execution_mode": "eager",
+  "compile": false,
+  "warmup_adequacy": "not_established"
+}

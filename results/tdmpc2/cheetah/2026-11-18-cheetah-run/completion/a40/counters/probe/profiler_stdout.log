@@ -1,0 +1,8 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2115732 (/u/czhu3/.conda/envs/tdmpc2/bin/python3.11)
+Episode length: 500
+Discount factor: 0.99
+==PROF== Profiling "ampere_sgemm_32x128_tn": 0%....50%....100% - 9 passes
+complete: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/probe/summary.json
+==PROF== Disconnected from process 2115732
+==PROF== Report: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/probe/capture.ncu-rep
