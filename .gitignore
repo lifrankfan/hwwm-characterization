@@ -21,6 +21,8 @@ wandb/
 *.tar.gz
 *.mp4
 *.gif
+*.ncu-rep
+**/ncu-metrics.txt
 
 # ── Python ──────────────────────────────────────────────────────────────
 __pycache__/

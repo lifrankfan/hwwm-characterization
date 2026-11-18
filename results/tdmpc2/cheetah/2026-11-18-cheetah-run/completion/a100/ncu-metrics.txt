@@ -1,4 +1,0 @@
-Device NVIDIA A100-SXM4-40GB (GA100)
-==ERROR== An error was reported by the counter measurement library:
-==ERROR== Unknown error on device 0.
-
