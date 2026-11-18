@@ -1,0 +1,5 @@
+phase,task,device,job_id,state,requested_seconds,actual_seconds,gpu_count,physical_gpu_hours,account_hours,charge_unit,remaining_balance,reserve_gpu_hours
+a100,tdmpc2-cheetah-run,a100,24128694,COMPLETED,3600,991,1,0.2752777777777778,0.2752777777777778,"account hours, 1000 billing units",accounts-after.txt (rounded),2
+a40,tdmpc2-cheetah-run,a40,24128697,COMPLETED,3600,1918,1,0.5327777777777778,0.2663888888888889,"account hours, 1000 billing units",accounts-after.txt (rounded),2
+a100-supplement,tdmpc2-cheetah-run,a100,24128931,COMPLETED,1500,102,1,0.028333333333333332,0.028333333333333332,"account hours, 1000 billing units",accounts-after.txt (rounded),2
+a40-supplement,tdmpc2-cheetah-run,a40,24128932,COMPLETED,1500,356,1,0.09888888888888889,0.049444444444444444,"account hours, 1000 billing units",accounts-after.txt (rounded),2
