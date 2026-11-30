@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "description": "Integration field contract. Not a claim that measurements exist; all rows require provenance and units.",
+  "common_required_fields": ["model", "task", "gpu", "run_id", "config_id", "checkpoint_sha256", "input_sha256", "source_revision_or_hash", "precision", "boundary", "measurement_kind", "status", "source_path", "missing_reason"],
+  "statuses": ["measured", "measured_scalar_sample", "derived", "derived_qualified", "partial", "pending", "unsupported", "invalid", "not_applicable"],
+  "measurement_kinds": ["whole_call", "in_call_stage", "isolated_component", "counter_replay", "hypothetical_bound"],
+  "tables": {
+    "unified_stage_shape_kernel": ["stage", "leaf", "iteration", "predictor_step", "shape", "stride", "storage_dtype", "accumulation_dtype", "kernel_name", "kernel_family", "correlation_id", "invocations", "timing_method", "exclusive_seconds", "kernel_seconds", "share", "share_denominator", "mapped_time_fraction"],
+    "amdahl": ["stage", "measured_share", "share_method", "share_source", "assumed_stage_speedup", "ideal_elimination", "whole_call_speedup_bound", "infinite_bound", "overhead_assumptions", "critical_path_eligibility"],
+    "interventions": ["intervention", "block", "pair", "order", "reference_seconds", "optimized_seconds", "relative_reduction", "aggregation_method", "parity_status", "parity_source", "setup_seconds", "extra_peak_bytes"],
+    "roofline": ["stage", "kernel_name", "native_instance", "shape", "stride", "math_mode", "flops", "flop_accounting", "dram_read_bytes", "dram_write_bytes", "counter_seconds", "arithmetic_intensity_flop_per_byte", "rate_flop_per_second", "compute_roof_flop_per_second", "dram_roof_byte_per_second", "roof_source", "metric_names_units", "cache_policy", "clock_policy", "replay_policy", "occurrences", "achieved_stage_time_coverage", "coverage_source"],
+    "decision_energy": ["block", "decision", "start_timestamp", "end_timestamp", "elapsed_seconds", "gpu_joules", "average_watts", "power_limit_watts", "sample_period_seconds", "coverage_fraction", "max_gap_seconds", "integration_method", "idle_settled", "idle_watts", "above_idle_joules", "uncertainty_note", "power_trace_path"],
+    "stage_energy": ["stage", "native_or_isolated", "invocations_in_window", "window_seconds", "gpu_joules_per_window", "gpu_joules_per_invocation", "average_watts", "peak_sampled_watts", "sample_period_seconds", "clock_alignment_method", "coverage_fraction", "baseline_method", "instrumentation_overhead", "uncertainty_note", "power_trace_path"]
+  },
+  "rules": [
+    "Unknown quantities are null, not zero; pending tables have empty rows.",
+    "All unified-table accepted rows must target A40; H200 roofline rows stay separate.",
+    "Do not infer native stage energy from stage time fractions or sum isolated-stage measurements into native energy.",
+    "No roofline point is accepted without compatible FLOPs, measured traffic, timing and calibration.",
+    "Attention/history-image-encoder labels apply only to architectures where those operations execute."
+  ]
+}
