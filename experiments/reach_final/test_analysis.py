@@ -52,6 +52,8 @@ class AnalysisTests(unittest.TestCase):
   self.assertEqual(command[command.index('--profile-from-start')+1],'off')
   self.assertTrue(command[command.index('--export')+1].endswith('.ncu-rep'))
   self.assertIn('SpeedOfLight_RooflineChart',command)
+  self.assertNotIn('--units',command)
+  self.assertEqual(command[command.index('--print-units')+1],'base')
 
  def test_launch_attribution_uses_cpu_range_not_gpu_overlap(self):
   with tempfile.TemporaryDirectory() as directory:

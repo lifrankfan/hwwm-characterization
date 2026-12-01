@@ -36,6 +36,12 @@ def discover():
  data={name:locate(name) for name in ['ncu','nsys']}
  data['versions']={k:query([data[k],'--version']) for k in ['ncu','nsys'] if data[k]}
  data['ready']=all(data[k] for k in ['ncu','nsys']) and all(v['exit_code']==0 for v in data['versions'].values())
+ if data['ncu']:
+  help_result=query([data['ncu'],'--help'])
+  help_text=help_result.get('stdout','')+help_result.get('stderr','')
+  data['ncu_cli_check']={'exit_code':help_result['exit_code'],
+   'print_units_supported':'print-units' in help_text}
+  data['ready']=bool(data['ready'] and help_result['exit_code']==0 and data['ncu_cli_check']['print_units_supported'])
  return data
 
 def prepare(a):
@@ -79,7 +85,7 @@ def bounded(argv,path,seconds):
 def ncu_args(exe,out,label,probe=False,roofline=True):
  args=[exe,'--target-processes','all','--profile-from-start','off','--launch-count','1' if probe else '2048',
        '--metrics',','.join(METRICS),'--cache-control','all','--clock-control','none',
-       '--csv','--page','raw','--units','base','--log-file',str(out/(label+'-metrics.csv')),
+       '--csv','--page','raw','--print-units','base','--log-file',str(out/(label+'-metrics.csv')),
        '--export',str(out/(label+'.ncu-rep'))]
  if roofline:args+=['--section','SpeedOfLight_RooflineChart']
  return args
