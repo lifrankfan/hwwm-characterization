@@ -1,0 +1,13 @@
+{
+  "config": {
+    "samples": 64,
+    "elites": 8,
+    "iterations": 3,
+    "horizon": 3
+  },
+  "gpu": "a40",
+  "task": "reach-v3",
+  "model": "dino_wm",
+  "measurement_boundary": "CPU observations to first physical CPU action",
+  "native_or_supplementary": "supplementary N64/E8/I3/future H3, nine predictions"
+}
