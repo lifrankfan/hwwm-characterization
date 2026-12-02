@@ -97,14 +97,26 @@ def timeline(run,out,nsys,common):
 def metrics(path):
  if not path.exists():return []
  lines=path.read_text(errors='replace').splitlines()
- start=next((i for i,line in enumerate(lines) if '"Metric Name"' in line and '"Metric Value"' in line),None)
+ start=next((i for i,line in enumerate(lines) if '"Kernel Name"' in line and
+  (('"Metric Name"' in line and '"Metric Value"' in line) or '"gpu__time_duration.sum"' in line)),None)
  if start is None:return []
  grouped=defaultdict(dict)
- for row in csv.DictReader(io.StringIO('\n'.join(lines[start:]))):
-  try:value=float(row['Metric Value'].replace(',',''))
-  except (ValueError,TypeError,KeyError,AttributeError):continue
-  if not math.isfinite(value):continue
-  grouped[(row.get('ID'),row.get('Kernel Name'))][row['Metric Name']]=(value,row.get('Metric Unit'))
+ reader=csv.DictReader(io.StringIO('\n'.join(lines[start:])))
+ long_format='Metric Name' in reader.fieldnames
+ units={}
+ for row in reader:
+  if not long_format and not row.get('ID'):
+   # Nsight 2026 raw CSV: metric columns, followed by a separate units row.
+   if row.get('gpu__time_duration.sum'):units=row
+   continue
+  if not row.get('Kernel Name'):continue
+  items=[(row.get('Metric Name'),row.get('Metric Value'),row.get('Metric Unit'))] if long_format else [
+   (name,row.get(name),units.get(name)) for name in reader.fieldnames if '__' in name]
+  for name,raw,unit in items:
+   try:value=float(raw.replace(',',''))
+   except (ValueError,TypeError,AttributeError):continue
+   if not math.isfinite(value):continue
+   grouped[(row.get('ID'),row.get('Kernel Name'))][name]=(value,unit)
  result=[]
  for (identity,kernel),m in grouped.items():
   def value(name,unit):

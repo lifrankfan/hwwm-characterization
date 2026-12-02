@@ -55,6 +55,37 @@ class AnalysisTests(unittest.TestCase):
   self.assertNotIn('--units',command)
   self.assertEqual(command[command.index('--print-units')+1],'base')
 
+ def test_wide_counter_csv_with_units_row(self):
+  with tempfile.TemporaryDirectory() as directory:
+   path=Path(directory)/'metrics.csv'
+   with path.open('w',newline='') as stream:
+    stream.write('==PROF== Disconnected from process 411411\n')
+    writer=csv.writer(stream,quoting=csv.QUOTE_ALL)
+    writer.writerow(['ID','Kernel Name']+METRICS)
+    writer.writerow(['','']+['ns','byte','byte','inst','inst','inst'])
+    writer.writerow(['0','kernel<float, 4>',955904,307950720,309938816,10,20,30])
+    writer.writerow(['1','kernel<float, 4>',1000,100,100,0,0,0])
+   points=metrics(path)
+   self.assertEqual(len(points),2)
+   self.assertAlmostEqual(points[0]['counter_seconds'],.000955904)
+   self.assertEqual(points[0]['dram_read_bytes'],307950720)
+   self.assertEqual(points[0]['dram_write_bytes'],309938816)
+   self.assertEqual(points[0]['scalar_fp32_flops'],90)
+   self.assertEqual(points[1]['scalar_fp32_flops'],0)
+
+ def test_wide_probe_does_not_invent_flops(self):
+  with tempfile.TemporaryDirectory() as directory:
+   path=Path(directory)/'probe.csv'
+   with path.open('w',newline='') as stream:
+    writer=csv.writer(stream,quoting=csv.QUOTE_ALL)
+    writer.writerow(['ID','Kernel Name']+METRICS[:3])
+    writer.writerow(['','']+['ns','byte','byte'])
+    writer.writerow(['0','probe',955904,307950720,309938816])
+   point=metrics(path)[0]
+   self.assertIsNone(point['scalar_fp32_flops'])
+   self.assertIsNone(point['arithmetic_intensity_flop_per_byte'])
+   self.assertGreater(point['bandwidth_byte_per_second'],0)
+
  def test_launch_attribution_uses_cpu_range_not_gpu_overlap(self):
   with tempfile.TemporaryDirectory() as directory:
    run=Path(directory);out=run/'analysis';out.mkdir();(run/'timeline').mkdir()
