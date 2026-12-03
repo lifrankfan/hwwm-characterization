@@ -1,0 +1,8 @@
+{
+  "target": "streaming add-zero",
+  "buffer_bytes": 268435456,
+  "launch_cap": 1,
+  "cache_control": "all",
+  "clock_control": "none",
+  "interpretation": "empirical streaming DRAM reference from measured bytes/time; not theoretical peak"
+}

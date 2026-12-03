@@ -1,0 +1,52 @@
+{
+  "target": "history_encoder",
+  "path": "encode_obs",
+  "invocation": 0,
+  "stage": "Encode candidate histories",
+  "family": "encoder",
+  "arguments": [
+    {
+      "visual": {
+        "shape": [
+          64,
+          3,
+          3,
+          224,
+          224
+        ],
+        "stride": [
+          0,
+          150528,
+          1,
+          672,
+          3
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "proprio": {
+        "shape": [
+          64,
+          3,
+          4
+        ],
+        "stride": [
+          0,
+          4,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    }
+  ],
+  "kwargs": {},
+  "config": {
+    "samples": 64,
+    "elites": 8,
+    "iterations": 6,
+    "horizon": 3
+  },
+  "scope": "one selected invocation inside native CEM",
+  "nested_overlap": "predictor includes attention and GEMM; never sum parent and child captures"
+}

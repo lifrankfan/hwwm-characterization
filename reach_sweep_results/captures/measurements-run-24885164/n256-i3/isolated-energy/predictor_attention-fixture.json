@@ -1,0 +1,32 @@
+{
+  "target": "predictor_attention",
+  "path": "predictor.transformer.layers.0.0.forward",
+  "invocation": 0,
+  "stage": "Predict candidate futures",
+  "family": "attention_block",
+  "arguments": [
+    {
+      "shape": [
+        256,
+        588,
+        404
+      ],
+      "stride": [
+        237552,
+        404,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  ],
+  "kwargs": {},
+  "config": {
+    "samples": 256,
+    "elites": 8,
+    "iterations": 3,
+    "horizon": 3
+  },
+  "scope": "one selected invocation inside native CEM",
+  "nested_overlap": "predictor includes attention and GEMM; never sum parent and child captures"
+}

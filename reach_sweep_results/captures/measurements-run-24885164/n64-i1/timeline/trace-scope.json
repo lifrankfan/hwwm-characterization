@@ -1,0 +1,11 @@
+{
+  "config": {
+    "samples": 64,
+    "elites": 8,
+    "iterations": 1,
+    "horizon": 3
+  },
+  "full_decision": true,
+  "leaf_ranges": "FINAL|shape_id|stage|module",
+  "warning": "Nested parent/child ranges overlap; use unique innermost launch attribution"
+}
