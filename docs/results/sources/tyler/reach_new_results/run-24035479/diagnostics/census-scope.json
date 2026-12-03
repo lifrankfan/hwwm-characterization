@@ -1,0 +1,10 @@
+{
+  "config": {
+    "samples": 300,
+    "elites": 30,
+    "iterations": 1,
+    "horizon": 5
+  },
+  "scope": "one native-size iteration, not whole-decision counts",
+  "device_times": null
+}

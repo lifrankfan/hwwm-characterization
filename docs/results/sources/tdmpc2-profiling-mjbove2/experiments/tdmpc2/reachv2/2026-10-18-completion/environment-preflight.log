@@ -1,0 +1,12 @@
+/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/glfw/__init__.py:914: GLFWError: (65544) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/gym/spaces/box.py:73: UserWarning: [33mWARN: Box bound precision lowered by casting to float64[0m
+  logger.warn(
+/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/gym/spaces/box.py:73: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/u/mbove/CS598_HSA/hwwm-characterization/tdmpc2/tdmpc2/envs/metaworld.py", line 51, in make_env
+    env.max_episode_steps = env._max_episode_steps
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: property 'max_episode_steps' of 'Timeout' object has no setter

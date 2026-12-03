@@ -1,0 +1,3 @@
+phase,requested_seconds,actual_seconds,exit_code,gpus,physical_gpu_hours
+scaling,1500,1365,0,1,0.37916666666666665
+stages,1800,1304,0,1,0.3622222222222222

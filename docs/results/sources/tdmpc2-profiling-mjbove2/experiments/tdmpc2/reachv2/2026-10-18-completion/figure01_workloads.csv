@@ -1,0 +1,6 @@
+workload,boundary,planner,status
+TD-MPC2 Reach-v2,39 state → 4 action,"N=256/512/1024; I=3/6/12
+H=3; proposals=24; elites=64",A100 + A40; this study
+TD-MPC2 Cheetah Run,Not established here,Outside requested task,Unmeasured
+DINO-WM PushT,Not established here,Outside requested task,Unmeasured
+DINO-WM Reach-v3,Not established here,Outside requested task,Unmeasured

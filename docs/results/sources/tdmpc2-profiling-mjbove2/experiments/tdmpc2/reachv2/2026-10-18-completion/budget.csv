@@ -1,0 +1,5 @@
+phase,task,device,job_id,state,requested_seconds,actual_seconds,gpu_count,physical_gpu_hours,account_hours,charge_unit,remaining_balance,reserve_gpu_hours
+a100,tdmpc2-reachv2,a100,22995618,CANCELLED by 98276,3600,1567,1,0.43527777777777776,0.43527777777777776,"account hours, 1000 billing units",accounts-after.txt (rounded),2
+a40,tdmpc2-reachv2,a40,22995619,CANCELLED by 98276,3600,1567,1,0.43527777777777776,0.21763888888888888,"account hours, 1000 billing units",accounts-after.txt (rounded),2
+a100-supplement,tdmpc2-reachv2,a100,22995804,COMPLETED,1500,90,1,0.025,0.025,"account hours, 1000 billing units",accounts-after.txt (rounded),2
+a40-supplement,tdmpc2-reachv2,a40,22995805,COMPLETED,1500,995,1,0.2763888888888889,0.13819444444444445,"account hours, 1000 billing units",accounts-after.txt (rounded),2

@@ -1,0 +1,8 @@
+TD-MPC2 environment ready
+Python: /u/mbove/miniconda3/envs/tdmpc2/bin/python
+CC: /u/mbove/miniconda3/envs/tdmpc2/bin/x86_64-conda-linux-gnu-gcc
+search/n256 complete
+search/n512 complete
+search/n1024 complete
+search/i3 complete
+search/i12 complete

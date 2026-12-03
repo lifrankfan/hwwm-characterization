@@ -1,0 +1,4 @@
+PROFILE_RESULT={"checkpoint": "/projects/bikd/models/vpal/tdmpc2/cheetah-run-1.pt", "checkpoint_and_model_load_seconds": 3.7706537850317545, "checkpoint_bytes": 31499938, "gpu": "NVIDIA A40", "input": {"action_dim": 6, "batch_size": 1, "observation_dim": 17, "rollout_horizon": 3}, "model": "TD-MPC2 Cheetah Run 5M", "parameter_count": 4958826, "peak_cuda_memory_bytes": 73417728, "python_process_seconds": 28.891118658997584, "torch_version": "2.7.1+cu126", "trainable_parameter_count": 4958826, "world_model_rollout": {"max_ms": 4.398079872131348, "mean_ms": 1.374942209839821, "median_ms": 1.3701119422912598, "min_ms": 1.3486080169677734, "p95_ms": 1.385472059249878, "repeats": 1000}}
+PROFILE_JSON=/projects/bikd/runs/vpal/wm-profile/22681492/tdmpc2/tdmpc2_wm_profile.json
+JOB_SCRIPT_WALL_SECONDS=123
+JOB_EXIT_STATUS=0

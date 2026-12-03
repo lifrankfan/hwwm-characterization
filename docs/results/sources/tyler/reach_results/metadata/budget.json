@@ -1,0 +1,109 @@
+{
+  "job_id": "interactive-22996001-22996465-22997072",
+  "scheduler": {
+    "JobID": "22996001,22996465,22997072",
+    "State": "22996001: COMPLETED; 22996465: COMPLETED; 22997072: COMPLETED",
+    "ElapsedRaw": "5394",
+    "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+    "Start": "2026-10-18T18:09:48",
+    "End": "2026-10-18T19:48:08",
+    "time_note": "Start/end span all jobs; ElapsedRaw is their summed allocated seconds, excluding queue gaps."
+  },
+  "individual_jobs": [
+    {
+      "JobID": "22996001",
+      "State": "COMPLETED",
+      "ElapsedRaw": "2143",
+      "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+      "Start": "2026-10-18T18:09:48",
+      "End": "2026-10-18T18:45:31"
+    },
+    {
+      "JobID": "22996465",
+      "State": "COMPLETED",
+      "ElapsedRaw": "2822",
+      "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+      "Start": "2026-10-18T18:47:45",
+      "End": "2026-10-18T19:34:47"
+    },
+    {
+      "JobID": "22997072",
+      "State": "COMPLETED",
+      "ElapsedRaw": "429",
+      "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+      "Start": "2026-10-18T19:40:59",
+      "End": "2026-10-18T19:48:08"
+    }
+  ],
+  "actual_elapsed_seconds": 5394,
+  "gpu_count": 1,
+  "physical_gpu_hours": 1.4983333333333333,
+  "site_charge_hours": 2.9966666666666666,
+  "site_charge_rule": "Slurm MAX_TRES; accounting billing units / 1000 = site allocation hours; derived from site accounts tool",
+  "phase_ledger": [
+    {
+      "phase": "clean-0",
+      "requested_seconds": "900",
+      "actual_seconds": "706",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.19611111111111112"
+    },
+    {
+      "phase": "clean-1",
+      "requested_seconds": "900",
+      "actual_seconds": "690",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.19166666666666668"
+    },
+    {
+      "phase": "clean-2",
+      "requested_seconds": "900",
+      "actual_seconds": "691",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.19194444444444445"
+    },
+    {
+      "phase": "calibrate",
+      "requested_seconds": "300",
+      "actual_seconds": "6",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.0016666666666666668"
+    },
+    {
+      "phase": "scaling",
+      "requested_seconds": "1500",
+      "actual_seconds": "1365",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.37916666666666665"
+    },
+    {
+      "phase": "stages",
+      "requested_seconds": "1800",
+      "actual_seconds": "1304",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.3622222222222222"
+    },
+    {
+      "phase": "trace",
+      "requested_seconds": "600",
+      "actual_seconds": "279",
+      "exit_code": "0",
+      "gpus": "1",
+      "physical_gpu_hours": "0.0775"
+    },
+    {
+      "phase": "counters",
+      "requested_seconds": "900",
+      "actual_seconds": "30",
+      "exit_code": "9",
+      "gpus": "1",
+      "physical_gpu_hours": "0.008333333333333333"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "device": "cpu",
+  "purpose": "Replay recorded DINO-WM actions to independently verify simulator success and recorded hand trajectories; not a new neural-policy evaluation.",
+  "episodes": [
+    {
+      "seed": 10000,
+      "success": false,
+      "actions": 100,
+      "max_proprio_trace_absolute_error": 1.6816602221858545e-08,
+      "minimum_benchmark_distance": 0.06258876112292158,
+      "final_benchmark_distance": 0.06896479843768338
+    },
+    {
+      "seed": 10001,
+      "success": true,
+      "actions": 93,
+      "max_proprio_trace_absolute_error": 1.6816602221858545e-08,
+      "minimum_benchmark_distance": 0.04979712144462419,
+      "final_benchmark_distance": 0.04979712144462419
+    }
+  ]
+}

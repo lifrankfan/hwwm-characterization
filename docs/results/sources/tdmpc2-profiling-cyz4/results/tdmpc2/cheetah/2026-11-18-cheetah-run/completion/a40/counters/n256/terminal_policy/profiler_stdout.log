@@ -1,0 +1,43 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2145436 (/u/czhu3/.conda/envs/tdmpc2/bin/python3.11)
+Episode length: 500
+Discount factor: 0.99
+==PROF== Profiling "ampere_sgemm_64x32_sliced1x4_tn" - 0 (1/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_layer_norm_kernel" - 1 (2/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 2 (3/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "ampere_sgemm_64x32_sliced1x4_tn" - 3 (4/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_layer_norm_kernel" - 4 (5/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 5 (6/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "ampere_sgemm_32x32_sliced1x4_tn" - 6 (7/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "unrolled_elementwise_kernel" - 7 (8/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 8 (9/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 9 (10/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 10 (11/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 11 (12/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "distribution_elementwise_grid..." - 12 (13/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 13 (14/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 14 (15/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 15 (16/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 16 (17/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 17 (18/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 18 (19/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 19 (20/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 20 (21/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 21 (22/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 22 (23/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 23 (24/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 24 (25/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 25 (26/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 26 (27/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 27 (28/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 28 (29/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 29 (30/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 30 (31/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 31 (32/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 32 (33/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 33 (34/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 34 (35/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 35 (36/128): 0%....50%....100% - 9 passes
+complete: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n256/terminal_policy/summary.json
+==PROF== Disconnected from process 2145436
+==PROF== Report: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n256/terminal_policy/capture.ncu-rep

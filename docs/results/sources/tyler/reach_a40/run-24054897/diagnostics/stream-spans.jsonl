@@ -1,0 +1,2 @@
+{"config": "native", "block": 0, "cuda_span_seconds": 76.2341640625, "wall_seconds": 76.23471678700298, "method": "preinitialized CUDA events on current stream; separate diagnostic call", "limitation": "Includes launch gaps; not kernel busy time or clean baseline"}
+{"config": "comparison", "block": 0, "cuda_span_seconds": 3.108174072265625, "wall_seconds": 3.1082398700527847, "method": "preinitialized CUDA events on current stream; separate diagnostic call", "limitation": "Includes launch gaps; not kernel busy time or clean baseline"}

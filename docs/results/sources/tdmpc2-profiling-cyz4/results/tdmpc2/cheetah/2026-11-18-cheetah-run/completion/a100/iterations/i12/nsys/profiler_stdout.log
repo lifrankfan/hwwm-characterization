@@ -1,0 +1,10 @@
+Episode length: 500
+Discount factor: 0.99
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-7dea.qdstrm'
+[1/1] [0%                          ] capture.nsys-repProcessing events...
+[1/1] [0%                          ] capture.nsys-rep[1/1] [5%                          ] capture.nsys-rep[1/1] [11%                         ] capture.nsys-rep[1/1] [=========46%                ] capture.nsys-rep[1/1] [============55%             ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+complete: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a100/iterations/i12/nsys/summary.json
+Generated:
+	/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a100/iterations/i12/nsys/capture.nsys-rep

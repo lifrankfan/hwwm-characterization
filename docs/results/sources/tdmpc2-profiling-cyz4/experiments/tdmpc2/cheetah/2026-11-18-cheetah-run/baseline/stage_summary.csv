@@ -1,0 +1,19 @@
+device,stage,measurement_kind,calls,mean_ms,share_of_instrumented_leaves_pct,flops,dram_bytes,AI,bottleneck,evidence
+a100,observation_h2d,in_call_stage,30,0.061332266529401144,0.20661897945374977,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,encode_observation,in_call_stage,30,0.23306133449077607,0.7851478154574464,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,prepare_proposals,in_call_stage,30,2.6674762569367885,8.986317530939113,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,sample_candidates,in_call_stage,30,0.6386346672972043,2.1514620389493992,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,rollout_and_score,in_call_stage,30,13.954043732459347,47.00902866310386,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,estimate_tail,in_call_stage,30,9.62231466770172,32.41609921052415,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,update_distribution,in_call_stage,30,2.2802773324151833,7.681903864897727,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,select_action,in_call_stage,30,0.18110613276561102,0.6101187261179672,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a100,action_d2h,in_call_stage,30,0.04550613376001517,0.15330317055660866,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,observation_h2d,in_call_stage,30,0.053499733284115794,0.18173614721435039,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,encode_observation,in_call_stage,30,0.22872746686140696,0.7769767443276538,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,prepare_proposals,in_call_stage,30,2.6245461349685986,8.91546318974122,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,sample_candidates,in_call_stage,30,0.6317738565305869,2.1461068971480244,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,rollout_and_score,in_call_stage,30,13.922405395532648,47.293774402640096,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,estimate_tail,in_call_stage,30,9.563818657398224,32.48785458839509,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,update_distribution,in_call_stage,30,2.1880149287482102,7.43258664648786,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,select_action,in_call_stage,30,0.17974613457918168,0.6105893986725973,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time
+a40,action_d2h,in_call_stage,30,0.04560320017238458,0.1549119853731052,,,,unresolved_without_compatible_counters,CUDA event leaves include launch gaps; not clean kernel busy time

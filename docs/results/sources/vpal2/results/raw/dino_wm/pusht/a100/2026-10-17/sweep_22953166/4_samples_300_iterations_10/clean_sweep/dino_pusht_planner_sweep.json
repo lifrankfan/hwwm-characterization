@@ -1,0 +1,91 @@
+{
+  "scope": "PushT observation and goal observation to selected five-action chunk; simulator excluded",
+  "mode": "clean_sweep",
+  "metadata": {
+    "checkpoint_epoch": 2,
+    "encoder_source": "official DINOv2 ViT-S/14",
+    "model_load_seconds": 4.799345984123647,
+    "image_size": 224,
+    "history_frames_at_planner_input": 1,
+    "model_num_hist": 3,
+    "action_dim": 10,
+    "parameter_count": 52319499,
+    "checkpoint": "/projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+    "checkpoint_bytes": 377929744,
+    "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_properties": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-40GB', major=8, minor=0, total_memory=40441MB, multi_processor_count=108)",
+    "torch_version": "2.3.0+cu121",
+    "cuda_version": "12.1",
+    "python": "3.9.19",
+    "hostname": "gpua019.delta.ncsa.illinois.edu",
+    "pid": 3411662,
+    "slurm_job_id": "22953754",
+    "process_setup_seconds": 13.927459435071796,
+    "input_source": "deterministic representative PushT simulator-shaped arrays; no simulator or file I/O",
+    "precision": "released FP32/default model path"
+  },
+  "configurations": [
+    {
+      "config_id": "samples_300_iterations_10",
+      "samples": 300,
+      "iterations": 10,
+      "horizon": 5,
+      "topk": 30,
+      "warmup": 2,
+      "requested_repeats": 30,
+      "first_call": {
+        "wall_ms": 22291.792397,
+        "cuda_ms": 22291.76171875,
+        "process_cpu_ms": 17591.081059,
+        "start_unix_ns": 1792259177525860526,
+        "end_unix_ns": 1792259199817654406,
+        "action_shape": [
+          1,
+          5,
+          10
+        ]
+      },
+      "status": "ok",
+      "wall_ms": {
+        "count": 30,
+        "mean": 17177.514178933332,
+        "median": 17175.870683,
+        "stdev": 8.380098725140808,
+        "min": 17172.341025,
+        "max": 17219.189963,
+        "p50": 17175.835905,
+        "p90": 17178.128602,
+        "p95": 17187.314509,
+        "p99": 17219.189963
+      },
+      "cuda_ms": {
+        "count": 30,
+        "mean": 17177.474283854168,
+        "median": 17175.8251953125,
+        "stdev": 8.37988748178254,
+        "min": 17172.30078125,
+        "max": 17219.15234375,
+        "p50": 17175.783203125,
+        "p90": 17178.083984375,
+        "p95": 17187.263671875,
+        "p99": 17219.15234375
+      },
+      "process_cpu_ms": {
+        "count": 30,
+        "mean": 17119.9701888,
+        "median": 17124.83713,
+        "stdev": 20.180946056760988,
+        "min": 17047.494253,
+        "max": 17133.096693,
+        "p50": 17124.677367,
+        "p90": 17130.879483,
+        "p95": 17132.040881,
+        "p99": 17133.096693
+      },
+      "peak_cuda_allocated_bytes": 19313471488,
+      "peak_cuda_reserved_bytes": 25325207552,
+      "max_rss_kib": 924908
+    }
+  ]
+}

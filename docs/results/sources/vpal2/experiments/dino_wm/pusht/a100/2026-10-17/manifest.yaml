@@ -1,0 +1,47 @@
+experiment: dino_wm_pusht_a100_cem_sweep
+frozen_at: "2026-10-17T15:07:27-05:00"
+parent_repository:
+  remote: git@github.com:lifrankfan/hwwm-characterization.git
+  commit_at_run: 2264f11
+submodules:
+  dino_wm: 0a9492fa12044b852ae9e001cc74604b79c8bb0c
+  tdmpc2: e9f59321933cbc8e11a002b842adc7d4ffae8ff1
+cluster:
+  system: UIUC Delta
+  slurm_account: bikd-delta-gpu
+  gpu: NVIDIA A100-SXM4-40GB
+jobs:
+  sweep_array: 22953166
+  completed_cells: 8
+  requested_cells: 9
+  pending_cell:
+    samples: 600
+    iterations: 30
+    state: JobHeldUser
+planner:
+  horizon: 5
+  topk: 30
+  warmup_calls: 2
+  measured_calls: 30
+  samples: [100, 300, 600]
+  iterations: [5, 10, 30]
+boundary: simulator-shaped observation and goal to selected five-action chunk
+excluded:
+  - PushT simulator execution
+  - dataset file I/O
+  - model training
+  - task success
+collected:
+  - clean planner wall and CUDA-event latency
+  - cold and warmup calls
+  - CPU process time and peak RSS
+  - CUDA allocated and reserved peaks
+  - NVML telemetry and integrated GPU energy
+  - environment and commit provenance
+not_collected:
+  - Nsight Systems stage timeline
+  - Nsight Compute hardware counters
+  - CPU energy
+  - 600x30 configuration
+raw_data: results/raw/dino_wm/pusht/a100/2026-10-17/
+report_input: reports/dino_wm/pusht/a100/2026-10-17/results_table.json

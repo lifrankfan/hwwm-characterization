@@ -1,0 +1,3 @@
+device,kernel_count,kernel_union_ms,first_to_last_kernel_span_ms,busy_fraction_within_kernel_span,unmapped_kernels,scope
+a100,1364,10.26072,42.140242,0.24348982143956363,0,single instrumented Nsight call; span excludes boundary work before first/after last kernel
+a40,1364,8.817537,42.867588,0.20569239864860137,0,single instrumented Nsight call; span excludes boundary work before first/after last kernel

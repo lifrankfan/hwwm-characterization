@@ -1,0 +1,893 @@
+{
+  "task": "reach-v3",
+  "model": "DINO-WM",
+  "planner": "CEM",
+  "gradient_mode": "inference_mode",
+  "repository": "REPO_ROOT",
+  "revisions": {
+    ".": {
+      "command": [
+        "git",
+        "-C",
+        "REPO_ROOT",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "136052da33648d08156cc7f9ab3cbbb7ca8b7891\n",
+      "stderr": ""
+    },
+    "dino_wm": {
+      "command": [
+        "git",
+        "-C",
+        "REPO_ROOT/dino_wm",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "0a9492fa12044b852ae9e001cc74604b79c8bb0c\n",
+      "stderr": ""
+    }
+  },
+  "source_and_asset_sha256": {
+    "REPO_ROOT/outputs/reach-v3-continuation-v1/model/checkpoints/model_best.pth": "26743a871e76f769900adca90c3a48f8de898edceafee634f831351b3b32435e",
+    "REPO_ROOT/outputs/reach-v3-continuation-v1/model/hydra.yaml": "6bcc31fd2b2a5fb9d4e69f8d89b366381baf94365ad60840bb2bd26a94736aa5",
+    "REPO_ROOT/data/reach-v3-pilot-v1/stats.npz": "c4840d35dd29e1e41d405cabb2798616575891f4e88ddfd3f91ab0fc29c3b25c",
+    "REPO_ROOT/scripts/reach-characterize.py": "8256419b0cf19ba3534249a97c3956892d1dde9500659b5e42a555ad1db1e8e5",
+    "REPO_ROOT/scripts/reach-characterize-job.sh": "886a1769d75116f0b5369b9acd873eb3e1b1572677939f9c63caf0a64a077f21",
+    "REPO_ROOT/scripts/report-reach-characterization.py": "a9e283cc5db1a792a31561647bef0bf29e1119c06d25ce7ea2ef7f88c7518e03",
+    "REPO_ROOT/scripts/reach-sweep.py": "622d4f36e2a9dd93c0e16673b67a8d3ca8253436ff4d056c2f4f6a551c5c5ce4",
+    "REPO_ROOT/scripts/reach_planning.py": "78affe7a2742ce05180ed8e9eabf035def5f4de7df1ebbc4e7a0860c813a2b96",
+    "REPO_ROOT/scripts/reach_timing.py": "54afc4b52d020356d8c70002756fd5ec80ba9072aefc8e6d588cd663d989eb1f",
+    "REPO_ROOT/scripts/reach_env.py": "16ce93cd5e4eb67227a74a3fa7383f20598afc72e02079a414cfc5a8e1d6a2ae",
+    "REPO_ROOT/dino_wm/models/visual_world_model.py": "931d44c0d541d95be8236f65247de9b40ac3843fe047c1a44d4a2482d1bf636f",
+    "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00000.npz": "afd1030daf421aed6da5e5935563fa32975538a1205fd2713292534b708c2985",
+    "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00001.npz": "fc4c9a8b20ce4031c7993b01efb8e87970af7eb98032918a429bdc4d9afd703b",
+    "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00002.npz": "a402aaebe234ef5b5a44ae8940c9b5e6ef3084307d6bdacb945b9421c3fb46fe",
+    "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00003.npz": "1804891a0094d157d46e354a4d8a97a252a8748f890b240d3797b15529357815",
+    "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00004.npz": "84baee4a9117849f00706c2969dd4c62315bddf6997df6a32eb594c019b30bcd",
+    "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00005.npz": "77df3f7b1728dce82e7f382e6e94e540017d0307234071bf780a78fd8e81c8f6"
+  },
+  "checkpoint": "REPO_ROOT/outputs/reach-v3-continuation-v1/model/checkpoints/model_best.pth",
+  "config_path": "REPO_ROOT/outputs/reach-v3-continuation-v1/model/hydra.yaml",
+  "config": {
+    "ckpt_base_path": "./",
+    "training": {
+      "seed": 0,
+      "epochs": 1,
+      "batch_size": 4,
+      "save_every_x_epoch": 1,
+      "reconstruct_every_x_batch": 500,
+      "num_reconstruct_samples": 1,
+      "encoder_lr": 1e-06,
+      "decoder_lr": 0.0003,
+      "predictor_lr": 0.0005,
+      "action_encoder_lr": 0.0005
+    },
+    "img_size": 224,
+    "frameskip": 1,
+    "concat_dim": 1,
+    "normalize_action": true,
+    "action_emb_dim": 10,
+    "num_action_repeat": 1,
+    "proprio_emb_dim": 10,
+    "num_proprio_repeat": 1,
+    "num_hist": 3,
+    "num_pred": 1,
+    "has_predictor": true,
+    "has_decoder": false,
+    "debug": false,
+    "model": {
+      "_target_": "models.visual_world_model.VWorldModel",
+      "image_size": 224,
+      "num_hist": 3,
+      "num_pred": 1,
+      "train_encoder": false,
+      "train_predictor": true,
+      "train_decoder": false
+    },
+    "plan_settings": {
+      "plan_cfg_path": null,
+      "planner": [
+        "cem"
+      ],
+      "goal_source": [
+        "dset"
+      ],
+      "goal_H": [
+        5
+      ],
+      "alpha": [
+        1
+      ]
+    },
+    "env": {
+      "name": "reach-v3",
+      "args": [],
+      "kwargs": {},
+      "dataset": {
+        "_target_": "datasets.reach_v3_dset.load_reach_v3_slice_train_val",
+        "n_rollout": null,
+        "normalize_action": true,
+        "data_path": "REPO_ROOT/data/reach-v3-pilot-v1",
+        "transform": {
+          "_target_": "datasets.img_transforms.default_transform",
+          "img_size": 224
+        }
+      },
+      "decoder_path": null,
+      "num_workers": 0
+    },
+    "encoder": {
+      "_target_": "models.dino.DinoV2Encoder",
+      "name": "dinov2_vits14",
+      "feature_key": "x_norm_patchtokens"
+    },
+    "action_encoder": {
+      "_target_": "models.proprio.ProprioceptiveEmbedding",
+      "num_frames": 1,
+      "tubelet_size": 1,
+      "use_3d_pos": false
+    },
+    "proprio_encoder": {
+      "_target_": "models.proprio.ProprioceptiveEmbedding",
+      "num_frames": 1,
+      "tubelet_size": 1,
+      "use_3d_pos": false
+    },
+    "predictor": {
+      "_target_": "models.vit.ViTPredictor",
+      "depth": 6,
+      "heads": 16,
+      "mlp_dim": 2048,
+      "dropout": 0.1,
+      "emb_dropout": 0,
+      "pool": "mean"
+    }
+  },
+  "input_bank": [
+    {
+      "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00000.npz",
+      "sha256": "afd1030daf421aed6da5e5935563fa32975538a1205fd2713292534b708c2985",
+      "shapes": {
+        "visual": [
+          65,
+          224,
+          224,
+          3
+        ],
+        "proprio": [
+          65,
+          4
+        ],
+        "state": [
+          65,
+          39
+        ],
+        "action": [
+          64,
+          4
+        ],
+        "reward": [
+          64
+        ],
+        "success": [
+          64
+        ],
+        "terminated": [
+          64
+        ],
+        "truncated": [
+          64
+        ],
+        "seed": [],
+        "policy": []
+      },
+      "selected_history": [
+        0,
+        1,
+        2
+      ],
+      "goal_index": 64
+    },
+    {
+      "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00001.npz",
+      "sha256": "fc4c9a8b20ce4031c7993b01efb8e87970af7eb98032918a429bdc4d9afd703b",
+      "shapes": {
+        "visual": [
+          65,
+          224,
+          224,
+          3
+        ],
+        "proprio": [
+          65,
+          4
+        ],
+        "state": [
+          65,
+          39
+        ],
+        "action": [
+          64,
+          4
+        ],
+        "reward": [
+          64
+        ],
+        "success": [
+          64
+        ],
+        "terminated": [
+          64
+        ],
+        "truncated": [
+          64
+        ],
+        "seed": [],
+        "policy": []
+      },
+      "selected_history": [
+        0,
+        1,
+        2
+      ],
+      "goal_index": 64
+    },
+    {
+      "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00002.npz",
+      "sha256": "a402aaebe234ef5b5a44ae8940c9b5e6ef3084307d6bdacb945b9421c3fb46fe",
+      "shapes": {
+        "visual": [
+          65,
+          224,
+          224,
+          3
+        ],
+        "proprio": [
+          65,
+          4
+        ],
+        "state": [
+          65,
+          39
+        ],
+        "action": [
+          64,
+          4
+        ],
+        "reward": [
+          64
+        ],
+        "success": [
+          64
+        ],
+        "terminated": [
+          64
+        ],
+        "truncated": [
+          64
+        ],
+        "seed": [],
+        "policy": []
+      },
+      "selected_history": [
+        0,
+        1,
+        2
+      ],
+      "goal_index": 64
+    },
+    {
+      "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00003.npz",
+      "sha256": "1804891a0094d157d46e354a4d8a97a252a8748f890b240d3797b15529357815",
+      "shapes": {
+        "visual": [
+          65,
+          224,
+          224,
+          3
+        ],
+        "proprio": [
+          65,
+          4
+        ],
+        "state": [
+          65,
+          39
+        ],
+        "action": [
+          64,
+          4
+        ],
+        "reward": [
+          64
+        ],
+        "success": [
+          64
+        ],
+        "terminated": [
+          64
+        ],
+        "truncated": [
+          64
+        ],
+        "seed": [],
+        "policy": []
+      },
+      "selected_history": [
+        0,
+        1,
+        2
+      ],
+      "goal_index": 64
+    },
+    {
+      "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00004.npz",
+      "sha256": "84baee4a9117849f00706c2969dd4c62315bddf6997df6a32eb594c019b30bcd",
+      "shapes": {
+        "visual": [
+          65,
+          224,
+          224,
+          3
+        ],
+        "proprio": [
+          65,
+          4
+        ],
+        "state": [
+          65,
+          39
+        ],
+        "action": [
+          64,
+          4
+        ],
+        "reward": [
+          64
+        ],
+        "success": [
+          64
+        ],
+        "terminated": [
+          64
+        ],
+        "truncated": [
+          64
+        ],
+        "seed": [],
+        "policy": []
+      },
+      "selected_history": [
+        0,
+        1,
+        2
+      ],
+      "goal_index": 64
+    },
+    {
+      "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00005.npz",
+      "sha256": "77df3f7b1728dce82e7f382e6e94e540017d0307234071bf780a78fd8e81c8f6",
+      "shapes": {
+        "visual": [
+          65,
+          224,
+          224,
+          3
+        ],
+        "proprio": [
+          65,
+          4
+        ],
+        "state": [
+          65,
+          39
+        ],
+        "action": [
+          64,
+          4
+        ],
+        "reward": [
+          64
+        ],
+        "success": [
+          64
+        ],
+        "terminated": [
+          64
+        ],
+        "truncated": [
+          64
+        ],
+        "seed": [],
+        "policy": []
+      },
+      "selected_history": [
+        0,
+        1,
+        2
+      ],
+      "goal_index": 64
+    }
+  ],
+  "selected_input": {
+    "path": "REPO_ROOT/data/reach-v3-pilot-v1/val/episode_00000.npz",
+    "sha256": "afd1030daf421aed6da5e5935563fa32975538a1205fd2713292534b708c2985",
+    "shapes": {
+      "visual": [
+        65,
+        224,
+        224,
+        3
+      ],
+      "proprio": [
+        65,
+        4
+      ],
+      "state": [
+        65,
+        39
+      ],
+      "action": [
+        64,
+        4
+      ],
+      "reward": [
+        64
+      ],
+      "success": [
+        64
+      ],
+      "terminated": [
+        64
+      ],
+      "truncated": [
+        64
+      ],
+      "seed": [],
+      "policy": []
+    },
+    "selected_history": [
+      0,
+      1,
+      2
+    ],
+    "goal_index": 64
+  },
+  "num_environments": 1,
+  "num_samples": 300,
+  "iterations_requested": 10,
+  "iterations_executed_expected": 10,
+  "num_elites": 30,
+  "num_pi_trajs": 0,
+  "horizon": 5,
+  "horizon_semantics": "additional future controls; supplied action length = history_frames - 1 + horizon = 7",
+  "predictor_calls_expected": 50,
+  "history_frames": 3,
+  "context_capacity": 3,
+  "num_patches_expected": 196,
+  "frameskip": 1,
+  "action_repeat": 1,
+  "first_step_behavior": "fresh mean=0/std=1 on every call; no inter-call warm start",
+  "native_boundary": "CPU real observation/goal arrays -> normalized CPU NumPy sequence [5,4]; no simulator",
+  "deployment_boundary": "Native already includes 80-byte sequence D2H. First physical action selection/environment delivery excluded.",
+  "deployment_transfer_status": "80 bytes is analytic output payload, not measured bus traffic/crossing count",
+  "precision": "FP32, CUDA matmul/cudnn TF32 disabled",
+  "quality_status": "not measured in this study; historical development trials separate",
+  "resolved_plan": {
+    "task": "Reach-v3",
+    "model": "DINO-WM",
+    "device_target": "one A100 40GB",
+    "baseline": {
+      "num_samples": 300,
+      "num_elites": 30,
+      "iterations_requested": 10,
+      "horizon": 5
+    },
+    "prior_run_gpu_hours": 0.5,
+    "prior_run": "22976895",
+    "phases": [
+      {
+        "phase": "clean",
+        "independent_processes": 3,
+        "allocation_cap_seconds_each": 900
+      },
+      {
+        "phase": "scaling",
+        "independent_processes": 1,
+        "allocation_cap_seconds_each": 1500
+      },
+      {
+        "phase": "stages",
+        "independent_processes": 1,
+        "allocation_cap_seconds_each": 1800
+      },
+      {
+        "phase": "trace",
+        "independent_processes": 1,
+        "allocation_cap_seconds_each": 600
+      },
+      {
+        "phase": "counters",
+        "independent_processes": 1,
+        "allocation_cap_seconds_each": 900
+      },
+      {
+        "phase": "calibrate",
+        "independent_processes": 1,
+        "allocation_cap_seconds_each": 300
+      }
+    ],
+    "phase_caps_hours": 2.1666666666666665,
+    "new_allocation_cap_hours": 2.25,
+    "reserve_hours_not_automatically_used": 1,
+    "expected_new_hours": [
+      1.5,
+      2.0
+    ],
+    "clean_baseline_compute_seconds": 2022.5209940912785,
+    "scaling_compute_seconds": 1348.3473293941856,
+    "stage_compute_seconds": 1296.4878167251784,
+    "scope_exclusions": [
+      "training",
+      "exhaustive grid",
+      "other tasks",
+      "second GPU",
+      "closed-loop quality"
+    ],
+    "billing_balance": null,
+    "billing_status": "Must verify site balance before submission; GPU-hours are not billing units."
+  },
+  "tools": {
+    "nsys": {
+      "command": [
+        "nsys",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0\n",
+      "stderr": ""
+    },
+    "ncu": {
+      "command": [
+        "/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/profilers/12.9/Nsight_Compute/ncu",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.2.1.0 (build 35987062) (public-release)\n",
+      "stderr": ""
+    }
+  },
+  "packages": {
+    "contourpy": "1.3.3",
+    "cycler": "0.12.1",
+    "einops": "0.4.1",
+    "fonttools": "4.67.0",
+    "gymnasium": "0.29.1",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "metaworld": "3.1.1",
+    "mujoco": "3.1.2",
+    "numpy": "1.24.4",
+    "pillow": "12.3.0",
+    "pip": "26.2.1",
+    "setuptools": "84.0.0",
+    "torchvision": "0.22.1",
+    "absl-py": "2.5.0",
+    "antlr4-python3-runtime": "4.9.3",
+    "attrs": "26.1.0",
+    "certifi": "2026.7.22",
+    "charset-normalizer": "3.5.2",
+    "click": "8.5.0",
+    "cloudpickle": "3.1.2",
+    "decorator": "4.4.2",
+    "dm-control": "1.0.16",
+    "dm-env": "1.6",
+    "dm-tree": "0.1.10",
+    "docker-pycreds": "0.4.0",
+    "etils": "1.14.0",
+    "Farama-Notifications": "0.0.6",
+    "ffmpeg": "1.4",
+    "filelock": "4.0.10",
+    "fsspec": "2026.9.0",
+    "gitdb": "4.0.12",
+    "GitPython": "3.2.0",
+    "glfw": "2.7.0",
+    "h5py": "3.11.0",
+    "hydra-core": "1.3.2",
+    "hydra-submitit-launcher": "1.2.0",
+    "idna": "3.20",
+    "imageio": "2.34.1",
+    "imageio-ffmpeg": "0.4.9",
+    "importlib_metadata": "9.0.1",
+    "Jinja2": "3.1.6",
+    "kornia": "0.7.2",
+    "kornia_rs": "0.2.0",
+    "labmaze": "1.0.6",
+    "lxml": "6.1.3",
+    "MarkupSafe": "3.0.4",
+    "moviepy": "1.0.3",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "nvidia-cublas-cu12": "12.6.4.1",
+    "nvidia-cuda-cupti-cu12": "12.6.80",
+    "nvidia-cuda-nvrtc-cu12": "12.6.77",
+    "nvidia-cuda-runtime-cu12": "12.6.77",
+    "nvidia-cudnn-cu12": "9.5.1.17",
+    "nvidia-cufft-cu12": "11.3.0.4",
+    "nvidia-cufile-cu12": "1.11.1.6",
+    "nvidia-curand-cu12": "10.3.7.77",
+    "nvidia-cusolver-cu12": "11.7.1.2",
+    "nvidia-cusparse-cu12": "12.5.4.2",
+    "nvidia-cusparselt-cu12": "0.6.3",
+    "nvidia-nccl-cu12": "2.26.2",
+    "nvidia-nvjitlink-cu12": "12.6.85",
+    "nvidia-nvtx-cu12": "12.6.77",
+    "omegaconf": "2.3.0",
+    "orjson": "3.12.0",
+    "packaging": "26.3",
+    "pandas": "2.0.3",
+    "platformdirs": "4.12.3",
+    "proglog": "0.1.12",
+    "protobuf": "5.29.6",
+    "psutil": "7.2.2",
+    "PyOpenGL": "3.1.10",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2026.5",
+    "PyYAML": "6.0.3",
+    "requests": "2.34.2",
+    "scipy": "1.15.3",
+    "sentry-sdk": "2.71.0",
+    "setproctitle": "1.3.8",
+    "six": "1.17.0",
+    "smmap": "5.0.3",
+    "submitit": "1.5.1",
+    "sympy": "1.14.0",
+    "tensordict": "0.8.3",
+    "termcolor": "2.4.0",
+    "torch": "2.7.1",
+    "torchrl": "0.8.1",
+    "tqdm": "4.66.4",
+    "triton": "3.3.1",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.5",
+    "urllib3": "2.8.0",
+    "wandb": "0.17.4",
+    "wheel": "0.48.0",
+    "wrapt": "2.5.0",
+    "zipp": "4.1.1"
+  },
+  "commands": {
+    "validate": "REPO_ROOT/.venv/reach/bin/python scripts/reach-characterize.py validate",
+    "launch": "See docs/reach-characterization.md; no automatic submission"
+  },
+  "validation_status": {
+    "status": "passed",
+    "device": "cuda",
+    "samples": 300,
+    "iterations": 10,
+    "horizon": 5,
+    "checks": [
+      "same RNG seed/device",
+      "final actions",
+      "per-iteration costs/elite indices/mean/std",
+      "terminal predicted latents",
+      "predictor/encoder counts",
+      "exclusive stage partition"
+    ],
+    "predictor_calls": 50,
+    "cuda_initialized": true
+  },
+  "hardware_comparison": "one device; second device unmeasured",
+  "metadata.json": {
+    "schema_version": 1,
+    "task": "reach-v3",
+    "image_size": 224,
+    "camera": "corner",
+    "seed": 1000,
+    "steps": 64,
+    "train_episodes": 12,
+    "val_episodes": 6,
+    "policy": "mixed",
+    "noise_std": 0.1,
+    "proprio_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "action_scaling": "identity",
+    "metaworld_version": "3.1.1",
+    "mujoco_version": "3.3.0",
+    "split": "disjoint episode seeds; not an official MT1 evaluation protocol"
+  },
+  "collection.json": {
+    "schema_version": 1,
+    "task": "reach-v3",
+    "image_size": 224,
+    "camera": "corner",
+    "seed": 1000,
+    "steps": 64,
+    "train_episodes": 12,
+    "val_episodes": 6,
+    "policy": "mixed",
+    "noise_std": 0.1,
+    "proprio_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "action_scaling": "identity",
+    "metaworld_version": "3.1.1",
+    "mujoco_version": "3.3.0",
+    "split": "disjoint episode seeds; not an official MT1 evaluation protocol"
+  },
+  "chunk_jobs": {
+    "A": "22996001",
+    "B": "22996465",
+    "C": "22997072"
+  },
+  "comparison_note": "Chunks may run on different nodes; retain per-phase hardware metadata and account for node variability.",
+  "analysis_source_sha256": {
+    "report-reach-characterization.py": "a9e283cc5db1a792a31561647bef0bf29e1119c06d25ce7ea2ef7f88c7518e03",
+    "finish-reach-characterization.py": "1a2af4c2026a423b682df6e43474f77a84b1fea8aca1b824d09004a8ffb052ab",
+    "review-reach-characterization.py": "44a956c34a945814255d77f8a0a4a22787d9da0c9d92ee019d55c4cc4376b126"
+  },
+  "job_id": "interactive-22996001-22996465-22997072",
+  "actual_run_root": "reach_results/raw",
+  "report_root": "reach_results",
+  "budget": {
+    "job_id": "interactive-22996001-22996465-22997072",
+    "scheduler": {
+      "JobID": "22996001,22996465,22997072",
+      "State": "22996001: COMPLETED; 22996465: COMPLETED; 22997072: COMPLETED",
+      "ElapsedRaw": "5394",
+      "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+      "Start": "2026-10-18T18:09:48",
+      "End": "2026-10-18T19:48:08",
+      "time_note": "Start/end span all jobs; ElapsedRaw is their summed allocated seconds, excluding queue gaps."
+    },
+    "individual_jobs": [
+      {
+        "JobID": "22996001",
+        "State": "COMPLETED",
+        "ElapsedRaw": "2143",
+        "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+        "Start": "2026-10-18T18:09:48",
+        "End": "2026-10-18T18:45:31"
+      },
+      {
+        "JobID": "22996465",
+        "State": "COMPLETED",
+        "ElapsedRaw": "2822",
+        "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+        "Start": "2026-10-18T18:47:45",
+        "End": "2026-10-18T19:34:47"
+      },
+      {
+        "JobID": "22997072",
+        "State": "COMPLETED",
+        "ElapsedRaw": "429",
+        "AllocTRES": "billing=2000,cpu=4,gres/gpu=1,mem=32G,node=1",
+        "Start": "2026-10-18T19:40:59",
+        "End": "2026-10-18T19:48:08"
+      }
+    ],
+    "actual_elapsed_seconds": 5394,
+    "gpu_count": 1,
+    "physical_gpu_hours": 1.4983333333333333,
+    "site_charge_hours": 2.9966666666666666,
+    "site_charge_rule": "Slurm MAX_TRES; accounting billing units / 1000 = site allocation hours; derived from site accounts tool",
+    "phase_ledger": [
+      {
+        "phase": "clean-0",
+        "requested_seconds": "900",
+        "actual_seconds": "706",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.19611111111111112"
+      },
+      {
+        "phase": "clean-1",
+        "requested_seconds": "900",
+        "actual_seconds": "690",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.19166666666666668"
+      },
+      {
+        "phase": "clean-2",
+        "requested_seconds": "900",
+        "actual_seconds": "691",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.19194444444444445"
+      },
+      {
+        "phase": "calibrate",
+        "requested_seconds": "300",
+        "actual_seconds": "6",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.0016666666666666668"
+      },
+      {
+        "phase": "scaling",
+        "requested_seconds": "1500",
+        "actual_seconds": "1365",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.37916666666666665"
+      },
+      {
+        "phase": "stages",
+        "requested_seconds": "1800",
+        "actual_seconds": "1304",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.3622222222222222"
+      },
+      {
+        "phase": "trace",
+        "requested_seconds": "600",
+        "actual_seconds": "279",
+        "exit_code": "0",
+        "gpus": "1",
+        "physical_gpu_hours": "0.0775"
+      },
+      {
+        "phase": "counters",
+        "requested_seconds": "900",
+        "actual_seconds": "30",
+        "exit_code": "9",
+        "gpus": "1",
+        "physical_gpu_hours": "0.008333333333333333"
+      }
+    ]
+  },
+  "available_artifacts": [
+    "budget.csv",
+    "calibrate.log",
+    "clean-0.log",
+    "clean-1.log",
+    "clean-2.log",
+    "counters.log",
+    "manifest.json",
+    "power.csv",
+    "scaling.log",
+    "stages.log",
+    "timeline.nsys-rep",
+    "timeline.sqlite",
+    "trace.log"
+  ],
+  "measurement_gaps": [
+    "one GPU only",
+    "closed-loop quality not measured",
+    "precision sensitivity not measured",
+    "counter-based DRAM roofline and >=95% stage coverage not established",
+    "Counter probe failed: unavailable driver profiling resource"
+  ],
+  "counter_status": {
+    "status": "failed",
+    "phase_exit_code": 9,
+    "reason": "Nsight Compute driver resource unavailable; concurrent profiling (for example DCGM) suggested by the tool, not proven.",
+    "failed_kernel": "implicit_convolve_sgemm",
+    "usable_counter_capture": false,
+    "kernel_time_coverage": null,
+    "stage_coverage": null,
+    "DRAM_bytes": null,
+    "hardware_FLOPs": null,
+    "source": "reach_results/raw/22997072/counters.log"
+  },
+  "trace_attribution": "Correlate each GPU launch/copy to its CPU CUDA API and choose the innermost same-thread enclosing NVTX range; each event assigned exactly once.",
+  "iterations_executed": 10,
+  "num_patches": 196,
+  "supplied_action_length": 7,
+  "verified_invocation_evidence": "tables/verified-invocation-counts.csv",
+  "scope_status": "Partial characterization: see PLAN_AUDIT.md",
+  "audit_date": "2026-11-15"
+}

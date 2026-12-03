@@ -1,0 +1,6 @@
+Project Summary for User 'czhu3':
+
+Account                        Balance(Hours)   Deposited(Hours)  Project
+----------------------------  ----------------  ----------------  ----------------------
+*bche-delta-gpu (czhu3)                      7                10  Sub-Allocation
+*bikd-delta-gpu (czhu3)                     10                10  Sub-Allocation

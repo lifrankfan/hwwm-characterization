@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "checks": {
+    "baseline_clean_blocks": true,
+    "candidate_clean_blocks": true,
+    "completion_clean_blocks": true,
+    "a40_stage_energy_blocks": true,
+    "completion_png_pdf_pairs": true,
+    "candidate-scaling_validation": true,
+    "completion_validation": true
+  }
+}

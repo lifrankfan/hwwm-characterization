@@ -1,0 +1,11 @@
+{
+  "aggregation": "Sum weighted FLOPs / sum weighted bytes; sum weighted FLOPs / sum replay seconds. Not mean AI.",
+  "arithmetic_limits": "Strict FP32 workload only. Special/integer operations excluded; tensor math not assumed.",
+  "bytes": "dram__bytes_read.sum + dram__bytes_write.sum; Nsight decimal byte/Kbyte/Mbyte/Gbyte units multiplied by 1/1e3/1e6/1e9. L1/L2 recorded separately.",
+  "cache_clock": "kernel replay, cache-control all, clock-control none; clocks/power telemetry saved; calibration empirical under observed conditions.",
+  "coverage": "Sum native Nsight duration of matched kernels / all duration within each stage; not FLOP or byte coverage. Unmatched rows retained.",
+  "flops": "FADD thread instructions + FMUL thread instructions + 2*FFMA thread instructions; scalar FP32 only. Special, integer, tensor math excluded; no tensor instruction multiplier assumed.",
+  "matching": "Exact device class/N/precision/leaf/mangled linker symbol/grid/block and ordinal within the stage invocation. Offline NCU symbol export avoids demangler simplifications; no fuzzy matching. Three Nsight call occurrence counts; representative-average counters per signature.",
+  "roofs": "Large GEMM analytic 2MNK and streaming-copy analytic read+write bytes; per-math-mode empirical ceilings. Small representative GEMMs shown separately.",
+  "time": "gpu__time_duration.sum: ns/us/ms/s or nsecond/usecond/msecond/second converted to seconds. Counter-replay duration only for replay rates."
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profile_planner.py", line 111, in execute
+    result = _launch_profiler(cfg, output_dir, options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profile_planner.py", line 72, in _launch_profiler
+    command = build_profiler_command(options["mode"], python_command, output_dir, options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profiling/profilers.py", line 63, in build_profiler_command
+    info = discover_profiler(tool, output_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profiling/profilers.py", line 50, in discover_profiler
+    raise ProfilerUnavailable(f"Could not inspect {tool} options; see profiler_discovery.json")
+profiling.profilers.ProfilerUnavailable: Could not inspect nsys options; see profiler_discovery.json

@@ -1,0 +1,11 @@
+{
+  "config": {
+    "samples": 300,
+    "elites": 30,
+    "iterations": 10,
+    "horizon": 5
+  },
+  "full_native_decision": true,
+  "method": "Nsight Systems CUDA/NVTX/OSRT",
+  "caution": "Unsynchronized host NVTX spans are launch attribution, not GPU stage elapsed time"
+}

@@ -1,0 +1,28 @@
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['CC', 'LD_LIBRARY_PATH', 'CXX', 'CPATH']
+Using cache found in /projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+CONFIG_START=samples_100_iterations_10
+CONFIG_RESULT={"config_id": "samples_100_iterations_10", "cuda_ms": {"count": 30, "max": 5894.2744140625, "mean": 5850.431380208333, "median": 5847.673583984375, "min": 5844.21533203125, "p50": 5847.62451171875, "p90": 5853.27685546875, "p95": 5879.99853515625, "p99": 5894.2744140625, "stdev": 10.487959473217712}, "first_call": {"action_shape": [1, 5, 10], "cuda_ms": 25252.689453125, "end_unix_ns": 1792256556160574769, "process_cpu_ms": 6278.771433, "start_unix_ns": 1792256530907894582, "wall_ms": 25252.679034}, "horizon": 5, "iterations": 10, "max_rss_kib": 929248, "peak_cuda_allocated_bytes": 6596948992, "peak_cuda_reserved_bytes": 8675917824, "process_cpu_ms": {"count": 30, "max": 6195.637873, "mean": 5894.822560433333, "median": 5872.9588674999995, "min": 5868.593216, "p50": 5872.940907, "p90": 5915.367418, "p95": 6093.051211, "p99": 6195.637873, "stdev": 71.1540594625142}, "requested_repeats": 30, "samples": 100, "status": "ok", "topk": 30, "wall_ms": {"count": 30, "max": 5894.315331, "mean": 5850.4709123, "median": 5847.714065, "min": 5844.253016, "p50": 5847.671002, "p90": 5853.315548, "p95": 5880.035984, "p99": 5894.315331, "stdev": 10.488204632940077}, "warmup": 2}
+PROFILE_JSON=/projects/bikd/runs/vpal/dino-pusht-e2e/22953166/1_samples_100_iterations_10/clean_sweep/dino_pusht_planner_sweep.json
+CONFIG=samples_100_iterations_10
+RUN_ROOT=/projects/bikd/runs/vpal/dino-pusht-e2e/22953166/1_samples_100_iterations_10
+JOB_SCRIPT_WALL_SECONDS=325
+JOB_EXIT_STATUS=0

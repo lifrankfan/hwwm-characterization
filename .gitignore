@@ -40,3 +40,8 @@ venv/
 *.swp
 .DS_Store
 .env
+
+# Consolidated, provenance-tracked result snapshots and graph input tables.
+!docs/results/
+!docs/results/**
+/docs/results/__pycache__/

@@ -1,0 +1,8 @@
+family,gpu_seconds
+GEMM,35.823330786
+Copy/elementwise,9.363678355000003
+Attention/softmax,3.066865461
+Normalization/reduction,0.5671136529999999
+Convolution,0.069751507
+Other/unclassified,0.053451203
+Sort/selection,0.000182432

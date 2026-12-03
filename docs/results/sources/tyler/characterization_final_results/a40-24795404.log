@@ -1,0 +1,12 @@
+probe partial_or_failed
+calibrate executed
+diagnostics executed
+timeline executed
+clean-0 executed
+clean-1 executed
+clean-2 executed
+paired-0 executed
+paired-1 executed
+paired-2 executed
+energy executed
+Saved /u/tandreas/hwwm-characterization/characterization_final_results/captures/dino_wm/reach_v3/a40/run-24795404

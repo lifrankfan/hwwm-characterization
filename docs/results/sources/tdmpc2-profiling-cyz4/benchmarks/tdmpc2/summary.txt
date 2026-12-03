@@ -1,0 +1,967 @@
+Latency in milliseconds. Checkpoints and runs are shown separately.
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T151628675506Z-cheetah-run-upstream
+Run status: complete
+
+Workload
+Task        | Checkpoint    | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+------------+---------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+cheetah-run | cheetah-run-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+cheetah-run | cheetah-run-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+cheetah-run | cheetah-run-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task        | Checkpoint    | Case         | Mode     | Median ms | P95 ms
+------------+---------------+--------------+----------+-----------+-------
+cheetah-run | cheetah-run-1 | first_step   | eager    | 24.810    | 25.148
+cheetah-run | cheetah-run-1 | first_step   | compiled | 6.756     | 6.785 
+cheetah-run | cheetah-run-1 | warm_started | eager    | 25.108    | 25.470
+cheetah-run | cheetah-run-1 | warm_started | compiled | 6.772     | 6.797 
+cheetah-run | cheetah-run-2 | first_step   | eager    | 24.961    | 25.307
+cheetah-run | cheetah-run-2 | first_step   | compiled | 6.751     | 6.768 
+cheetah-run | cheetah-run-2 | warm_started | eager    | 25.092    | 25.479
+cheetah-run | cheetah-run-2 | warm_started | compiled | 6.750     | 6.764 
+cheetah-run | cheetah-run-3 | first_step   | eager    | 25.102    | 25.540
+cheetah-run | cheetah-run-3 | first_step   | compiled | 6.767     | 6.792 
+cheetah-run | cheetah-run-3 | warm_started | eager    | 25.080    | 25.364
+cheetah-run | cheetah-run-3 | warm_started | compiled | 6.780     | 6.793 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task        | Checkpoint    | Case         | Stage               | Calls | Median ms | P95 ms
+------------+---------------+--------------+---------------------+-------+-----------+-------
+cheetah-run | cheetah-run-1 | first_step   | encode_observation  | 1     | 0.199     | 0.212 
+cheetah-run | cheetah-run-1 | first_step   | prepare_proposals   | 1     | 2.299     | 2.346 
+cheetah-run | cheetah-run-1 | first_step   | sample_candidates   | 6     | 0.585     | 0.613 
+cheetah-run | cheetah-run-1 | first_step   | roll_out_and_score  | 6     | 11.319    | 11.526
+cheetah-run | cheetah-run-1 | first_step   | estimate_tail       | 6     | 9.064     | 9.227 
+cheetah-run | cheetah-run-1 | first_step   | update_distribution | 6     | 1.925     | 1.969 
+cheetah-run | cheetah-run-1 | first_step   | select_action       | 1     | 0.168     | 0.179 
+cheetah-run | cheetah-run-1 | warm_started | encode_observation  | 1     | 0.199     | 0.211 
+cheetah-run | cheetah-run-1 | warm_started | prepare_proposals   | 1     | 2.319     | 2.384 
+cheetah-run | cheetah-run-1 | warm_started | sample_candidates   | 6     | 0.582     | 0.605 
+cheetah-run | cheetah-run-1 | warm_started | roll_out_and_score  | 6     | 11.284    | 11.506
+cheetah-run | cheetah-run-1 | warm_started | estimate_tail       | 6     | 9.037     | 9.276 
+cheetah-run | cheetah-run-1 | warm_started | update_distribution | 6     | 1.919     | 1.973 
+cheetah-run | cheetah-run-1 | warm_started | select_action       | 1     | 0.166     | 0.177 
+cheetah-run | cheetah-run-2 | first_step   | encode_observation  | 1     | 0.201     | 0.211 
+cheetah-run | cheetah-run-2 | first_step   | prepare_proposals   | 1     | 2.312     | 2.394 
+cheetah-run | cheetah-run-2 | first_step   | sample_candidates   | 6     | 0.586     | 0.612 
+cheetah-run | cheetah-run-2 | first_step   | roll_out_and_score  | 6     | 11.294    | 11.455
+cheetah-run | cheetah-run-2 | first_step   | estimate_tail       | 6     | 9.065     | 9.217 
+cheetah-run | cheetah-run-2 | first_step   | update_distribution | 6     | 1.920     | 1.973 
+cheetah-run | cheetah-run-2 | first_step   | select_action       | 1     | 0.166     | 0.176 
+cheetah-run | cheetah-run-2 | warm_started | encode_observation  | 1     | 0.200     | 0.211 
+cheetah-run | cheetah-run-2 | warm_started | prepare_proposals   | 1     | 2.329     | 2.395 
+cheetah-run | cheetah-run-2 | warm_started | sample_candidates   | 6     | 0.586     | 0.609 
+cheetah-run | cheetah-run-2 | warm_started | roll_out_and_score  | 6     | 11.263    | 11.466
+cheetah-run | cheetah-run-2 | warm_started | estimate_tail       | 6     | 9.074     | 9.268 
+cheetah-run | cheetah-run-2 | warm_started | update_distribution | 6     | 1.922     | 1.976 
+cheetah-run | cheetah-run-2 | warm_started | select_action       | 1     | 0.166     | 0.176 
+cheetah-run | cheetah-run-3 | first_step   | encode_observation  | 1     | 0.199     | 0.216 
+cheetah-run | cheetah-run-3 | first_step   | prepare_proposals   | 1     | 2.309     | 2.343 
+cheetah-run | cheetah-run-3 | first_step   | sample_candidates   | 6     | 0.588     | 0.610 
+cheetah-run | cheetah-run-3 | first_step   | roll_out_and_score  | 6     | 11.356    | 11.510
+cheetah-run | cheetah-run-3 | first_step   | estimate_tail       | 6     | 9.077     | 9.273 
+cheetah-run | cheetah-run-3 | first_step   | update_distribution | 6     | 1.934     | 1.977 
+cheetah-run | cheetah-run-3 | first_step   | select_action       | 1     | 0.167     | 0.177 
+cheetah-run | cheetah-run-3 | warm_started | encode_observation  | 1     | 0.198     | 0.225 
+cheetah-run | cheetah-run-3 | warm_started | prepare_proposals   | 1     | 2.325     | 2.364 
+cheetah-run | cheetah-run-3 | warm_started | sample_candidates   | 6     | 0.586     | 0.607 
+cheetah-run | cheetah-run-3 | warm_started | roll_out_and_score  | 6     | 11.357    | 11.535
+cheetah-run | cheetah-run-3 | warm_started | estimate_tail       | 6     | 9.087     | 9.225 
+cheetah-run | cheetah-run-3 | warm_started | update_distribution | 6     | 1.929     | 1.963 
+cheetah-run | cheetah-run-3 | warm_started | select_action       | 1     | 0.167     | 0.178 
+
+Eager instrumented totals and residual
+Task        | Checkpoint    | Case         | Metric                         | Median ms | P95 ms
+------------+---------------+--------------+--------------------------------+-----------+-------
+cheetah-run | cheetah-run-1 | first_step   | stage_total                    | 25.585    | 25.892
+cheetah-run | cheetah-run-1 | first_step   | instrumented_planning_span     | 26.102    | 26.417
+cheetah-run | cheetah-run-1 | first_step   | instrumented_end_to_end        | 26.189    | 26.504
+cheetah-run | cheetah-run-1 | first_step   | transfer_and_boundary_residual | 0.603     | 0.632 
+cheetah-run | cheetah-run-1 | warm_started | stage_total                    | 25.543    | 25.875
+cheetah-run | cheetah-run-1 | warm_started | instrumented_planning_span     | 26.054    | 26.388
+cheetah-run | cheetah-run-1 | warm_started | instrumented_end_to_end        | 26.145    | 26.474
+cheetah-run | cheetah-run-1 | warm_started | transfer_and_boundary_residual | 0.599     | 0.620 
+cheetah-run | cheetah-run-2 | first_step   | stage_total                    | 25.540    | 25.859
+cheetah-run | cheetah-run-2 | first_step   | instrumented_planning_span     | 26.055    | 26.388
+cheetah-run | cheetah-run-2 | first_step   | instrumented_end_to_end        | 26.145    | 26.474
+cheetah-run | cheetah-run-2 | first_step   | transfer_and_boundary_residual | 0.603     | 0.640 
+cheetah-run | cheetah-run-2 | warm_started | stage_total                    | 25.563    | 25.902
+cheetah-run | cheetah-run-2 | warm_started | instrumented_planning_span     | 26.074    | 26.418
+cheetah-run | cheetah-run-2 | warm_started | instrumented_end_to_end        | 26.160    | 26.506
+cheetah-run | cheetah-run-2 | warm_started | transfer_and_boundary_residual | 0.600     | 0.618 
+cheetah-run | cheetah-run-3 | first_step   | stage_total                    | 25.635    | 25.926
+cheetah-run | cheetah-run-3 | first_step   | instrumented_planning_span     | 26.158    | 26.447
+cheetah-run | cheetah-run-3 | first_step   | instrumented_end_to_end        | 26.245    | 26.541
+cheetah-run | cheetah-run-3 | first_step   | transfer_and_boundary_residual | 0.604     | 0.630 
+cheetah-run | cheetah-run-3 | warm_started | stage_total                    | 25.658    | 25.954
+cheetah-run | cheetah-run-3 | warm_started | instrumented_planning_span     | 26.173    | 26.462
+cheetah-run | cheetah-run-3 | warm_started | instrumented_end_to_end        | 26.261    | 26.547
+cheetah-run | cheetah-run-3 | warm_started | transfer_and_boundary_residual | 0.595     | 0.622 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T161739128082Z-cheetah-jump-upstream
+Run status: complete
+
+Workload
+Task         | Checkpoint     | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+-------------+----------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+cheetah-jump | cheetah-jump-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+cheetah-jump | cheetah-jump-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+cheetah-jump | cheetah-jump-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task         | Checkpoint     | Case         | Mode     | Median ms | P95 ms
+-------------+----------------+--------------+----------+-----------+-------
+cheetah-jump | cheetah-jump-1 | first_step   | eager    | 24.959    | 25.242
+cheetah-jump | cheetah-jump-1 | first_step   | compiled | 6.765     | 6.778 
+cheetah-jump | cheetah-jump-1 | warm_started | eager    | 25.389    | 25.690
+cheetah-jump | cheetah-jump-1 | warm_started | compiled | 6.776     | 6.791 
+cheetah-jump | cheetah-jump-2 | first_step   | eager    | 25.203    | 25.526
+cheetah-jump | cheetah-jump-2 | first_step   | compiled | 6.759     | 6.770 
+cheetah-jump | cheetah-jump-2 | warm_started | eager    | 25.199    | 25.545
+cheetah-jump | cheetah-jump-2 | warm_started | compiled | 6.762     | 6.776 
+cheetah-jump | cheetah-jump-3 | first_step   | eager    | 25.386    | 25.709
+cheetah-jump | cheetah-jump-3 | first_step   | compiled | 6.772     | 6.787 
+cheetah-jump | cheetah-jump-3 | warm_started | eager    | 25.294    | 25.524
+cheetah-jump | cheetah-jump-3 | warm_started | compiled | 6.776     | 6.796 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task         | Checkpoint     | Case         | Stage               | Calls | Median ms | P95 ms
+-------------+----------------+--------------+---------------------+-------+-----------+-------
+cheetah-jump | cheetah-jump-1 | first_step   | encode_observation  | 1     | 0.201     | 0.213 
+cheetah-jump | cheetah-jump-1 | first_step   | prepare_proposals   | 1     | 2.320     | 2.420 
+cheetah-jump | cheetah-jump-1 | first_step   | sample_candidates   | 6     | 0.587     | 0.656 
+cheetah-jump | cheetah-jump-1 | first_step   | roll_out_and_score  | 6     | 11.439    | 11.594
+cheetah-jump | cheetah-jump-1 | first_step   | estimate_tail       | 6     | 9.211     | 9.393 
+cheetah-jump | cheetah-jump-1 | first_step   | update_distribution | 6     | 1.941     | 2.021 
+cheetah-jump | cheetah-jump-1 | first_step   | select_action       | 1     | 0.169     | 0.181 
+cheetah-jump | cheetah-jump-1 | warm_started | encode_observation  | 1     | 0.199     | 0.210 
+cheetah-jump | cheetah-jump-1 | warm_started | prepare_proposals   | 1     | 2.333     | 2.427 
+cheetah-jump | cheetah-jump-1 | warm_started | sample_candidates   | 6     | 0.592     | 0.656 
+cheetah-jump | cheetah-jump-1 | warm_started | roll_out_and_score  | 6     | 11.362    | 11.548
+cheetah-jump | cheetah-jump-1 | warm_started | estimate_tail       | 6     | 9.195     | 9.378 
+cheetah-jump | cheetah-jump-1 | warm_started | update_distribution | 6     | 1.933     | 2.042 
+cheetah-jump | cheetah-jump-1 | warm_started | select_action       | 1     | 0.167     | 0.181 
+cheetah-jump | cheetah-jump-2 | first_step   | encode_observation  | 1     | 0.200     | 0.212 
+cheetah-jump | cheetah-jump-2 | first_step   | prepare_proposals   | 1     | 2.305     | 2.361 
+cheetah-jump | cheetah-jump-2 | first_step   | sample_candidates   | 6     | 0.592     | 0.628 
+cheetah-jump | cheetah-jump-2 | first_step   | roll_out_and_score  | 6     | 11.302    | 11.447
+cheetah-jump | cheetah-jump-2 | first_step   | estimate_tail       | 6     | 9.127     | 9.314 
+cheetah-jump | cheetah-jump-2 | first_step   | update_distribution | 6     | 1.922     | 1.972 
+cheetah-jump | cheetah-jump-2 | first_step   | select_action       | 1     | 0.167     | 0.180 
+cheetah-jump | cheetah-jump-2 | warm_started | encode_observation  | 1     | 0.200     | 0.213 
+cheetah-jump | cheetah-jump-2 | warm_started | prepare_proposals   | 1     | 2.330     | 2.412 
+cheetah-jump | cheetah-jump-2 | warm_started | sample_candidates   | 6     | 0.592     | 0.627 
+cheetah-jump | cheetah-jump-2 | warm_started | roll_out_and_score  | 6     | 11.376    | 11.594
+cheetah-jump | cheetah-jump-2 | warm_started | estimate_tail       | 6     | 9.199     | 9.409 
+cheetah-jump | cheetah-jump-2 | warm_started | update_distribution | 6     | 1.938     | 2.019 
+cheetah-jump | cheetah-jump-2 | warm_started | select_action       | 1     | 0.168     | 0.230 
+cheetah-jump | cheetah-jump-3 | first_step   | encode_observation  | 1     | 0.198     | 0.210 
+cheetah-jump | cheetah-jump-3 | first_step   | prepare_proposals   | 1     | 2.301     | 2.371 
+cheetah-jump | cheetah-jump-3 | first_step   | sample_candidates   | 6     | 0.591     | 0.629 
+cheetah-jump | cheetah-jump-3 | first_step   | roll_out_and_score  | 6     | 11.349    | 11.485
+cheetah-jump | cheetah-jump-3 | first_step   | estimate_tail       | 6     | 9.151     | 9.347 
+cheetah-jump | cheetah-jump-3 | first_step   | update_distribution | 6     | 1.924     | 1.993 
+cheetah-jump | cheetah-jump-3 | first_step   | select_action       | 1     | 0.167     | 0.178 
+cheetah-jump | cheetah-jump-3 | warm_started | encode_observation  | 1     | 0.198     | 0.209 
+cheetah-jump | cheetah-jump-3 | warm_started | prepare_proposals   | 1     | 2.319     | 2.404 
+cheetah-jump | cheetah-jump-3 | warm_started | sample_candidates   | 6     | 0.594     | 0.652 
+cheetah-jump | cheetah-jump-3 | warm_started | roll_out_and_score  | 6     | 11.385    | 11.530
+cheetah-jump | cheetah-jump-3 | warm_started | estimate_tail       | 6     | 9.154     | 9.350 
+cheetah-jump | cheetah-jump-3 | warm_started | update_distribution | 6     | 1.928     | 1.987 
+cheetah-jump | cheetah-jump-3 | warm_started | select_action       | 1     | 0.168     | 0.178 
+
+Eager instrumented totals and residual
+Task         | Checkpoint     | Case         | Metric                         | Median ms | P95 ms
+-------------+----------------+--------------+--------------------------------+-----------+-------
+cheetah-jump | cheetah-jump-1 | first_step   | stage_total                    | 25.925    | 26.156
+cheetah-jump | cheetah-jump-1 | first_step   | instrumented_planning_span     | 26.471    | 26.686
+cheetah-jump | cheetah-jump-1 | first_step   | instrumented_end_to_end        | 26.564    | 26.773
+cheetah-jump | cheetah-jump-1 | first_step   | transfer_and_boundary_residual | 0.618     | 0.680 
+cheetah-jump | cheetah-jump-1 | warm_started | stage_total                    | 25.818    | 26.165
+cheetah-jump | cheetah-jump-1 | warm_started | instrumented_planning_span     | 26.353    | 26.711
+cheetah-jump | cheetah-jump-1 | warm_started | instrumented_end_to_end        | 26.441    | 26.802
+cheetah-jump | cheetah-jump-1 | warm_started | transfer_and_boundary_residual | 0.617     | 0.675 
+cheetah-jump | cheetah-jump-2 | first_step   | stage_total                    | 25.675    | 25.932
+cheetah-jump | cheetah-jump-2 | first_step   | instrumented_planning_span     | 26.210    | 26.464
+cheetah-jump | cheetah-jump-2 | first_step   | instrumented_end_to_end        | 26.297    | 26.551
+cheetah-jump | cheetah-jump-2 | first_step   | transfer_and_boundary_residual | 0.618     | 0.638 
+cheetah-jump | cheetah-jump-2 | warm_started | stage_total                    | 25.863    | 26.139
+cheetah-jump | cheetah-jump-2 | warm_started | instrumented_planning_span     | 26.395    | 26.739
+cheetah-jump | cheetah-jump-2 | warm_started | instrumented_end_to_end        | 26.488    | 26.829
+cheetah-jump | cheetah-jump-2 | warm_started | transfer_and_boundary_residual | 0.616     | 0.686 
+cheetah-jump | cheetah-jump-3 | first_step   | stage_total                    | 25.743    | 25.989
+cheetah-jump | cheetah-jump-3 | first_step   | instrumented_planning_span     | 26.269    | 26.512
+cheetah-jump | cheetah-jump-3 | first_step   | instrumented_end_to_end        | 26.358    | 26.600
+cheetah-jump | cheetah-jump-3 | first_step   | transfer_and_boundary_residual | 0.615     | 0.683 
+cheetah-jump | cheetah-jump-3 | warm_started | stage_total                    | 25.803    | 26.094
+cheetah-jump | cheetah-jump-3 | warm_started | instrumented_planning_span     | 26.334    | 26.620
+cheetah-jump | cheetah-jump-3 | warm_started | instrumented_end_to_end        | 26.422    | 26.716
+cheetah-jump | cheetah-jump-3 | warm_started | transfer_and_boundary_residual | 0.616     | 0.664 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T162839566866Z-dog-run-upstream
+Run status: complete
+
+Workload
+Task    | Checkpoint | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+--------+------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+dog-run | dog-run-1  | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+dog-run | dog-run-2  | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+dog-run | dog-run-3  | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task    | Checkpoint | Case         | Mode     | Median ms | P95 ms
+--------+------------+--------------+----------+-----------+-------
+dog-run | dog-run-1  | first_step   | eager    | 32.795    | 33.309
+dog-run | dog-run-1  | first_step   | compiled | 9.046     | 9.065 
+dog-run | dog-run-1  | warm_started | eager    | 33.285    | 33.521
+dog-run | dog-run-1  | warm_started | compiled | 9.059     | 9.079 
+dog-run | dog-run-2  | first_step   | eager    | 33.158    | 33.491
+dog-run | dog-run-2  | first_step   | compiled | 9.046     | 9.069 
+dog-run | dog-run-2  | warm_started | eager    | 33.479    | 33.736
+dog-run | dog-run-2  | warm_started | compiled | 9.041     | 9.058 
+dog-run | dog-run-3  | first_step   | eager    | 33.290    | 33.692
+dog-run | dog-run-3  | first_step   | compiled | 9.056     | 9.075 
+dog-run | dog-run-3  | warm_started | eager    | 33.169    | 33.550
+dog-run | dog-run-3  | warm_started | compiled | 9.059     | 9.079 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task    | Checkpoint | Case         | Stage               | Calls | Median ms | P95 ms
+--------+------------+--------------+---------------------+-------+-----------+-------
+dog-run | dog-run-1  | first_step   | encode_observation  | 1     | 0.203     | 0.217 
+dog-run | dog-run-1  | first_step   | prepare_proposals   | 1     | 2.354     | 2.420 
+dog-run | dog-run-1  | first_step   | sample_candidates   | 8     | 0.784     | 0.837 
+dog-run | dog-run-1  | first_step   | roll_out_and_score  | 8     | 15.512    | 15.745
+dog-run | dog-run-1  | first_step   | estimate_tail       | 8     | 12.281    | 12.456
+dog-run | dog-run-1  | first_step   | update_distribution | 8     | 2.609     | 2.695 
+dog-run | dog-run-1  | first_step   | select_action       | 1     | 0.170     | 0.180 
+dog-run | dog-run-1  | warm_started | encode_observation  | 1     | 0.202     | 0.213 
+dog-run | dog-run-1  | warm_started | prepare_proposals   | 1     | 2.375     | 2.445 
+dog-run | dog-run-1  | warm_started | sample_candidates   | 8     | 0.790     | 0.839 
+dog-run | dog-run-1  | warm_started | roll_out_and_score  | 8     | 15.486    | 15.761
+dog-run | dog-run-1  | warm_started | estimate_tail       | 8     | 12.336    | 12.513
+dog-run | dog-run-1  | warm_started | update_distribution | 8     | 2.596     | 2.721 
+dog-run | dog-run-1  | warm_started | select_action       | 1     | 0.169     | 0.179 
+dog-run | dog-run-2  | first_step   | encode_observation  | 1     | 0.203     | 0.230 
+dog-run | dog-run-2  | first_step   | prepare_proposals   | 1     | 2.372     | 2.446 
+dog-run | dog-run-2  | first_step   | sample_candidates   | 8     | 0.793     | 0.851 
+dog-run | dog-run-2  | first_step   | roll_out_and_score  | 8     | 15.500    | 15.726
+dog-run | dog-run-2  | first_step   | estimate_tail       | 8     | 12.369    | 12.584
+dog-run | dog-run-2  | first_step   | update_distribution | 8     | 2.597     | 2.712 
+dog-run | dog-run-2  | first_step   | select_action       | 1     | 0.170     | 0.219 
+dog-run | dog-run-2  | warm_started | encode_observation  | 1     | 0.203     | 0.216 
+dog-run | dog-run-2  | warm_started | prepare_proposals   | 1     | 2.366     | 2.422 
+dog-run | dog-run-2  | warm_started | sample_candidates   | 8     | 0.786     | 0.827 
+dog-run | dog-run-2  | warm_started | roll_out_and_score  | 8     | 15.424    | 15.621
+dog-run | dog-run-2  | warm_started | estimate_tail       | 8     | 12.314    | 12.523
+dog-run | dog-run-2  | warm_started | update_distribution | 8     | 2.595     | 2.701 
+dog-run | dog-run-2  | warm_started | select_action       | 1     | 0.170     | 0.185 
+dog-run | dog-run-3  | first_step   | encode_observation  | 1     | 0.202     | 0.216 
+dog-run | dog-run-3  | first_step   | prepare_proposals   | 1     | 2.359     | 2.460 
+dog-run | dog-run-3  | first_step   | sample_candidates   | 8     | 0.789     | 0.830 
+dog-run | dog-run-3  | first_step   | roll_out_and_score  | 8     | 15.406    | 15.612
+dog-run | dog-run-3  | first_step   | estimate_tail       | 8     | 12.259    | 12.517
+dog-run | dog-run-3  | first_step   | update_distribution | 8     | 2.602     | 2.702 
+dog-run | dog-run-3  | first_step   | select_action       | 1     | 0.170     | 0.181 
+dog-run | dog-run-3  | warm_started | encode_observation  | 1     | 0.202     | 0.215 
+dog-run | dog-run-3  | warm_started | prepare_proposals   | 1     | 2.371     | 2.449 
+dog-run | dog-run-3  | warm_started | sample_candidates   | 8     | 0.791     | 0.836 
+dog-run | dog-run-3  | warm_started | roll_out_and_score  | 8     | 15.364    | 15.544
+dog-run | dog-run-3  | warm_started | estimate_tail       | 8     | 12.302    | 12.445
+dog-run | dog-run-3  | warm_started | update_distribution | 8     | 2.595     | 2.691 
+dog-run | dog-run-3  | warm_started | select_action       | 1     | 0.170     | 0.181 
+
+Eager instrumented totals and residual
+Task    | Checkpoint | Case         | Metric                         | Median ms | P95 ms
+--------+------------+--------------+--------------------------------+-----------+-------
+dog-run | dog-run-1  | first_step   | stage_total                    | 33.967    | 34.318
+dog-run | dog-run-1  | first_step   | instrumented_planning_span     | 34.646    | 34.994
+dog-run | dog-run-1  | first_step   | instrumented_end_to_end        | 34.735    | 35.082
+dog-run | dog-run-1  | first_step   | transfer_and_boundary_residual | 0.768     | 0.804 
+dog-run | dog-run-1  | warm_started | stage_total                    | 33.967    | 34.438
+dog-run | dog-run-1  | warm_started | instrumented_planning_span     | 34.642    | 35.114
+dog-run | dog-run-1  | warm_started | instrumented_end_to_end        | 34.738    | 35.211
+dog-run | dog-run-1  | warm_started | transfer_and_boundary_residual | 0.767     | 0.802 
+dog-run | dog-run-2  | first_step   | stage_total                    | 34.053    | 34.401
+dog-run | dog-run-2  | first_step   | instrumented_planning_span     | 34.743    | 35.087
+dog-run | dog-run-2  | first_step   | instrumented_end_to_end        | 34.832    | 35.174
+dog-run | dog-run-2  | first_step   | transfer_and_boundary_residual | 0.767     | 0.809 
+dog-run | dog-run-2  | warm_started | stage_total                    | 33.881    | 34.277
+dog-run | dog-run-2  | warm_started | instrumented_planning_span     | 34.560    | 34.970
+dog-run | dog-run-2  | warm_started | instrumented_end_to_end        | 34.649    | 35.058
+dog-run | dog-run-2  | warm_started | transfer_and_boundary_residual | 0.765     | 0.792 
+dog-run | dog-run-3  | first_step   | stage_total                    | 33.837    | 34.298
+dog-run | dog-run-3  | first_step   | instrumented_planning_span     | 34.528    | 35.018
+dog-run | dog-run-3  | first_step   | instrumented_end_to_end        | 34.616    | 35.107
+dog-run | dog-run-3  | first_step   | transfer_and_boundary_residual | 0.768     | 0.805 
+dog-run | dog-run-3  | warm_started | stage_total                    | 33.814    | 34.165
+dog-run | dog-run-3  | warm_started | instrumented_planning_span     | 34.486    | 34.844
+dog-run | dog-run-3  | warm_started | instrumented_end_to_end        | 34.574    | 34.932
+dog-run | dog-run-3  | warm_started | transfer_and_boundary_residual | 0.766     | 0.797 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T163319349622Z-dog-trot-upstream
+Run status: complete
+
+Workload
+Task     | Checkpoint | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+---------+------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+dog-trot | dog-trot-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+dog-trot | dog-trot-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+dog-trot | dog-trot-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task     | Checkpoint | Case         | Mode     | Median ms | P95 ms
+---------+------------+--------------+----------+-----------+-------
+dog-trot | dog-trot-1 | first_step   | eager    | 31.889    | 32.287
+dog-trot | dog-trot-1 | first_step   | compiled | 9.012     | 9.039 
+dog-trot | dog-trot-1 | warm_started | eager    | 32.496    | 32.793
+dog-trot | dog-trot-1 | warm_started | compiled | 9.027     | 9.054 
+dog-trot | dog-trot-2 | first_step   | eager    | 32.295    | 32.761
+dog-trot | dog-trot-2 | first_step   | compiled | 9.015     | 9.043 
+dog-trot | dog-trot-2 | warm_started | eager    | 32.502    | 32.718
+dog-trot | dog-trot-2 | warm_started | compiled | 9.018     | 9.046 
+dog-trot | dog-trot-3 | first_step   | eager    | 32.499    | 32.668
+dog-trot | dog-trot-3 | first_step   | compiled | 9.029     | 9.050 
+dog-trot | dog-trot-3 | warm_started | eager    | 32.399    | 32.594
+dog-trot | dog-trot-3 | warm_started | compiled | 9.028     | 9.059 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task     | Checkpoint | Case         | Stage               | Calls | Median ms | P95 ms
+---------+------------+--------------+---------------------+-------+-----------+-------
+dog-trot | dog-trot-1 | first_step   | encode_observation  | 1     | 0.199     | 0.211 
+dog-trot | dog-trot-1 | first_step   | prepare_proposals   | 1     | 2.283     | 2.359 
+dog-trot | dog-trot-1 | first_step   | sample_candidates   | 8     | 0.775     | 0.816 
+dog-trot | dog-trot-1 | first_step   | roll_out_and_score  | 8     | 15.090    | 15.171
+dog-trot | dog-trot-1 | first_step   | estimate_tail       | 8     | 12.073    | 12.190
+dog-trot | dog-trot-1 | first_step   | update_distribution | 8     | 2.524     | 2.600 
+dog-trot | dog-trot-1 | first_step   | select_action       | 1     | 0.167     | 0.177 
+dog-trot | dog-trot-1 | warm_started | encode_observation  | 1     | 0.197     | 0.209 
+dog-trot | dog-trot-1 | warm_started | prepare_proposals   | 1     | 2.296     | 2.404 
+dog-trot | dog-trot-1 | warm_started | sample_candidates   | 8     | 0.773     | 0.803 
+dog-trot | dog-trot-1 | warm_started | roll_out_and_score  | 8     | 14.993    | 15.173
+dog-trot | dog-trot-1 | warm_started | estimate_tail       | 8     | 11.998    | 12.124
+dog-trot | dog-trot-1 | warm_started | update_distribution | 8     | 2.519     | 2.622 
+dog-trot | dog-trot-1 | warm_started | select_action       | 1     | 0.164     | 0.179 
+dog-trot | dog-trot-2 | first_step   | encode_observation  | 1     | 0.198     | 0.214 
+dog-trot | dog-trot-2 | first_step   | prepare_proposals   | 1     | 2.282     | 2.360 
+dog-trot | dog-trot-2 | first_step   | sample_candidates   | 8     | 0.772     | 0.838 
+dog-trot | dog-trot-2 | first_step   | roll_out_and_score  | 8     | 15.026    | 15.176
+dog-trot | dog-trot-2 | first_step   | estimate_tail       | 8     | 12.067    | 12.210
+dog-trot | dog-trot-2 | first_step   | update_distribution | 8     | 2.532     | 2.612 
+dog-trot | dog-trot-2 | first_step   | select_action       | 1     | 0.166     | 0.179 
+dog-trot | dog-trot-2 | warm_started | encode_observation  | 1     | 0.199     | 0.211 
+dog-trot | dog-trot-2 | warm_started | prepare_proposals   | 1     | 2.310     | 2.379 
+dog-trot | dog-trot-2 | warm_started | sample_candidates   | 8     | 0.773     | 0.812 
+dog-trot | dog-trot-2 | warm_started | roll_out_and_score  | 8     | 15.061    | 15.188
+dog-trot | dog-trot-2 | warm_started | estimate_tail       | 8     | 12.075    | 12.198
+dog-trot | dog-trot-2 | warm_started | update_distribution | 8     | 2.533     | 2.601 
+dog-trot | dog-trot-2 | warm_started | select_action       | 1     | 0.165     | 0.176 
+dog-trot | dog-trot-3 | first_step   | encode_observation  | 1     | 0.197     | 0.206 
+dog-trot | dog-trot-3 | first_step   | prepare_proposals   | 1     | 2.291     | 2.362 
+dog-trot | dog-trot-3 | first_step   | sample_candidates   | 8     | 0.772     | 0.793 
+dog-trot | dog-trot-3 | first_step   | roll_out_and_score  | 8     | 15.031    | 15.148
+dog-trot | dog-trot-3 | first_step   | estimate_tail       | 8     | 12.064    | 12.178
+dog-trot | dog-trot-3 | first_step   | update_distribution | 8     | 2.533     | 2.612 
+dog-trot | dog-trot-3 | first_step   | select_action       | 1     | 0.167     | 0.181 
+dog-trot | dog-trot-3 | warm_started | encode_observation  | 1     | 0.198     | 0.209 
+dog-trot | dog-trot-3 | warm_started | prepare_proposals   | 1     | 2.307     | 2.385 
+dog-trot | dog-trot-3 | warm_started | sample_candidates   | 8     | 0.773     | 0.785 
+dog-trot | dog-trot-3 | warm_started | roll_out_and_score  | 8     | 14.989    | 15.079
+dog-trot | dog-trot-3 | warm_started | estimate_tail       | 8     | 12.071    | 12.194
+dog-trot | dog-trot-3 | warm_started | update_distribution | 8     | 2.519     | 2.599 
+dog-trot | dog-trot-3 | warm_started | select_action       | 1     | 0.166     | 0.177 
+
+Eager instrumented totals and residual
+Task     | Checkpoint | Case         | Metric                         | Median ms | P95 ms
+---------+------------+--------------+--------------------------------+-----------+-------
+dog-trot | dog-trot-1 | first_step   | stage_total                    | 33.133    | 33.305
+dog-trot | dog-trot-1 | first_step   | instrumented_planning_span     | 33.803    | 33.976
+dog-trot | dog-trot-1 | first_step   | instrumented_end_to_end        | 33.892    | 34.064
+dog-trot | dog-trot-1 | first_step   | transfer_and_boundary_residual | 0.747     | 0.798 
+dog-trot | dog-trot-1 | warm_started | stage_total                    | 33.009    | 33.256
+dog-trot | dog-trot-1 | warm_started | instrumented_planning_span     | 33.674    | 33.921
+dog-trot | dog-trot-1 | warm_started | instrumented_end_to_end        | 33.761    | 34.008
+dog-trot | dog-trot-1 | warm_started | transfer_and_boundary_residual | 0.746     | 0.811 
+dog-trot | dog-trot-2 | first_step   | stage_total                    | 33.068    | 33.391
+dog-trot | dog-trot-2 | first_step   | instrumented_planning_span     | 33.732    | 34.059
+dog-trot | dog-trot-2 | first_step   | instrumented_end_to_end        | 33.819    | 34.147
+dog-trot | dog-trot-2 | first_step   | transfer_and_boundary_residual | 0.747     | 0.799 
+dog-trot | dog-trot-2 | warm_started | stage_total                    | 33.145    | 33.386
+dog-trot | dog-trot-2 | warm_started | instrumented_planning_span     | 33.803    | 34.052
+dog-trot | dog-trot-2 | warm_started | instrumented_end_to_end        | 33.895    | 34.148
+dog-trot | dog-trot-2 | warm_started | transfer_and_boundary_residual | 0.748     | 0.791 
+dog-trot | dog-trot-3 | first_step   | stage_total                    | 33.086    | 33.284
+dog-trot | dog-trot-3 | first_step   | instrumented_planning_span     | 33.754    | 33.953
+dog-trot | dog-trot-3 | first_step   | instrumented_end_to_end        | 33.841    | 34.043
+dog-trot | dog-trot-3 | first_step   | transfer_and_boundary_residual | 0.748     | 0.804 
+dog-trot | dog-trot-3 | warm_started | stage_total                    | 33.051    | 33.237
+dog-trot | dog-trot-3 | warm_started | instrumented_planning_span     | 33.707    | 33.900
+dog-trot | dog-trot-3 | warm_started | instrumented_end_to_end        | 33.793    | 33.987
+dog-trot | dog-trot-3 | warm_started | transfer_and_boundary_residual | 0.746     | 0.807 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T163443270948Z-dog-trot-upstream
+Run status: complete
+
+Workload
+Task     | Checkpoint | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+---------+------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+dog-trot | dog-trot-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+dog-trot | dog-trot-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+dog-trot | dog-trot-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 8 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task     | Checkpoint | Case         | Mode     | Median ms | P95 ms
+---------+------------+--------------+----------+-----------+-------
+dog-trot | dog-trot-1 | first_step   | eager    | 32.473    | 32.957
+dog-trot | dog-trot-1 | first_step   | compiled | 9.020     | 9.051 
+dog-trot | dog-trot-1 | warm_started | eager    | 33.144    | 33.515
+dog-trot | dog-trot-1 | warm_started | compiled | 9.032     | 9.052 
+dog-trot | dog-trot-2 | first_step   | eager    | 32.373    | 32.668
+dog-trot | dog-trot-2 | first_step   | compiled | 9.020     | 9.030 
+dog-trot | dog-trot-2 | warm_started | eager    | 32.560    | 32.978
+dog-trot | dog-trot-2 | warm_started | compiled | 9.027     | 9.039 
+dog-trot | dog-trot-3 | first_step   | eager    | 32.500    | 32.884
+dog-trot | dog-trot-3 | first_step   | compiled | 9.039     | 9.057 
+dog-trot | dog-trot-3 | warm_started | eager    | 32.612    | 32.933
+dog-trot | dog-trot-3 | warm_started | compiled | 9.038     | 9.127 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task     | Checkpoint | Case         | Stage               | Calls | Median ms | P95 ms
+---------+------------+--------------+---------------------+-------+-----------+-------
+dog-trot | dog-trot-1 | first_step   | encode_observation  | 1     | 0.204     | 0.216 
+dog-trot | dog-trot-1 | first_step   | prepare_proposals   | 1     | 2.349     | 2.452 
+dog-trot | dog-trot-1 | first_step   | sample_candidates   | 8     | 0.786     | 0.829 
+dog-trot | dog-trot-1 | first_step   | roll_out_and_score  | 8     | 15.416    | 15.607
+dog-trot | dog-trot-1 | first_step   | estimate_tail       | 8     | 12.275    | 12.516
+dog-trot | dog-trot-1 | first_step   | update_distribution | 8     | 2.574     | 2.669 
+dog-trot | dog-trot-1 | first_step   | select_action       | 1     | 0.169     | 0.181 
+dog-trot | dog-trot-1 | warm_started | encode_observation  | 1     | 0.198     | 0.213 
+dog-trot | dog-trot-1 | warm_started | prepare_proposals   | 1     | 2.318     | 2.414 
+dog-trot | dog-trot-1 | warm_started | sample_candidates   | 8     | 0.778     | 0.804 
+dog-trot | dog-trot-1 | warm_started | roll_out_and_score  | 8     | 15.033    | 15.212
+dog-trot | dog-trot-1 | warm_started | estimate_tail       | 8     | 12.050    | 12.196
+dog-trot | dog-trot-1 | warm_started | update_distribution | 8     | 2.534     | 2.580 
+dog-trot | dog-trot-1 | warm_started | select_action       | 1     | 0.166     | 0.177 
+dog-trot | dog-trot-2 | first_step   | encode_observation  | 1     | 0.199     | 0.212 
+dog-trot | dog-trot-2 | first_step   | prepare_proposals   | 1     | 2.298     | 2.336 
+dog-trot | dog-trot-2 | first_step   | sample_candidates   | 8     | 0.776     | 0.801 
+dog-trot | dog-trot-2 | first_step   | roll_out_and_score  | 8     | 15.034    | 15.230
+dog-trot | dog-trot-2 | first_step   | estimate_tail       | 8     | 12.084    | 12.222
+dog-trot | dog-trot-2 | first_step   | update_distribution | 8     | 2.541     | 2.581 
+dog-trot | dog-trot-2 | first_step   | select_action       | 1     | 0.166     | 0.177 
+dog-trot | dog-trot-2 | warm_started | encode_observation  | 1     | 0.199     | 0.212 
+dog-trot | dog-trot-2 | warm_started | prepare_proposals   | 1     | 2.320     | 2.536 
+dog-trot | dog-trot-2 | warm_started | sample_candidates   | 8     | 0.776     | 0.808 
+dog-trot | dog-trot-2 | warm_started | roll_out_and_score  | 8     | 15.035    | 15.228
+dog-trot | dog-trot-2 | warm_started | estimate_tail       | 8     | 12.072    | 12.201
+dog-trot | dog-trot-2 | warm_started | update_distribution | 8     | 2.544     | 2.590 
+dog-trot | dog-trot-2 | warm_started | select_action       | 1     | 0.166     | 0.176 
+dog-trot | dog-trot-3 | first_step   | encode_observation  | 1     | 0.199     | 0.210 
+dog-trot | dog-trot-3 | first_step   | prepare_proposals   | 1     | 2.312     | 2.383 
+dog-trot | dog-trot-3 | first_step   | sample_candidates   | 8     | 0.780     | 0.845 
+dog-trot | dog-trot-3 | first_step   | roll_out_and_score  | 8     | 15.102    | 15.299
+dog-trot | dog-trot-3 | first_step   | estimate_tail       | 8     | 12.158    | 12.326
+dog-trot | dog-trot-3 | first_step   | update_distribution | 8     | 2.560     | 2.636 
+dog-trot | dog-trot-3 | first_step   | select_action       | 1     | 0.167     | 0.181 
+dog-trot | dog-trot-3 | warm_started | encode_observation  | 1     | 0.200     | 0.211 
+dog-trot | dog-trot-3 | warm_started | prepare_proposals   | 1     | 2.333     | 2.443 
+dog-trot | dog-trot-3 | warm_started | sample_candidates   | 8     | 0.777     | 0.866 
+dog-trot | dog-trot-3 | warm_started | roll_out_and_score  | 8     | 15.176    | 15.365
+dog-trot | dog-trot-3 | warm_started | estimate_tail       | 8     | 12.210    | 12.424
+dog-trot | dog-trot-3 | warm_started | update_distribution | 8     | 2.541     | 2.647 
+dog-trot | dog-trot-3 | warm_started | select_action       | 1     | 0.167     | 0.177 
+
+Eager instrumented totals and residual
+Task     | Checkpoint | Case         | Metric                         | Median ms | P95 ms
+---------+------------+--------------+--------------------------------+-----------+-------
+dog-trot | dog-trot-1 | first_step   | stage_total                    | 33.802    | 34.245
+dog-trot | dog-trot-1 | first_step   | instrumented_planning_span     | 34.517    | 34.947
+dog-trot | dog-trot-1 | first_step   | instrumented_end_to_end        | 34.607    | 35.037
+dog-trot | dog-trot-1 | first_step   | transfer_and_boundary_residual | 0.760     | 0.828 
+dog-trot | dog-trot-1 | warm_started | stage_total                    | 33.103    | 33.368
+dog-trot | dog-trot-1 | warm_started | instrumented_planning_span     | 33.760    | 34.020
+dog-trot | dog-trot-1 | warm_started | instrumented_end_to_end        | 33.847    | 34.107
+dog-trot | dog-trot-1 | warm_started | transfer_and_boundary_residual | 0.745     | 0.779 
+dog-trot | dog-trot-2 | first_step   | stage_total                    | 33.118    | 33.393
+dog-trot | dog-trot-2 | first_step   | instrumented_planning_span     | 33.775    | 34.045
+dog-trot | dog-trot-2 | first_step   | instrumented_end_to_end        | 33.862    | 34.133
+dog-trot | dog-trot-2 | first_step   | transfer_and_boundary_residual | 0.742     | 0.765 
+dog-trot | dog-trot-2 | warm_started | stage_total                    | 33.118    | 33.414
+dog-trot | dog-trot-2 | warm_started | instrumented_planning_span     | 33.783    | 34.104
+dog-trot | dog-trot-2 | warm_started | instrumented_end_to_end        | 33.872    | 34.192
+dog-trot | dog-trot-2 | warm_started | transfer_and_boundary_residual | 0.745     | 0.773 
+dog-trot | dog-trot-3 | first_step   | stage_total                    | 33.323    | 33.671
+dog-trot | dog-trot-3 | first_step   | instrumented_planning_span     | 33.979    | 34.336
+dog-trot | dog-trot-3 | first_step   | instrumented_end_to_end        | 34.071    | 34.435
+dog-trot | dog-trot-3 | first_step   | transfer_and_boundary_residual | 0.747     | 0.818 
+dog-trot | dog-trot-3 | warm_started | stage_total                    | 33.466    | 33.787
+dog-trot | dog-trot-3 | warm_started | instrumented_planning_span     | 34.136    | 34.445
+dog-trot | dog-trot-3 | warm_started | instrumented_end_to_end        | 34.223    | 34.531
+dog-trot | dog-trot-3 | warm_started | transfer_and_boundary_residual | 0.747     | 0.766 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T163600802766Z-fish-swim-upstream
+Run status: complete
+
+Workload
+Task      | Checkpoint  | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+----------+-------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+fish-swim | fish-swim-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+fish-swim | fish-swim-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+fish-swim | fish-swim-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task      | Checkpoint  | Case         | Mode     | Median ms | P95 ms
+----------+-------------+--------------+----------+-----------+-------
+fish-swim | fish-swim-1 | first_step   | eager    | 24.694    | 25.067
+fish-swim | fish-swim-1 | first_step   | compiled | 6.765     | 6.783 
+fish-swim | fish-swim-1 | warm_started | eager    | 25.037    | 25.402
+fish-swim | fish-swim-1 | warm_started | compiled | 6.777     | 6.791 
+fish-swim | fish-swim-2 | first_step   | eager    | 25.071    | 25.360
+fish-swim | fish-swim-2 | first_step   | compiled | 6.780     | 6.843 
+fish-swim | fish-swim-2 | warm_started | eager    | 25.152    | 25.448
+fish-swim | fish-swim-2 | warm_started | compiled | 6.779     | 8.665 
+fish-swim | fish-swim-3 | first_step   | eager    | 25.500    | 25.835
+fish-swim | fish-swim-3 | first_step   | compiled | 6.784     | 6.818 
+fish-swim | fish-swim-3 | warm_started | eager    | 25.210    | 25.547
+fish-swim | fish-swim-3 | warm_started | compiled | 6.779     | 6.808 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task      | Checkpoint  | Case         | Stage               | Calls | Median ms | P95 ms
+----------+-------------+--------------+---------------------+-------+-----------+-------
+fish-swim | fish-swim-1 | first_step   | encode_observation  | 1     | 0.198     | 0.212 
+fish-swim | fish-swim-1 | first_step   | prepare_proposals   | 1     | 2.309     | 2.344 
+fish-swim | fish-swim-1 | first_step   | sample_candidates   | 6     | 0.585     | 0.603 
+fish-swim | fish-swim-1 | first_step   | roll_out_and_score  | 6     | 11.353    | 11.448
+fish-swim | fish-swim-1 | first_step   | estimate_tail       | 6     | 9.065     | 9.233 
+fish-swim | fish-swim-1 | first_step   | update_distribution | 6     | 1.904     | 1.961 
+fish-swim | fish-swim-1 | first_step   | select_action       | 1     | 0.167     | 0.177 
+fish-swim | fish-swim-1 | warm_started | encode_observation  | 1     | 0.200     | 0.210 
+fish-swim | fish-swim-1 | warm_started | prepare_proposals   | 1     | 2.343     | 2.381 
+fish-swim | fish-swim-1 | warm_started | sample_candidates   | 6     | 0.588     | 0.612 
+fish-swim | fish-swim-1 | warm_started | roll_out_and_score  | 6     | 11.437    | 11.503
+fish-swim | fish-swim-1 | warm_started | estimate_tail       | 6     | 9.127     | 9.301 
+fish-swim | fish-swim-1 | warm_started | update_distribution | 6     | 1.912     | 1.975 
+fish-swim | fish-swim-1 | warm_started | select_action       | 1     | 0.167     | 0.178 
+fish-swim | fish-swim-2 | first_step   | encode_observation  | 1     | 0.199     | 0.211 
+fish-swim | fish-swim-2 | first_step   | prepare_proposals   | 1     | 2.300     | 2.341 
+fish-swim | fish-swim-2 | first_step   | sample_candidates   | 6     | 0.583     | 0.600 
+fish-swim | fish-swim-2 | first_step   | roll_out_and_score  | 6     | 11.351    | 11.467
+fish-swim | fish-swim-2 | first_step   | estimate_tail       | 6     | 9.048     | 9.230 
+fish-swim | fish-swim-2 | first_step   | update_distribution | 6     | 1.892     | 1.944 
+fish-swim | fish-swim-2 | first_step   | select_action       | 1     | 0.167     | 0.178 
+fish-swim | fish-swim-2 | warm_started | encode_observation  | 1     | 0.201     | 0.212 
+fish-swim | fish-swim-2 | warm_started | prepare_proposals   | 1     | 2.340     | 2.372 
+fish-swim | fish-swim-2 | warm_started | sample_candidates   | 6     | 0.585     | 0.612 
+fish-swim | fish-swim-2 | warm_started | roll_out_and_score  | 6     | 11.420    | 11.503
+fish-swim | fish-swim-2 | warm_started | estimate_tail       | 6     | 9.116     | 9.289 
+fish-swim | fish-swim-2 | warm_started | update_distribution | 6     | 1.912     | 1.955 
+fish-swim | fish-swim-2 | warm_started | select_action       | 1     | 0.168     | 0.179 
+fish-swim | fish-swim-3 | first_step   | encode_observation  | 1     | 0.199     | 0.211 
+fish-swim | fish-swim-3 | first_step   | prepare_proposals   | 1     | 2.303     | 2.341 
+fish-swim | fish-swim-3 | first_step   | sample_candidates   | 6     | 0.584     | 0.609 
+fish-swim | fish-swim-3 | first_step   | roll_out_and_score  | 6     | 11.423    | 11.470
+fish-swim | fish-swim-3 | first_step   | estimate_tail       | 6     | 9.009     | 9.166 
+fish-swim | fish-swim-3 | first_step   | update_distribution | 6     | 1.895     | 1.939 
+fish-swim | fish-swim-3 | first_step   | select_action       | 1     | 0.166     | 0.177 
+fish-swim | fish-swim-3 | warm_started | encode_observation  | 1     | 0.200     | 0.211 
+fish-swim | fish-swim-3 | warm_started | prepare_proposals   | 1     | 2.346     | 2.384 
+fish-swim | fish-swim-3 | warm_started | sample_candidates   | 6     | 0.585     | 0.606 
+fish-swim | fish-swim-3 | warm_started | roll_out_and_score  | 6     | 11.499    | 11.565
+fish-swim | fish-swim-3 | warm_started | estimate_tail       | 6     | 9.093     | 9.293 
+fish-swim | fish-swim-3 | warm_started | update_distribution | 6     | 1.907     | 1.978 
+fish-swim | fish-swim-3 | warm_started | select_action       | 1     | 0.167     | 0.178 
+
+Eager instrumented totals and residual
+Task      | Checkpoint  | Case         | Metric                         | Median ms | P95 ms
+----------+-------------+--------------+--------------------------------+-----------+-------
+fish-swim | fish-swim-1 | first_step   | stage_total                    | 25.587    | 25.893
+fish-swim | fish-swim-1 | first_step   | instrumented_planning_span     | 26.107    | 26.420
+fish-swim | fish-swim-1 | first_step   | instrumented_end_to_end        | 26.194    | 26.508
+fish-swim | fish-swim-1 | first_step   | transfer_and_boundary_residual | 0.612     | 0.632 
+fish-swim | fish-swim-1 | warm_started | stage_total                    | 25.783    | 26.001
+fish-swim | fish-swim-1 | warm_started | instrumented_planning_span     | 26.312    | 26.540
+fish-swim | fish-swim-1 | warm_started | instrumented_end_to_end        | 26.400    | 26.628
+fish-swim | fish-swim-1 | warm_started | transfer_and_boundary_residual | 0.619     | 0.638 
+fish-swim | fish-swim-2 | first_step   | stage_total                    | 25.569    | 25.887
+fish-swim | fish-swim-2 | first_step   | instrumented_planning_span     | 26.083    | 26.421
+fish-swim | fish-swim-2 | first_step   | instrumented_end_to_end        | 26.175    | 26.510
+fish-swim | fish-swim-2 | first_step   | transfer_and_boundary_residual | 0.608     | 0.631 
+fish-swim | fish-swim-2 | warm_started | stage_total                    | 25.749    | 26.011
+fish-swim | fish-swim-2 | warm_started | instrumented_planning_span     | 26.280    | 26.558
+fish-swim | fish-swim-2 | warm_started | instrumented_end_to_end        | 26.371    | 26.646
+fish-swim | fish-swim-2 | warm_started | transfer_and_boundary_residual | 0.616     | 0.636 
+fish-swim | fish-swim-3 | first_step   | stage_total                    | 25.599    | 25.762
+fish-swim | fish-swim-3 | first_step   | instrumented_planning_span     | 26.112    | 26.286
+fish-swim | fish-swim-3 | first_step   | instrumented_end_to_end        | 26.200    | 26.374
+fish-swim | fish-swim-3 | first_step   | transfer_and_boundary_residual | 0.604     | 0.626 
+fish-swim | fish-swim-3 | warm_started | stage_total                    | 25.819    | 26.032
+fish-swim | fish-swim-3 | warm_started | instrumented_planning_span     | 26.347    | 26.600
+fish-swim | fish-swim-3 | warm_started | instrumented_end_to_end        | 26.436    | 26.689
+fish-swim | fish-swim-3 | warm_started | transfer_and_boundary_residual | 0.620     | 0.643 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T164039697364Z-pendulum-spin-upstream
+Run status: complete
+
+Workload
+Task          | Checkpoint      | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+--------------+-----------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+pendulum-spin | pendulum-spin-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+pendulum-spin | pendulum-spin-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+pendulum-spin | pendulum-spin-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task          | Checkpoint      | Case         | Mode     | Median ms | P95 ms
+--------------+-----------------+--------------+----------+-----------+-------
+pendulum-spin | pendulum-spin-1 | first_step   | eager    | 24.733    | 25.138
+pendulum-spin | pendulum-spin-1 | first_step   | compiled | 6.779     | 6.804 
+pendulum-spin | pendulum-spin-1 | warm_started | eager    | 25.007    | 25.283
+pendulum-spin | pendulum-spin-1 | warm_started | compiled | 6.802     | 6.826 
+pendulum-spin | pendulum-spin-2 | first_step   | eager    | 25.004    | 25.314
+pendulum-spin | pendulum-spin-2 | first_step   | compiled | 6.802     | 6.823 
+pendulum-spin | pendulum-spin-2 | warm_started | eager    | 25.064    | 25.287
+pendulum-spin | pendulum-spin-2 | warm_started | compiled | 6.810     | 6.828 
+pendulum-spin | pendulum-spin-3 | first_step   | eager    | 25.115    | 25.470
+pendulum-spin | pendulum-spin-3 | first_step   | compiled | 6.791     | 6.816 
+pendulum-spin | pendulum-spin-3 | warm_started | eager    | 25.079    | 25.386
+pendulum-spin | pendulum-spin-3 | warm_started | compiled | 6.798     | 6.821 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task          | Checkpoint      | Case         | Stage               | Calls | Median ms | P95 ms
+--------------+-----------------+--------------+---------------------+-------+-----------+-------
+pendulum-spin | pendulum-spin-1 | first_step   | encode_observation  | 1     | 0.200     | 0.213 
+pendulum-spin | pendulum-spin-1 | first_step   | prepare_proposals   | 1     | 2.293     | 2.367 
+pendulum-spin | pendulum-spin-1 | first_step   | sample_candidates   | 6     | 0.581     | 0.611 
+pendulum-spin | pendulum-spin-1 | first_step   | roll_out_and_score  | 6     | 11.320    | 11.431
+pendulum-spin | pendulum-spin-1 | first_step   | estimate_tail       | 6     | 9.045     | 9.202 
+pendulum-spin | pendulum-spin-1 | first_step   | update_distribution | 6     | 1.868     | 1.998 
+pendulum-spin | pendulum-spin-1 | first_step   | select_action       | 1     | 0.165     | 0.174 
+pendulum-spin | pendulum-spin-1 | warm_started | encode_observation  | 1     | 0.200     | 0.223 
+pendulum-spin | pendulum-spin-1 | warm_started | prepare_proposals   | 1     | 2.316     | 2.385 
+pendulum-spin | pendulum-spin-1 | warm_started | sample_candidates   | 6     | 0.580     | 0.609 
+pendulum-spin | pendulum-spin-1 | warm_started | roll_out_and_score  | 6     | 11.332    | 11.522
+pendulum-spin | pendulum-spin-1 | warm_started | estimate_tail       | 6     | 9.039     | 9.215 
+pendulum-spin | pendulum-spin-1 | warm_started | update_distribution | 6     | 1.872     | 1.909 
+pendulum-spin | pendulum-spin-1 | warm_started | select_action       | 1     | 0.165     | 0.175 
+pendulum-spin | pendulum-spin-2 | first_step   | encode_observation  | 1     | 0.200     | 0.213 
+pendulum-spin | pendulum-spin-2 | first_step   | prepare_proposals   | 1     | 2.296     | 2.332 
+pendulum-spin | pendulum-spin-2 | first_step   | sample_candidates   | 6     | 0.581     | 0.610 
+pendulum-spin | pendulum-spin-2 | first_step   | roll_out_and_score  | 6     | 11.353    | 11.498
+pendulum-spin | pendulum-spin-2 | first_step   | estimate_tail       | 6     | 9.051     | 9.203 
+pendulum-spin | pendulum-spin-2 | first_step   | update_distribution | 6     | 1.874     | 1.950 
+pendulum-spin | pendulum-spin-2 | first_step   | select_action       | 1     | 0.165     | 0.177 
+pendulum-spin | pendulum-spin-2 | warm_started | encode_observation  | 1     | 0.199     | 0.212 
+pendulum-spin | pendulum-spin-2 | warm_started | prepare_proposals   | 1     | 2.314     | 2.360 
+pendulum-spin | pendulum-spin-2 | warm_started | sample_candidates   | 6     | 0.578     | 0.597 
+pendulum-spin | pendulum-spin-2 | warm_started | roll_out_and_score  | 6     | 11.342    | 11.518
+pendulum-spin | pendulum-spin-2 | warm_started | estimate_tail       | 6     | 9.016     | 9.209 
+pendulum-spin | pendulum-spin-2 | warm_started | update_distribution | 6     | 1.874     | 1.915 
+pendulum-spin | pendulum-spin-2 | warm_started | select_action       | 1     | 0.165     | 0.177 
+pendulum-spin | pendulum-spin-3 | first_step   | encode_observation  | 1     | 0.200     | 0.212 
+pendulum-spin | pendulum-spin-3 | first_step   | prepare_proposals   | 1     | 2.286     | 2.388 
+pendulum-spin | pendulum-spin-3 | first_step   | sample_candidates   | 6     | 0.576     | 0.609 
+pendulum-spin | pendulum-spin-3 | first_step   | roll_out_and_score  | 6     | 11.354    | 11.526
+pendulum-spin | pendulum-spin-3 | first_step   | estimate_tail       | 6     | 9.015     | 9.200 
+pendulum-spin | pendulum-spin-3 | first_step   | update_distribution | 6     | 1.877     | 1.945 
+pendulum-spin | pendulum-spin-3 | first_step   | select_action       | 1     | 0.166     | 0.176 
+pendulum-spin | pendulum-spin-3 | warm_started | encode_observation  | 1     | 0.200     | 0.215 
+pendulum-spin | pendulum-spin-3 | warm_started | prepare_proposals   | 1     | 2.315     | 2.384 
+pendulum-spin | pendulum-spin-3 | warm_started | sample_candidates   | 6     | 0.577     | 0.602 
+pendulum-spin | pendulum-spin-3 | warm_started | roll_out_and_score  | 6     | 11.346    | 11.465
+pendulum-spin | pendulum-spin-3 | warm_started | estimate_tail       | 6     | 9.042     | 9.203 
+pendulum-spin | pendulum-spin-3 | warm_started | update_distribution | 6     | 1.877     | 1.918 
+pendulum-spin | pendulum-spin-3 | warm_started | select_action       | 1     | 0.166     | 0.178 
+
+Eager instrumented totals and residual
+Task          | Checkpoint      | Case         | Metric                         | Median ms | P95 ms
+--------------+-----------------+--------------+--------------------------------+-----------+-------
+pendulum-spin | pendulum-spin-1 | first_step   | stage_total                    | 25.478    | 25.720
+pendulum-spin | pendulum-spin-1 | first_step   | instrumented_planning_span     | 26.008    | 26.222
+pendulum-spin | pendulum-spin-1 | first_step   | instrumented_end_to_end        | 26.096    | 26.309
+pendulum-spin | pendulum-spin-1 | first_step   | transfer_and_boundary_residual | 0.597     | 0.657 
+pendulum-spin | pendulum-spin-1 | warm_started | stage_total                    | 25.528    | 25.826
+pendulum-spin | pendulum-spin-1 | warm_started | instrumented_planning_span     | 26.032    | 26.356
+pendulum-spin | pendulum-spin-1 | warm_started | instrumented_end_to_end        | 26.120    | 26.454
+pendulum-spin | pendulum-spin-1 | warm_started | transfer_and_boundary_residual | 0.602     | 0.643 
+pendulum-spin | pendulum-spin-2 | first_step   | stage_total                    | 25.562    | 25.762
+pendulum-spin | pendulum-spin-2 | first_step   | instrumented_planning_span     | 26.075    | 26.293
+pendulum-spin | pendulum-spin-2 | first_step   | instrumented_end_to_end        | 26.162    | 26.380
+pendulum-spin | pendulum-spin-2 | first_step   | transfer_and_boundary_residual | 0.604     | 0.639 
+pendulum-spin | pendulum-spin-2 | warm_started | stage_total                    | 25.541    | 25.756
+pendulum-spin | pendulum-spin-2 | warm_started | instrumented_planning_span     | 26.066    | 26.312
+pendulum-spin | pendulum-spin-2 | warm_started | instrumented_end_to_end        | 26.155    | 26.412
+pendulum-spin | pendulum-spin-2 | warm_started | transfer_and_boundary_residual | 0.606     | 0.648 
+pendulum-spin | pendulum-spin-3 | first_step   | stage_total                    | 25.534    | 25.818
+pendulum-spin | pendulum-spin-3 | first_step   | instrumented_planning_span     | 26.043    | 26.334
+pendulum-spin | pendulum-spin-3 | first_step   | instrumented_end_to_end        | 26.135    | 26.431
+pendulum-spin | pendulum-spin-3 | first_step   | transfer_and_boundary_residual | 0.599     | 0.649 
+pendulum-spin | pendulum-spin-3 | warm_started | stage_total                    | 25.553    | 25.856
+pendulum-spin | pendulum-spin-3 | warm_started | instrumented_planning_span     | 26.064    | 26.359
+pendulum-spin | pendulum-spin-3 | warm_started | instrumented_end_to_end        | 26.151    | 26.446
+pendulum-spin | pendulum-spin-3 | warm_started | transfer_and_boundary_residual | 0.605     | 0.641 
+
+Run: /u/czhu3/hwwm-characterization/tdmpc2/results/20261013T164059941553Z-reacher-hard-upstream
+Run status: complete
+
+Workload
+Task         | Checkpoint     | Preset   | Model | GPU                   | N   | H | K | P  | Elites | Repeats
+-------------+----------------+----------+-------+-----------------------+-----+---+---+----+--------+--------
+reacher-hard | reacher-hard-1 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+reacher-hard | reacher-hard-2 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+reacher-hard | reacher-hard-3 | upstream | 5     | NVIDIA A100-SXM4-40GB | 512 | 3 | 6 | 24 | 64     | 100    
+
+End-to-end wall latency (original act)
+Task         | Checkpoint     | Case         | Mode     | Median ms | P95 ms
+-------------+----------------+--------------+----------+-----------+-------
+reacher-hard | reacher-hard-1 | first_step   | eager    | 24.748    | 25.039
+reacher-hard | reacher-hard-1 | first_step   | compiled | 6.810     | 6.832 
+reacher-hard | reacher-hard-1 | warm_started | eager    | 25.116    | 25.419
+reacher-hard | reacher-hard-1 | warm_started | compiled | 6.824     | 6.839 
+reacher-hard | reacher-hard-2 | first_step   | eager    | 24.946    | 25.273
+reacher-hard | reacher-hard-2 | first_step   | compiled | 6.788     | 6.800 
+reacher-hard | reacher-hard-2 | warm_started | eager    | 25.009    | 25.275
+reacher-hard | reacher-hard-2 | warm_started | compiled | 6.794     | 6.814 
+reacher-hard | reacher-hard-3 | first_step   | eager    | 25.052    | 25.424
+reacher-hard | reacher-hard-3 | first_step   | compiled | 6.797     | 6.825 
+reacher-hard | reacher-hard-3 | warm_started | eager    | 25.010    | 25.293
+reacher-hard | reacher-hard-3 | warm_started | compiled | 6.803     | 6.826 
+
+Eager stage CUDA spans (occurrences summed per decision)
+Task         | Checkpoint     | Case         | Stage               | Calls | Median ms | P95 ms
+-------------+----------------+--------------+---------------------+-------+-----------+-------
+reacher-hard | reacher-hard-1 | first_step   | encode_observation  | 1     | 0.200     | 0.212 
+reacher-hard | reacher-hard-1 | first_step   | prepare_proposals   | 1     | 2.301     | 2.345 
+reacher-hard | reacher-hard-1 | first_step   | sample_candidates   | 6     | 0.583     | 0.604 
+reacher-hard | reacher-hard-1 | first_step   | roll_out_and_score  | 6     | 11.320    | 11.500
+reacher-hard | reacher-hard-1 | first_step   | estimate_tail       | 6     | 9.087     | 9.276 
+reacher-hard | reacher-hard-1 | first_step   | update_distribution | 6     | 1.902     | 1.944 
+reacher-hard | reacher-hard-1 | first_step   | select_action       | 1     | 0.168     | 0.179 
+reacher-hard | reacher-hard-1 | warm_started | encode_observation  | 1     | 0.198     | 0.211 
+reacher-hard | reacher-hard-1 | warm_started | prepare_proposals   | 1     | 2.309     | 2.359 
+reacher-hard | reacher-hard-1 | warm_started | sample_candidates   | 6     | 0.583     | 0.617 
+reacher-hard | reacher-hard-1 | warm_started | roll_out_and_score  | 6     | 11.248    | 11.426
+reacher-hard | reacher-hard-1 | warm_started | estimate_tail       | 6     | 9.002     | 9.165 
+reacher-hard | reacher-hard-1 | warm_started | update_distribution | 6     | 1.897     | 1.936 
+reacher-hard | reacher-hard-1 | warm_started | select_action       | 1     | 0.166     | 0.175 
+reacher-hard | reacher-hard-2 | first_step   | encode_observation  | 1     | 0.200     | 0.211 
+reacher-hard | reacher-hard-2 | first_step   | prepare_proposals   | 1     | 2.287     | 2.343 
+reacher-hard | reacher-hard-2 | first_step   | sample_candidates   | 6     | 0.581     | 0.605 
+reacher-hard | reacher-hard-2 | first_step   | roll_out_and_score  | 6     | 11.265    | 11.420
+reacher-hard | reacher-hard-2 | first_step   | estimate_tail       | 6     | 9.042     | 9.221 
+reacher-hard | reacher-hard-2 | first_step   | update_distribution | 6     | 1.914     | 1.982 
+reacher-hard | reacher-hard-2 | first_step   | select_action       | 1     | 0.167     | 0.179 
+reacher-hard | reacher-hard-2 | warm_started | encode_observation  | 1     | 0.200     | 0.211 
+reacher-hard | reacher-hard-2 | warm_started | prepare_proposals   | 1     | 2.314     | 2.378 
+reacher-hard | reacher-hard-2 | warm_started | sample_candidates   | 6     | 0.582     | 0.611 
+reacher-hard | reacher-hard-2 | warm_started | roll_out_and_score  | 6     | 11.271    | 11.489
+reacher-hard | reacher-hard-2 | warm_started | estimate_tail       | 6     | 9.055     | 9.243 
+reacher-hard | reacher-hard-2 | warm_started | update_distribution | 6     | 1.919     | 1.971 
+reacher-hard | reacher-hard-2 | warm_started | select_action       | 1     | 0.167     | 0.178 
+reacher-hard | reacher-hard-3 | first_step   | encode_observation  | 1     | 0.200     | 0.212 
+reacher-hard | reacher-hard-3 | first_step   | prepare_proposals   | 1     | 2.287     | 2.342 
+reacher-hard | reacher-hard-3 | first_step   | sample_candidates   | 6     | 0.584     | 0.618 
+reacher-hard | reacher-hard-3 | first_step   | roll_out_and_score  | 6     | 11.286    | 11.487
+reacher-hard | reacher-hard-3 | first_step   | estimate_tail       | 6     | 9.031     | 9.219 
+reacher-hard | reacher-hard-3 | first_step   | update_distribution | 6     | 1.913     | 1.981 
+reacher-hard | reacher-hard-3 | first_step   | select_action       | 1     | 0.168     | 0.180 
+reacher-hard | reacher-hard-3 | warm_started | encode_observation  | 1     | 0.200     | 0.212 
+reacher-hard | reacher-hard-3 | warm_started | prepare_proposals   | 1     | 2.311     | 2.396 
+reacher-hard | reacher-hard-3 | warm_started | sample_candidates   | 6     | 0.583     | 0.615 
+reacher-hard | reacher-hard-3 | warm_started | roll_out_and_score  | 6     | 11.286    | 11.461
+reacher-hard | reacher-hard-3 | warm_started | estimate_tail       | 6     | 9.059     | 9.229 
+reacher-hard | reacher-hard-3 | warm_started | update_distribution | 6     | 1.908     | 1.977 
+reacher-hard | reacher-hard-3 | warm_started | select_action       | 1     | 0.167     | 0.182 
+
+Eager instrumented totals and residual
+Task         | Checkpoint     | Case         | Metric                         | Median ms | P95 ms
+-------------+----------------+--------------+--------------------------------+-----------+-------
+reacher-hard | reacher-hard-1 | first_step   | stage_total                    | 25.580    | 25.897
+reacher-hard | reacher-hard-1 | first_step   | instrumented_planning_span     | 26.113    | 26.420
+reacher-hard | reacher-hard-1 | first_step   | instrumented_end_to_end        | 26.200    | 26.508
+reacher-hard | reacher-hard-1 | first_step   | transfer_and_boundary_residual | 0.615     | 0.643 
+reacher-hard | reacher-hard-1 | warm_started | stage_total                    | 25.442    | 25.711
+reacher-hard | reacher-hard-1 | warm_started | instrumented_planning_span     | 25.963    | 26.281
+reacher-hard | reacher-hard-1 | warm_started | instrumented_end_to_end        | 26.055    | 26.369
+reacher-hard | reacher-hard-1 | warm_started | transfer_and_boundary_residual | 0.611     | 0.635 
+reacher-hard | reacher-hard-2 | first_step   | stage_total                    | 25.511    | 25.765
+reacher-hard | reacher-hard-2 | first_step   | instrumented_planning_span     | 26.034    | 26.286
+reacher-hard | reacher-hard-2 | first_step   | instrumented_end_to_end        | 26.125    | 26.375
+reacher-hard | reacher-hard-2 | first_step   | transfer_and_boundary_residual | 0.609     | 0.653 
+reacher-hard | reacher-hard-2 | warm_started | stage_total                    | 25.557    | 25.885
+reacher-hard | reacher-hard-2 | warm_started | instrumented_planning_span     | 26.086    | 26.404
+reacher-hard | reacher-hard-2 | warm_started | instrumented_end_to_end        | 26.174    | 26.493
+reacher-hard | reacher-hard-2 | warm_started | transfer_and_boundary_residual | 0.611     | 0.634 
+reacher-hard | reacher-hard-3 | first_step   | stage_total                    | 25.509    | 25.856
+reacher-hard | reacher-hard-3 | first_step   | instrumented_planning_span     | 26.038    | 26.393
+reacher-hard | reacher-hard-3 | first_step   | instrumented_end_to_end        | 26.128    | 26.479
+reacher-hard | reacher-hard-3 | first_step   | transfer_and_boundary_residual | 0.613     | 0.638 
+reacher-hard | reacher-hard-3 | warm_started | stage_total                    | 25.551    | 25.889
+reacher-hard | reacher-hard-3 | warm_started | instrumented_planning_span     | 26.070    | 26.414
+reacher-hard | reacher-hard-3 | warm_started | instrumented_end_to_end        | 26.158    | 26.504
+reacher-hard | reacher-hard-3 | warm_started | transfer_and_boundary_residual | 0.610     | 0.635 
+
+Stage timings come from a separate eager pass; they do not decompose compiled latency.
+Totals use per-decision samples. Do not add stage medians or p95 values.
+Residual includes transfers, boundary gaps and instrumentation.
+
+Eager instrumented summary: checkpoint samples pooled by task.
+Latency is in ms. Stage share is the mean of per-decision stage / seven-stage total percentages.
+Stage spans include launch gaps; shares describe elapsed stage time, not pure GPU computation.
+Instrumented planning/end-to-end totals overlap the stage total; residual includes transfers and boundary overhead.
+
+Case         | Task          | Stage / metric                 | Reports | Samples | Median ms | P95 ms | Mean stage share %
+-------------+---------------+--------------------------------+---------+---------+-----------+--------+-------------------
+first_step   | cheetah-jump  | encode_observation             | 3       | 300     | 0.200     | 0.213  | 0.784             
+first_step   | cheetah-jump  | prepare_proposals              | 3       | 300     | 2.312     | 2.399  | 9.015             
+first_step   | cheetah-jump  | sample_candidates              | 3       | 300     | 0.591     | 0.643  | 2.311             
+first_step   | cheetah-jump  | roll_out_and_score             | 3       | 300     | 11.378    | 11.537 | 44.156            
+first_step   | cheetah-jump  | estimate_tail                  | 3       | 300     | 9.167     | 9.358  | 35.570            
+first_step   | cheetah-jump  | update_distribution            | 3       | 300     | 1.927     | 1.992  | 7.501             
+first_step   | cheetah-jump  | select_action                  | 3       | 300     | 0.168     | 0.180  | 0.663             
+first_step   | cheetah-jump  | stage_total                    | 3       | 300     | 25.777    | 26.097 | 100.000           
+first_step   | cheetah-jump  | instrumented_planning_span     | 3       | 300     | 26.308    | 26.637 | —                 
+first_step   | cheetah-jump  | instrumented_end_to_end        | 3       | 300     | 26.402    | 26.723 | —                 
+first_step   | cheetah-jump  | transfer_and_boundary_residual | 3       | 300     | 0.617     | 0.677  | —                 
+first_step   | cheetah-run   | encode_observation             | 3       | 300     | 0.200     | 0.211  | 0.790             
+first_step   | cheetah-run   | prepare_proposals              | 3       | 300     | 2.308     | 2.355  | 9.023             
+first_step   | cheetah-run   | sample_candidates              | 3       | 300     | 0.586     | 0.612  | 2.297             
+first_step   | cheetah-run   | roll_out_and_score             | 3       | 300     | 11.322    | 11.509 | 44.373            
+first_step   | cheetah-run   | estimate_tail                  | 3       | 300     | 9.065     | 9.248  | 35.332            
+first_step   | cheetah-run   | update_distribution            | 3       | 300     | 1.927     | 1.976  | 7.528             
+first_step   | cheetah-run   | select_action                  | 3       | 300     | 0.167     | 0.177  | 0.657             
+first_step   | cheetah-run   | stage_total                    | 3       | 300     | 25.590    | 25.921 | 100.000           
+first_step   | cheetah-run   | instrumented_planning_span     | 3       | 300     | 26.106    | 26.442 | —                 
+first_step   | cheetah-run   | instrumented_end_to_end        | 3       | 300     | 26.194    | 26.534 | —                 
+first_step   | cheetah-run   | transfer_and_boundary_residual | 3       | 300     | 0.603     | 0.633  | —                 
+first_step   | dog-run       | encode_observation             | 3       | 300     | 0.203     | 0.217  | 0.607             
+first_step   | dog-run       | prepare_proposals              | 3       | 300     | 2.360     | 2.447  | 7.016             
+first_step   | dog-run       | sample_candidates              | 3       | 300     | 0.787     | 0.839  | 2.344             
+first_step   | dog-run       | roll_out_and_score             | 3       | 300     | 15.489    | 15.720 | 45.597            
+first_step   | dog-run       | estimate_tail                  | 3       | 300     | 12.316    | 12.540 | 36.238            
+first_step   | dog-run       | update_distribution            | 3       | 300     | 2.602     | 2.711  | 7.686             
+first_step   | dog-run       | select_action                  | 3       | 300     | 0.170     | 0.190  | 0.512             
+first_step   | dog-run       | stage_total                    | 3       | 300     | 33.962    | 34.350 | 100.000           
+first_step   | dog-run       | instrumented_planning_span     | 3       | 300     | 34.640    | 35.029 | —                 
+first_step   | dog-run       | instrumented_end_to_end        | 3       | 300     | 34.731    | 35.128 | —                 
+first_step   | dog-run       | transfer_and_boundary_residual | 3       | 300     | 0.768     | 0.808  | —                 
+first_step   | dog-trot      | encode_observation             | 6       | 600     | 0.199     | 0.213  | 0.608             
+first_step   | dog-trot      | prepare_proposals              | 6       | 600     | 2.306     | 2.394  | 6.964             
+first_step   | dog-trot      | sample_candidates              | 6       | 600     | 0.776     | 0.835  | 2.351             
+first_step   | dog-trot      | roll_out_and_score             | 6       | 600     | 15.082    | 15.472 | 45.472            
+first_step   | dog-trot      | estimate_tail                  | 6       | 600     | 12.101    | 12.400 | 36.409            
+first_step   | dog-trot      | update_distribution            | 6       | 600     | 2.542     | 2.631  | 7.684             
+first_step   | dog-trot      | select_action                  | 6       | 600     | 0.167     | 0.179  | 0.511             
+first_step   | dog-trot      | stage_total                    | 6       | 600     | 33.180    | 33.975 | 100.000           
+first_step   | dog-trot      | instrumented_planning_span     | 6       | 600     | 33.838    | 34.657 | —                 
+first_step   | dog-trot      | instrumented_end_to_end        | 6       | 600     | 33.927    | 34.746 | —                 
+first_step   | dog-trot      | transfer_and_boundary_residual | 6       | 600     | 0.747     | 0.807  | —                 
+first_step   | fish-swim     | encode_observation             | 3       | 300     | 0.199     | 0.211  | 0.786             
+first_step   | fish-swim     | prepare_proposals              | 3       | 300     | 2.303     | 2.344  | 9.015             
+first_step   | fish-swim     | sample_candidates              | 3       | 300     | 0.584     | 0.604  | 2.285             
+first_step   | fish-swim     | roll_out_and_score             | 3       | 300     | 11.384    | 11.467 | 44.447            
+first_step   | fish-swim     | estimate_tail                  | 3       | 300     | 9.052     | 9.216  | 35.381            
+first_step   | fish-swim     | update_distribution            | 3       | 300     | 1.897     | 1.948  | 7.429             
+first_step   | fish-swim     | select_action                  | 3       | 300     | 0.167     | 0.178  | 0.657             
+first_step   | fish-swim     | stage_total                    | 3       | 300     | 25.582    | 25.860 | 100.000           
+first_step   | fish-swim     | instrumented_planning_span     | 3       | 300     | 26.104    | 26.379 | —                 
+first_step   | fish-swim     | instrumented_end_to_end        | 3       | 300     | 26.192    | 26.466 | —                 
+first_step   | fish-swim     | transfer_and_boundary_residual | 3       | 300     | 0.608     | 0.632  | —                 
+first_step   | pendulum-spin | encode_observation             | 3       | 300     | 0.200     | 0.213  | 0.792             
+first_step   | pendulum-spin | prepare_proposals              | 3       | 300     | 2.292     | 2.366  | 9.020             
+first_step   | pendulum-spin | sample_candidates              | 3       | 300     | 0.580     | 0.611  | 2.279             
+first_step   | pendulum-spin | roll_out_and_score             | 3       | 300     | 11.342    | 11.497 | 44.491            
+first_step   | pendulum-spin | estimate_tail                  | 3       | 300     | 9.037     | 9.202  | 35.388            
+first_step   | pendulum-spin | update_distribution            | 3       | 300     | 1.874     | 1.949  | 7.375             
+first_step   | pendulum-spin | select_action                  | 3       | 300     | 0.165     | 0.176  | 0.655             
+first_step   | pendulum-spin | stage_total                    | 3       | 300     | 25.522    | 25.789 | 100.000           
+first_step   | pendulum-spin | instrumented_planning_span     | 3       | 300     | 26.037    | 26.305 | —                 
+first_step   | pendulum-spin | instrumented_end_to_end        | 3       | 300     | 26.129    | 26.400 | —                 
+first_step   | pendulum-spin | transfer_and_boundary_residual | 3       | 300     | 0.601     | 0.653  | —                 
+first_step   | reacher-hard  | encode_observation             | 3       | 300     | 0.200     | 0.212  | 0.793             
+first_step   | reacher-hard  | prepare_proposals              | 3       | 300     | 2.295     | 2.344  | 9.016             
+first_step   | reacher-hard  | sample_candidates              | 3       | 300     | 0.583     | 0.615  | 2.286             
+first_step   | reacher-hard  | roll_out_and_score             | 3       | 300     | 11.301    | 11.454 | 44.288            
+first_step   | reacher-hard  | estimate_tail                  | 3       | 300     | 9.046     | 9.235  | 35.442            
+first_step   | reacher-hard  | update_distribution            | 3       | 300     | 1.911     | 1.968  | 7.508             
+first_step   | reacher-hard  | select_action                  | 3       | 300     | 0.168     | 0.179  | 0.667             
+first_step   | reacher-hard  | stage_total                    | 3       | 300     | 25.530    | 25.854 | 100.000           
+first_step   | reacher-hard  | instrumented_planning_span     | 3       | 300     | 26.059    | 26.391 | —                 
+first_step   | reacher-hard  | instrumented_end_to_end        | 3       | 300     | 26.148    | 26.479 | —                 
+first_step   | reacher-hard  | transfer_and_boundary_residual | 3       | 300     | 0.612     | 0.647  | —                 
+warm_started | cheetah-jump  | encode_observation             | 3       | 300     | 0.199     | 0.212  | 0.784             
+warm_started | cheetah-jump  | prepare_proposals              | 3       | 300     | 2.328     | 2.420  | 9.066             
+warm_started | cheetah-jump  | sample_candidates              | 3       | 300     | 0.593     | 0.654  | 2.316             
+warm_started | cheetah-jump  | roll_out_and_score             | 3       | 300     | 11.377    | 11.584 | 44.107            
+warm_started | cheetah-jump  | estimate_tail                  | 3       | 300     | 9.179     | 9.395  | 35.542            
+warm_started | cheetah-jump  | update_distribution            | 3       | 300     | 1.931     | 2.019  | 7.518             
+warm_started | cheetah-jump  | select_action                  | 3       | 300     | 0.168     | 0.196  | 0.667             
+warm_started | cheetah-jump  | stage_total                    | 3       | 300     | 25.828    | 26.153 | 100.000           
+warm_started | cheetah-jump  | instrumented_planning_span     | 3       | 300     | 26.359    | 26.689 | —                 
+warm_started | cheetah-jump  | instrumented_end_to_end        | 3       | 300     | 26.448    | 26.777 | —                 
+warm_started | cheetah-jump  | transfer_and_boundary_residual | 3       | 300     | 0.616     | 0.676  | —                 
+warm_started | cheetah-run   | encode_observation             | 3       | 300     | 0.199     | 0.211  | 0.787             
+warm_started | cheetah-run   | prepare_proposals              | 3       | 300     | 2.325     | 2.393  | 9.121             
+warm_started | cheetah-run   | sample_candidates              | 3       | 300     | 0.584     | 0.608  | 2.287             
+warm_started | cheetah-run   | roll_out_and_score             | 3       | 300     | 11.314    | 11.509 | 44.237            
+warm_started | cheetah-run   | estimate_tail                  | 3       | 300     | 9.065     | 9.269  | 35.379            
+warm_started | cheetah-run   | update_distribution            | 3       | 300     | 1.923     | 1.973  | 7.530             
+warm_started | cheetah-run   | select_action                  | 3       | 300     | 0.166     | 0.177  | 0.658             
+warm_started | cheetah-run   | stage_total                    | 3       | 300     | 25.589    | 25.916 | 100.000           
+warm_started | cheetah-run   | instrumented_planning_span     | 3       | 300     | 26.098    | 26.424 | —                 
+warm_started | cheetah-run   | instrumented_end_to_end        | 3       | 300     | 26.185    | 26.510 | —                 
+warm_started | cheetah-run   | transfer_and_boundary_residual | 3       | 300     | 0.598     | 0.621  | —                 
+warm_started | dog-run       | encode_observation             | 3       | 300     | 0.202     | 0.215  | 0.606             
+warm_started | dog-run       | prepare_proposals              | 3       | 300     | 2.371     | 2.444  | 7.026             
+warm_started | dog-run       | sample_candidates              | 3       | 300     | 0.789     | 0.836  | 2.346             
+warm_started | dog-run       | roll_out_and_score             | 3       | 300     | 15.436    | 15.655 | 45.557            
+warm_started | dog-run       | estimate_tail                  | 3       | 300     | 12.313    | 12.487 | 36.274            
+warm_started | dog-run       | update_distribution            | 3       | 300     | 2.595     | 2.710  | 7.684             
+warm_started | dog-run       | select_action                  | 3       | 300     | 0.170     | 0.181  | 0.508             
+warm_started | dog-run       | stage_total                    | 3       | 300     | 33.886    | 34.325 | 100.000           
+warm_started | dog-run       | instrumented_planning_span     | 3       | 300     | 34.571    | 34.997 | —                 
+warm_started | dog-run       | instrumented_end_to_end        | 3       | 300     | 34.660    | 35.086 | —                 
+warm_started | dog-run       | transfer_and_boundary_residual | 3       | 300     | 0.766     | 0.797  | —                 
+warm_started | dog-trot      | encode_observation             | 6       | 600     | 0.199     | 0.211  | 0.608             
+warm_started | dog-trot      | prepare_proposals              | 6       | 600     | 2.317     | 2.431  | 7.031             
+warm_started | dog-trot      | sample_candidates              | 6       | 600     | 0.775     | 0.808  | 2.346             
+warm_started | dog-trot      | roll_out_and_score             | 6       | 600     | 15.039    | 15.250 | 45.422            
+warm_started | dog-trot      | estimate_tail                  | 6       | 600     | 12.069    | 12.303 | 36.410            
+warm_started | dog-trot      | update_distribution            | 6       | 600     | 2.534     | 2.624  | 7.676             
+warm_started | dog-trot      | select_action                  | 6       | 600     | 0.166     | 0.177  | 0.509             
+warm_started | dog-trot      | stage_total                    | 6       | 600     | 33.114    | 33.586 | 100.000           
+warm_started | dog-trot      | instrumented_planning_span     | 6       | 600     | 33.777    | 34.251 | —                 
+warm_started | dog-trot      | instrumented_end_to_end        | 6       | 600     | 33.866    | 34.344 | —                 
+warm_started | dog-trot      | transfer_and_boundary_residual | 6       | 600     | 0.746     | 0.801  | —                 
+warm_started | fish-swim     | encode_observation             | 3       | 300     | 0.200     | 0.212  | 0.783             
+warm_started | fish-swim     | prepare_proposals              | 3       | 300     | 2.343     | 2.383  | 9.092             
+warm_started | fish-swim     | sample_candidates              | 3       | 300     | 0.585     | 0.609  | 2.283             
+warm_started | fish-swim     | roll_out_and_score             | 3       | 300     | 11.444    | 11.541 | 44.372            
+warm_started | fish-swim     | estimate_tail                  | 3       | 300     | 9.105     | 9.294  | 35.377            
+warm_started | fish-swim     | update_distribution            | 3       | 300     | 1.910     | 1.972  | 7.436             
+warm_started | fish-swim     | select_action                  | 3       | 300     | 0.167     | 0.178  | 0.656             
+warm_started | fish-swim     | stage_total                    | 3       | 300     | 25.780    | 26.022 | 100.000           
+warm_started | fish-swim     | instrumented_planning_span     | 3       | 300     | 26.314    | 26.566 | —                 
+warm_started | fish-swim     | instrumented_end_to_end        | 3       | 300     | 26.402    | 26.654 | —                 
+warm_started | fish-swim     | transfer_and_boundary_residual | 3       | 300     | 0.619     | 0.638  | —                 
+warm_started | pendulum-spin | encode_observation             | 3       | 300     | 0.200     | 0.215  | 0.795             
+warm_started | pendulum-spin | prepare_proposals              | 3       | 300     | 2.315     | 2.383  | 9.106             
+warm_started | pendulum-spin | sample_candidates              | 3       | 300     | 0.578     | 0.602  | 2.269             
+warm_started | pendulum-spin | roll_out_and_score             | 3       | 300     | 11.341    | 11.500 | 44.473            
+warm_started | pendulum-spin | estimate_tail                  | 3       | 300     | 9.038     | 9.215  | 35.339            
+warm_started | pendulum-spin | update_distribution            | 3       | 300     | 1.875     | 1.917  | 7.363             
+warm_started | pendulum-spin | select_action                  | 3       | 300     | 0.165     | 0.177  | 0.656             
+warm_started | pendulum-spin | stage_total                    | 3       | 300     | 25.533    | 25.830 | 100.000           
+warm_started | pendulum-spin | instrumented_planning_span     | 3       | 300     | 26.056    | 26.345 | —                 
+warm_started | pendulum-spin | instrumented_end_to_end        | 3       | 300     | 26.145    | 26.422 | —                 
+warm_started | pendulum-spin | transfer_and_boundary_residual | 3       | 300     | 0.604     | 0.646  | —                 
+warm_started | reacher-hard  | encode_observation             | 3       | 300     | 0.199     | 0.211  | 0.791             
+warm_started | reacher-hard  | prepare_proposals              | 3       | 300     | 2.311     | 2.375  | 9.095             
+warm_started | reacher-hard  | sample_candidates              | 3       | 300     | 0.583     | 0.614  | 2.296             
+warm_started | reacher-hard  | roll_out_and_score             | 3       | 300     | 11.267    | 11.460 | 44.240            
+warm_started | reacher-hard  | estimate_tail                  | 3       | 300     | 9.044     | 9.229  | 35.406            
+warm_started | reacher-hard  | update_distribution            | 3       | 300     | 1.908     | 1.973  | 7.510             
+warm_started | reacher-hard  | select_action                  | 3       | 300     | 0.167     | 0.178  | 0.662             
+warm_started | reacher-hard  | stage_total                    | 3       | 300     | 25.523    | 25.844 | 100.000           
+warm_started | reacher-hard  | instrumented_planning_span     | 3       | 300     | 26.046    | 26.373 | —                 
+warm_started | reacher-hard  | instrumented_end_to_end        | 3       | 300     | 26.134    | 26.461 | —                 
+warm_started | reacher-hard  | transfer_and_boundary_residual | 3       | 300     | 0.611     | 0.635  | —                 

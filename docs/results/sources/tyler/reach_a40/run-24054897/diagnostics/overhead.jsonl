@@ -1,0 +1,2 @@
+{"config": "native", "reference_seconds": 76.20513780904002, "instrumented_seconds": 76.23730263195466, "ratio": 1.0004220820779202, "note": "One diagnostic pair, not a clean latency estimate"}
+{"config": "comparison", "reference_seconds": 3.1146771889179945, "instrumented_seconds": 3.1158263430697843, "ratio": 1.00036894807458, "note": "One diagnostic pair, not a clean latency estimate"}

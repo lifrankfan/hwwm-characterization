@@ -1,0 +1,24 @@
+{
+  "tool": "nsys",
+  "executable": "/usr/local/cuda-12.9/bin/nsys",
+  "version": {
+    "command": [
+      "/usr/local/cuda-12.9/bin/nsys",
+      "--version"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Error: Nsight Systems 2025.1.3 hasn't been installed with CUDA Toolkit 12.9\n"
+  },
+  "help": {
+    "command": [
+      "/usr/local/cuda-12.9/bin/nsys",
+      "profile",
+      "--help"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Error: Nsight Systems 2025.1.3 hasn't been installed with CUDA Toolkit 12.9\n"
+  },
+  "status": "complete"
+}
