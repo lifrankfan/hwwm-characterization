@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1075" viewBox="0 0 2600 1075" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A4F57"/></marker><marker id="aho" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E08A1E"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F8A3E"/></marker><linearGradient id="gEnc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B8FD0"/><stop offset="1" stop-color="#2F5F9E"/></linearGradient><linearGradient id="gPredF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3A65A"/><stop offset="1" stop-color="#E0812C"/></linearGradient><linearGradient id="gPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F2FC"/><stop offset="1" stop-color="#D5E9F8"/></linearGradient><linearGradient id="gCost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E7FA"/><stop offset="1" stop-color="#DCC8F0"/></linearGradient><linearGradient id="gHex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7F6E8"/><stop offset="1" stop-color="#C7E8CA"/></linearGradient><linearGradient id="gSamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4E6"/><stop offset="1" stop-color="#FDE3C4"/></linearGradient><linearGradient id="gRew" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C74CF"/><stop offset="1" stop-color="#7B4BB0"/></linearGradient><linearGradient id="gPi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FB3A5"/><stop offset="1" stop-color="#238B7F"/></linearGradient></defs>
+<rect width="2600" height="1075" fill="#FFFFFF"/>
+<text x="60" y="62" font-family="Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="bold" font-style="normal" fill="#1F2328" text-anchor="start">DINO-WM: planning by imagining futures in latent space</text>
+<text x="60" y="102" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">42.2M parameters for planning: 22.1M frozen encoder + 20.1M predictor</text>
+<rect x="50" y="590" width="2500" height="310" rx="34" fill="url(#gPanel)" stroke="#B8D6EE" stroke-width="2"/>
+<text x="80" y="630" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" font-style="italic" fill="#3C6E9A" text-anchor="start">latent space</text>
+<rect x="167" y="186" width="200" height="200" rx="6" fill="#000" opacity="0.10"/>
+<rect x="162" y="180" width="200" height="200" rx="6" fill="#FAFAF7" stroke="#9AA0A8" stroke-width="2.5"/>
+<g transform="translate(262.0,272.0) rotate(-10)" opacity="0.55"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#4CB46A" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#4CB46A" stroke="none" stroke-width="2"/></g>
+<g transform="translate(286.0,300.0) rotate(40)" opacity="1"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#6E7681" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#6E7681" stroke="none" stroke-width="2"/></g>
+<circle cx="212.0" cy="328.0" r="11.0" fill="#2F6DB5"/>
+<rect x="141" y="212" width="200" height="200" rx="6" fill="#000" opacity="0.10"/>
+<rect x="136" y="206" width="200" height="200" rx="6" fill="#FAFAF7" stroke="#9AA0A8" stroke-width="2.5"/>
+<g transform="translate(236.0,298.0) rotate(-10)" opacity="0.55"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#4CB46A" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#4CB46A" stroke="none" stroke-width="2"/></g>
+<g transform="translate(256.0,320.0) rotate(32)" opacity="1"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#6E7681" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#6E7681" stroke="none" stroke-width="2"/></g>
+<circle cx="192.0" cy="348.0" r="11.0" fill="#2F6DB5"/>
+<rect x="115" y="238" width="200" height="200" rx="6" fill="#000" opacity="0.10"/>
+<rect x="110" y="232" width="200" height="200" rx="6" fill="#FAFAF7" stroke="#9AA0A8" stroke-width="2.5"/>
+<g transform="translate(210.0,324.0) rotate(-10)" opacity="0.55"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#4CB46A" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#4CB46A" stroke="none" stroke-width="2"/></g>
+<g transform="translate(226.0,342.0) rotate(25)" opacity="1"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#6E7681" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#6E7681" stroke="none" stroke-width="2"/></g>
+<circle cx="170.0" cy="368.0" r="11.0" fill="#2F6DB5"/>
+<text x="44.9" y="420" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="38" font-style="italic" fill="#1F2328">o</text>
+<text x="64.9" y="430.6" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="24.3" font-style="italic" fill="#1F2328">t</text>
+<text x="372.0" y="222" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="34" font-style="italic" fill="#1F2328">o</text>
+<text x="390.0" y="231.5" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="21.8" font-style="italic" fill="#1F2328">t−M+1</text>
+<text x="210" y="160" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="#666B73" text-anchor="middle">M past frames</text>
+<path d="M210,438 L210,462" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<polygon points="91.0,474.0 341.0,474.0 286.0,570.0 146.0,570.0" fill="#000" opacity="0.12"/>
+<polygon points="85.0,466 335.0,466 280.0,562 140.0,562" fill="url(#gEnc)" stroke="#23497A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="210" y="523.92" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">DINOv2</text>
+<path d="M210,566 L210,655" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<polygon points="144,676 151,669 175,669 168,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="168,676 175,669 199,669 192,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="192,676 199,669 223,669 216,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="216,676 223,669 247,669 240,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="240,676 247,669 271,669 264,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="264,676 271,669 295,669 288,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="288,676 295,669 319,669 312,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="312,676 319,669 343,669 336,676" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="336,676 343,669 343,693 336,700" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="144" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="168" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="192" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="216" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="240" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="264" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="288" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="312" y="676" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="128,692 135,685 159,685 152,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="152,692 159,685 183,685 176,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="176,692 183,685 207,685 200,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="200,692 207,685 231,685 224,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="224,692 231,685 255,685 248,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="248,692 255,685 279,685 272,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="272,692 279,685 303,685 296,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="296,692 303,685 327,685 320,692" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="320,692 327,685 327,709 320,716" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="128" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="152" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="176" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="200" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="224" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="248" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="272" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="296" y="692" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="112,708 119,701 143,701 136,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="136,708 143,701 167,701 160,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="160,708 167,701 191,701 184,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="184,708 191,701 215,701 208,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="208,708 215,701 239,701 232,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="232,708 239,701 263,701 256,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="256,708 263,701 287,701 280,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="280,708 287,701 311,701 304,708" fill="#E9EDF2" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="304,708 311,701 311,725 304,732" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="112" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="136" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="160" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="184" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="208" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="232" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="256" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="280" y="708" width="24" height="24" fill="#FFFFFF" stroke="#3D4651" stroke-width="1.5"/>
+<text x="199.5" y="790" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="36" font-style="italic" fill="#1F2328">z</text>
+<text x="218.5" y="800.1" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="23.0" font-style="italic" fill="#1F2328">t</text>
+<text x="212" y="828" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="middle">P patch tokens × M frames</text>
+<path d="M344,720 L422,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<rect x="438" y="670" width="100" height="120" rx="4" fill="#000" opacity="0.10"/>
+<polygon points="430,660 456,634 530,634 504,660" fill="#F8C38E" stroke="#9A4A0F" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="504,660 530,634 530,754 504,780" fill="#B9601C" stroke="#9A4A0F" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="430" y="660" width="74" height="120" fill="url(#gPredF)" stroke="#9A4A0F" stroke-width="2.2"/>
+<text x="450.6" y="732.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="40" font-style="italic" fill="#FFFFFF">p</text>
+<text x="471.6" y="743.2" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="25.6" font-style="italic" fill="#FFFFFF">θ</text>
+<rect x="838" y="670" width="100" height="120" rx="4" fill="#000" opacity="0.10"/>
+<polygon points="830,660 856,634 930,634 904,660" fill="#F8C38E" stroke="#9A4A0F" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="904,660 930,634 930,754 904,780" fill="#B9601C" stroke="#9A4A0F" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="830" y="660" width="74" height="120" fill="url(#gPredF)" stroke="#9A4A0F" stroke-width="2.2"/>
+<text x="850.6" y="732.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="40" font-style="italic" fill="#FFFFFF">p</text>
+<text x="871.6" y="743.2" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="25.6" font-style="italic" fill="#FFFFFF">θ</text>
+<rect x="1258" y="670" width="100" height="120" rx="4" fill="#000" opacity="0.10"/>
+<polygon points="1250,660 1276,634 1350,634 1324,660" fill="#F8C38E" stroke="#9A4A0F" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1324,660 1350,634 1350,754 1324,780" fill="#B9601C" stroke="#9A4A0F" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="1250" y="660" width="74" height="120" fill="url(#gPredF)" stroke="#9A4A0F" stroke-width="2.2"/>
+<text x="1270.6" y="732.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="40" font-style="italic" fill="#FFFFFF">p</text>
+<text x="1291.6" y="743.2" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="25.6" font-style="italic" fill="#FFFFFF">θ</text>
+<path d="M514,720 L552,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<polygon points="560,708 567,701 591,701 584,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="584,708 591,701 615,701 608,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="608,708 615,701 639,701 632,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="632,708 639,701 663,701 656,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="656,708 663,701 687,701 680,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="680,708 687,701 711,701 704,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="704,708 711,701 711,725 704,732" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="560" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="584" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="608" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="632" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="656" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="680" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<text x="611.5" y="784" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="34" font-style="italic" fill="#1F2328">z</text>
+<text x="629.5" y="793.5" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="21.8" font-style="italic" fill="#1F2328">t+1</text>
+<path d="M615.1,764.3 L620.9,758.2 L626.7,764.3" fill="none" stroke="#1F2328" stroke-width="2.2"/>
+<path d="M914,720 L952,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<polygon points="960,708 967,701 991,701 984,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="984,708 991,701 1015,701 1008,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1008,708 1015,701 1039,701 1032,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1032,708 1039,701 1063,701 1056,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1056,708 1063,701 1087,701 1080,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1080,708 1087,701 1111,701 1104,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1104,708 1111,701 1111,725 1104,732" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="960" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="984" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1008" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1032" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1056" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1080" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<text x="1009.4" y="784" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="34" font-style="italic" fill="#1F2328">z</text>
+<text x="1027.4" y="793.5" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="21.8" font-style="italic" fill="#1F2328">t+2</text>
+<path d="M1012.9,764.3 L1018.7,758.2 L1024.5,764.3" fill="none" stroke="#1F2328" stroke-width="2.2"/>
+<path d="M718,720 L822,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<path d="M1118,720 L1150,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<circle cx="1166" cy="720" r="5" fill="#666B73"/>
+<circle cx="1182" cy="720" r="5" fill="#666B73"/>
+<circle cx="1198" cy="720" r="5" fill="#666B73"/>
+<path d="M1212,720 L1242,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<text x="480" y="824" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" font-style="normal" fill="#9A4A0F" text-anchor="middle">ViT predictor</text>
+<circle cx="481" cy="486" r="40" fill="#FFF7EC" stroke="#E08A1E" stroke-width="1.6" opacity="0.8"/>
+<circle cx="474" cy="493" r="40" fill="#FFF7EC" stroke="#E08A1E" stroke-width="1.6" opacity="0.8"/>
+<circle cx="467" cy="500" r="47" fill="none" stroke="#E08A1E" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="467" cy="500" r="40" fill="#FFFFFF" stroke="#4A4F57" stroke-width="2.4"/>
+<text x="451.9" y="510" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="32" font-style="italic" fill="#1F2328">a</text>
+<text x="468.9" y="519.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="20.5" font-style="italic" fill="#1F2328">t</text>
+<path d="M467,548 L467,628" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<circle cx="881" cy="486" r="40" fill="#FFF7EC" stroke="#E08A1E" stroke-width="1.6" opacity="0.8"/>
+<circle cx="874" cy="493" r="40" fill="#FFF7EC" stroke="#E08A1E" stroke-width="1.6" opacity="0.8"/>
+<circle cx="867" cy="500" r="47" fill="none" stroke="#E08A1E" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="867" cy="500" r="40" fill="#FFFFFF" stroke="#4A4F57" stroke-width="2.4"/>
+<text x="839.7" y="510" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="32" font-style="italic" fill="#1F2328">a</text>
+<text x="856.7" y="519.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="20.5" font-style="italic" fill="#1F2328">t+1</text>
+<path d="M867,548 L867,628" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<circle cx="1301" cy="486" r="40" fill="#FFF7EC" stroke="#E08A1E" stroke-width="1.6" opacity="0.8"/>
+<circle cx="1294" cy="493" r="40" fill="#FFF7EC" stroke="#E08A1E" stroke-width="1.6" opacity="0.8"/>
+<circle cx="1287" cy="500" r="47" fill="none" stroke="#E08A1E" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="1287" cy="500" r="40" fill="#FFFFFF" stroke="#4A4F57" stroke-width="2.4"/>
+<text x="1252.1" y="510" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">a</text>
+<text x="1267.1" y="517.8" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="17.9" font-style="italic" fill="#1F2328">t+H−1</text>
+<path d="M1287,548 L1287,628" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<circle cx="1061.0" cy="500" r="5" fill="#666B73"/>
+<circle cx="1077.0" cy="500" r="5" fill="#666B73"/>
+<circle cx="1093.0" cy="500" r="5" fill="#666B73"/>
+<rect x="607" y="199" width="520" height="190" rx="22" fill="#000" opacity="0.10"/>
+<rect x="600" y="190" width="520" height="190" rx="22" fill="url(#gSamp)" stroke="#D2691E" stroke-width="3"/>
+<polyline points="640.0,339.9 641.6,339.9 643.2,339.9 644.8,339.9 646.4,339.9 648.0,339.8 649.6,339.8 651.2,339.7 652.8,339.6 654.4,339.6 656.0,339.5 657.6,339.3 659.2,339.2 660.8,339.0 662.4,338.8 664.0,338.6 665.6,338.3 667.2,337.9 668.8,337.5 670.4,337.1 672.0,336.5 673.6,335.9 675.2,335.2 676.8,334.4 678.4,333.5 680.0,332.4 681.6,331.3 683.2,330.0 684.8,328.5 686.4,327.0 688.0,325.2 689.6,323.3 691.2,321.2 692.8,318.9 694.4,316.5 696.0,313.9 697.6,311.1 699.2,308.2 700.8,305.1 702.4,301.8 704.0,298.4 705.6,294.9 707.2,291.4 708.8,287.7 710.4,284.0 712.0,280.3 713.6,276.6 715.2,273.0 716.8,269.4 718.4,266.0 720.0,262.7 721.6,259.6 723.2,256.8 724.8,254.1 726.4,251.8 728.0,249.8 729.6,248.1 731.2,246.8 732.8,245.8 734.4,245.2 736.0,245.0 737.6,245.2 739.2,245.8 740.8,246.8 742.4,248.1 744.0,249.8 745.6,251.8 747.2,254.1 748.8,256.8 750.4,259.6 752.0,262.7 753.6,266.0 755.2,269.4 756.8,273.0 758.4,276.6 760.0,280.3 761.6,284.0 763.2,287.7 764.8,291.4 766.4,294.9 768.0,298.4 769.6,301.8 771.2,305.1 772.8,308.2 774.4,311.1 776.0,313.9 777.6,316.5 779.2,318.9 780.8,321.2 782.4,323.3 784.0,325.2 785.6,327.0 787.2,328.5 788.8,330.0 790.4,331.3 792.0,332.4 793.6,333.5 795.2,334.4 796.8,335.2 798.4,335.9 800.0,336.5 801.6,337.1 803.2,337.5 804.8,337.9 806.4,338.3 808.0,338.6 809.6,338.8 811.2,339.0 812.8,339.2 814.4,339.3 816.0,339.5 817.6,339.6 819.2,339.6 820.8,339.7 822.4,339.8 824.0,339.8 825.6,339.9 827.2,339.9 828.8,339.9 830.4,339.9 832.0,339.9" fill="none" stroke="#D2691E" stroke-width="4"/>
+<line x1="630" y1="342" x2="840" y2="342" stroke="#9A4A0F" stroke-width="2"/>
+<circle cx="688.0" cy="342" r="6" fill="#E08A1E" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="716.8" cy="342" r="6" fill="#E08A1E" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="736.0" cy="342" r="6" fill="#E08A1E" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="752.0" cy="342" r="6" fill="#E08A1E" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="777.6" cy="342" r="6" fill="#E08A1E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="970" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" font-style="normal" fill="#1F2328" text-anchor="middle">Sample N</text>
+<text x="970" y="296" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" font-style="normal" fill="#1F2328" text-anchor="middle">action sequences</text>
+<text x="860.2" y="342" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">a ~ Gaussian(μ, σ)</text>
+<path d="M760.0,380 C720.0,420 467,390 467,442" fill="none" stroke="#E08A1E" stroke-width="3" marker-end="url(#aho)"/>
+<path d="M860.0,380 C860.0,420 867,390 867,442" fill="none" stroke="#E08A1E" stroke-width="3" marker-end="url(#aho)"/>
+<path d="M965.0,380 C1007.0,420 1287,390 1287,442" fill="none" stroke="#E08A1E" stroke-width="3" marker-end="url(#aho)"/>
+<rect x="1421" y="202" width="200" height="200" rx="6" fill="#000" opacity="0.10"/>
+<rect x="1416" y="196" width="200" height="200" rx="6" fill="#FAFAF7" stroke="#9AA0A8" stroke-width="2.5"/>
+<g transform="translate(1516.0,288.0) rotate(-10)" opacity="0.55"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#4CB46A" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#4CB46A" stroke="none" stroke-width="2"/></g>
+<g transform="translate(1516.0,288.0) rotate(-10)" opacity="1"><rect x="-44.0" y="-35.2" width="88.0" height="22.0" fill="#6E7681" stroke="none" stroke-width="2"/><rect x="-11.0" y="-13.2" width="22.0" height="63.8" fill="#6E7681" stroke="none" stroke-width="2"/></g>
+<circle cx="1560.0" cy="256.0" r="11.0" fill="#2F6DB5"/>
+<text x="1646.0" y="230" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="36" font-style="italic" fill="#1F2328">o</text>
+<text x="1665.0" y="240.1" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="23.0" font-style="italic" fill="#1F2328">g</text>
+<text x="1516" y="178" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="#666B73" text-anchor="middle">goal image</text>
+<path d="M1516,404 L1516,426" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<polygon points="1407.0,438.0 1637.0,438.0 1587.0,522.0 1457.0,522.0" fill="#000" opacity="0.12"/>
+<polygon points="1401.0,430 1631.0,430 1581.0,514 1451.0,514" fill="url(#gEnc)" stroke="#23497A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1516" y="481.68" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">DINOv2</text>
+<path d="M1516,514 L1516,642" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<rect x="1400" y="618" width="560" height="262" rx="22" fill="none" stroke="#7B4BB0" stroke-width="3" stroke-dasharray="12 8"/>
+<polygon points="1420,660 1427,653 1451,653 1444,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1444,660 1451,653 1475,653 1468,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1468,660 1475,653 1499,653 1492,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1492,660 1499,653 1523,653 1516,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1516,660 1523,653 1547,653 1540,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1540,660 1547,653 1571,653 1564,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1564,660 1571,653 1595,653 1588,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1588,660 1595,653 1619,653 1612,660" fill="#D6E5F5" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1612,660 1619,653 1619,677 1612,684" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1420" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1444" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1468" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1492" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1516" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1540" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1564" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1588" y="660" width="24" height="24" fill="#EAF2FB" stroke="#3D4651" stroke-width="1.5"/>
+<text x="1648.0" y="682" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="32" font-style="italic" fill="#1F2328">z</text>
+<text x="1665.0" y="691.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="20.5" font-style="italic" fill="#1F2328">g</text>
+<path d="M1364,720 L1412,720" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<polygon points="1420,708 1427,701 1451,701 1444,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1444,708 1451,701 1475,701 1468,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1468,708 1475,701 1499,701 1492,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1492,708 1499,701 1523,701 1516,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1516,708 1523,701 1547,701 1540,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1540,708 1547,701 1571,701 1564,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1564,708 1571,701 1595,701 1588,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1588,708 1595,701 1619,701 1612,708" fill="#FBE2C6" stroke="#3D4651" stroke-width="1.5"/>
+<polygon points="1612,708 1619,701 1619,725 1612,732" fill="#C9D0D8" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1420" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1444" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1468" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1492" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1516" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1540" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1564" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<rect x="1588" y="708" width="24" height="24" fill="#FFF3E6" stroke="#3D4651" stroke-width="1.5"/>
+<text x="1493.5" y="784" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="32" font-style="italic" fill="#1F2328">z</text>
+<text x="1510.5" y="793.0" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="20.5" font-style="italic" fill="#1F2328">t+H</text>
+<path d="M1496.8,765.4 L1502.3,759.7 L1507.7,765.4" fill="none" stroke="#1F2328" stroke-width="2.2"/>
+<ellipse cx="1826" cy="768" rx="118" ry="78" fill="#000" opacity="0.10"/>
+<ellipse cx="1820" cy="760" rx="118" ry="78" fill="url(#gCost)" stroke="#7B4BB0" stroke-width="3"/>
+<text x="1820" y="738" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="#5A2F8A" text-anchor="middle">Planning cost</text>
+<text x="1728.0" y="782" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">‖</text>
+<text x="1745.4" y="782" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">z</text>
+<text x="1760.4" y="789.8" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="17.9" font-style="italic" fill="#1F2328">t+H</text>
+<path d="M1748.3,765.8 L1753.1,760.7 L1757.8,765.8" fill="none" stroke="#1F2328" stroke-width="2.2"/>
+<text x="1792.8" y="782" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">−</text>
+<text x="1814.8" y="782" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">z</text>
+<text x="1829.8" y="789.8" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="17.9" font-style="italic" fill="#1F2328">g</text>
+<text x="1837.8" y="782" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="28" font-style="italic" fill="#1F2328">‖²</text>
+<text x="1820" y="814" font-family="Inter, Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="middle">per candidate</text>
+<path d="M1640,672 C1690,672 1720,690 1745,705" fill="none" stroke="#7B4BB0" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M1640,720 C1670,720 1690,740 1700,748" fill="none" stroke="#7B4BB0" stroke-width="3" marker-end="url(#ah)"/>
+<polygon points="2282.0,399.0 2214.5,490.2 2079.5,490.2 2012.0,399.0 2079.5,307.8 2214.5,307.8" fill="#000" opacity="0.10"/>
+<polygon points="2275.0,390.0 2207.5,481.2 2072.5,481.2 2005.0,390.0 2072.5,298.8 2207.5,298.8" fill="url(#gHex)" stroke="#2F8A3E" stroke-width="3" stroke-linejoin="round"/>
+<text x="2140" y="368" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" font-style="normal" fill="#1F6A2C" text-anchor="middle">CEM refit</text>
+<text x="2140" y="404" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="#1F2328" text-anchor="middle">keep top-K</text>
+<text x="2080.7" y="438" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="24" font-style="italic" fill="#1F2328">update μ, σ</text>
+<path d="M1890,696 C1915,575 2140,590 2140,491.1898" fill="none" stroke="#2F8A3E" stroke-width="3.5" marker-end="url(#ahg)"/>
+<path d="M2140,296.8102 L2140,150 Q2140,128 2118,128 L882.0,128 Q860.0,128 860.0,150 L860.0,181" fill="none" stroke="#2F8A3E" stroke-width="4" stroke-linejoin="round" marker-end="url(#ahg)"/>
+<rect x="1230" y="104" width="280" height="48" rx="24" fill="#2F8A3E"/>
+<text x="1258" y="138" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="start">×</text>
+<text x="1290.0" y="139" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="32" font-style="italic" fill="#FFFFFF">I</text>
+<text x="1312" y="138" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="start">iterations</text>
+<path d="M2279,390 L2330,390" fill="none" stroke="#4A4F57" stroke-width="3.5" marker-end="url(#ah)"/>
+<rect x="2336" y="340" width="200" height="100" rx="50" fill="#F1F2F4" stroke="#7A7A7A" stroke-width="2.5"/>
+<text x="2436" y="382" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="#1F2328" text-anchor="middle">execute</text>
+<text x="2386.0" y="418" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="20" font-style="italic" fill="#666B73">first action</text>
+<rect x="85.3" y="548.9" width="249.4" height="34.2" rx="17.1" fill="#2B3138" stroke="#FFFFFF" stroke-width="2"/>
+<text x="210" y="572.84" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">22.1M params · frozen</text>
+<rect x="1391.3" y="498.9" width="249.4" height="34.2" rx="17.1" fill="#2B3138" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1516" y="522.84" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">same encoder · frozen</text>
+<rect x="280.8" y="844.9" width="398.4" height="34.2" rx="17.1" fill="#2B3138" stroke="#FFFFFF" stroke-width="2"/>
+<text x="480" y="868.84" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">20.1M params · shared by every step</text>
+<rect x="963.8" y="172.9" width="132.4" height="34.2" rx="17.1" fill="#FFFFFF" stroke="#8A9099" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1030" y="196.84" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6A7079" text-anchor="middle">no weights</text>
+<rect x="1753.8" y="826.9" width="132.4" height="34.2" rx="17.1" fill="#FFFFFF" stroke="#8A9099" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1820" y="850.84" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6A7079" text-anchor="middle">no weights</text>
+<rect x="2188.8" y="280.9" width="132.4" height="34.2" rx="17.1" fill="#FFFFFF" stroke="#8A9099" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="2255" y="304.84" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6A7079" text-anchor="middle">no weights</text>
+<line x1="60" y1="940" x2="2540" y2="940" stroke="#E1E4E8" stroke-width="2"/>
+<text x="60.0" y="985" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" fill="#1F2328">M</text>
+<text x="94" y="984" font-family="Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">= past frames</text>
+<text x="309.5" y="985" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" fill="#1F2328">P</text>
+<text x="343.48" y="984" font-family="Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">= patch tokens per frame</text>
+<text x="690.5" y="985" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" fill="#1F2328">N</text>
+<text x="724.52" y="984" font-family="Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">= candidate action sequences</text>
+<text x="1119.4" y="985" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" fill="#1F2328">H</text>
+<text x="1153.4" y="984" font-family="Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">= planning horizon</text>
+<text x="1428.7" y="985" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" fill="#1F2328">K</text>
+<text x="1462.68" y="984" font-family="Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">= elites kept</text>
+<text x="1678.2" y="985" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="30" font-style="italic" fill="#1F2328">I</text>
+<text x="1712.16" y="984" font-family="Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">= CEM iterations</text>
+<text x="60" y="1040" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" font-style="normal" fill="#666B73" text-anchor="start">Predictor count includes the 160-parameter action and proprioception embeddings. The full model is 52.3M; the other 10.1M is an image decoder used only for visualization, not in the planning path.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplYTc0MDFhYi1kODhjLTRiZTMtOWNiZi00OTJiNTIxZmE2MTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFuFZLJfG7h2CBab8NmpLuIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjMjE0NzE2Yi1kMDZlLTRjMjktYTQ4Yi1hZjU4MmNhOTUyNGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNorpXX223tDlibgfF9XsyAygAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUC0iyCihHEVvyxgmphpnuVS7U1zSKp5cjuE49Z8qUVmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLMoCyEV9ngl8rgb6cwyK0IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPn4QLstMCeAZs/DbEODeoxz+riDiYOF+4wPsF1Ac86gZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZhNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVhNzQwMWFiLWQ4OGMtNGJlMy05Y2JmLTQ5MmI1MjFmYTYxOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNmZmU0ZWE3LWEzNTQtNDBhZC1iNWI0LTM3ZDg1MDYzNDc0YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBQLSLIKKEcRW/LGCamGme5VLtTXNIqnlyO4Tj1nypRWaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggxvwq/Jd5m1pMNWoYUZGNy6YmRWKdYG40J8+GSreqN0uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggIfdl2DS7w+kNolVw/sAmrHdfMSWbQliuuJCpbpCxhop0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPg9/Vp08zlRXTpNpaMQNvpMAoTegramPCmGTLWbYik1+lSS75nD0Zri/VLDKICVuWGQP047PRXxzUicYsw4wQQ=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,29 @@
+dataset_id,stage,group,stage_ms,instrumented_total_ms,share_pct
+td-reach-a40-n512-i6-h3,Observation H2D,"I/O, host & other",0.0553,29.2797,0.189
+td-reach-a40-n512-i6-h3,Encode observation,Encode,0.2252,29.2797,0.769
+td-reach-a40-n512-i6-h3,Prepare proposals,Planner sample/update,2.5976,29.2797,8.872
+td-reach-a40-n512-i6-h3,Sample candidates,Planner sample/update,0.6291,29.2797,2.149
+td-reach-a40-n512-i6-h3,Roll out and score,World-model rollout,13.8738,29.2797,47.384
+td-reach-a40-n512-i6-h3,Estimate tail,Terminal value (Q),9.4694,29.2797,32.341
+td-reach-a40-n512-i6-h3,Update distribution,Planner sample/update,2.2085,29.2797,7.543
+td-reach-a40-n512-i6-h3,Select action,Planner sample/update,0.1771,29.2797,0.605
+td-reach-a40-n512-i6-h3,Action D2H,"I/O, host & other",0.0438,29.2797,0.149
+cyz4-cheetah-a40-n512-i6-h3,Observation H2D,"I/O, host & other",0.0570,29.5722,0.193
+cyz4-cheetah-a40-n512-i6-h3,Encode observation,Encode,0.2266,29.5722,0.766
+cyz4-cheetah-a40-n512-i6-h3,Prepare proposals,Planner sample/update,2.6411,29.5722,8.931
+cyz4-cheetah-a40-n512-i6-h3,Sample candidates,Planner sample/update,0.6345,29.5722,2.145
+cyz4-cheetah-a40-n512-i6-h3,Roll out and score,World-model rollout,14.0482,29.5722,47.505
+cyz4-cheetah-a40-n512-i6-h3,Estimate tail,Terminal value (Q),9.5318,29.5722,32.232
+cyz4-cheetah-a40-n512-i6-h3,Update distribution,Planner sample/update,2.2048,29.5722,7.456
+cyz4-cheetah-a40-n512-i6-h3,Select action,Planner sample/update,0.1824,29.5722,0.617
+cyz4-cheetah-a40-n512-i6-h3,Action D2H,"I/O, host & other",0.0459,29.5722,0.155
+tyler-a40-dec01-comparison,Prepare inputs,"I/O, host & other",1.6021,3020.3567,0.053
+tyler-a40-dec01-comparison,Encode goal,Encode,5.5874,3020.3567,0.185
+tyler-a40-dec01-comparison,Initialize search,Planner sample/update,0.1132,3020.3567,0.004
+tyler-a40-dec01-comparison,Sample candidates,Planner sample/update,0.3591,3020.3567,0.012
+tyler-a40-dec01-comparison,Encode candidate histories,Encode,468.0823,3020.3567,15.498
+tyler-a40-dec01-comparison,Predict candidate futures,World-model rollout,2535.3929,3020.3567,83.943
+tyler-a40-dec01-comparison,Rollout assembly (unresolved split),"I/O, host & other",6.7760,3020.3567,0.224
+tyler-a40-dec01-comparison,Score and refit,Planner sample/update,1.2641,3020.3567,0.042
+tyler-a40-dec01-comparison,Return action,"I/O, host & other",0.0604,3020.3567,0.002
+tyler-a40-dec01-comparison,Unattributed host/instrumentation,"I/O, host & other",1.1193,3020.3567,0.037

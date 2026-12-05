@@ -1,0 +1,98 @@
+Downloading: "https://github.com/facebookresearch/dinov2/zipball/e1277af2ba9496fbadf7aec6eba56e8d882d1e35" to /projects/bikd/vpal/energy/arch/.cache/torch/hub/e1277af2ba9496fbadf7aec6eba56e8d882d1e35.zip
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Downloading: "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth" to /projects/bikd/vpal/energy/arch/.cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth
+  0%|          | 0.00/84.2M [00:00<?, ?B/s] 37%|███▋      | 31.2M/84.2M [00:00<00:00, 328MB/s] 81%|████████  | 68.1M/84.2M [00:00<00:00, 358MB/s]100%|██████████| 84.2M/84.2M [00:00<00:00, 359MB/s]
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"case": "first_step", "block": 0, "arm": "native", "calls": 10, "J_per_decision": 867.5689999997616, "mean_power_W": 286.7890775944662, "median_ms": 3026.0864791925997}
+{"case": "first_step", "block": 1, "arm": "optimized", "calls": 12, "J_per_decision": 778.8141666650772, "mean_power_W": 286.97534839268576, "median_ms": 2713.1897339131683}
+{"case": "first_step", "block": 2, "arm": "optimized", "calls": 12, "J_per_decision": 780.3710000018278, "mean_power_W": 286.6998655481394, "median_ms": 2720.0099541805685}
+{"case": "first_step", "block": 3, "arm": "native", "calls": 10, "J_per_decision": 885.9240000009537, "mean_power_W": 290.53829627302144, "median_ms": 3048.651988385245}
+{"case": "first_step", "block": 4, "arm": "native", "calls": 10, "J_per_decision": 893.1453999996186, "mean_power_W": 291.53742507319214, "median_ms": 3062.6876302994788}
+{"case": "first_step", "block": 5, "arm": "optimized", "calls": 11, "J_per_decision": 798.0385454567996, "mean_power_W": 290.7984463342032, "median_ms": 2740.693604107946}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"case": "warm_start", "block": 0, "arm": "native", "calls": 10, "J_per_decision": 871.6590000033378, "mean_power_W": 287.56466265912985, "median_ms": 3030.4234926588833}
+{"case": "warm_start", "block": 1, "arm": "optimized", "calls": 12, "J_per_decision": 782.6656666646401, "mean_power_W": 287.8097624974396, "median_ms": 2718.384829116985}
+{"case": "warm_start", "block": 2, "arm": "optimized", "calls": 12, "J_per_decision": 784.4491666654745, "mean_power_W": 287.6115502497324, "median_ms": 2728.361658984795}
+{"case": "warm_start", "block": 3, "arm": "native", "calls": 10, "J_per_decision": 889.1107000052929, "mean_power_W": 290.0540921344175, "median_ms": 3052.3385845590383}
+{"case": "warm_start", "block": 4, "arm": "native", "calls": 10, "J_per_decision": 899.6252999961376, "mean_power_W": 288.79309558466235, "median_ms": 3071.1102017667145}
+{"case": "warm_start", "block": 5, "arm": "optimized", "calls": 11, "J_per_decision": 806.7229090929031, "mean_power_W": 282.16948330330507, "median_ms": 2749.194256030023}
+{
+ "first_step": {
+  "native": {
+   "J_per_decision": 882.2128000001113,
+   "above_idle_J_per_decision": 614.6432991641755,
+   "mean_power_W": 289.6215996468933,
+   "median_ms": 3045.8086992924414,
+   "J_per_decision_range": [
+    867.5689999997616,
+    893.1453999996186
+   ]
+  },
+  "optimized": {
+   "J_per_decision": 785.7412373745682,
+   "above_idle_J_per_decision": 546.2187383308444,
+   "mean_power_W": 288.1578867583428,
+   "median_ms": 2724.631097400561,
+   "J_per_decision_range": [
+    778.8141666650772,
+    798.0385454567996
+   ]
+  },
+  "energy_reduction_pct": 10.935180562504987,
+  "latency_reduction_pct": 10.544903951666162
+ },
+ "warm_start": {
+  "native": {
+   "J_per_decision": 886.7983333349227,
+   "above_idle_J_per_decision": 612.6410161942805,
+   "mean_power_W": 288.8039501260699,
+   "median_ms": 3051.2907596615455,
+   "J_per_decision_range": [
+    871.6590000033378,
+    899.6252999961376
+   ]
+  },
+  "optimized": {
+   "J_per_decision": 791.2792474743393,
+   "above_idle_J_per_decision": 544.0797359200177,
+   "mean_power_W": 285.86359868349234,
+   "median_ms": 2731.9802480439344,
+   "J_per_decision_range": [
+    782.6656666646401,
+    806.7229090929031
+   ]
+  },
+  "energy_reduction_pct": 10.771229745253496,
+  "latency_reduction_pct": 10.464768413385473
+ }
+}

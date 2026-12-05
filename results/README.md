@@ -15,6 +15,8 @@ results/raw/
 ├── model_characterization/     # DINO-WM and TD-MPC2 full A100 runs
 ├── model_profile/              # initial inference-only model profiles
 └── legacy/                     # previously copied summaries and A40 data
+
+results/a40_2026-12/            # final A40 energy, ncu, nsys and chart data (see its README)
 ```
 
 The `600×30` sweep cell, Nsight Systems traces, and Nsight Compute reports are

@@ -1,0 +1,2 @@
+name, clocks.current.sm [MHz], power.draw [W], temperature.gpu
+NVIDIA A40, 1740 MHz, 79.23 W, 39

@@ -1,0 +1,5 @@
+model,intervention,task,gpu,baseline_ms,optimized_ms,reduction_pct,speedup_x,candidates,iterations,horizon,processes,pairs_per_process,dataset_id
+TD-MPC2,CUDA graph replay,cheetah-run,A40,17.62,3.51,80.09,5.02,64,3,5,3,90,arch-td-a40-baseline
+TD-MPC2,CUDA graph replay,cheetah-run,H200,10.61,3.1,70.81,3.423,64,3,5,3,90,arch-td-h200-baseline
+DINO-WM,within-decision history reuse,PushT,A40,3091.21,2765.42,10.54,1.118,64,3,5,3,90,arch-dino-a40-baseline
+DINO-WM,within-decision history reuse,PushT,H200,847.56,739.27,12.78,1.146,64,3,5,3,90,arch-dino-h200-baseline

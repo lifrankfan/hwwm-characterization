@@ -1,0 +1,9 @@
+{
+  "gpu": "NVIDIA A40",
+  "task": "cheetah-run",
+  "samples": 64,
+  "iterations": 3,
+  "horizon": 5,
+  "num_pi_trajs": 24,
+  "num_elites": 8
+}

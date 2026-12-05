@@ -1,0 +1,41 @@
+model,stage,bound,gpu_time_ms_per_decision,pct_of_total
+DINO-WM · PushT (N64 · I3 · H3),Encoder,compute,93.8376,6.16
+DINO-WM · PushT (N64 · I3 · H3),Dynamics / predictor,compute,631.0297,41.39
+DINO-WM · PushT (N64 · I3 · H3),Reward + value heads,compute,0,0.0
+DINO-WM · PushT (N64 · I3 · H3),Policy prior,compute,0,0.0
+DINO-WM · PushT (N64 · I3 · H3),Planner overhead,compute,0,0.0
+DINO-WM · PushT (N64 · I3 · H3),Encoder,memory,74.356,4.88
+DINO-WM · PushT (N64 · I3 · H3),Dynamics / predictor,memory,724.747,47.54
+DINO-WM · PushT (N64 · I3 · H3),Reward + value heads,memory,0,0.0
+DINO-WM · PushT (N64 · I3 · H3),Policy prior,memory,0,0.0
+DINO-WM · PushT (N64 · I3 · H3),Planner overhead,memory,0.4813,0.03
+DINO-WM · Reach-v3 (N64 · I3 · H3),Encoder,compute,265.0274,9.58
+DINO-WM · Reach-v3 (N64 · I3 · H3),Dynamics / predictor,compute,1000.3062,36.14
+DINO-WM · Reach-v3 (N64 · I3 · H3),Reward + value heads,compute,0,0.0
+DINO-WM · Reach-v3 (N64 · I3 · H3),Policy prior,compute,0,0.0
+DINO-WM · Reach-v3 (N64 · I3 · H3),Planner overhead,compute,0,0.0
+DINO-WM · Reach-v3 (N64 · I3 · H3),Encoder,memory,208.7,7.54
+DINO-WM · Reach-v3 (N64 · I3 · H3),Dynamics / predictor,memory,1293.0919,46.72
+DINO-WM · Reach-v3 (N64 · I3 · H3),Reward + value heads,memory,0,0.0
+DINO-WM · Reach-v3 (N64 · I3 · H3),Policy prior,memory,0,0.0
+DINO-WM · Reach-v3 (N64 · I3 · H3),Planner overhead,memory,0.7523,0.03
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Encoder,compute,0.0,0.0
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Dynamics / predictor,compute,1.6177,18.32
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Reward + value heads,compute,2.2404,25.37
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Policy prior,compute,0.3536,4.0
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Planner overhead,compute,0.0117,0.13
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Encoder,memory,0.0173,0.2
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Dynamics / predictor,memory,0.6465,7.32
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Reward + value heads,memory,2.592,29.35
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Policy prior,memory,0.7126,8.07
+TD-MPC2 · Reach-v2 (N512 · I6 · H3),Planner overhead,memory,0.6404,7.25
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Encoder,compute,0,0.0
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Dynamics / predictor,compute,1.6254,18.36
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Reward + value heads,compute,2.2583,25.5
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Policy prior,compute,0.359,4.05
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Planner overhead,compute,0.0117,0.13
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Encoder,memory,0.0172,0.19
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Dynamics / predictor,memory,0.64,7.23
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Reward + value heads,memory,2.5852,29.2
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Policy prior,memory,0.722,8.15
+TD-MPC2 · Cheetah-run (N512 · I6 · H3),Planner overhead,memory,0.6356,7.18
