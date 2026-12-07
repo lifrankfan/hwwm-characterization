@@ -1,0 +1,572 @@
+{
+  "action_dim": 6,
+  "action_repeat": 2,
+  "action_repeat_source": "local envs/dmcontrol.py DMControlWrapper.step",
+  "action_shape": [
+    6
+  ],
+  "episode_length": 500,
+  "fixture": {
+    "architecture": {
+      "enc_dim": 256,
+      "episodic": false,
+      "latent_dim": 512,
+      "mlp_dim": 512,
+      "model_size": 5,
+      "num_bins": 101,
+      "num_channels": 32,
+      "num_enc_layers": 2,
+      "num_q": 5,
+      "obs": "state",
+      "simnorm_dim": 8
+    },
+    "checkpoint": "/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+    "checkpoint_sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+    "collection_configuration": {
+      "action_dim": 6,
+      "action_dims": "???",
+      "batch_size": 256,
+      "bin_size": 0.2,
+      "buffer_size": 1000000,
+      "checkpoint": "/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+      "compile": false,
+      "consistency_coef": 20,
+      "data_dir": "???",
+      "discount_denom": 5,
+      "discount_max": 0.995,
+      "discount_min": 0.95,
+      "dropout": 0.01,
+      "enable_wandb": true,
+      "enc_dim": 256,
+      "enc_lr_scale": 0.3,
+      "entropy_coef": 0.0001,
+      "episode_length": 500,
+      "episode_lengths": "???",
+      "episodic": false,
+      "eval_episodes": 10,
+      "eval_freq": 50000,
+      "exp_name": "default",
+      "grad_clip_norm": 20,
+      "horizon": 3,
+      "iterations": 6,
+      "latent_dim": 512,
+      "log_std_max": 2,
+      "log_std_min": -10,
+      "lr": 0.0003,
+      "max_std": 2,
+      "min_std": 0.05,
+      "mlp_dim": 512,
+      "model_size": 5,
+      "mpc": true,
+      "multitask": false,
+      "num_bins": 101,
+      "num_channels": 32,
+      "num_elites": 64,
+      "num_enc_layers": 2,
+      "num_pi_trajs": 24,
+      "num_q": 5,
+      "num_samples": 512,
+      "obs": "state",
+      "obs_shape": {
+        "state": [
+          17
+        ]
+      },
+      "obs_shapes": "???",
+      "reward_coef": 0.1,
+      "rho": 0.5,
+      "save_agent": true,
+      "save_csv": true,
+      "save_video": false,
+      "seed": 1,
+      "seed_steps": 2500,
+      "simnorm_dim": 8,
+      "steps": 10000000,
+      "task": "cheetah-run",
+      "task_dim": 0,
+      "task_title": "Cheetah Run",
+      "tasks": [
+        "cheetah-run"
+      ],
+      "tau": 0.01,
+      "temperature": 0.5,
+      "termination_coef": 1,
+      "value_coef": 0.1,
+      "vmax": 10,
+      "vmin": -10,
+      "wandb_entity": "???",
+      "wandb_project": "???",
+      "wandb_silent": false,
+      "work_dir": "/u/czhu3/hwwm-characterization/logs/cheetah-run/1/default"
+    },
+    "collection_policy": "original agent.act eval_mode=true strict_fp32 compile=false",
+    "collection_seed": 1,
+    "compile": false,
+    "count": 64,
+    "environment": {
+      "action_dim": 6,
+      "action_repeat": 2,
+      "action_repeat_source": "local envs/dmcontrol.py DMControlWrapper.step",
+      "episode_length": 500,
+      "obs_shape": {
+        "state": [
+          17
+        ]
+      },
+      "timeout_steps": 500
+    },
+    "execution_mode": "eager",
+    "file_sha256": "c16f972ebd968a0adbe596423609eba9efeeb878c8da5d57253786431c096750",
+    "git_revision": "83cd4790a45928b3a00a58ab385e913c9d8daf95",
+    "git_status": "?? checkpoints/\n?? eval_cheetah.slurm\n?? logs/\n?? outputs/\n?? results/20261013T151628675506Z-cheetah-run-upstream/\n?? results/20261013T161739128082Z-cheetah-jump-upstream/\n?? results/20261013T162839566866Z-dog-run-upstream/\n?? results/20261013T163319349622Z-dog-trot-upstream/\n?? results/20261013T163443270948Z-dog-trot-upstream/\n?? results/20261013T163600719369Z-finger-spin-upstream/\n?? results/20261013T163600802766Z-fish-swim-upstream/\n?? results/20261013T163659216583Z-humanoid-run-upstream/\n?? results/20261013T164039697364Z-pendulum-spin-upstream/\n?? results/20261013T164059941553Z-reacher-hard-upstream/\n?? results/20261013T173053650975Z-cheetah-run-compiled-pilot/\n?? results/20261017T160226590359Z-reacher-hard-upstream/\n?? results/20261017T164653529086Z-roofline-cheetah-run/\n?? results/20261017T174625451254Z-roofline-cheetah-run/",
+    "input_kind": "real_environment_trajectory",
+    "obs": "state",
+    "observation_content_sha256": "1f7f5ee18138c5cf7c1a0a1ed70a02214a3a4773bfc904568ceb402e3835ae83",
+    "observation_dtype": "torch.float32",
+    "observation_order": [
+      {
+        "episode": 0,
+        "input_id": 0,
+        "step": 0,
+        "t0": true
+      },
+      {
+        "episode": 0,
+        "input_id": 1,
+        "step": 1,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 2,
+        "step": 2,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 3,
+        "step": 3,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 4,
+        "step": 4,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 5,
+        "step": 5,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 6,
+        "step": 6,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 7,
+        "step": 7,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 8,
+        "step": 8,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 9,
+        "step": 9,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 10,
+        "step": 10,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 11,
+        "step": 11,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 12,
+        "step": 12,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 13,
+        "step": 13,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 14,
+        "step": 14,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 15,
+        "step": 15,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 16,
+        "step": 16,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 17,
+        "step": 17,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 18,
+        "step": 18,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 19,
+        "step": 19,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 20,
+        "step": 20,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 21,
+        "step": 21,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 22,
+        "step": 22,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 23,
+        "step": 23,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 24,
+        "step": 24,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 25,
+        "step": 25,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 26,
+        "step": 26,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 27,
+        "step": 27,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 28,
+        "step": 28,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 29,
+        "step": 29,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 30,
+        "step": 30,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 31,
+        "step": 31,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 32,
+        "step": 32,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 33,
+        "step": 33,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 34,
+        "step": 34,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 35,
+        "step": 35,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 36,
+        "step": 36,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 37,
+        "step": 37,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 38,
+        "step": 38,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 39,
+        "step": 39,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 40,
+        "step": 40,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 41,
+        "step": 41,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 42,
+        "step": 42,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 43,
+        "step": 43,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 44,
+        "step": 44,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 45,
+        "step": 45,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 46,
+        "step": 46,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 47,
+        "step": 47,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 48,
+        "step": 48,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 49,
+        "step": 49,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 50,
+        "step": 50,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 51,
+        "step": 51,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 52,
+        "step": 52,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 53,
+        "step": 53,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 54,
+        "step": 54,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 55,
+        "step": 55,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 56,
+        "step": 56,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 57,
+        "step": 57,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 58,
+        "step": 58,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 59,
+        "step": 59,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 60,
+        "step": 60,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 61,
+        "step": 61,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 62,
+        "step": 62,
+        "t0": false
+      },
+      {
+        "episode": 0,
+        "input_id": 63,
+        "step": 63,
+        "t0": false
+      }
+    ],
+    "observation_shape": [
+      17
+    ],
+    "schema_version": 1,
+    "source_sha256": {
+      "eval_cheetah.slurm": "feb545eaeead4987adc75667276ba4b1132327e67c84d161333f8f91946a7557",
+      "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+      "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+      "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+      "tdmpc2/config.yaml": "6faefd9e920df68449edaa4213f807b889a92060451c8eeaa4d283170396d328",
+      "tdmpc2/envs/dmcontrol.py": "ec61b4b90b2c14f281446c4146146753b9fbd95657e205dd09f30a6ab47c85b2",
+      "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+      "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+    },
+    "task": "cheetah-run"
+  },
+  "frameskip": 2,
+  "history_frames": 1,
+  "history_semantics": "One native Cheetah Run state vector per decision",
+  "input_bytes": 68,
+  "obs_shape": {
+    "state": [
+      17
+    ]
+  },
+  "observation_shape": [
+    17
+  ],
+  "output_bytes": 24,
+  "paths": {
+    "checkpoint": "/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt",
+    "initial_tools": {
+      "ncu": {
+        "path": "/usr/local/cuda-12.9/bin/ncu",
+        "returncode": 0,
+        "version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.1.1.0 (build 37634170) (public-release)"
+      },
+      "nsys": {
+        "path": "/usr/local/bin/nsys",
+        "returncode": 0,
+        "version": "NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0"
+      }
+    },
+    "input_bank": "/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt",
+    "model_root": "/u/czhu3/hwwm-characterization/tdmpc2",
+    "python": "/u/czhu3/.conda/envs/tdmpc2/bin/python",
+    "tools": {
+      "ncu": {
+        "path": "/usr/local/cuda-12.9/bin/ncu",
+        "returncode": 0,
+        "version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.1.1.0 (build 37634170) (public-release)"
+      },
+      "nsys": {
+        "path": "/usr/local/bin/nsys",
+        "returncode": 0,
+        "version": "NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0"
+      }
+    }
+  },
+  "timeout_steps": 500
+}

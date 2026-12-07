@@ -1,0 +1,10 @@
+Episode length: 500
+Discount factor: 0.99
+Measuring encode_observation
+Measuring prepare_proposals
+Measuring sample_candidates
+Measuring rollout_and_score
+Measuring estimate_tail
+Measuring update_distribution
+Measuring select_action
+/projects/bikd/vpal/energy/cyz4/experiments/tdmpc2/cheetah/2026-11-18-cheetah-run/stage-energy-sweep/a40/n64-i3-h5/report.md

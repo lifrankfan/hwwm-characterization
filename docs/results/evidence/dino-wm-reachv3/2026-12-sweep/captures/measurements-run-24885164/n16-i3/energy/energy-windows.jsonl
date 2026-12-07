@@ -1,0 +1,3 @@
+{"target": "decision", "block": 0, "invocations": 7, "start_unix_ns": 1796290913103973195, "end_unix_ns": 1796290918643067460, "idle_settled": false, "above_idle_joules": null, "measurement_kind": "whole_call", "sample_period_seconds": 0.05}
+{"target": "decision", "block": 1, "invocations": 7, "start_unix_ns": 1796290918647484381, "end_unix_ns": 1796290924204917055, "idle_settled": false, "above_idle_joules": null, "measurement_kind": "whole_call", "sample_period_seconds": 0.05}
+{"target": "decision", "block": 2, "invocations": 7, "start_unix_ns": 1796290924206771293, "end_unix_ns": 1796290929773683337, "idle_settled": false, "above_idle_joules": null, "measurement_kind": "whole_call", "sample_period_seconds": 0.05}

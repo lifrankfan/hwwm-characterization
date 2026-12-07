@@ -1,0 +1,3 @@
+phase,requested_seconds,actual_seconds,exit_code,gpus,physical_gpu_hours
+trace,600,279,0,1,0.0775
+counters,900,30,9,1,0.008333333333333333

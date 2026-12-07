@@ -1,0 +1,7 @@
+field,value
+Task / planner,Reach-v3 / DINO-WM CEM
+Boundary,"CPU observations → normalized CPU [5,4] sequence"
+Baseline,"N=300, I=10, H=5 future controls, E=30"
+History / prediction,3 frames; 50 predictor calls / decision
+Precision,"FP32, TF32 disabled"
+Quality / comparison,Not evaluated / one GPU only

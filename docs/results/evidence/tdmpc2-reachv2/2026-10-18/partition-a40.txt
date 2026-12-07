@@ -1,0 +1,14 @@
+PartitionName=gpuA40x4
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=gpua40x4qos
+   DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=2-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=gpub[003-100]
+   PriorityJobFactor=100 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=6272 TotalNodes=98 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=1000 MaxMemPerNode=UNLIMITED
+   TRES=cpu=6272,mem=25248426M,node=98,billing=197253,gres/gpu=392
+   TRESBillingWeights=CPU=31.25,Mem=8G,GRES/gpu=500
+

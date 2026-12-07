@@ -1,0 +1,74 @@
+{
+  "roofs": {
+    "compute_flop_s": 22211182121682.77,
+    "bandwidth_byte_s": 561717096737.3928,
+    "ridge_flop_per_byte": 39.541581074692964,
+    "source": "tdmpc2-profiling-mjbove2 experiments/.../2026-10-18-completion/roofs.csv (a40,strict_fp32)"
+  },
+  "join": {
+    "ncu_kernels": 2120,
+    "nsys_kernels": 2120,
+    "name_mismatches": 0,
+    "aligned": true,
+    "method": "ordinal join to nsys; native duration weights; nsys NVTX stage nesting"
+  },
+  "iterations": 3,
+  "profiled_iterations": 3,
+  "iteration_weight": 1.0,
+  "mixed_threshold": 0.75,
+  "groups": [
+    {
+      "name": "Rollout / prediction",
+      "kernel_time_ms": 2293.398080000001,
+      "share_of_profiled_kernel_time_pct": 82.85763608495314,
+      "compute_side_time_pct": 43.616769924216555,
+      "memory_side_time_pct": 56.38323007578339,
+      "unclassified_time_pct": 0.0,
+      "time_weighted_class": "mixed",
+      "counter_time_coverage_pct": 100.0,
+      "aggregate_AI_flop_per_byte": 21.849247152144976,
+      "aggregate_side": "memory-side",
+      "replay_TFLOPs": 10.169403208049744,
+      "DRAM_GBps": 465.43494781473044,
+      "applicable_roof_pct": 82.85931664143827,
+      "kernels": 1101.0
+    },
+    {
+      "name": "Encode",
+      "kernel_time_ms": 473.72738700000014,
+      "share_of_profiled_kernel_time_pct": 17.11518457167356,
+      "compute_side_time_pct": 55.94512271674932,
+      "memory_side_time_pct": 44.05487728325064,
+      "unclassified_time_pct": 0.0,
+      "time_weighted_class": "mixed",
+      "counter_time_coverage_pct": 100.0,
+      "aggregate_AI_flop_per_byte": 35.05413524382737,
+      "aggregate_side": "memory-side",
+      "replay_TFLOPs": 12.775949247659055,
+      "DRAM_GBps": 364.4633980782268,
+      "applicable_roof_pct": 64.8838000828407,
+      "kernels": 942.0
+    },
+    {
+      "name": "Other",
+      "kernel_time_ms": 0.7522910000000002,
+      "share_of_profiled_kernel_time_pct": 0.027179343373299362,
+      "compute_side_time_pct": 0.0,
+      "memory_side_time_pct": 100.0,
+      "unclassified_time_pct": 0.0,
+      "time_weighted_class": "memory-side",
+      "counter_time_coverage_pct": 100.0,
+      "aggregate_AI_flop_per_byte": 0.1733260789881036,
+      "aggregate_side": "memory-side",
+      "replay_TFLOPs": 0.07409521700620016,
+      "DRAM_GBps": 427.49029712537225,
+      "applicable_roof_pct": 76.10419900130391,
+      "kernels": 77.0
+    }
+  ],
+  "caveats": [
+    "FLOPs count FADD/FMUL/FFMA only; MUFU (exp in softmax), integer and tensor-core ops excluded",
+    "DRAM bytes and replay time are cold-cache kernel replay (--cache-control all), like the TD-MPC2 bars",
+    "Classification is position relative to the ridge, not proof of saturation"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "energy_status": "complete",
+  "reason": "",
+  "energy_scope": "amortized_gpu_energy_per_call",
+  "gpu_uuid": "GPU-910d3032-db6d-8693-b3a3-060be7c7a931",
+  "power_backend": "nvidia-smi",
+  "idle_baseline": "model_resident_before_and_after",
+  "idle_W": 78.39839142847849,
+  "blocks_requested": 3,
+  "blocks_valid": 3,
+  "energy_per_call_J": {
+    "count": 3,
+    "mean": 0.2014365294446734,
+    "median": 0.20167489618645706,
+    "std": 0.0016650412750120413,
+    "min": 0.19966515104298097,
+    "max": 0.20296954110458224,
+    "p95": 0.20296954110458224,
+    "p99": 0.20296954110458224,
+    "percentile_method": "nearest_rank"
+  },
+  "above_idle_per_call_J": {
+    "count": 3,
+    "mean": 0.018561871643083507,
+    "median": 0.01881651870733112,
+    "std": 0.0016955374594134274,
+    "min": 0.016753413544431283,
+    "max": 0.02011568267748812,
+    "p95": 0.02011568267748812,
+    "p99": 0.02011568267748812,
+    "percentile_method": "nearest_rank"
+  },
+  "block_throughput_calls_s": {
+    "count": 3,
+    "mean": 428.70014899986853,
+    "median": 428.7383083524735,
+    "std": 0.07545642418822844,
+    "min": 428.61323445194495,
+    "max": 428.74890419518715,
+    "p95": 428.74890419518715,
+    "p99": 428.74890419518715,
+    "percentile_method": "nearest_rank"
+  },
+  "power_sample_query_ms": {
+    "count": 517,
+    "mean": 19.68147401934236,
+    "median": 19.621635,
+    "std": 0.9399860617441241,
+    "min": 17.652755,
+    "max": 29.202323,
+    "p95": 20.932698,
+    "p99": 21.738428,
+    "percentile_method": "nearest_rank"
+  },
+  "sensor_effective_resolution": "not_inferred_from_poll_interval"
+}

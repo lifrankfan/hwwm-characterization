@@ -1,0 +1,141 @@
+workload,settings,row,row_share_of_total_pct,category,pct_of_row_time
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,GEMM,57.21
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,Conv,0.11
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,Attention/Flash,0.0
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,Normalization,1.51
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,Elementwise/Activation,30.78
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,Reduction/Softmax,10.29
+DINO-WM · PushT,N64 · I3 · H3,Total,100.0,Other,0.1
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,GEMM,65.82
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,Conv,1.01
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,Attention/Flash,0.0
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,Normalization,3.28
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,Elementwise/Activation,22.21
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,Reduction/Softmax,6.8
+DINO-WM · PushT,N64 · I3 · H3,Encoder,11.033,Other,0.88
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,GEMM,56.16
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,Conv,0.0
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,Attention/Flash,0.0
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,Normalization,1.29
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,Elementwise/Activation,31.83
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,Reduction/Softmax,10.71
+DINO-WM · PushT,N64 · I3 · H3,Predictor,88.935,Other,0.0
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,GEMM,0.0
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,Conv,0.0
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,Attention/Flash,0.0
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,Normalization,0.0
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,Elementwise/Activation,60.05
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,Reduction/Softmax,39.95
+DINO-WM · PushT,N64 · I3 · H3,Planner,0.032,Other,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,GEMM,55.12
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,Conv,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,Attention/Flash,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,Normalization,1.56
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,Elementwise/Activation,31.96
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,Reduction/Softmax,11.14
+DINO-WM · Reach-v3,N64 · I3 · H3,Total,100.0,Other,0.21
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,GEMM,66.37
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,Conv,0.01
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,Attention/Flash,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,Normalization,3.52
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,Elementwise/Activation,23.15
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,Reduction/Softmax,5.72
+DINO-WM · Reach-v3,N64 · I3 · H3,Encoder,17.115,Other,1.23
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,GEMM,52.82
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,Conv,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,Attention/Flash,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,Normalization,1.15
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,Elementwise/Activation,33.77
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,Reduction/Softmax,12.25
+DINO-WM · Reach-v3,N64 · I3 · H3,Predictor,82.858,Other,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,GEMM,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,Conv,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,Attention/Flash,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,Normalization,0.0
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,Elementwise/Activation,70.67
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,Reduction/Softmax,29.33
+DINO-WM · Reach-v3,N64 · I3 · H3,Planner,0.027,Other,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,GEMM,54.42
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,Conv,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,Attention/Flash,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,Normalization,8.44
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,Elementwise/Activation,30.37
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,Reduction/Softmax,6.67
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Total,100.0,Other,0.11
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,GEMM,39.42
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,Conv,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,Attention/Flash,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,Normalization,38.19
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,Elementwise/Activation,13.26
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,Reduction/Softmax,9.13
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Encoder,0.196,Other,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,GEMM,73.9
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,Conv,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,Attention/Flash,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,Normalization,12.78
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,Elementwise/Activation,10.93
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,Reduction/Softmax,2.39
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Dynamics,25.635,Other,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,GEMM,54.77
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,Conv,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,Attention/Flash,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,Normalization,7.7
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,Elementwise/Activation,32.82
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,Reduction/Softmax,4.51
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Reward + Q,54.713,Other,0.2
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,GEMM,44.94
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,Conv,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,Attention/Flash,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,Normalization,7.24
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,Elementwise/Activation,42.82
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,Reduction/Softmax,5.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Policy prior,12.073,Other,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,GEMM,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,Conv,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,Attention/Flash,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,Normalization,0.0
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,Elementwise/Activation,59.86
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,Reduction/Softmax,40.14
+TD-MPC2 · Reach-v2,N512 · I6 · H3,Planner,7.383,Other,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,GEMM,54.64
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,Conv,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,Attention/Flash,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,Normalization,8.4
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,Elementwise/Activation,30.29
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,Reduction/Softmax,6.57
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Total,100.0,Other,0.11
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,GEMM,39.29
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,Conv,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,Attention/Flash,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,Normalization,38.24
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,Elementwise/Activation,13.28
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,Reduction/Softmax,9.19
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Encoder,0.194,Other,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,GEMM,74.19
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,Conv,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,Attention/Flash,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,Normalization,12.71
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,Elementwise/Activation,10.7
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,Reduction/Softmax,2.39
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Dynamics,25.585,Other,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,GEMM,55.02
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,Conv,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,Attention/Flash,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,Normalization,7.67
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,Elementwise/Activation,32.65
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,Reduction/Softmax,4.46
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Reward + Q,54.702,Other,0.2
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,GEMM,44.9
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,Conv,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,Attention/Flash,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,Normalization,7.14
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,Elementwise/Activation,42.95
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,Reduction/Softmax,5.01
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Policy prior,12.209,Other,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,GEMM,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,Conv,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,Attention/Flash,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,Normalization,0.0
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,Elementwise/Activation,60.46
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,Reduction/Softmax,39.54
+TD-MPC2 · Cheetah-run,N512 · I6 · H3,Planner,7.31,Other,0.0

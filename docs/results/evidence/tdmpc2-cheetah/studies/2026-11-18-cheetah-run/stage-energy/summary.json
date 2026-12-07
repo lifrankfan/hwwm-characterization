@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "measurement_kind": "isolated_component",
+  "groups": [
+    "encode_observation",
+    "prepare_proposals",
+    "sample_candidates",
+    "rollout_and_score",
+    "estimate_tail",
+    "update_distribution",
+    "select_action"
+  ],
+  "native_stage_energy_status": "unresolved",
+  "limitation": "Fixed input isolated stage bundles include Python exec dispatch and altered cache/reuse behavior. Bundle joules are not additive native decision energy. Three consecutive blocks per group in one process, not independent process replicates."
+}

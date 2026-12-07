@@ -1,0 +1,3488 @@
+{
+ "wm_components": {
+  "slurm_job_id": "22682137",
+  "source": "profiling/results/a100_2026-10-05/dino_wm_full_characterization.json",
+  "allow_tf32": true,
+  "history_frames": 3,
+  "horizon": 5,
+  "predictor_calls_per_pass": 6,
+  "mean_ms": {
+   "visual_encoder": 5.981176652908325,
+   "proprio_encoder": 0.10558703977614642,
+   "action_encoder": 0.11667199984192848,
+   "combined_context_encode": 6.357982091903686,
+   "one_predictor_step": 3.3418959951400757,
+   "decode_one_frame": 2.0154335939884187,
+   "native_full_encode_rollout_h5": 24.595139541625976,
+   "native_full_encode_rollout_decode_final": 29.5272896194458,
+   "input_h2d_transfer": 0.08518687970936298
+  },
+  "repeats": {
+   "visual_encoder": 100,
+   "proprio_encoder": 200,
+   "action_encoder": 200,
+   "combined_context_encode": 100,
+   "one_predictor_step": 200,
+   "decode_one_frame": 100,
+   "native_full_encode_rollout_h5": 100,
+   "native_full_encode_rollout_decode_final": 50,
+   "input_h2d_transfer": 200
+  }
+ },
+ "array_job_id": "22953166",
+ "result_path": "/projects/bikd/runs/vpal/dino-pusht-e2e/22953166",
+ "frozen_at": "2026-10-17T15:07:27",
+ "representative": {
+  "samples": 300,
+  "iterations": 30
+ },
+ "metadata": {
+  "checkpoint_epoch": 2,
+  "encoder_source": "official DINOv2 ViT-S/14",
+  "model_load_seconds": 8.881561818998307,
+  "image_size": 224,
+  "history_frames_at_planner_input": 1,
+  "model_num_hist": 3,
+  "action_dim": 10,
+  "parameter_count": 52319499,
+  "checkpoint": "/projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+  "checkpoint_bytes": 377929744,
+  "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "gpu_properties": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-40GB', major=8, minor=0, total_memory=40441MB, multi_processor_count=108)",
+  "torch_version": "2.3.0+cu121",
+  "cuda_version": "12.1",
+  "python": "3.9.19",
+  "hostname": "gpua017.delta.ncsa.illinois.edu",
+  "pid": 3303321,
+  "slurm_job_id": "22953465",
+  "process_setup_seconds": 23.371032667113468,
+  "input_source": "deterministic representative PushT simulator-shaped arrays; no simulator or file I/O",
+  "precision": "released FP32/default model path"
+ },
+ "driver_version": "595.71.05",
+ "cpu_model": "AMD EPYC 7763 64-Core Processor",
+ "commits": {
+  "repo": "2264f116b2d3d0061f1e0171a3342b92ddf3b707",
+  "dino_wm": "0a9492fa12044b852ae9e001cc74604b79c8bb0c"
+ },
+ "fit": {
+  "ms_per_candidate_iteration": 5.7400625379,
+  "r2": 0.9999329511505548,
+  "max_rel_dev": 0.020916927700220803,
+  "n_points": 8
+ },
+ "configurations": [
+  {
+   "task": 0,
+   "config_id": "samples_100_iterations_5",
+   "samples": 100,
+   "iterations": 5,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 240,
+   "node": "gpua017",
+   "status": "ok",
+   "slurm_job_id": "22953465",
+   "n": 30,
+   "cold_s": 22.089967682999998,
+   "median_s": 2.9300635055,
+   "p95_s": 3.392851542,
+   "p99_s": 4.348154228,
+   "cuda_median_s": 2.930005615234375,
+   "cpu_over_wall": 1.0139334638731774,
+   "gpu_alloc_gib": 6.143887519836426,
+   "gpu_reserved_gib": 8.080078125,
+   "cpu_rss_gib": 0.8820686340332031,
+   "idle_w": 62.4482,
+   "mean_power_w": 378.2640766269635,
+   "peak_power_w": 417.03,
+   "gpu_util_pct": 99.44827586206897,
+   "energy_j": 1114.1923877945346,
+   "dynamic_energy_j": 928.7715084856134,
+   "ms_per_candidate_iteration": 5.860127011,
+   "j_per_candidate_iteration": 2.228384775589069,
+   "model_load_s": 8.881561818998307,
+   "script_wall_s": 233.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 10.841989278793335
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 10.841989278793335,
+     "duration_s": 10.02808666229248
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 20.870075941085815,
+     "duration_s": 80.47955369949341
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 101.34962964057922,
+     "duration_s": 22.089969158172607
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 123.43968343734741,
+     "duration_s": 5.878962278366089
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 129.3186457157135,
+     "duration_s": 90.12143445014954
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 219.44008016586304,
+     "duration_s": 10.596561908721924
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 230.03664207458496,
+     "duration_s": 10.030025243759155
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 240.06666731834412,
+     "duration_s": 0.0
+    }
+   ]
+  },
+  {
+   "task": 1,
+   "config_id": "samples_100_iterations_10",
+   "samples": 100,
+   "iterations": 10,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 329,
+   "node": "gpua075",
+   "status": "ok",
+   "slurm_job_id": "22953166",
+   "n": 30,
+   "cold_s": 25.252679034,
+   "median_s": 5.847714065,
+   "p95_s": 5.880035984,
+   "p99_s": 5.894315331,
+   "cuda_median_s": 5.847673583984375,
+   "cpu_over_wall": 1.0043170377722632,
+   "gpu_alloc_gib": 6.143887519836426,
+   "gpu_reserved_gib": 8.080078125,
+   "cpu_rss_gib": 0.886199951171875,
+   "idle_w": 60.89535,
+   "mean_power_w": 378.82244582247824,
+   "peak_power_w": 416.59,
+   "gpu_util_pct": 99.82758620689656,
+   "energy_j": 2217.429981348233,
+   "dynamic_energy_j": 1860.3973843577196,
+   "ms_per_candidate_iteration": 5.847714065,
+   "j_per_candidate_iteration": 2.217429981348233,
+   "model_load_s": 8.746496774023399,
+   "script_wall_s": 325.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 8.800146579742432
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 8.800146579742432,
+     "duration_s": 10.031784534454346
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 18.831931114196777,
+     "duration_s": 79.07596349716187
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 97.90789461135864,
+     "duration_s": 25.25268006324768
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 123.16065454483032,
+     "duration_s": 11.712312459945679
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 134.872967004776,
+     "duration_s": 175.67319297790527
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 310.5461599826813,
+     "duration_s": 8.287051916122437
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 318.8332118988037,
+     "duration_s": 10.023430347442627
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 328.85664224624634,
+     "duration_s": 0.1433577537536621
+    }
+   ]
+  },
+  {
+   "task": 2,
+   "config_id": "samples_100_iterations_30",
+   "samples": 100,
+   "iterations": 30,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 730,
+   "node": "gpua010",
+   "status": "ok",
+   "slurm_job_id": "22953752",
+   "n": 30,
+   "cold_s": 35.837446967999995,
+   "median_s": 17.497213750000004,
+   "p95_s": 18.497376814,
+   "p99_s": 21.465640989,
+   "cuda_median_s": 17.497201171875,
+   "cpu_over_wall": 0.9892471009562878,
+   "gpu_alloc_gib": 6.143887519836426,
+   "gpu_reserved_gib": 8.080078125,
+   "cpu_rss_gib": 0.8831253051757812,
+   "idle_w": 63.19822222222222,
+   "mean_power_w": 370.0591631329124,
+   "peak_power_w": 404.315,
+   "gpu_util_pct": 99.83428571428571,
+   "energy_j": 6494.1698512331695,
+   "dynamic_energy_j": 5386.455266016631,
+   "ms_per_candidate_iteration": 5.832404583333334,
+   "j_per_candidate_iteration": 2.1647232837443897,
+   "model_load_s": 9.593700082972646,
+   "script_wall_s": 725.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 9.39758563041687
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 9.39758563041687,
+     "duration_s": 10.035425901412964
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 19.433011531829834,
+     "duration_s": 84.08537364006042
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 103.51838517189026,
+     "duration_s": 35.83744835853577
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 139.35593795776367,
+     "duration_s": 35.02902412414551
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 174.38496208190918,
+     "duration_s": 531.5865952968597
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 705.9715573787689,
+     "duration_s": 13.859779834747314
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 719.8313372135162,
+     "duration_s": 10.045129776000977
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 729.8764669895172,
+     "duration_s": 0.12353301048278809
+    }
+   ]
+  },
+  {
+   "task": 3,
+   "config_id": "samples_300_iterations_5",
+   "samples": 300,
+   "iterations": 5,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 370,
+   "node": "gpua030",
+   "status": "ok",
+   "slurm_job_id": "22953753",
+   "n": 30,
+   "cold_s": 13.666276537,
+   "median_s": 8.602084685,
+   "p95_s": 8.609737670000001,
+   "p99_s": 8.610175196,
+   "cuda_median_s": 8.60206689453125,
+   "cpu_over_wall": 1.0024821229134413,
+   "gpu_alloc_gib": 17.987071990966797,
+   "gpu_reserved_gib": 23.5859375,
+   "cpu_rss_gib": 0.89715576171875,
+   "idle_w": 60.13605,
+   "mean_power_w": 368.90926653325107,
+   "peak_power_w": 452.315,
+   "gpu_util_pct": 99.79069767441861,
+   "energy_j": 3173.640472470599,
+   "dynamic_energy_j": 2656.2817080794175,
+   "ms_per_candidate_iteration": 5.734723123333334,
+   "j_per_candidate_iteration": 2.1157603149803994,
+   "model_load_s": 5.271263619186357,
+   "script_wall_s": 367.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 7.362481594085693
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 7.362481594085693,
+     "duration_s": 10.016149997711182
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 17.378631591796875,
+     "duration_s": 50.10387420654297
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 67.48250579833984,
+     "duration_s": 13.666277885437012
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 81.14887762069702,
+     "duration_s": 17.257553339004517
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 98.40643095970154,
+     "duration_s": 258.3450129032135
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 356.75144386291504,
+     "duration_s": 3.707362413406372
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 360.4588062763214,
+     "duration_s": 10.025424480438232
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 370.48423075675964,
+     "duration_s": 0.0
+    }
+   ]
+  },
+  {
+   "task": 4,
+   "config_id": "samples_300_iterations_10",
+   "samples": 300,
+   "iterations": 10,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 650,
+   "node": "gpua019",
+   "status": "ok",
+   "slurm_job_id": "22953754",
+   "n": 30,
+   "cold_s": 22.291792397000002,
+   "median_s": 17.175870683,
+   "p95_s": 17.187314509,
+   "p99_s": 17.219189963,
+   "cuda_median_s": 17.1758251953125,
+   "cpu_over_wall": 0.997028764716393,
+   "gpu_alloc_gib": 17.987071990966797,
+   "gpu_reserved_gib": 23.5859375,
+   "cpu_rss_gib": 0.8820610046386719,
+   "idle_w": 61.91726368159203,
+   "mean_power_w": 367.04227145622497,
+   "peak_power_w": 448.275,
+   "gpu_util_pct": 99.90089079287365,
+   "energy_j": 6304.137519500915,
+   "dynamic_energy_j": 5240.677016131672,
+   "ms_per_candidate_iteration": 5.725290227666667,
+   "j_per_candidate_iteration": 2.1013791731669715,
+   "model_load_s": 4.799345984123647,
+   "script_wall_s": 644.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 7.560038805007935
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 7.560038805007935,
+     "duration_s": 10.095150232315063
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 17.655189037322998,
+     "duration_s": 43.87067151069641
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 61.52586054801941,
+     "duration_s": 22.291794061660767
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 83.81774592399597,
+     "duration_s": 34.367876291275024
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 118.185622215271,
+     "duration_s": 515.5690896511078
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 633.7547118663788,
+     "duration_s": 4.938565969467163
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 638.693277835846,
+     "duration_s": 10.016266345977783
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 648.7095441818237,
+     "duration_s": 1.2904558181762695
+    }
+   ]
+  },
+  {
+   "task": 5,
+   "config_id": "samples_300_iterations_30",
+   "samples": 300,
+   "iterations": 30,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 1782,
+   "node": "gpua019",
+   "status": "ok",
+   "slurm_job_id": "22953755",
+   "n": 30,
+   "cold_s": 53.826757042,
+   "median_s": 51.511754905000004,
+   "p95_s": 52.752015897,
+   "p99_s": 52.989362952,
+   "cuda_median_s": 51.511716796875,
+   "cpu_over_wall": 0.9956626399369998,
+   "gpu_alloc_gib": 17.987071990966797,
+   "gpu_reserved_gib": 23.5859375,
+   "cpu_rss_gib": 0.9232711791992188,
+   "idle_w": 62.94140703517588,
+   "mean_power_w": 367.4247204819132,
+   "peak_power_w": 450.77,
+   "gpu_util_pct": 99.95428015564202,
+   "energy_j": 18942.015591867676,
+   "dynamic_energy_j": 15695.33692475496,
+   "ms_per_candidate_iteration": 5.723528322777778,
+   "j_per_candidate_iteration": 2.1046683990964086,
+   "model_load_s": 6.384289214853197,
+   "script_wall_s": 1778.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 7.4250710010528564
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 7.4250710010528564,
+     "duration_s": 10.015843868255615
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 17.44091486930847,
+     "duration_s": 30.354669332504272
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 47.795584201812744,
+     "duration_s": 53.82675838470459
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 101.62245392799377,
+     "duration_s": 103.0321352481842
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 204.65458917617798,
+     "duration_s": 1550.2712903022766
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 1754.9258794784546,
+     "duration_s": 17.111308813095093
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 1772.0371882915497,
+     "duration_s": 10.013520240783691
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 1782.0507085323334,
+     "duration_s": 0.0
+    }
+   ],
+   "power_trace": {
+    "call_repeat": 29,
+    "call_duration_s": 51.51239538192749,
+    "idle_w": 62.94140703517588,
+    "points": [
+     {
+      "t_s": -1.95,
+      "power_w": 337.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.85,
+      "power_w": 426.79,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.75,
+      "power_w": 311.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.65,
+      "power_w": 379.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.55,
+      "power_w": 384.54,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.45,
+      "power_w": 348.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.35,
+      "power_w": 363.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.25,
+      "power_w": 407.86,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.15,
+      "power_w": 308.71,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -1.05,
+      "power_w": 358.56,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.95,
+      "power_w": 434.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.85,
+      "power_w": 308.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.75,
+      "power_w": 402.27,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.65,
+      "power_w": 342.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.55,
+      "power_w": 334.37,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.45,
+      "power_w": 446.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.35,
+      "power_w": 307.57,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.25,
+      "power_w": 359.42,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.15,
+      "power_w": 434.65,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": -0.05,
+      "power_w": 308.11,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.06,
+      "power_w": 400.71,
+      "util_pct": 90.0
+     },
+     {
+      "t_s": 0.16,
+      "power_w": 390.34,
+      "util_pct": 90.0
+     },
+     {
+      "t_s": 0.26,
+      "power_w": 392.4,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.36,
+      "power_w": 396.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.46,
+      "power_w": 337.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.56,
+      "power_w": 434.92,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.66,
+      "power_w": 313.11,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.76,
+      "power_w": 400.54,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.86,
+      "power_w": 336.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 0.96,
+      "power_w": 334.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.06,
+      "power_w": 445.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.16,
+      "power_w": 302.86,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.26,
+      "power_w": 361.49,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.36,
+      "power_w": 410.19,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.46,
+      "power_w": 309.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.56,
+      "power_w": 409.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.66,
+      "power_w": 331.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.76,
+      "power_w": 342.56,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.86,
+      "power_w": 409.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 1.96,
+      "power_w": 365.29,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.06,
+      "power_w": 418.33,
+      "util_pct": 99.0
+     },
+     {
+      "t_s": 2.16,
+      "power_w": 352.16,
+      "util_pct": 99.0
+     },
+     {
+      "t_s": 2.26,
+      "power_w": 393.27,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.36,
+      "power_w": 328.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.46,
+      "power_w": 430.26,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.56,
+      "power_w": 317.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.66,
+      "power_w": 344.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.76,
+      "power_w": 429.98,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.86,
+      "power_w": 305.79,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 2.96,
+      "power_w": 392.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.06,
+      "power_w": 382.75,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.16,
+      "power_w": 325.63,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.26,
+      "power_w": 428.67,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.36,
+      "power_w": 315.98,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.46,
+      "power_w": 357.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.56,
+      "power_w": 413.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.66,
+      "power_w": 341.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.76,
+      "power_w": 408.73,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.86,
+      "power_w": 392.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 3.96,
+      "power_w": 346.9,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.06,
+      "power_w": 330.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.16,
+      "power_w": 444.3,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.26,
+      "power_w": 313.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.36,
+      "power_w": 363.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.46,
+      "power_w": 421.26,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.56,
+      "power_w": 309.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.66,
+      "power_w": 404.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.76,
+      "power_w": 348.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.86,
+      "power_w": 333.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 4.96,
+      "power_w": 333.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.06,
+      "power_w": 431.72,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.16,
+      "power_w": 306.98,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.26,
+      "power_w": 360.62,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.36,
+      "power_w": 403.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.46,
+      "power_w": 344.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.57,
+      "power_w": 385.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.67,
+      "power_w": 407.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.77,
+      "power_w": 337.57,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.87,
+      "power_w": 347.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 5.97,
+      "power_w": 431.72,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.07,
+      "power_w": 305.79,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.17,
+      "power_w": 361.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.27,
+      "power_w": 399.4,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.37,
+      "power_w": 315.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.47,
+      "power_w": 418.33,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.57,
+      "power_w": 342.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.67,
+      "power_w": 351.29,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.77,
+      "power_w": 433.78,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.87,
+      "power_w": 306.97,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 6.97,
+      "power_w": 364.68,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.07,
+      "power_w": 395.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.17,
+      "power_w": 340.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.27,
+      "power_w": 389.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.37,
+      "power_w": 396.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.47,
+      "power_w": 333.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.57,
+      "power_w": 349.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.67,
+      "power_w": 425.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.77,
+      "power_w": 302.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.87,
+      "power_w": 368.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 7.97,
+      "power_w": 407.86,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.07,
+      "power_w": 316.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.17,
+      "power_w": 421.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.27,
+      "power_w": 336.7,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.37,
+      "power_w": 347.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.47,
+      "power_w": 432.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.57,
+      "power_w": 305.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.67,
+      "power_w": 376.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.77,
+      "power_w": 385.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.87,
+      "power_w": 355.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 8.98,
+      "power_w": 371.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.08,
+      "power_w": 394.41,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.18,
+      "power_w": 321.51,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.28,
+      "power_w": 352.16,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.38,
+      "power_w": 428.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.48,
+      "power_w": 306.65,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.58,
+      "power_w": 383.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.68,
+      "power_w": 364.68,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.78,
+      "power_w": 324.17,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.88,
+      "power_w": 427.93,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 9.98,
+      "power_w": 321.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.08,
+      "power_w": 348.09,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.18,
+      "power_w": 429.27,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.28,
+      "power_w": 306.65,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.38,
+      "power_w": 399.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.48,
+      "power_w": 376.35,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.58,
+      "power_w": 349.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.68,
+      "power_w": 355.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.78,
+      "power_w": 398.8,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.88,
+      "power_w": 315.71,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 10.98,
+      "power_w": 353.62,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.08,
+      "power_w": 430.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.18,
+      "power_w": 304.32,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.28,
+      "power_w": 387.41,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.38,
+      "power_w": 373.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.48,
+      "power_w": 325.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.58,
+      "power_w": 440.6,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.69,
+      "power_w": 322.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.79,
+      "power_w": 350.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.89,
+      "power_w": 431.45,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 11.99,
+      "power_w": 304.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.09,
+      "power_w": 394.41,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.19,
+      "power_w": 380.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.29,
+      "power_w": 351.29,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.39,
+      "power_w": 359.15,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.49,
+      "power_w": 409.27,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.59,
+      "power_w": 317.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.69,
+      "power_w": 360.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.79,
+      "power_w": 421.26,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.89,
+      "power_w": 307.25,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 12.99,
+      "power_w": 402.6,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.09,
+      "power_w": 356.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.19,
+      "power_w": 325.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.29,
+      "power_w": 448.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.39,
+      "power_w": 317.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.49,
+      "power_w": 354.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.59,
+      "power_w": 419.19,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.69,
+      "power_w": 311.32,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.79,
+      "power_w": 398.53,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 13.89,
+      "power_w": 377.81,
+      "util_pct": 97.0
+     },
+     {
+      "t_s": 13.99,
+      "power_w": 354.76,
+      "util_pct": 97.0
+     },
+     {
+      "t_s": 14.09,
+      "power_w": 377.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.19,
+      "power_w": 395.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.29,
+      "power_w": 322.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.39,
+      "power_w": 345.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.49,
+      "power_w": 427.39,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.59,
+      "power_w": 302.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.69,
+      "power_w": 302.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.79,
+      "power_w": 379.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.89,
+      "power_w": 379.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 14.99,
+      "power_w": 324.45,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.09,
+      "power_w": 422.99,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.19,
+      "power_w": 325.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.29,
+      "power_w": 351.56,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.39,
+      "power_w": 422.72,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.49,
+      "power_w": 303.78,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.59,
+      "power_w": 388.0,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.69,
+      "power_w": 374.88,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.79,
+      "power_w": 351.56,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.89,
+      "power_w": 366.15,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 15.99,
+      "power_w": 404.33,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.09,
+      "power_w": 321.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.19,
+      "power_w": 350.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.3,
+      "power_w": 421.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.4,
+      "power_w": 309.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.5,
+      "power_w": 389.48,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.6,
+      "power_w": 362.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.7,
+      "power_w": 327.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.8,
+      "power_w": 443.11,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 16.9,
+      "power_w": 320.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.0,
+      "power_w": 351.56,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.1,
+      "power_w": 424.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.2,
+      "power_w": 304.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.3,
+      "power_w": 397.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.4,
+      "power_w": 385.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.5,
+      "power_w": 353.62,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.6,
+      "power_w": 342.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.7,
+      "power_w": 416.86,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.8,
+      "power_w": 312.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 17.9,
+      "power_w": 356.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.0,
+      "power_w": 422.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.1,
+      "power_w": 311.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.2,
+      "power_w": 399.67,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.3,
+      "power_w": 357.47,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.4,
+      "power_w": 338.17,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.5,
+      "power_w": 443.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.6,
+      "power_w": 315.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.7,
+      "power_w": 357.69,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.8,
+      "power_w": 426.79,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 18.9,
+      "power_w": 308.71,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.0,
+      "power_w": 395.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.1,
+      "power_w": 408.13,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.2,
+      "power_w": 375.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.3,
+      "power_w": 333.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.4,
+      "power_w": 425.32,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.5,
+      "power_w": 306.98,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.6,
+      "power_w": 363.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.7,
+      "power_w": 409.27,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.8,
+      "power_w": 311.32,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 19.9,
+      "power_w": 394.41,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.0,
+      "power_w": 343.97,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.1,
+      "power_w": 345.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.2,
+      "power_w": 434.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.3,
+      "power_w": 314.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.4,
+      "power_w": 359.42,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.5,
+      "power_w": 419.79,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.6,
+      "power_w": 309.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.7,
+      "power_w": 403.47,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.8,
+      "power_w": 406.07,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 20.9,
+      "power_w": 369.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.0,
+      "power_w": 336.97,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.1,
+      "power_w": 427.93,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.21,
+      "power_w": 302.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.31,
+      "power_w": 357.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.41,
+      "power_w": 397.06,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.51,
+      "power_w": 314.3,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.61,
+      "power_w": 413.66,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.71,
+      "power_w": 334.99,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.81,
+      "power_w": 345.16,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 21.91,
+      "power_w": 420.66,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.01,
+      "power_w": 306.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.11,
+      "power_w": 362.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.21,
+      "power_w": 406.66,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.31,
+      "power_w": 311.64,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.41,
+      "power_w": 422.99,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.51,
+      "power_w": 412.8,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.61,
+      "power_w": 381.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.71,
+      "power_w": 342.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.81,
+      "power_w": 423.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 22.91,
+      "power_w": 298.79,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.01,
+      "power_w": 371.68,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.11,
+      "power_w": 392.67,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.21,
+      "power_w": 316.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.31,
+      "power_w": 423.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.41,
+      "power_w": 331.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.51,
+      "power_w": 342.23,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.61,
+      "power_w": 420.93,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.71,
+      "power_w": 305.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.81,
+      "power_w": 377.54,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 23.91,
+      "power_w": 395.6,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.01,
+      "power_w": 320.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.11,
+      "power_w": 420.66,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.21,
+      "power_w": 420.66,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.31,
+      "power_w": 415.4,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.41,
+      "power_w": 385.68,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.51,
+      "power_w": 342.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.61,
+      "power_w": 432.92,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.71,
+      "power_w": 306.98,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.81,
+      "power_w": 382.47,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 24.91,
+      "power_w": 382.47,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.01,
+      "power_w": 332.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.11,
+      "power_w": 428.25,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.21,
+      "power_w": 331.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.31,
+      "power_w": 343.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.41,
+      "power_w": 424.73,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.51,
+      "power_w": 305.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.61,
+      "power_w": 373.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.71,
+      "power_w": 381.88,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.81,
+      "power_w": 325.31,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 25.91,
+      "power_w": 415.72,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.01,
+      "power_w": 398.53,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.11,
+      "power_w": 387.41,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.21,
+      "power_w": 344.29,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.31,
+      "power_w": 428.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.41,
+      "power_w": 306.65,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.51,
+      "power_w": 385.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.62,
+      "power_w": 370.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.72,
+      "power_w": 333.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.82,
+      "power_w": 421.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 26.92,
+      "power_w": 326.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.02,
+      "power_w": 347.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.12,
+      "power_w": 422.99,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.22,
+      "power_w": 309.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.32,
+      "power_w": 377.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.42,
+      "power_w": 373.14,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.52,
+      "power_w": 334.37,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.62,
+      "power_w": 399.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.72,
+      "power_w": 402.86,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.82,
+      "power_w": 395.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 27.92,
+      "power_w": 348.63,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.02,
+      "power_w": 431.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.12,
+      "power_w": 308.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.22,
+      "power_w": 392.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.32,
+      "power_w": 365.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.42,
+      "power_w": 331.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.52,
+      "power_w": 427.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.62,
+      "power_w": 320.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.72,
+      "power_w": 352.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.82,
+      "power_w": 421.26,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 28.92,
+      "power_w": 316.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.02,
+      "power_w": 390.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.12,
+      "power_w": 371.68,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.22,
+      "power_w": 332.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.32,
+      "power_w": 375.48,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.42,
+      "power_w": 388.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.52,
+      "power_w": 407.53,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.62,
+      "power_w": 355.63,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.72,
+      "power_w": 409.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.82,
+      "power_w": 311.09,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 29.92,
+      "power_w": 400.86,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.02,
+      "power_w": 350.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.12,
+      "power_w": 340.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.22,
+      "power_w": 449.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.32,
+      "power_w": 304.09,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.42,
+      "power_w": 361.76,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.52,
+      "power_w": 421.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.62,
+      "power_w": 312.51,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.72,
+      "power_w": 403.2,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.82,
+      "power_w": 353.3,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 30.92,
+      "power_w": 339.9,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.02,
+      "power_w": 362.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.12,
+      "power_w": 383.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.22,
+      "power_w": 422.72,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.33,
+      "power_w": 359.75,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.43,
+      "power_w": 415.12,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.53,
+      "power_w": 311.64,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.63,
+      "power_w": 396.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.73,
+      "power_w": 343.97,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.83,
+      "power_w": 339.3,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 31.93,
+      "power_w": 444.71,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.03,
+      "power_w": 299.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.13,
+      "power_w": 358.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.23,
+      "power_w": 418.92,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.33,
+      "power_w": 308.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.43,
+      "power_w": 395.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.53,
+      "power_w": 355.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.63,
+      "power_w": 337.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.73,
+      "power_w": 352.75,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.83,
+      "power_w": 379.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 32.93,
+      "power_w": 439.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.03,
+      "power_w": 362.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.13,
+      "power_w": 410.19,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.23,
+      "power_w": 309.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.33,
+      "power_w": 411.6,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.43,
+      "power_w": 342.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.53,
+      "power_w": 338.76,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.63,
+      "power_w": 434.92,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.73,
+      "power_w": 297.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.83,
+      "power_w": 356.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 33.93,
+      "power_w": 414.26,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.03,
+      "power_w": 308.71,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.13,
+      "power_w": 403.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.23,
+      "power_w": 348.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.33,
+      "power_w": 341.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.43,
+      "power_w": 341.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.53,
+      "power_w": 348.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.63,
+      "power_w": 378.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.73,
+      "power_w": 418.06,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.83,
+      "power_w": 356.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 34.93,
+      "power_w": 412.2,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.03,
+      "power_w": 312.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.13,
+      "power_w": 411.92,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.23,
+      "power_w": 325.97,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.33,
+      "power_w": 340.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.43,
+      "power_w": 438.72,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.53,
+      "power_w": 298.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.63,
+      "power_w": 358.56,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.73,
+      "power_w": 410.73,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.83,
+      "power_w": 313.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 35.93,
+      "power_w": 396.47,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.03,
+      "power_w": 340.49,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.13,
+      "power_w": 338.76,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.23,
+      "power_w": 338.17,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.33,
+      "power_w": 379.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.43,
+      "power_w": 411.05,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.53,
+      "power_w": 361.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.63,
+      "power_w": 388.28,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.73,
+      "power_w": 318.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.83,
+      "power_w": 425.32,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 36.94,
+      "power_w": 318.64,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.04,
+      "power_w": 349.23,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.14,
+      "power_w": 421.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.24,
+      "power_w": 303.78,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.34,
+      "power_w": 380.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.44,
+      "power_w": 379.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.54,
+      "power_w": 318.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.64,
+      "power_w": 420.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.74,
+      "power_w": 319.51,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.84,
+      "power_w": 343.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 37.94,
+      "power_w": 338.17,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.04,
+      "power_w": 399.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.14,
+      "power_w": 424.45,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.24,
+      "power_w": 373.14,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.34,
+      "power_w": 377.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.44,
+      "power_w": 325.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.54,
+      "power_w": 427.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.64,
+      "power_w": 312.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.74,
+      "power_w": 346.02,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.84,
+      "power_w": 429.12,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 38.94,
+      "power_w": 305.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.04,
+      "power_w": 398.2,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.14,
+      "power_w": 363.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.24,
+      "power_w": 333.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.34,
+      "power_w": 430.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.44,
+      "power_w": 307.57,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.54,
+      "power_w": 348.63,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.64,
+      "power_w": 346.02,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.74,
+      "power_w": 409.0,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.84,
+      "power_w": 403.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 39.94,
+      "power_w": 384.81,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.04,
+      "power_w": 362.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.14,
+      "power_w": 330.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.24,
+      "power_w": 442.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.34,
+      "power_w": 303.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.44,
+      "power_w": 356.23,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.54,
+      "power_w": 436.39,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.64,
+      "power_w": 307.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.74,
+      "power_w": 398.2,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.84,
+      "power_w": 352.75,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 40.94,
+      "power_w": 332.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.04,
+      "power_w": 444.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.14,
+      "power_w": 299.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.24,
+      "power_w": 355.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.35,
+      "power_w": 354.21,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.45,
+      "power_w": 415.99,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.55,
+      "power_w": 378.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.65,
+      "power_w": 396.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.75,
+      "power_w": 364.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.85,
+      "power_w": 337.57,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 41.95,
+      "power_w": 427.39,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.05,
+      "power_w": 302.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.15,
+      "power_w": 362.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.25,
+      "power_w": 431.45,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.35,
+      "power_w": 318.04,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.45,
+      "power_w": 402.0,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.55,
+      "power_w": 328.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.65,
+      "power_w": 340.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.75,
+      "power_w": 442.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.85,
+      "power_w": 300.85,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 42.95,
+      "power_w": 363.82,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.05,
+      "power_w": 364.09,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.15,
+      "power_w": 412.2,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.25,
+      "power_w": 364.42,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.35,
+      "power_w": 399.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.45,
+      "power_w": 355.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.55,
+      "power_w": 335.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.65,
+      "power_w": 423.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.75,
+      "power_w": 304.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.85,
+      "power_w": 369.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 43.95,
+      "power_w": 406.07,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.05,
+      "power_w": 314.25,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.15,
+      "power_w": 405.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.25,
+      "power_w": 322.11,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.35,
+      "power_w": 322.11,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.45,
+      "power_w": 341.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.55,
+      "power_w": 424.73,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.65,
+      "power_w": 302.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.75,
+      "power_w": 376.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.85,
+      "power_w": 359.75,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 44.95,
+      "power_w": 389.48,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.05,
+      "power_w": 356.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.15,
+      "power_w": 432.14,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.25,
+      "power_w": 335.83,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.35,
+      "power_w": 340.49,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.45,
+      "power_w": 427.39,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.55,
+      "power_w": 379.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.65,
+      "power_w": 379.55,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.75,
+      "power_w": 395.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.85,
+      "power_w": 321.24,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 45.95,
+      "power_w": 424.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.05,
+      "power_w": 317.17,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.15,
+      "power_w": 427.66,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.26,
+      "power_w": 303.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.36,
+      "power_w": 383.07,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.46,
+      "power_w": 362.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.56,
+      "power_w": 388.61,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.66,
+      "power_w": 345.76,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.76,
+      "power_w": 438.45,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.86,
+      "power_w": 317.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 46.96,
+      "power_w": 345.43,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.06,
+      "power_w": 431.18,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.16,
+      "power_w": 304.32,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.26,
+      "power_w": 396.74,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.36,
+      "power_w": 375.48,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.46,
+      "power_w": 331.77,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.56,
+      "power_w": 442.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.66,
+      "power_w": 306.11,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.76,
+      "power_w": 351.89,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.86,
+      "power_w": 432.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 47.96,
+      "power_w": 305.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.07,
+      "power_w": 401.73,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.17,
+      "power_w": 355.63,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.27,
+      "power_w": 385.08,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.37,
+      "power_w": 341.1,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.47,
+      "power_w": 419.19,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.57,
+      "power_w": 309.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.67,
+      "power_w": 361.22,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.77,
+      "power_w": 429.71,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.87,
+      "power_w": 306.38,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 48.97,
+      "power_w": 399.94,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.07,
+      "power_w": 346.02,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.17,
+      "power_w": 337.3,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.27,
+      "power_w": 430.41,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.37,
+      "power_w": 304.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.47,
+      "power_w": 361.49,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.57,
+      "power_w": 409.27,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.67,
+      "power_w": 315.44,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.77,
+      "power_w": 421.26,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.87,
+      "power_w": 380.42,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 49.97,
+      "power_w": 423.59,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.07,
+      "power_w": 348.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.17,
+      "power_w": 371.96,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.27,
+      "power_w": 306.98,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.37,
+      "power_w": 381.01,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.47,
+      "power_w": 378.95,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.57,
+      "power_w": 328.84,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.67,
+      "power_w": 412.53,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.77,
+      "power_w": 307.52,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.87,
+      "power_w": 344.29,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 50.97,
+      "power_w": 433.93,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.07,
+      "power_w": 316.58,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.17,
+      "power_w": 379.87,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.27,
+      "power_w": 362.36,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.37,
+      "power_w": 327.97,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.47,
+      "power_w": 448.5,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.57,
+      "power_w": 140.07,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 51.67,
+      "power_w": 111.73,
+      "util_pct": 64.0
+     },
+     {
+      "t_s": 51.77,
+      "power_w": 110.87,
+      "util_pct": 64.0
+     },
+     {
+      "t_s": 51.87,
+      "power_w": 113.53,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 51.97,
+      "power_w": 112.93,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 52.07,
+      "power_w": 112.6,
+      "util_pct": 97.0
+     },
+     {
+      "t_s": 52.17,
+      "power_w": 112.6,
+      "util_pct": 97.0
+     },
+     {
+      "t_s": 52.27,
+      "power_w": 112.33,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 52.37,
+      "power_w": 112.33,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 52.47,
+      "power_w": 110.0,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 52.57,
+      "power_w": 108.91,
+      "util_pct": 100.0
+     },
+     {
+      "t_s": 52.67,
+      "power_w": 108.8,
+      "util_pct": 21.0
+     },
+     {
+      "t_s": 52.77,
+      "power_w": 108.8,
+      "util_pct": 21.0
+     },
+     {
+      "t_s": 52.87,
+      "power_w": 108.53,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 52.98,
+      "power_w": 108.64,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 53.08,
+      "power_w": 108.53,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 53.18,
+      "power_w": 108.53,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 53.28,
+      "power_w": 108.53,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 53.38,
+      "power_w": 108.53,
+      "util_pct": 0.0
+     },
+     {
+      "t_s": 53.48,
+      "power_w": 108.53,
+      "util_pct": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "task": 6,
+   "config_id": "samples_600_iterations_5",
+   "samples": 600,
+   "iterations": 5,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 673,
+   "node": "gpua019",
+   "status": "ok",
+   "slurm_job_id": "22953756",
+   "n": 30,
+   "cold_s": 30.064050642999998,
+   "median_s": 17.290192746,
+   "p95_s": 17.581104834999998,
+   "p99_s": 18.085056526,
+   "cuda_median_s": 17.2901435546875,
+   "cpu_over_wall": 0.9983515606263792,
+   "gpu_alloc_gib": 35.75277805328369,
+   "gpu_reserved_gib": 37.28515625,
+   "cpu_rss_gib": 0.8861465454101562,
+   "idle_w": 61.44955,
+   "mean_power_w": 361.8857719280643,
+   "peak_power_w": 473.67,
+   "gpu_util_pct": 99.8953488372093,
+   "energy_j": 6257.4874323732465,
+   "dynamic_energy_j": 5194.942766446378,
+   "ms_per_candidate_iteration": 5.7633975820000005,
+   "j_per_candidate_iteration": 2.0858291441244154,
+   "model_load_s": 6.092061792034656,
+   "script_wall_s": 669.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 7.858821630477905
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 7.858821630477905,
+     "duration_s": 10.01326847076416
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 17.872090101242065,
+     "duration_s": 56.43853235244751
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 74.31062245368958,
+     "duration_s": 30.06405234336853
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 104.37476587295532,
+     "duration_s": 34.60919761657715
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 138.98396348953247,
+     "duration_s": 520.3782756328583
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 659.3622391223907,
+     "duration_s": 3.527397394180298
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 662.889636516571,
+     "duration_s": 10.010470628738403
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 672.9001071453094,
+     "duration_s": 0.09989285469055176
+    }
+   ]
+  },
+  {
+   "task": 7,
+   "config_id": "samples_600_iterations_10",
+   "samples": 600,
+   "iterations": 10,
+   "slurm_state": "COMPLETED",
+   "slurm_elapsed_s": 1249,
+   "node": "gpua001",
+   "status": "ok",
+   "slurm_job_id": "22953757",
+   "n": 30,
+   "cold_s": 42.626375012,
+   "median_s": 34.4912876355,
+   "p95_s": 36.92714958,
+   "p99_s": 37.85366233,
+   "cuda_median_s": 34.491361328125,
+   "cpu_over_wall": 0.9927777025713701,
+   "gpu_alloc_gib": 35.75277805328369,
+   "gpu_reserved_gib": 37.28515625,
+   "cpu_rss_gib": 0.8923835754394531,
+   "idle_w": 57.42253731343284,
+   "mean_power_w": 345.7489806251132,
+   "peak_power_w": 465.9,
+   "gpu_util_pct": 99.93567031463749,
+   "energy_j": 11932.172396152815,
+   "dynamic_energy_j": 9952.022698165954,
+   "ms_per_candidate_iteration": 5.748547939250001,
+   "j_per_candidate_iteration": 1.9886953993588026,
+   "model_load_s": 4.823176559992135,
+   "script_wall_s": 1245.0,
+   "waterfall": [
+    {
+     "label": "Job launch + environment setup",
+     "start_s": 0.0,
+     "duration_s": 8.462540626525879
+    },
+    {
+     "label": "Idle power baseline",
+     "start_s": 8.462540626525879,
+     "duration_s": 10.037785768508911
+    },
+    {
+     "label": "Python start + model load",
+     "start_s": 18.50032639503479,
+     "duration_s": 47.73253846168518
+    },
+    {
+     "label": "Cold first planning call",
+     "start_s": 66.23286485671997,
+     "duration_s": 42.62637662887573
+    },
+    {
+     "label": "2 warmup calls",
+     "start_s": 108.85933661460876,
+     "duration_s": 69.03130412101746
+    },
+    {
+     "label": "30 measured planning calls",
+     "start_s": 177.89064073562622,
+     "duration_s": 1041.024261713028
+    },
+    {
+     "label": "Serialize results + exit",
+     "start_s": 1218.9149024486542,
+     "duration_s": 20.477287769317627
+    },
+    {
+     "label": "Idle power baseline (after)",
+     "start_s": 1239.3921902179718,
+     "duration_s": 10.016092777252197
+    },
+    {
+     "label": "Job teardown",
+     "start_s": 1249.408282995224,
+     "duration_s": 0.0
+    }
+   ]
+  },
+  {
+   "task": 8,
+   "config_id": "samples_600_iterations_30",
+   "samples": 600,
+   "iterations": 30,
+   "slurm_state": "PENDING",
+   "slurm_elapsed_s": 0,
+   "node": "None assigned",
+   "status": "pending"
+  }
+ ]
+}

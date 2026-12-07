@@ -1,0 +1,1 @@
+dino --execution cached --samples 64 --iterations 3 --horizon 5 --elites 8 --warmup 3 --block-seconds 30

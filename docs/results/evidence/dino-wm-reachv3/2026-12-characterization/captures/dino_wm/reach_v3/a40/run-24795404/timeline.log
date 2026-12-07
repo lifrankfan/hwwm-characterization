@@ -1,0 +1,25 @@
+/u/tandreas/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/tandreas/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/tandreas/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-d272.qdstrm'
+[1/1] [0%                          ] timeline.nsys-repProcessing events...
+[1/1] [0%                          ] timeline.nsys-rep[1/1] [=====32%                    ] timeline.nsys-rep[1/1] [==========48%               ] timeline.nsys-rep[1/1] [==============64%           ] timeline.nsys-rep[1/1] [===============65%          ] timeline.nsys-rep[1/1] [========================100%] timeline.nsys-rep[1/1] [========================100%] timeline.nsys-rep
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Generated:
+	/u/tandreas/hwwm-characterization/characterization_final_results/captures/dino_wm/reach_v3/a40/run-24795404/timeline.nsys-rep

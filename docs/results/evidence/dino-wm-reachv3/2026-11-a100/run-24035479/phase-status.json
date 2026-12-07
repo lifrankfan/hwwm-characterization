@@ -1,0 +1,117 @@
+[
+  {
+    "phase": "native-0",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 1500,
+    "actual_seconds": 1474.418269972084,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.4095606305478011,
+    "charge_amount": null
+  },
+  {
+    "phase": "native-1",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 1500,
+    "actual_seconds": 1469.2174710829277,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.40811596418970214,
+    "charge_amount": null
+  },
+  {
+    "phase": "native-2",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 1500,
+    "actual_seconds": 1468.768270466011,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.40799118624055863,
+    "charge_amount": null
+  },
+  {
+    "phase": "comparison-0",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 900,
+    "actual_seconds": 522.2631944899913,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.14507310958055314,
+    "charge_amount": null
+  },
+  {
+    "phase": "comparison-1",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 900,
+    "actual_seconds": 522.1065619068686,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.14502960052968572,
+    "charge_amount": null
+  },
+  {
+    "phase": "comparison-2",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 900,
+    "actual_seconds": 522.0560926750768,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.14501558129863246,
+    "charge_amount": null
+  },
+  {
+    "phase": "diagnostics",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 900,
+    "actual_seconds": 436.552492599003,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.12126458127750084,
+    "charge_amount": null
+  },
+  {
+    "phase": "timeline",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 600,
+    "actual_seconds": 167.2254214968998,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.04645150597136106,
+    "charge_amount": null
+  },
+  {
+    "phase": "calibrate",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 300,
+    "actual_seconds": 6.075282112928107,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.001687578364702252,
+    "charge_amount": null
+  },
+  {
+    "phase": "counter-probe",
+    "status": "unsupported",
+    "reason": "Nsight Compute unavailable"
+  },
+  {
+    "phase": "counter-history",
+    "status": "unsupported",
+    "reason": "One bounded probe failed/unavailable; no repeated permission retries"
+  },
+  {
+    "phase": "counter-predict",
+    "status": "unsupported",
+    "reason": "One bounded probe failed/unavailable; no repeated permission retries"
+  },
+  {
+    "phase": "quality",
+    "status": "complete",
+    "exit_code": 0,
+    "requested_seconds": 3000,
+    "actual_seconds": 1685.6276252190582,
+    "gpu_count": 1,
+    "physical_gpu_hours": 0.46822989589418285,
+    "charge_amount": null
+  }
+]

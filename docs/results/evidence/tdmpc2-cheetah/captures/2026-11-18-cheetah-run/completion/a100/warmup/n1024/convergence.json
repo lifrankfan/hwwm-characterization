@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "convergence": [
+    {
+      "branch_t0": true,
+      "converged": true,
+      "median_relative_span": 0.0010755617895714916,
+      "p95_relative_span": 0.01102043337341908
+    },
+    {
+      "branch_t0": false,
+      "converged": true,
+      "median_relative_span": 0.0023528895956645484,
+      "p95_relative_span": 0.017013243458479512
+    }
+  ],
+  "criterion": "Last three disjoint 20-call windows: median span/mean <2%, p95 span/mean <5%; both first-step and warm-start branches.",
+  "selected_warmup_calls": 200,
+  "all_converged": true,
+  "limitations": "Empirical stability in this process; not a guarantee against later clock/host drift."
+}

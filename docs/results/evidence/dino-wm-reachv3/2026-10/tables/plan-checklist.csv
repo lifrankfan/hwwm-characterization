@@ -1,0 +1,21 @@
+priority,item,status,evidence,limitation
+P0,Task/checkpoint/config/input capture_metadata,Present,metadata/manifest.json,History/goal convention verified; archived plan differs from root only by added links.
+P0,Native/staged equivalence,Present with scope limit,raw/22996465/stages/equivalence.json,"Audit checks costs, elite indices, mean/std, terminal predicted latents; ten paired final-action checks. Not all intermediate layers or task quality."
+P0,Requested versus executed counts,Recovered,tables/verified-invocation-counts.csv,"Ten decisions each have 10 CEM iterations, 50 predictor calls, 10 history encodes, 10 initial and 40 subsequent action encodes."
+P0,"Startup, warmup, block uncertainty",Recovered/partial,tables/startup-warmup.csv,First calls separately recorded; two fixed warmups appear stable. No adaptive convergence criterion or isolated model-load timestamp.
+P0,"Timeline, host waits, copies, launch distributions",Present/recovered,tables/cpu-api-summary.csv; tables/kernel-duration-distribution.csv,API waits overlap device activity. No CPU instruction sampling; cannot distinguish spin-wait from CPU work using CPU time alone.
+P0,Shapes/strides/dtypes and stage mapping,Present/recovered,raw/22997072/trace/module-shapes.json; tables/attention-reduction-shapes.csv,CPU census at one iteration; separate full ten-iteration CUDA trace. Parent aliases are not summed as independent work.
+P0,Resident model memory and hardware state,Recovered/partial,tables/hardware-state.csv; tables/telemetry-summary.csv,Weights/buffers and device-memory samples available; exact live activation/workspace decomposition and CPU model absent.
+P0,Deployment boundary,Partial,tables/transfers.csv,"CPU normalized [5,4] sequence already returned: 80-byte final D2H. Environment delivery and physical first-action execution not timed."
+P0,Task-quality baseline/status,Historical context only,historical/README.md,Historical N=16/I=2 censored development trials are not N=300/I=10 quality evidence.
+P1,Empirical calibration,Partial,metadata/roofs.json,Strict-FP32 GEMM and effective read+write copy payload bandwidth; no counter-validated DRAM roof. Calibration and main trace are on different nodes.
+P1,Per-major-stage >=95% kernel selection,Recovered timeline selection only,tables/per-stage-kernel-coverage.csv,Global top eight cover 84.59% of history encoding; use separate stage ranking. No counter coverage.
+P1,DRAM/cache/occupancy/stall metrics and measured roofline,Unavailable,metadata/counter-coverage.json,Driver resource unavailable. Nsight Systems launch metadata does not recover missing counter measurements.
+P1,Energy and billing,Present with baseline caveat,tables/energy-blocks.csv; metadata/budget.json,"Five-second endpoint idle windows, not established steady-state idle. Baseline/process-node energy differences remain a confounder."
+P1,Precision sensitivity and paired quality,Not collected,metadata/manifest.json,Requires new experiments; action agreement from timing instrumentation is not precision/quality validation.
+P2,Candidate scaling,Present,tables/scaling-normalized.csv,"Only N=150/450 within one process/node, plus separate-node N=300 baseline. No crossover established."
+P2,One serial/horizon/elite/precision follow-up dimension,Not collected,metadata/manifest.json,"I=1 under Nsight Compute is a diagnostic, not a controlled iteration sweep."
+P2,Validated reuse/fusion/dispatch improvement,Not collected,tables/optimization-bounds.csv,Analytic bounds only; unchanged native implementation was characterized.
+Scope,Second GPU and other tasks,Outside selected scope / optional,metadata/manifest.json,"The template permits one target GPU. User selected Reach-v3/DINO-WM, not all four tasks."
+Artifacts,"Figures, source tables, scripts, notes",Present with recovered additions,README.md,"No graphs invented for unavailable roofline/device/quality evidence. A PowerPoint deck was suggested, not required by the artifact list."
+Protocol,Separate passes and instrumentation details,Deviation documented,code/measurement/reach-characterize.py,"Power telemetry and allocator peaks ran during clean calls; CUDA timing events were allocated per call outside the timer, not preallocated; CPU shape pass runs in Nsight process."

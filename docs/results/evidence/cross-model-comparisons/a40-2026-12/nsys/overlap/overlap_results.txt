@@ -1,0 +1,41 @@
+=== DINO-WM_PushT_job24884572: overlap_nsys/dino_pusht_24884572/native.sqlite
+window 1789.95 ms | kernels 2088 on streams [7] | memcpy 83 on [7] | memset 102 on [7]
+kernel time 1524.452 ms; kernel/kernel concurrent time 0.0000 ms
+  memcpy ('CUDA_MEMCPY_KIND_DTOD', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=73 time=141.082 ms (7.88% of window) bytes=39652.69 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_HTOD', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=4 time=0.069 ms (0.00% of window) bytes=1.20 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_DTOH', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_PINNED'): n=6 time=0.009 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+memcpy total 141.159 ms (7.89% of window), overlapped 0.0%
+memset total 0.184 ms (0.01% of window), overlapped 0.0%
+GPU busy 1665.80 ms = 93.1% of window; idle 6.9%
+
+=== DINO-WM_Reach-v3_job24885283: overlap_nsys/dino_reach_24885283/native.sqlite
+window 3050.98 ms | kernels 2120 on streams [7] | memcpy 66 on [7] | memset 66 on [7]
+kernel time 2767.878 ms; kernel/kernel concurrent time 0.0000 ms
+  memcpy ('CUDA_MEMCPY_KIND_DTOD', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=57 time=271.488 ms (8.90% of window) bytes=76473.04 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_HTOD', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=5 time=0.143 ms (0.00% of window) bytes=2.41 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_DTOH', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_PINNED'): n=3 time=0.005 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_DTOH', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE'): n=1 time=0.002 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+memcpy total 271.638 ms (8.90% of window), overlapped 0.0%
+memset total 0.120 ms (0.00% of window), overlapped 0.0%
+GPU busy 3039.63 ms = 99.6% of window; idle 0.4%
+
+=== TD-MPC2_Reach-v2_N512I6H3: overlap_nsys/td_reach_i6/capture.sqlite
+window 129.04 ms | kernels 4092 on streams [7] | memcpy 21 on [7] | memset 360 on [7]
+kernel time 26.497 ms; kernel/kernel concurrent time 0.0000 ms
+  memcpy ('CUDA_MEMCPY_KIND_DTOD', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=15 time=0.020 ms (0.02% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_DTOH', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE'): n=3 time=0.004 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_HTOD', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=3 time=0.002 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+memcpy total 0.026 ms (0.02% of window), overlapped 0.0%
+memset total 0.184 ms (0.14% of window), overlapped 0.0%
+GPU busy 26.71 ms = 20.7% of window; idle 79.3%
+
+=== TD-MPC2_Cheetah-run_N512I6H3: overlap_nsys/td_cheetah_i6/capture.sqlite
+window 131.11 ms | kernels 4092 on streams [7] | memcpy 21 on [7] | memset 360 on [7]
+kernel time 26.563 ms; kernel/kernel concurrent time 0.0000 ms
+  memcpy ('CUDA_MEMCPY_KIND_DTOD', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=15 time=0.020 ms (0.02% of window) bytes=0.01 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_DTOH', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE'): n=3 time=0.005 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+  memcpy ('CUDA_MEMCPY_KIND_HTOD', 'CUDA_MEMOPR_MEMORY_KIND_PAGEABLE', 'CUDA_MEMOPR_MEMORY_KIND_DEVICE'): n=3 time=0.002 ms (0.00% of window) bytes=0.00 MB overlapped-with-kernels=0.0%
+memcpy total 0.026 ms (0.02% of window), overlapped 0.0%
+memset total 0.184 ms (0.14% of window), overlapped 0.0%
+GPU busy 26.77 ms = 20.4% of window; idle 79.6%
+

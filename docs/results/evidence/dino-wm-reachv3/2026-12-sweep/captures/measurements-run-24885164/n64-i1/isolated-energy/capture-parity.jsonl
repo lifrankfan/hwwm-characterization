@@ -1,0 +1,5 @@
+{"target": "history_encoder", "status": "passed", "check": "exact full CPU plan", "mode": "fixture"}
+{"target": "predictor_early", "status": "passed", "check": "exact full CPU plan", "mode": "fixture"}
+{"target": "predictor_late", "status": "passed", "check": "exact full CPU plan", "mode": "fixture"}
+{"target": "predictor_attention", "status": "passed", "check": "exact full CPU plan", "mode": "fixture"}
+{"target": "predictor_gemm", "status": "passed", "check": "exact full CPU plan", "mode": "fixture"}

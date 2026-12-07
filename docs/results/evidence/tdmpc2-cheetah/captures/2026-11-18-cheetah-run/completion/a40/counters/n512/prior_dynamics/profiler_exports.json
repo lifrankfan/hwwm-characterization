@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "raw_reports": [
+    "/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n512/prior_dynamics/capture.ncu-rep"
+  ],
+  "operations": [
+    {
+      "command": [
+        "/usr/local/cuda-12.9/bin/ncu",
+        "--import",
+        "/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n512/prior_dynamics/capture.ncu-rep",
+        "--page",
+        "raw",
+        "--csv"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "reason": null,
+  "roofline_status": "pending_counter_import_and_nsys_matching"
+}

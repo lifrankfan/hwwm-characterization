@@ -1,0 +1,6 @@
+{
+  "status": "partial",
+  "elapsed_seconds": 1699.6048167389818,
+  "changed_files": [],
+  "note": "Process exits do not establish evidence validity; run report.py on CPU after both jobs"
+}

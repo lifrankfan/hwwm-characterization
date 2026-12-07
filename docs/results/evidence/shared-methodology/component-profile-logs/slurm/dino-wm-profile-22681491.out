@@ -1,0 +1,10 @@
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['CXX', 'CC', 'LD_LIBRARY_PATH', 'CPATH']
+Traceback (most recent call last):
+  File "/u/vpal/hwwm-characterization/profiling/profile_dino_wm.py", line 166, in <module>
+    main()
+  File "/u/vpal/hwwm-characterization/profiling/profile_dino_wm.py", line 86, in main
+    raise KeyError(f"Checkpoint is missing modules: {missing}")
+KeyError: "Checkpoint is missing modules: ['encoder']"
+JOB_SCRIPT_WALL_SECONDS=93
+JOB_EXIT_STATUS=1

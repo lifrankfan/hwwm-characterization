@@ -1,0 +1,7 @@
+{
+  "status": "partial",
+  "elapsed_seconds": 845.1314762411639,
+  "source_consistent": true,
+  "changed_files": [],
+  "note": "Run assemble.py on CPU. Required evidence acceptance is independent of process exits."
+}

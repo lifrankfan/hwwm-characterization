@@ -1,0 +1,6 @@
+JobID|State|Elapsed|AllocTRES
+24082978|CANCELLED by 98276|00:00:00|
+24082980|FAILED|00:00:16|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1
+24083031|FAILED|00:00:37|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1
+24083084|FAILED|00:01:32|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1
+24083156|COMPLETED|00:07:16|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1

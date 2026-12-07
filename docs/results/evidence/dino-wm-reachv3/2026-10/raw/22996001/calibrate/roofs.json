@@ -1,0 +1,36 @@
+{
+  "precision": "FP32 TF32 disabled",
+  "gemm": [
+    {
+      "kind": "GEMM",
+      "M": 1,
+      "N": 4096,
+      "K": 4096,
+      "seconds": 5.361119983717799e-05,
+      "analytic_FLOPs": 33554432,
+      "TFLOPs": 0.6258847424028525
+    },
+    {
+      "kind": "GEMM",
+      "M": 256,
+      "N": 4096,
+      "K": 4096,
+      "seconds": 0.00047651330241933466,
+      "analytic_FLOPs": 8589934592,
+      "TFLOPs": 18.026641750371965
+    },
+    {
+      "kind": "GEMM",
+      "M": 4096,
+      "N": 4096,
+      "K": 4096,
+      "seconds": 0.007209314848296344,
+      "analytic_FLOPs": 137438953472,
+      "TFLOPs": 19.064079786233584
+    }
+  ],
+  "stream_buffer_bytes": 268435456,
+  "effective_copy_GBs": 1346.7998267539035,
+  "actual_DRAM_bytes": null,
+  "caveat": "Effective analytic read+write payload bandwidth, not counter-measured DRAM bandwidth. No measured DRAM ridge claimed."
+}

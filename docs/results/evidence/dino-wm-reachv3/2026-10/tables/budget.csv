@@ -1,0 +1,10 @@
+phase,task,gpu,requested_seconds,actual_seconds,gpu_count,physical_gpu_hours,charge_amount,charge_unit,remaining_balance,exit_code
+clean-0,reach-v3,A100-SXM4-40GB,900,706,1,0.19611111111111112,0.39222222222222225,site allocation hours,,0
+clean-1,reach-v3,A100-SXM4-40GB,900,690,1,0.19166666666666668,0.3833333333333333,site allocation hours,,0
+clean-2,reach-v3,A100-SXM4-40GB,900,691,1,0.19194444444444445,0.3838888888888889,site allocation hours,,0
+calibrate,reach-v3,A100-SXM4-40GB,300,6,1,0.0016666666666666668,0.0033333333333333335,site allocation hours,,0
+scaling,reach-v3,A100-SXM4-40GB,1500,1365,1,0.37916666666666665,0.7583333333333334,site allocation hours,,0
+stages,reach-v3,A100-SXM4-40GB,1800,1304,1,0.3622222222222222,0.7244444444444444,site allocation hours,,0
+trace,reach-v3,A100-SXM4-40GB,600,279,1,0.0775,0.155,site allocation hours,,0
+counters,reach-v3,A100-SXM4-40GB,900,30,1,0.008333333333333333,0.016666666666666666,site allocation hours,,9
+outer-job-overhead,reach-v3,A100-SXM4-40GB,,323,1,0.08972222222222222,0.17944444444444446,site allocation hours,,

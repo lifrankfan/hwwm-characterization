@@ -1,0 +1,18 @@
+{
+  "job": "interactive-22996001-22996465-22997072",
+  "scheduler_state": "22996001: COMPLETED; 22996465: COMPLETED; 22997072: COMPLETED",
+  "report_status": "reviewed; partial hardware characterization",
+  "results": "reach_results/RESULTS.md",
+  "missing": [
+    "Measured hardware-resource bottleneck and counter-based DRAM roofline",
+    "Paired closed-loop quality at the characterized N=300 configuration",
+    "Precision sensitivity",
+    "Validated optimization with before/after performance and quality",
+    "Controlled iteration/horizon sensitivity"
+  ],
+  "counter_status": "failed: unavailable driver profiling resource",
+  "gpu_allocations_released": true,
+  "plan_audit": "reach_results/PLAN_AUDIT.md",
+  "plan_audit_date": "2026-11-15",
+  "plan_questions_complete": false
+}

@@ -40,3 +40,9 @@ venv/
 *.swp
 .DS_Store
 .env
+
+# Reviewed, capture_metadata-tracked profiling evidence and analysis tables.
+!docs/results/
+!docs/results/**
+/docs/results/**/__pycache__/
+/docs/results/**/*.py[cod]

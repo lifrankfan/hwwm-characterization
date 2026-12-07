@@ -1,0 +1,16 @@
+dataset_id,config,block,measured_calls,warmup_converged,drift_passed,accepted_stable_block,source
+tyler-a40-dec04-n64-i3,n64-i3,0,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i3/clean-0/calls.jsonl
+tyler-a40-dec04-n64-i3,n64-i3,1,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i3/clean-1/calls.jsonl
+tyler-a40-dec04-n64-i3,n64-i3,2,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i3/clean-2/calls.jsonl
+tyler-a40-dec04-n16-i3,n16-i3,0,6,True,True,True,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n16-i3/clean-0/calls.jsonl
+tyler-a40-dec04-n16-i3,n16-i3,1,6,True,True,True,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n16-i3/clean-1/calls.jsonl
+tyler-a40-dec04-n16-i3,n16-i3,2,6,True,True,True,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n16-i3/clean-2/calls.jsonl
+tyler-a40-dec04-n64-i1,n64-i1,0,6,True,True,True,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i1/clean-0/calls.jsonl
+tyler-a40-dec04-n64-i1,n64-i1,1,6,True,True,True,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i1/clean-1/calls.jsonl
+tyler-a40-dec04-n64-i1,n64-i1,2,6,True,True,True,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i1/clean-2/calls.jsonl
+tyler-a40-dec04-n256-i3,n256-i3,0,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n256-i3/clean-0/calls.jsonl
+tyler-a40-dec04-n256-i3,n256-i3,1,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n256-i3/clean-1/calls.jsonl
+tyler-a40-dec04-n256-i3,n256-i3,2,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n256-i3/clean-2/calls.jsonl
+tyler-a40-dec04-n64-i6,n64-i6,0,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i6/clean-0/calls.jsonl
+tyler-a40-dec04-n64-i6,n64-i6,1,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i6/clean-1/calls.jsonl
+tyler-a40-dec04-n64-i6,n64-i6,2,6,False,True,False,evidence/dino-wm-reachv3/2026-12-sweep/captures/measurements-run-24885164/n64-i6/clean-2/calls.jsonl

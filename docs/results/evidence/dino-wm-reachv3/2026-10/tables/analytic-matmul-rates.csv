@@ -1,0 +1,4 @@
+stage,analytic_matmul_FLOPs,kernel_elapsed_seconds,partial_matmul_work_per_kernel_second_TFLOPs,synchronized_stage_seconds,partial_matmul_work_per_stage_second_TFLOPs,DRAM_bytes,AI,caveat
+Encode goal,9081391104,0.003534765,2.569164033252564,0.005698665003001225,1.5935997464699627,,,"Useful matmul-work rates, not measured instruction throughput. Different captures; one-iteration counts expanded using verified repetitions."
+Encode candidate histories,81732519936000,5.905419374,13.84025667945729,5.902879747201223,13.846211245409911,,,"Useful matmul-work rates, not measured instruction throughput. Different captures; one-iteration counts expanded using verified repetitions."
+Predict candidate futures,477739745280000,42.964899777,11.119303146512726,45.82547892600269,10.425199179073212,,,"Useful matmul-work rates, not measured instruction throughput. Different captures; one-iteration counts expanded using verified repetitions."

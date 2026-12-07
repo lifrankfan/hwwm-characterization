@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-30",
+  "status": "implemented_pending_cluster_validation",
+  "new_measurements_collected": false,
+  "priority": "DINO-WM Reach-v3 attention and Nsight Compute counters on A40 and H200",
+  "deliverables": [
+    {"id": "1", "name": "Unified A40 stage-shape-kernel table", "status": "pending_integration", "workloads": ["tdmpc2/cheetah_run", "tdmpc2/reach_v2", "dino_wm/pusht", "dino_wm/reach_v3"]},
+    {"id": "2", "name": "Per-stage Amdahl bounds and two paired intervention families", "status": "pending_integration", "interventions": ["TD-MPC2 graph replay", "DINO-WM history reuse"]},
+    {"id": "3", "name": "Nsight Compute roofline points", "status": "pending_collection", "reach_devices": ["A40", "H200"], "reach_targets": ["predictor_attention", "predictor_gemm", "history_encoder"]},
+    {"id": "4", "name": "Energy per decision", "status": "partial_existing_evidence", "note": "Reach A40/A100 raw power exists; remaining workloads/devices and comparability need review."},
+    {"id": "supporting_stage_energy", "name": "Stage-level energy and power", "status": "implemented_pending_collection", "note": "Repeated isolated-component windows; not native stage attribution. Do not derive from decision energy multiplied by stage time share."}
+  ],
+  "reach_counters": {
+    "A40": {"status": "pending", "previous_run": "24054897", "previous_counter_status": "not_scheduled"},
+    "H200": {"status": "pending", "previous_run": null, "note": "No Reach H200 run located in current checkout."}
+  },
+  "scheduled_jobs": [],
+  "budget_gpu_hours": {"per_gpu": 2.5, "total_maximum": 5, "devices": ["a40", "h200"]},
+  "collection_scope": "DINO-WM Reach only; other three A40 workloads imported",
+  "entry_point": "experiments/reach_final/README.md"
+}

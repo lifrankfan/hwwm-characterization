@@ -1,0 +1,25 @@
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['CXX', 'LD_LIBRARY_PATH', 'CPATH', 'CC']
+Using cache found in /projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/models/vpal/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+PROFILE_RESULT={"checkpoint": "/projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth", "checkpoint_and_model_load_seconds": 11.276543887972366, "checkpoint_bytes": 377929744, "checkpoint_epoch": 2, "encoder_source": "official DINOv2 ViT-S/14 pretrained backbone", "gpu": "NVIDIA A40", "input": {"action_dim": 10, "batch_size": 1, "history_frames": 3, "image_shape": [3, 224, 224], "proprio_dim": 4, "rollout_horizon": 5}, "model": "DINO-WM PushT", "parameter_count": 52319499, "peak_cuda_memory_bytes": 616942080, "python_process_seconds": 31.476576075016055, "torch_version": "2.3.0+cu121", "trainable_parameter_count": 52319499, "world_model_rollout": {"max_ms": 28.493824005126953, "mean_ms": 25.61302532196045, "median_ms": 25.571327209472656, "min_ms": 25.55084800720215, "p95_ms": 25.672704696655273, "repeats": 100}}
+PROFILE_JSON=/projects/bikd/runs/vpal/wm-profile/22681545/dino_wm/dino_wm_profile.json
+JOB_SCRIPT_WALL_SECONDS=46
+JOB_EXIT_STATUS=0

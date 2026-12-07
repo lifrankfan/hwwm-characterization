@@ -1,0 +1,25 @@
+source_branch,model,task,gpu,analysis_scope,status,latency_configurations,stage_rows_with_shares,measured_counter_rows,energy_rows,component_rows,note
+mjbove2,TD-MPC2,Reach-v2,A40,primary,planner_measurements,6,54,18,10,0,Availability varies by configuration; see exact rows and sources
+mjbove2,TD-MPC2,Reach-v2,H200,primary,pending_no_measurements,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+mjbove2,TD-MPC2,Reach-v2,A100,reference,planner_measurements,6,54,0,3,0,Availability varies by configuration; see exact rows and sources
+tdmpc2-profiling-cyz4,TD-MPC2,cheetah-run,A40,primary,planner_measurements,6,54,21,10,0,Availability varies by configuration; see exact rows and sources
+tdmpc2-profiling-cyz4,TD-MPC2,cheetah-run,H200,primary,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+tdmpc2-profiling-cyz4,TD-MPC2,cheetah-run,A100,reference,planner_measurements,6,54,0,3,0,Availability varies by configuration; see exact rows and sources
+architecture-lifan3,TD-MPC2,cheetah-run,A40,primary,report_derived_raw_unavailable,3,0,2,0,0,Report values only; raw stage maps inaccessible
+architecture-lifan3,TD-MPC2,cheetah-run,H200,primary,report_derived_raw_unavailable,7,0,0,0,0,Report values only; raw stage maps inaccessible
+architecture-lifan3,TD-MPC2,cheetah-run,A100,reference,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+architecture-lifan3,DINO-WM,PushT,A40,primary,report_derived_raw_unavailable,3,0,1,0,0,Report values only; raw stage maps inaccessible
+architecture-lifan3,DINO-WM,PushT,H200,primary,report_derived_raw_unavailable,8,0,0,0,0,Report values only; raw stage maps inaccessible
+architecture-lifan3,DINO-WM,PushT,A100,reference,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+tyler,DINO-WM,Reach-v3,A40,primary,planner_measurements,12,80,0,91,0,Availability varies by configuration; see exact rows and sources
+tyler,DINO-WM,Reach-v3,H200,primary,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+tyler,DINO-WM,Reach-v3,A100,reference,planner_measurements,9,30,0,8,0,Availability varies by configuration; see exact rows and sources
+vpal2,DINO-WM,PushT,A40,primary,planner_measurements,2,14,14,12,2,Availability varies by configuration; see exact rows and sources
+vpal2,DINO-WM,PushT,H200,primary,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+vpal2,DINO-WM,PushT,A100,reference,planner_measurements,8,0,0,8,69,Availability varies by configuration; see exact rows and sources
+vpal2,DINO-WM,Reach-v3,A40,primary,counter_or_energy_measurements,0,10,10,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+vpal2,DINO-WM,Reach-v3,H200,primary,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+vpal2,DINO-WM,Reach-v3,A100,reference,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+vpal2,TD-MPC2,cheetah-run,A40,primary,planner_measurements,4,0,0,38,2,Availability varies by configuration; see exact rows and sources
+vpal2,TD-MPC2,cheetah-run,H200,primary,not_found_in_snapshot,0,0,0,0,0,"Absence means no matching measurements in the inspected files, not zero cost"
+vpal2,TD-MPC2,cheetah-run,A100,reference,component_only,0,0,0,0,51,Component timings do not establish planner stage shares

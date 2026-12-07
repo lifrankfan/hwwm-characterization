@@ -1,0 +1,5 @@
+JobID|JobName|Partition|State|ElapsedRaw|AllocTRES|Start|End
+24128692|cheetah-capture|gpuA100x4|COMPLETED|214|billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1|2026-11-18T14:53:53|2026-11-18T14:57:27
+24128695|cheetah-capture|gpuA40x4|COMPLETED|215|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1|2026-11-18T14:53:53|2026-11-18T14:57:28
+24128929|cheetah-recovery|gpuA100x4|COMPLETED|42|billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1|2026-11-18T14:58:53|2026-11-18T14:59:35
+24128930|cheetah-recovery|gpuA40x4|COMPLETED|30|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1|2026-11-18T14:58:53|2026-11-18T14:59:23

@@ -1,0 +1,14 @@
+{
+  "independent_baseline_blocks": 3,
+  "block_medians_seconds": [
+    51.82139668351738,
+    51.82263709552353,
+    51.82037625199882
+  ],
+  "block_median_range_seconds": [
+    51.82037625199882,
+    51.82263709552353
+  ],
+  "block_median_sample_stdev_seconds": 0.0011322040358148508,
+  "caveat": "Three blocks in one allocation do not establish cross-node uncertainty. No reliable p99 claim."
+}

@@ -1,0 +1,21 @@
+model,stage,bound,gpu_time_ms_per_decision,pct_of_total
+DINO-WM (A100),Encoder,compute,4815.9507,9.29
+DINO-WM (A100),Dynamics / predictor,compute,31077.1316,59.97
+DINO-WM (A100),Reward + value heads,compute,0,0.0
+DINO-WM (A100),Policy prior,compute,0,0.0
+DINO-WM (A100),Planner overhead,compute,0,0.0
+DINO-WM (A100),Encoder,memory,1093.0034,2.11
+DINO-WM (A100),Dynamics / predictor,memory,14828.402,28.62
+DINO-WM (A100),Reward + value heads,memory,0,0.0
+DINO-WM (A100),Policy prior,memory,0,0.0
+DINO-WM (A100),Planner overhead,memory,4.7294,0.01
+TD-MPC2 (A40),Encoder,compute,0,0.0
+TD-MPC2 (A40),Dynamics / predictor,compute,1.6177,18.32
+TD-MPC2 (A40),Reward + value heads,compute,2.2404,25.37
+TD-MPC2 (A40),Policy prior,compute,0.3536,4.0
+TD-MPC2 (A40),Planner overhead,compute,0.0117,0.13
+TD-MPC2 (A40),Encoder,memory,0.0173,0.2
+TD-MPC2 (A40),Dynamics / predictor,memory,0.6465,7.32
+TD-MPC2 (A40),Reward + value heads,memory,2.592,29.35
+TD-MPC2 (A40),Policy prior,memory,0.7126,8.07
+TD-MPC2 (A40),Planner overhead,memory,0.6404,7.25

@@ -1,0 +1,2 @@
+name, uuid, driver_version, pstate, clocks.current.sm [MHz], clocks.max.sm [MHz], power.limit [W], temperature.gpu
+NVIDIA A40, GPU-910d3032-db6d-8693-b3a3-060be7c7a931, 595.71.05, P0, 1740 MHz, 1740 MHz, 300.00 W, 39

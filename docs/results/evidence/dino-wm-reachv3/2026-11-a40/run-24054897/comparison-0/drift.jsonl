@@ -1,0 +1,5 @@
+{"config": "comparison", "median_half_drift": 0.000795202633716463, "limit": 0.05, "passed": true, "replay_plan_identical": true}
+{"config": "candidates16", "median_half_drift": 0.0008653269149361265, "limit": 0.05, "passed": true, "replay_plan_identical": true}
+{"config": "candidates256", "median_half_drift": 0.0024485330300221264, "limit": 0.05, "passed": true, "replay_plan_identical": true}
+{"config": "iterations1", "median_half_drift": 0.000187874200217375, "limit": 0.05, "passed": true, "replay_plan_identical": true}
+{"config": "iterations6", "median_half_drift": 0.00014023993029499415, "limit": 0.05, "passed": true, "replay_plan_identical": true}

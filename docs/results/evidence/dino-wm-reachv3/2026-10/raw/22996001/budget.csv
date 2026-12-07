@@ -1,0 +1,5 @@
+phase,requested_seconds,actual_seconds,exit_code,gpus,physical_gpu_hours
+clean-0,900,706,0,1,0.19611111111111112
+clean-1,900,690,0,1,0.19166666666666668
+clean-2,900,691,0,1,0.19194444444444445
+calibrate,300,6,0,1,0.0016666666666666668

@@ -1,0 +1,34 @@
+{
+  "model": "DINO-WM PushT",
+  "checkpoint": "/projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+  "checkpoint_epoch": 2,
+  "encoder_source": "official DINOv2 ViT-S/14 pretrained backbone",
+  "checkpoint_bytes": 377929744,
+  "gpu": "NVIDIA A40",
+  "torch_version": "2.3.0+cu121",
+  "parameter_count": 52319499,
+  "trainable_parameter_count": 52319499,
+  "input": {
+    "batch_size": 1,
+    "history_frames": 3,
+    "image_shape": [
+      3,
+      224,
+      224
+    ],
+    "proprio_dim": 4,
+    "action_dim": 10,
+    "rollout_horizon": 5
+  },
+  "world_model_rollout": {
+    "mean_ms": 25.61302532196045,
+    "median_ms": 25.571327209472656,
+    "p95_ms": 25.672704696655273,
+    "min_ms": 25.55084800720215,
+    "max_ms": 28.493824005126953,
+    "repeats": 100
+  },
+  "peak_cuda_memory_bytes": 616942080,
+  "checkpoint_and_model_load_seconds": 11.276543887972366,
+  "python_process_seconds": 31.476576075016055
+}

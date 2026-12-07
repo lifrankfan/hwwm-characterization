@@ -1,0 +1,40 @@
+=====================================================
+Conda-Forge PyTorch 2.8 Environment Loaded Successfully!
+=====================================================
+
+To activate the environment:
+  conda activate base
+
+If 'conda activate' fails, use:
+  source $CONDA_PREFIX/etc/profile.d/conda.sh && conda activate base
+
+To verify PyTorch installation:
+  python -c "import torch; print(f'PyTorch {torch.__version__} CUDA:
+{torch.cuda.is_available()}')"
+
+Environment includes:
+  - PyTorch 2.8 with CUDA 12.8 support
+  - Scientific Python stack (numpy, scipy, pandas)
+  - ML libraries (transformers, lightning, timm)
+  - Cray PE integration with optimized MPI
+
+For Jupyter notebook support:
+  setup-kernel (creates Jupyter kernel for this environment)
+
+For distributed training, load:
+  module load aws-ofi-nccl/1.14.2
+
+Ready for single-node and distributed training!
+=====================================================
+
+Episode length: 500
+Discount factor: 0.99
+failed: 'DMControlWrapper' object has no attribute 'close'
+Traceback (most recent call last):
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/run_preflight.py", line 55, in <module>
+    main()
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/run_preflight.py", line 44, in main
+    subprocess.run(command + [
+  File "/u/czhu3/.conda/envs/tdmpc2/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/u/czhu3/.conda/envs/tdmpc2/bin/python', '/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profile_planner.py', 'task=cheetah-run', 'model_size=5', 'seed=1', 'compile=false', 'save_video=false', 'checkpoint=/u/czhu3/hwwm-characterization/tdmpc2/checkpoints/cheetah-run-1.pt', '+profile_input_bank=/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt', 'hydra.run.dir=.', 'hydra.output_subdir=null', 'hydra/job_logging=disabled', 'hydra/hydra_logging=disabled', '+profile_mode=collect_inputs', '+profile_input_count=64', '+profile_output_dir=/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/preflight/collect']' returned non-zero exit status 1.

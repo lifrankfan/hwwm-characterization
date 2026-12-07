@@ -1,0 +1,9 @@
+Processing [/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/candidate-scaling/a40/n256/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+98.1,27287249,4128,6610.3,5951.0,4148,126617,2647.8,cudaLaunchKernel
+1.3,362919,21,17281.9,15930.0,10539,33693,5534.1,cudaMemcpyAsync
+0.4,120073,168,714.7,491.0,380,1784,352.1,cudaStreamIsCapturing
+0.1,24356,3,8118.7,6261.0,5861,12234,3569.6,cudaDeviceSynchronize
+0.1,16792,1,16792.0,16792.0,16792,16792,0.0,cuProfilerStart
+0.1,16772,3,5590.7,5440.0,4819,6513,857.0,cudaStreamSynchronize
+
