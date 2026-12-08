@@ -4,7 +4,7 @@ The [research plan](gpu-research-plan.md) defines the hypotheses and deliverable
 
 ## Run independent blocks
 
-From the repository root, use the environments and artifacts in [SETUP.md](../SETUP.md). Supply the allocation through the environment; do not store it in tracked files.
+From the repository root, use the environments and artifacts in [SETUP.md](../../shared-methodology/environment/SETUP.md). Supply the allocation through the environment; do not store it in tracked files.
 
 ```bash
 export SLURM_ACCOUNT="<allocation>"

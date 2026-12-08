@@ -1,0 +1,482 @@
+Tue Nov 10 18:11:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:44:00.0 Off |                    0 |
+| N/A   29C    P0             81W /  700W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:12:30 2942557:2942557 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:12:31 2942557:2942557 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:12:31 2942557:2942557 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/baseline/first_step-0.json", "status": "complete", "median_ms": 849.2415274959058}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/baseline/first_step-1.json", "status": "complete", "median_ms": 849.6251974720508}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/baseline/first_step-2.json", "status": "complete", "median_ms": 850.0122705008835}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:14:27 2945416:2945416 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:14:27 2945416:2945416 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:14:27 2945416:2945416 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/samples-16/first_step-0.json", "status": "complete", "median_ms": 224.41726303077303}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/samples-16/first_step-1.json", "status": "complete", "median_ms": 224.7505180130247}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/samples-16/first_step-2.json", "status": "complete", "median_ms": 224.51137148891576}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:17:59 2946613:2946613 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:18:02 2946613:2946613 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:18:02 2946613:2946613 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/samples-256/first_step-0.json", "status": "complete", "median_ms": 3293.218402483035}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/samples-256/first_step-1.json", "status": "complete", "median_ms": 3299.701487994753}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/samples-256/first_step-2.json", "status": "complete", "median_ms": 3297.408082522452}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:24:08 2953875:2953875 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:24:09 2953875:2953875 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:24:09 2953875:2953875 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/horizon-3/first_step-0.json", "status": "complete", "median_ms": 395.7237745053135}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/horizon-3/first_step-1.json", "status": "complete", "median_ms": 396.4537249994464}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/horizon-3/first_step-2.json", "status": "complete", "median_ms": 396.4814519858919}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:26:14 2955826:2955826 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:26:16 2955826:2955826 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:26:16 2955826:2955826 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/horizon-7/first_step-0.json", "status": "complete", "median_ms": 1304.9726430035662}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/horizon-7/first_step-1.json", "status": "complete", "median_ms": 1304.8770604946185}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/horizon-7/first_step-2.json", "status": "complete", "median_ms": 1307.0765415031929}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:29:04 2958694:2958694 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:29:05 2958694:2958694 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:29:05 2958694:2958694 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/iterations-1/first_step-0.json", "status": "complete", "median_ms": 284.98276849859394}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/iterations-1/first_step-1.json", "status": "complete", "median_ms": 285.4087635059841}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/iterations-1/first_step-2.json", "status": "complete", "median_ms": 286.1579889722634}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+STAGE:2026-11-10 18:31:19 2959901:2959901 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 18:31:21 2959901:2959901 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 18:31:21 2959901:2959901 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/iterations-6/first_step-0.json", "status": "complete", "median_ms": 1697.0831694779918}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/iterations-6/first_step-1.json", "status": "complete", "median_ms": 1697.4035895254929}
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/u/lfan2/hwwm-characterization/results/study-dino-kU4hlLxt/iterations-6/first_step-2.json", "status": "complete", "median_ms": 1696.9743434747215}

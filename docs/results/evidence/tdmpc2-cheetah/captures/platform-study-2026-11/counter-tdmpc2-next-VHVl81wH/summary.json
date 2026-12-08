@@ -1,0 +1,191 @@
+{
+  "model": "tdmpc2",
+  "stage": "next",
+  "gpu": "NVIDIA A40",
+  "kernel_count": 13,
+  "replay_summed_kernel_ms": 0.068192,
+  "scalar_fp32_flops": 117814962.0,
+  "dram_bytes": 7569920.0,
+  "scalar_tflops": 1.7276947735804788,
+  "dram_gbs": 111.00891600187705,
+  "flop_per_dram_byte": 15.563567646685831,
+  "duration_weighted_occupancy_pct": 15.771287717972783,
+  "calibration": {
+    "strict_fp32_gemm": {
+      "ms_per_call": [
+        5.906636810302734,
+        5.97498893737793,
+        6.003609466552734
+      ],
+      "median_rate_per_second": 23002377897675.883
+    },
+    "streaming_copy": {
+      "ms_per_call": [
+        0.9583616256713867,
+        0.9571840286254882,
+        0.9570303916931152
+      ],
+      "median_rate_per_second": 560885781567.9856
+    },
+    "copy_note": "256 MiB source plus destination; logical read+write bytes, not measured DRAM traffic"
+  },
+  "kernels": [
+    {
+      "id": "0",
+      "name": "void at::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::<unnamed>::OpaqueType<4>, unsigned int, 2, 128, 1>(T1 *, at::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::<unnamed>::TensorSizeStride<T2, 4>, int, T2)",
+      "seconds": 3.5199999999999998e-06,
+      "scalar_fp32_flops": 0.0,
+      "dram_bytes": 152576.0,
+      "scalar_tflops": 0.0,
+      "dram_gbs": 43.34545454545455,
+      "flop_per_dram_byte": 0.0,
+      "achieved_occupancy_pct": 9.955707,
+      "l2_hit_pct": 63.949334
+    },
+    {
+      "id": "1",
+      "name": "ampere_sgemm_64x32_sliced1x4_tn",
+      "seconds": 1.0208e-05,
+      "scalar_fp32_flops": 40763392.0,
+      "dram_bytes": 1500800.0,
+      "scalar_tflops": 3.9932789968652043,
+      "dram_gbs": 147.02194357366773,
+      "flop_per_dram_byte": 27.161108742004263,
+      "achieved_occupancy_pct": 16.631045,
+      "l2_hit_pct": 82.273442
+    },
+    {
+      "id": "2",
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, 0, float, float, float, 1, 1, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T9 *, T8 *, T5 *, const T6 *, const T6 *, const T10 *, const T4 *, T10 *, void *, long, T6 *, int *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+      "seconds": 3.584e-06,
+      "scalar_fp32_flops": 196608.0,
+      "dram_bytes": 626432.0,
+      "scalar_tflops": 0.05485714285714286,
+      "dram_gbs": 174.7857142857143,
+      "flop_per_dram_byte": 0.3138536984062117,
+      "achieved_occupancy_pct": 32.089552,
+      "l2_hit_pct": 48.188966
+    },
+    {
+      "id": "3",
+      "name": "void at::<unnamed>::vectorized_layer_norm_kernel<float, float>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "seconds": 4.928e-06,
+      "scalar_fp32_flops": 1232704.0,
+      "dram_bytes": 173056.0,
+      "scalar_tflops": 0.25014285714285717,
+      "dram_gbs": 35.116883116883116,
+      "flop_per_dram_byte": 7.123150887573964,
+      "achieved_occupancy_pct": 8.133156,
+      "l2_hit_pct": 84.55667
+    },
+    {
+      "id": "4",
+      "name": "void at::vectorized_elementwise_kernel<4, at::<unnamed>::mish_kernel(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, 2>>(int, T2, T3)",
+      "seconds": 3.808e-06,
+      "scalar_fp32_flops": 1496725.0,
+      "dram_bytes": 163840.0,
+      "scalar_tflops": 0.393047531512605,
+      "dram_gbs": 43.02521008403362,
+      "flop_per_dram_byte": 9.135284423828125,
+      "achieved_occupancy_pct": 8.165653,
+      "l2_hit_pct": 75.414327
+    },
+    {
+      "id": "5",
+      "name": "ampere_sgemm_64x32_sliced1x4_tn",
+      "seconds": 9.216e-06,
+      "scalar_fp32_flops": 34471936.0,
+      "dram_bytes": 1464576.0,
+      "scalar_tflops": 3.740444444444445,
+      "dram_gbs": 158.91666666666669,
+      "flop_per_dram_byte": 23.537143855969237,
+      "achieved_occupancy_pct": 16.62757,
+      "l2_hit_pct": 70.375688
+    },
+    {
+      "id": "6",
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, 0, float, float, float, 1, 1, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T9 *, T8 *, T5 *, const T6 *, const T6 *, const T10 *, const T4 *, T10 *, void *, long, T6 *, int *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+      "seconds": 3.552e-06,
+      "scalar_fp32_flops": 196608.0,
+      "dram_bytes": 635776.0,
+      "scalar_tflops": 0.05535135135135135,
+      "dram_gbs": 178.990990990991,
+      "flop_per_dram_byte": 0.30924099053754783,
+      "achieved_occupancy_pct": 32.498875,
+      "l2_hit_pct": 47.893414
+    },
+    {
+      "id": "7",
+      "name": "void at::<unnamed>::vectorized_layer_norm_kernel<float, float>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "seconds": 4.895999999999999e-06,
+      "scalar_fp32_flops": 1232704.0,
+      "dram_bytes": 174464.0,
+      "scalar_tflops": 0.2517777777777778,
+      "dram_gbs": 35.63398692810458,
+      "flop_per_dram_byte": 7.065663976522377,
+      "achieved_occupancy_pct": 8.16205,
+      "l2_hit_pct": 85.072404
+    },
+    {
+      "id": "8",
+      "name": "void at::vectorized_elementwise_kernel<4, at::<unnamed>::mish_kernel(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, 2>>(int, T2, T3)",
+      "seconds": 3.903999999999999e-06,
+      "scalar_fp32_flops": 1503837.0,
+      "dram_bytes": 164864.0,
+      "scalar_tflops": 0.385204149590164,
+      "dram_gbs": 42.22950819672132,
+      "flop_per_dram_byte": 9.121682113742237,
+      "achieved_occupancy_pct": 8.095608,
+      "l2_hit_pct": 76.057959
+    },
+    {
+      "id": "9",
+      "name": "ampere_sgemm_64x32_sliced1x4_tn",
+      "seconds": 9.28e-06,
+      "scalar_fp32_flops": 34471936.0,
+      "dram_bytes": 1526784.0,
+      "scalar_tflops": 3.714648275862069,
+      "dram_gbs": 164.5241379310345,
+      "flop_per_dram_byte": 22.57813547954393,
+      "achieved_occupancy_pct": 16.627186,
+      "l2_hit_pct": 71.337073
+    },
+    {
+      "id": "10",
+      "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, 0, float, float, float, 1, 1, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T9 *, T8 *, T5 *, const T6 *, const T6 *, const T10 *, const T4 *, T10 *, void *, long, T6 *, int *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+      "seconds": 3.5199999999999998e-06,
+      "scalar_fp32_flops": 196608.0,
+      "dram_bytes": 630400.0,
+      "scalar_tflops": 0.055854545454545455,
+      "dram_gbs": 179.0909090909091,
+      "flop_per_dram_byte": 0.3118781725888325,
+      "achieved_occupancy_pct": 32.858918,
+      "l2_hit_pct": 48.315023
+    },
+    {
+      "id": "11",
+      "name": "void at::<unnamed>::vectorized_layer_norm_kernel<float, float>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "seconds": 4.928e-06,
+      "scalar_fp32_flops": 1232704.0,
+      "dram_bytes": 173824.0,
+      "scalar_tflops": 0.25014285714285717,
+      "dram_gbs": 35.27272727272727,
+      "flop_per_dram_byte": 7.091678939617084,
+      "achieved_occupancy_pct": 8.158558,
+      "l2_hit_pct": 89.456397
+    },
+    {
+      "id": "12",
+      "name": "void <unnamed>::softmax_warp_forward<float, float, float, 3, 0, 0>(T2 *, const T1 *, int, int, int, const bool *, int, bool)",
+      "seconds": 2.8479999999999997e-06,
+      "scalar_fp32_flops": 819200.0,
+      "dram_bytes": 182528.0,
+      "scalar_tflops": 0.2876404494382023,
+      "dram_gbs": 64.08988764044945,
+      "flop_per_dram_byte": 4.488078541374474,
+      "achieved_occupancy_pct": 11.961556,
+      "l2_hit_pct": 74.188106
+    }
+  ],
+  "note": "One early native invocation, replayed with cold-cache control and unlocked clocks. Scalar FADD+FMUL+2*FFMA excludes special/integer/tensor instructions. Kernel rates exclude host gaps. Calibration is an empirical reference, not proof of a binding resource ceiling."
+}

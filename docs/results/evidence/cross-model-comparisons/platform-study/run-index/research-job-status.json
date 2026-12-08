@@ -1,0 +1,431 @@
+{
+  "observed_at": "2026-11-13T20:49:42.697006+00:00",
+  "jobs": {
+    "23726021": {
+      "JobIDRaw": "23726021",
+      "JobName": "hwwm-tdmpc2-dfc438be5cd9",
+      "Partition": "gpuA40x4",
+      "State": "FAILED",
+      "ElapsedRaw": "7",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "2:0",
+      "NodeList": "gpub074"
+    },
+    "23726039": {
+      "JobIDRaw": "23726039",
+      "JobName": "hwwm-dino-dfc438be5cd9",
+      "Partition": "gpuA40x4",
+      "State": "CANCELLED by 76243",
+      "ElapsedRaw": "2",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub033"
+    },
+    "23726055": {
+      "JobIDRaw": "23726055",
+      "JobName": "hwwm-tdmpc2-dfc438be5cd9",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "28",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub021"
+    },
+    "23726057": {
+      "JobIDRaw": "23726057",
+      "JobName": "hwwm-dino-dfc438be5cd9",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "28",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub048"
+    },
+    "23726113": {
+      "JobIDRaw": "23726113",
+      "JobName": "hwwm-tdmpc2-dfc438be5cd9",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "32",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue03"
+    },
+    "23726114": {
+      "JobIDRaw": "23726114",
+      "JobName": "hwwm-dino-dfc438be5cd9",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "28",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue03"
+    },
+    "23726353": {
+      "JobIDRaw": "23726353",
+      "JobName": "study-tdmpc2-dfc438be5cd9",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "38",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub074"
+    },
+    "23726354": {
+      "JobIDRaw": "23726354",
+      "JobName": "study-dino-dfc438be5cd9",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "40",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub075"
+    },
+    "23726438": {
+      "JobIDRaw": "23726438",
+      "JobName": "study-tdmpc2-dfc438be5cd9",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "52",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue03"
+    },
+    "23726439": {
+      "JobIDRaw": "23726439",
+      "JobName": "study-dino-dfc438be5cd9",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "324",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue04"
+    },
+    "23735122": {
+      "JobIDRaw": "23735122",
+      "JobName": "study-tdmpc2-dfc438be5cd9",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "35",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735123": {
+      "JobIDRaw": "23735123",
+      "JobName": "study-dino-dfc438be5cd9",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "83",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735275": {
+      "JobIDRaw": "23735275",
+      "JobName": "study-tdmpc2-dfc438be-d975e37e",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "154",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735276": {
+      "JobIDRaw": "23735276",
+      "JobName": "study-dino-dfc438be-704608bd",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "1377",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735277": {
+      "JobIDRaw": "23735277",
+      "JobName": "study-tdmpc2-dfc438be-e14e44b5",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "53",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub074"
+    },
+    "23735278": {
+      "JobIDRaw": "23735278",
+      "JobName": "study-dino-dfc438be-24959acf",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "1003",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub080"
+    },
+    "23735352": {
+      "JobIDRaw": "23735352",
+      "JobName": "study-tdmpc2-dfc438be-6f0353b1",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "37",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub017"
+    },
+    "23735353": {
+      "JobIDRaw": "23735353",
+      "JobName": "study-dino-dfc438be-4a0124b9",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "208",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub048"
+    },
+    "23735420": {
+      "JobIDRaw": "23735420",
+      "JobName": "counter-tdmpc2-dfd56fd80d",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "38",
+      "AllocTRES": "billing=2000,cpu=64,gres/gpu=4,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub087"
+    },
+    "23735441": {
+      "JobIDRaw": "23735441",
+      "JobName": "study-tdmpc2-dfc438be-6be2c18f",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "63",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub028"
+    },
+    "23735530": {
+      "JobIDRaw": "23735530",
+      "JobName": "study-dino-dfc438be-81191447",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "1073",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub017"
+    },
+    "23735731": {
+      "JobIDRaw": "23735731",
+      "JobName": "counter-dino-9cd23ee05c",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "99",
+      "AllocTRES": "billing=2000,cpu=64,gres/gpu=4,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub032"
+    },
+    "23735751": {
+      "JobIDRaw": "23735751",
+      "JobName": "study-tdmpc2-dfc438be-3fd65f08",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "41",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub048"
+    },
+    "23735752": {
+      "JobIDRaw": "23735752",
+      "JobName": "study-tdmpc2-dfc438be-046f5193",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "49",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub057"
+    },
+    "23735753": {
+      "JobIDRaw": "23735753",
+      "JobName": "study-dino-dfc438be-a4b51cd4",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "165",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub006"
+    },
+    "23735754": {
+      "JobIDRaw": "23735754",
+      "JobName": "study-dino-dfc438be-425da262",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "967",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub058"
+    },
+    "23735816": {
+      "JobIDRaw": "23735816",
+      "JobName": "study-tdmpc2-dfc438be-d267c96b",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "48",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735817": {
+      "JobIDRaw": "23735817",
+      "JobName": "study-dino-dfc438be-ac4918f0",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "615",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735818": {
+      "JobIDRaw": "23735818",
+      "JobName": "study-tdmpc2-dfc438be-6eb8cd4a",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "31",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub028"
+    },
+    "23735819": {
+      "JobIDRaw": "23735819",
+      "JobName": "study-dino-dfc438be-295fa163",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "1073",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub040"
+    },
+    "23735901": {
+      "JobIDRaw": "23735901",
+      "JobName": "study-tdmpc2-dfc438be-ccb557ea",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "47",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub073"
+    },
+    "23735902": {
+      "JobIDRaw": "23735902",
+      "JobName": "study-tdmpc2-dfc438be-272a4555",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "47",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub007"
+    },
+    "23735943": {
+      "JobIDRaw": "23735943",
+      "JobName": "study-tdmpc2-dfc438be-eba032cf",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "23",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub017"
+    },
+    "23735944": {
+      "JobIDRaw": "23735944",
+      "JobName": "study-dino-dfc438be-e274b3c8",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "96",
+      "AllocTRES": "billing=500,cpu=8,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub020"
+    },
+    "23735945": {
+      "JobIDRaw": "23735945",
+      "JobName": "study-tdmpc2-dfc438be-7fb3bd42",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "23",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23735946": {
+      "JobIDRaw": "23735946",
+      "JobName": "study-dino-dfc438be-4577c11a",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "40",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23736213": {
+      "JobIDRaw": "23736213",
+      "JobName": "counter-tdmpc2-c18d427666",
+      "Partition": "gpuA40x4",
+      "State": "COMPLETED",
+      "ElapsedRaw": "37",
+      "AllocTRES": "billing=2000,cpu=64,gres/gpu=4,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpub032"
+    },
+    "23736593": {
+      "JobIDRaw": "23736593",
+      "JobName": "study-tdmpc2-dfc438be-cab58166",
+      "Partition": "gpuH200x8",
+      "State": "COMPLETED",
+      "ElapsedRaw": "196",
+      "AllocTRES": "billing=3000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    },
+    "23817223": {
+      "JobIDRaw": "23817223",
+      "JobName": "study-tdmpc2-dfc438be-e93a2e7f",
+      "Partition": "gpuH200x8-interactive",
+      "State": "COMPLETED",
+      "ElapsedRaw": "394",
+      "AllocTRES": "billing=6000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue02"
+    },
+    "23819208": {
+      "JobIDRaw": "23819208",
+      "JobName": "study-tdmpc2-interactive",
+      "Partition": "gpuH200x8-interactive",
+      "State": "CANCELLED by 76243",
+      "ElapsedRaw": "0",
+      "AllocTRES": "",
+      "ExitCode": "0:0",
+      "NodeList": "None assigned"
+    },
+    "23819225": {
+      "JobIDRaw": "23819225",
+      "JobName": "study-tdmpc2-interactive",
+      "Partition": "gpuH200x8-interactive",
+      "State": "CANCELLED by 76243",
+      "ElapsedRaw": "0",
+      "AllocTRES": "",
+      "ExitCode": "0:0",
+      "NodeList": "None assigned"
+    },
+    "23899297": {
+      "JobIDRaw": "23899297",
+      "JobName": "host-stability-b1149d110b",
+      "Partition": "gpuH200x8-interactive",
+      "State": "COMPLETED",
+      "ElapsedRaw": "649",
+      "AllocTRES": "billing=6000,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1",
+      "ExitCode": "0:0",
+      "NodeList": "gpue08"
+    }
+  },
+  "unknown_jobs": [],
+  "allocated_gpu_hours_by_partition": {
+    "gpuA40x4": 1.615277777777778,
+    "gpuH200x8": 0.8352777777777776,
+    "gpuH200x8-interactive": 0.2897222222222222
+  }
+}

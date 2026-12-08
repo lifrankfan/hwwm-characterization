@@ -1,0 +1,129 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/wandb/util.py:118: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+  sentry_hub = sentry_sdk.Hub(sentry_client)
+/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/wandb/sdk/internal/internal_api.py:30: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/pkg_resources/__init__.py:3146: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/pkg_resources/__init__.py:3146: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/u/lfan2/hwwm-characterization/dino_wm/custom_resolvers.py:4: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main(config_path=None)
+[2026-10-04 16:57:31,827][__main__][INFO] - Planning result saved dir: /u/lfan2/hwwm-characterization/dino_wm/plan_outputs/20261004165731_pusht_gH5
+/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/wandb/sdk/internal/internal_api.py:30: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+wandb: Tracking run with wandb version 0.13.1
+wandb: W&B syncing is set to `offline` in this directory.  
+wandb: Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+Loaded 18685 rollouts
+Loaded 21 rollouts
+Resuming from epoch 2: /u/lfan2/hwwm-characterization/checkpoints/outputs/pusht/checkpoints/model_latest.pth
+[2026-10-04 16:57:38,786][dinov2][INFO] - using MLP layer as FFN
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+eval_seed:  [1]
+Dumped plan targets to /u/lfan2/hwwm-characterization/dino_wm/plan_outputs/20261004165731_pusht_gH5/plan_targets.pkl
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([76.77964], dtype=float32)}
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([82.433914], dtype=float32)}
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([90.53651], dtype=float32)}
+MPC iter 0 Eval ------- 
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([90.53651], dtype=float32)}
+self.is_success:  [False]
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([82.59542], dtype=float32)}
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([79.81506], dtype=float32)}
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([85.9503], dtype=float32)}
+MPC iter 1 Eval ------- 
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([86.229935], dtype=float32)}
+self.is_success:  [False]
+Success rate:  0.0
+{'success': array([False]), 'state_dist': array([86.229935], dtype=float32)}
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.000 MB of 0.000 MB uploaded (0.000 MB deduped)wandb: \ 0.000 MB of 0.000 MB uploaded (0.000 MB deduped)wandb: | 0.000 MB of 0.000 MB uploaded (0.000 MB deduped)wandb:                                                                                
+wandb: 
+wandb: Run history:
+wandb: final_eval/mean_div_proprio_emb ▁
+wandb:  final_eval/mean_div_visual_emb ▁
+wandb:    final_eval/mean_proprio_dist ▁
+wandb:      final_eval/mean_state_dist ▁
+wandb:     final_eval/mean_visual_dist ▁
+wandb:         final_eval/success_rate ▁
+wandb:        mpc/mean_div_proprio_emb ▁█
+wandb:         mpc/mean_div_visual_emb ▁█
+wandb:           mpc/mean_proprio_dist █▁
+wandb:             mpc/mean_state_dist █▁
+wandb:            mpc/mean_visual_dist ▁█
+wandb:                mpc/success_rate ▁▁
+wandb:                     plan_0/loss █▂▁
+wandb:     plan_0/mean_div_proprio_emb ▁█▁
+wandb:      plan_0/mean_div_visual_emb ▄█▁
+wandb:        plan_0/mean_proprio_dist ▁▃█
+wandb:          plan_0/mean_state_dist ▁▄█
+wandb:         plan_0/mean_visual_dist ▇▁█
+wandb:             plan_0/success_rate ▁▁▁
+wandb:                     plan_1/loss ▄▁█
+wandb:     plan_1/mean_div_proprio_emb █▃▁
+wandb:      plan_1/mean_div_visual_emb ▁█▁
+wandb:        plan_1/mean_proprio_dist ▂▁█
+wandb:          plan_1/mean_state_dist ▄▁█
+wandb:         plan_1/mean_visual_dist █▂▁
+wandb:             plan_1/success_rate ▁▁▁
+wandb:                            step ▁▁▅▅██▁▁▁▅▅██▅
+wandb: 
+wandb: Run summary:
+wandb: final_eval/mean_div_proprio_emb 0.75231
+wandb:  final_eval/mean_div_visual_emb 140.43887
+wandb:    final_eval/mean_proprio_dist 40.50124
+wandb:      final_eval/mean_state_dist 86.22993
+wandb:     final_eval/mean_visual_dist 3.92316
+wandb:         final_eval/success_rate 0.0
+wandb:        mpc/mean_div_proprio_emb 0.75231
+wandb:         mpc/mean_div_visual_emb 140.43887
+wandb:           mpc/mean_proprio_dist 40.50124
+wandb:             mpc/mean_state_dist 86.22993
+wandb:            mpc/mean_visual_dist 3.92316
+wandb:                mpc/success_rate 0.0
+wandb:                     plan_0/loss 0.30747
+wandb:     plan_0/mean_div_proprio_emb 0.41231
+wandb:      plan_0/mean_div_visual_emb 102.68892
+wandb:        plan_0/mean_proprio_dist 42.34536
+wandb:          plan_0/mean_state_dist 90.53651
+wandb:         plan_0/mean_visual_dist 3.85065
+wandb:             plan_0/success_rate 0.0
+wandb:                     plan_1/loss 0.33141
+wandb:     plan_1/mean_div_proprio_emb 0.47389
+wandb:      plan_1/mean_div_visual_emb 99.87008
+wandb:        plan_1/mean_proprio_dist 40.43883
+wandb:          plan_1/mean_state_dist 85.9503
+wandb:         plan_1/mean_visual_dist 3.91622
+wandb:             plan_1/success_rate 0.0
+wandb:                            step 2
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /u/lfan2/hwwm-characterization/dino_wm/plan_outputs/20261004165731_pusht_gH5/wandb/offline-run-20261004_165733-qc4ljzlj
+wandb: Find logs at: ./wandb/offline-run-20261004_165733-qc4ljzlj/logs

@@ -1,0 +1,4 @@
+configuration,samples,horizon,iterations,a40_mean_block_median_ms,a40_min_block_median_ms,a40_max_block_median_ms,a40_calls_per_block,a40_directory,h200_mean_block_median_ms,h200_min_block_median_ms,h200_max_block_median_ms,h200_calls_per_block,h200_directory,a40_to_h200_ratio
+baseline,64,5,3,17.560138842479017,17.441180505556986,17.624564527068287,30,results/study-tdmpc2-aPWzYZgY,11.274812840080509,11.064699530834332,11.487101000966504,100,results/study-tdmpc2-zG2rlnxp/baseline,1.5574661053401244
+candidates-1024,1024,5,3,17.34049334966888,17.275668506044894,17.427954473532736,30,results/study-tdmpc2-mWw8oczH,11.365821002982557,11.077501520048827,11.764161492465064,100,results/study-tdmpc2-zG2rlnxp/samples-1024,1.5256701073436298
+iterations-6,64,5,6,31.27484168120039,30.98980849608779,31.42801352078095,30,results/study-tdmpc2-eFE77ooh,20.023661490995437,19.283987989183515,21.09181697596796,100,results/study-tdmpc2-zG2rlnxp/iterations-6,1.5618942467272814

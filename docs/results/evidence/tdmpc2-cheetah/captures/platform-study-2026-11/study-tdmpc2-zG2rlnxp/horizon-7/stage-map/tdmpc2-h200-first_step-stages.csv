@@ -1,0 +1,9 @@
+stage,calls_per_decision,inputs
+Q,3.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 512], ""stride"": [512, 1]}, {""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 6], ""stride"": [6, 1]}, null], ""kwargs"": {""return_type"": ""avg""}}"
+encode,1.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [1, 17], ""stride"": [17, 1]}, null], ""kwargs"": {}}"
+next,6.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [24, 512], ""stride"": [512, 1]}, {""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [24, 6], ""stride"": [6, 1]}, null], ""kwargs"": {}}"
+next,21.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 512], ""stride"": [512, 1]}, {""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 6], ""stride"": [6, 1]}, null], ""kwargs"": {}}"
+pi,7.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [24, 512], ""stride"": [512, 1]}, null], ""kwargs"": {}}"
+pi,3.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 512], ""stride"": [512, 1]}, null], ""kwargs"": {}}"
+reward,21.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 512], ""stride"": [512, 1]}, {""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 6], ""stride"": [6, 1]}, null], ""kwargs"": {}}"
+trajectory_scoring,3.0,"{""inputs"": [{""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [64, 512], ""stride"": [512, 1]}, {""device"": ""cuda:0"", ""dtype"": ""torch.float32"", ""shape"": [7, 64, 6], ""stride"": [384, 6, 1]}, null], ""kwargs"": {}}"

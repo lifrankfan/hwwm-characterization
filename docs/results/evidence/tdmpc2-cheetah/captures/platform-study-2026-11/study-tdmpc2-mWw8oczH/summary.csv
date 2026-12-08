@@ -1,0 +1,2 @@
+case,model,gpu,execution,blocks,all_warmups_converged,mean_block_median_ms,min_block_median_ms,max_block_median_ms,mean_block_p95_ms
+first_step,tdmpc2,NVIDIA A40,eager,3,True,17.34049334966888,17.275668506044894,17.427954473532736,17.55937980875994

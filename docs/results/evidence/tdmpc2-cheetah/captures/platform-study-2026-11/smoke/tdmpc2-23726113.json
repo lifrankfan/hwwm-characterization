@@ -1,0 +1,98 @@
+{
+  "model": "tdmpc2",
+  "torch": "2.7.1+cu126",
+  "gpu": "NVIDIA H200",
+  "execution": "eager",
+  "protocol": "fixed observation; evolving RNG; first-step planning; isolated stages overlap",
+  "provenance": {
+    "repository": {
+      "returncode": 0,
+      "stdout": "ae40e1dd5fa6e3910709aaa4ef645d07bd602bb0\n",
+      "stderr": ""
+    },
+    "submodules": {
+      "returncode": 0,
+      "stdout": " 0a9492fa12044b852ae9e001cc74604b79c8bb0c dino_wm (heads/main)\n e9f59321933cbc8e11a002b842adc7d4ffae8ff1 tdmpc2 (heads/main)\n",
+      "stderr": ""
+    },
+    "working_tree": {
+      "returncode": 0,
+      "stdout": " M .gitignore\n m dino_wm\n?? AGENTS.md\n?? ECE-Deck-Template-Equations.pptx\n?? SETUP.md\n?? benchmarks/\n?? docs/gpu-research-plan.md\n?? setup/\n",
+      "stderr": ""
+    },
+    "profiler_sha256": "bdd13c8a4a648dbcd8672625990fffcbd45ab8bc60c6fa93c8e16c1d20e3906a",
+    "gpu": {
+      "returncode": 0,
+      "stdout": "name, uuid, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]\nNVIDIA H200, GPU-0d510b09-bbff-6cb7-39b9-1e3630698625, 595.71.05, P0, 1980 MHz, 3201 MHz, 700.00 W\n",
+      "stderr": ""
+    },
+    "cpu_affinity": [
+      28,
+      29,
+      30,
+      31,
+      60,
+      61,
+      62,
+      63
+    ],
+    "slurm_job_id": "23726113"
+  },
+  "cuda_runtime": "12.6",
+  "dtype": "float32",
+  "seed": 1,
+  "float32_matmul_precision": "highest",
+  "checkpoint": "checkpoints/tdmpc2/cheetah-run-1.pt",
+  "checkpoint_sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+  "workload": {
+    "task": "cheetah-run",
+    "observation": "DMControl reset state, seed 1",
+    "observation_dim": 17,
+    "action_dim": 6,
+    "model_size": 5,
+    "effective_iterations": 2,
+    "compile": false,
+    "t0": true,
+    "num_pi_trajs": 24
+  },
+  "parameters": {
+    "samples": 64,
+    "elites": 8,
+    "horizon": 3,
+    "iterations": 2,
+    "warmup": 2,
+    "repeats": 5
+  },
+  "action": [
+    1.0,
+    0.44719836115837097,
+    1.0,
+    0.28356343507766724,
+    -1.0,
+    1.0
+  ],
+  "stages": {
+    "end_to_end": {
+      "wall_ms_median": 5.216780002228916,
+      "wall_ms_p95": 5.322462995536625,
+      "wall_ms_samples": [
+        5.216780002228916,
+        5.2421810105443,
+        5.157831939868629,
+        5.322462995536625,
+        5.1148689817637205
+      ],
+      "cuda_stream_ms_samples": [
+        5.16703987121582,
+        5.2175679206848145,
+        5.13369607925415,
+        5.300576210021973,
+        5.094304084777832
+      ],
+      "cuda_stream_ms_median": 5.16703987121582,
+      "peak_allocated_mib": 65.599609375,
+      "peak_reserved_mib": 126.0,
+      "peak_incremental_allocated_mib": 3.57568359375
+    }
+  }
+}

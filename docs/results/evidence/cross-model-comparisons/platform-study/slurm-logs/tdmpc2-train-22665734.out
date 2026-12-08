@@ -1,0 +1,51 @@
+Work dir: /u/lfan2/hwwm-characterization/tdmpc2/tdmpc2/logs/cheetah-run/1/gpu_smoke
+Episode length: 500
+Discount factor: 0.99
+------------------------------------
+  Task:           Cheetah Run
+  Steps:          2,600
+  Observations:   (17,)
+  Actions:        6
+  Experiment:     gpu_smoke
+------------------------------------
+Wandb disabled.
+Architecture: TD-MPC2 World Model
+Encoder: ModuleDict(
+  (state): Sequential(
+    (0): NormedLinear(in_features=17, out_features=256, bias=True, act=Mish)
+    (1): NormedLinear(in_features=256, out_features=512, bias=True, act=SimNorm)
+  )
+)
+Dynamics: Sequential(
+  (0): NormedLinear(in_features=518, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): NormedLinear(in_features=512, out_features=512, bias=True, act=SimNorm)
+)
+Reward: Sequential(
+  (0): NormedLinear(in_features=518, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=101, bias=True)
+)
+Policy prior: Sequential(
+  (0): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=12, bias=True)
+)
+Q-functions: Vectorized 5x Sequential(
+  (0): NormedLinear(in_features=518, out_features=512, bias=True, dropout=0.01, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=101, bias=True)
+)
+Learnable parameters: 4,958,826
+ eval             E: 0                     I: 0                     R: 11.4                  S: 0.0                   T: 0:00:07            
+ train            E: 0                     I: 500                   R: 6.6                   S: 0.0                   T: 0:00:08            
+Buffer capacity: 2,600
+Storage required: 0.00 GB
+Using CUDA:0 memory for storage.
+ train            E: 1                     I: 1,000                 R: 11.3                  S: 0.0                   T: 0:00:08            
+ train            E: 2                     I: 1,500                 R: 7.0                   S: 0.0                   T: 0:00:08            
+ train            E: 3                     I: 2,000                 R: 10.1                  S: 0.0                   T: 0:00:08            
+ train            E: 4                     I: 2,500                 R: 1.3                   S: 0.0                   T: 0:00:08            
+Pretraining agent on seed data...
+
+Training completed successfully

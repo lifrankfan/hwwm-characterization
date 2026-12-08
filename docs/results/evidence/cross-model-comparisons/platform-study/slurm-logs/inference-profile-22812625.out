@@ -1,0 +1,71 @@
+Sun Oct 11 15:37:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   32C    P0             64W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+Traceback (most recent call last):
+  File "/u/lfan2/hwwm-characterization/benchmarks/profile_inference.py", line 244, in <module>
+    main()
+  File "/u/lfan2/hwwm-characterization/benchmarks/profile_inference.py", line 219, in main
+    stages, checkpoint, workload, action = (dino if args.model == 'dino' else tdmpc)(args)
+  File "/u/lfan2/hwwm-characterization/benchmarks/profile_inference.py", line 109, in dino
+    predicted, latent = model.rollout(repeated, candidates)
+  File "/u/lfan2/hwwm-characterization/dino_wm/models/visual_world_model.py", line 299, in rollout
+    z_pred = self.predict(z[:, -self.num_hist :])
+  File "/u/lfan2/hwwm-characterization/dino_wm/models/visual_world_model.py", line 145, in predict
+    z = self.predictor(z)
+  File "/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/u/lfan2/hwwm-characterization/dino_wm/models/vit.py", line 119, in forward
+    x = self.transformer(x) 
+  File "/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/u/lfan2/hwwm-characterization/dino_wm/models/vit.py", line 95, in forward
+    x = attn(x) + x
+  File "/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1532, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/u/lfan2/hwwm-characterization/.envs/dino_wm/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1541, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/u/lfan2/hwwm-characterization/dino_wm/models/vit.py", line 73, in forward
+    dots = dots.masked_fill(self.bias[:, :, :T, :T] == 0, float("-inf"))
+RuntimeError: expected self and mask to be on the same device, but got mask on cpu and self on cuda:0
+srun: error: gpua080: task 0: Exited with exit code 1

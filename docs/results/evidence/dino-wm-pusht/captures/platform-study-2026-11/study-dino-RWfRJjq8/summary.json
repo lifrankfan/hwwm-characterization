@@ -1,0 +1,36 @@
+[
+  {
+    "case": "first_step",
+    "model": "dino",
+    "gpu": "NVIDIA H200",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 840.0293556624092,
+    "min_block_median_ms": 839.7613909910433,
+    "max_block_median_ms": 840.5016264878213,
+    "mean_block_p95_ms": 841.2109379957352,
+    "reports": [
+      "results/study-dino-RWfRJjq8/first_step-0.json",
+      "results/study-dino-RWfRJjq8/first_step-1.json",
+      "results/study-dino-RWfRJjq8/first_step-2.json"
+    ]
+  },
+  {
+    "case": "warm_start",
+    "model": "dino",
+    "gpu": "NVIDIA H200",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 840.6387936653724,
+    "min_block_median_ms": 839.6707644860726,
+    "max_block_median_ms": 842.0403740019538,
+    "mean_block_p95_ms": 841.9282431840353,
+    "reports": [
+      "results/study-dino-RWfRJjq8/warm_start-0.json",
+      "results/study-dino-RWfRJjq8/warm_start-1.json",
+      "results/study-dino-RWfRJjq8/warm_start-2.json"
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+Sun Oct 11 15:37:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:07:00.0 Off |                    0 |
+| N/A   29C    P0             66W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+observation_h2d {'wall_ms_median': 0.07201498374342918, 'wall_ms_p95': 0.09303499246016145, 'cuda_stream_ms_median': 0.047488000243902206, 'peak_allocated_mib': 38.279296875, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 0.00048828125}
+encode_observation {'wall_ms_median': 0.20837102783843875, 'wall_ms_p95': 0.21362095139920712, 'cuda_stream_ms_median': 0.1817599982023239, 'peak_allocated_mib': 39.28173828125, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 1.0029296875}
+dynamics_step {'wall_ms_median': 0.29914098558947444, 'wall_ms_p95': 0.30292797600850463, 'cuda_stream_ms_median': 0.2736319899559021, 'peak_allocated_mib': 39.6552734375, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 1.37646484375}
+reward_prediction {'wall_ms_median': 0.25478797033429146, 'wall_ms_p95': 0.44627703027799726, 'cuda_stream_ms_median': 0.22806400060653687, 'peak_allocated_mib': 39.6552734375, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 1.37646484375}
+policy_prior {'wall_ms_median': 0.5603920435532928, 'wall_ms_p95': 0.5694289575330913, 'cuda_stream_ms_median': 0.5343679785728455, 'peak_allocated_mib': 39.52880859375, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 1.25}
+terminal_value {'wall_ms_median': 0.9097479633055627, 'wall_ms_p95': 0.9492019889876246, 'cuda_stream_ms_median': 0.8828160166740417, 'peak_allocated_mib': 41.533203125, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 3.25439453125}
+trajectory_scoring {'wall_ms_median': 3.180800995323807, 'wall_ms_p95': 3.2147049787454307, 'cuda_stream_ms_median': 3.1528639793395996, 'peak_allocated_mib': 41.66552734375, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 3.38671875}
+planning {'wall_ms_median': 9.290000016335398, 'wall_ms_p95': 9.503088949713856, 'cuda_stream_ms_median': 9.262880325317383, 'peak_allocated_mib': 41.85400390625, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 3.5751953125}
+end_to_end {'wall_ms_median': 9.333010006230325, 'wall_ms_p95': 9.533085976727307, 'cuda_stream_ms_median': 9.304800033569336, 'peak_allocated_mib': 41.8544921875, 'peak_reserved_mib': 94.0, 'peak_incremental_allocated_mib': 3.57568359375}
+Saved results/tdmpc2-22812626.json

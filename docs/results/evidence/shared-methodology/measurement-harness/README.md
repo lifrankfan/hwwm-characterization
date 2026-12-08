@@ -1,8 +1,8 @@
 # Benchmark and analysis scripts
 
-Run commands from the repository root. Start with [SETUP.md](../SETUP.md), the
-[study protocol](../docs/gpu-study-protocol.md), and the
-[data handoff](../docs/run-data.md). Upstream model integration stays here rather
+Run commands from the repository root. Start with [SETUP.md](../environment/SETUP.md), the
+[study protocol](../../cross-model-comparisons/platform-study/gpu-study-protocol.md), and the
+[data handoff](../../cross-model-comparisons/platform-study/run-data.md). Upstream model integration stays here rather
 than in the pinned submodules.
 
 | Scripts | Purpose |

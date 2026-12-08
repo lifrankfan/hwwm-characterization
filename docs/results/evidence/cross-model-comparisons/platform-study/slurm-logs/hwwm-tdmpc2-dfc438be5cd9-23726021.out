@@ -1,0 +1,2 @@
+Use bash benchmarks/profile.sbatch from outside an allocation.
+Inside an allocation, run profile_inference.py directly (see SETUP.md).

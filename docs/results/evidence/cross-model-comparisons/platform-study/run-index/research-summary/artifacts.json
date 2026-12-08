@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-11-11T00:41:24.215767+00:00",
+  "artifacts": {
+    "dino_world_model": {
+      "path": "checkpoints/outputs/pusht/checkpoints/model_latest.pth",
+      "sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+      "bytes": 377929744,
+      "modified_at": "2025-03-24T04:23:27+00:00"
+    },
+    "dino_frozen_encoder": {
+      "path": ".cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth",
+      "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "bytes": 88283115,
+      "modified_at": "2026-10-04T17:07:32.984821+00:00"
+    },
+    "dino_configuration": {
+      "path": "checkpoints/outputs/pusht/hydra.yaml",
+      "sha256": "e4d7f21b85c778ab8b83c0bb83bc7625fdfb193a6a0619fef25f4a2afd7f8049",
+      "bytes": 2021,
+      "modified_at": "2025-03-24T04:23:05+00:00"
+    },
+    "tdmpc2_world_model": {
+      "path": "checkpoints/tdmpc2/cheetah-run-1.pt",
+      "sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+      "bytes": 31499938,
+      "modified_at": "2026-10-11T20:35:03.703629+00:00"
+    },
+    "dino_episode_video": {
+      "path": "data/pusht_noise/val/obses/episode_000.mp4",
+      "sha256": "1c9d564e9e794a4a9455c525a47f980eef5810919c2ecce643ae8ac3dbffe60c",
+      "bytes": 108383,
+      "modified_at": "2025-01-08T22:13:15+00:00"
+    },
+    "dino_states": {
+      "path": "data/pusht_noise/val/states.pth",
+      "sha256": "7ef3ab74983415802e342642e41bf6429b927d3fff7a54db15da74745dd2fcb0",
+      "bytes": 104471,
+      "modified_at": "2025-01-08T22:13:15+00:00"
+    },
+    "dino_relative_actions": {
+      "path": "data/pusht_noise/val/rel_actions.pth",
+      "sha256": "c5e04761f261db6f96b2d16db35e5f1d7e42b8d2c507994713c98343d0f685dc",
+      "bytes": 42480,
+      "modified_at": "2025-01-08T22:13:15+00:00"
+    },
+    "dino_velocities": {
+      "path": "data/pusht_noise/val/velocities.pth",
+      "sha256": "b1e4694152206f34931cc5015dfefb4456608c42d9f6a7f2688d20f2fc90d59b",
+      "bytes": 83819,
+      "modified_at": "2025-01-08T22:13:15+00:00"
+    },
+    "dino_sequence_lengths": {
+      "path": "data/pusht_noise/val/seq_lengths.pkl",
+      "sha256": "ed0218e14c639d254f318419e314799cc063499e6984cd4c080555a004fba40f",
+      "bytes": 500,
+      "modified_at": "2025-01-08T22:13:15+00:00"
+    },
+    "tdmpc2_reset_fixture": {
+      "path": "results/research-summary/tdmpc2-reset-fixture.json",
+      "sha256": "5509cd823f1a54e45614f6fb9300e3420fe2d4a1a409d5d51621de31d0b5ad04",
+      "bytes": 761,
+      "modified_at": "2026-11-11T00:41:22.581517+00:00"
+    }
+  },
+  "checkpoint_reports_matched": {
+    "dino": 57,
+    "tdmpc2": 72
+  },
+  "note": "Artifact hashes collected from retained files; world-model hashes checked against available per-process reports. Encoder source revision is pinned in setup/dino-pusht.patch. This manifest supplements the per-process source and checkpoint metadata."
+}

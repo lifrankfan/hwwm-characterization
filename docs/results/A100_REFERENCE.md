@@ -23,8 +23,8 @@ Retained for reference; excluded from the primary A40/H200 graph data. [Primary 
 | --- | --- | --- | --- | --- |
 | mjbove2 | TD-MPC2 / Reach-v2 | Planner measurements | Pending; no measurements | Planner measurements |
 | tdmpc2-profiling-cyz4 | TD-MPC2 / cheetah-run | Planner measurements | Not found | Planner measurements |
-| architecture-lifan3 | TD-MPC2 / cheetah-run | Report values; raw unavailable | Report values; raw unavailable | Not found |
-| architecture-lifan3 | DINO-WM / PushT | Report values; raw unavailable | Report values; raw unavailable | Not found |
+| architecture-lifan3 | TD-MPC2 / cheetah-run | Planner measurements | Planner measurements | Not found |
+| architecture-lifan3 | DINO-WM / PushT | Planner measurements | Planner measurements | Not found |
 | tyler | DINO-WM / Reach-v3 | Planner measurements | Not found | Planner measurements |
 | vpal2 | DINO-WM / PushT | Planner measurements | Not found | Planner measurements |
 | vpal2 | DINO-WM / Reach-v3 | Counter / energy evidence | Not found | Not found |
@@ -419,9 +419,9 @@ DINO-WM / Reach-v3 / A100 — N=64, I=3, H=3, E=8.
 
 | Workload / source | Missing evidence |
 | --- | --- |
-| H200, all workloads | No accessible complete stage-share denominator. Architecture has reported clean latency and interventions only. |
-| Architecture cheetah-run | Complete stage maps remain in inaccessible raw artifacts. cyz4 is a separate cheetah study/configuration. |
-| Architecture PushT A40 | Two reported kernel sums retained; no compatible complete total. Their timing domain differs from clean latency. |
+| H200, all workloads | Architecture PushT and cheetah-run have instrumented-pass stage shares (one process). No H200 counters, energy, or Reach-v2/Reach-v3 captures. |
+| Architecture cheetah-run | Stage maps use exclusive CUDA-stream ranges plus an uninstrumented remainder; their timing domain differs from cyz4's CUDA-event groups. |
+| Architecture PushT | Instrumented-pass denominators include profiling overhead; they are not clean latency. |
 | vpal2 A40 historical | Original batch-1 profiles lack planner shares; newer DINO captures above provide complete native GPU kernel shares, excluding host gaps and copies. |
 | vpal2 A100 | Clean planner calls and separate microbenchmarks; no measured planner-stage breakdown. |
 
@@ -686,7 +686,7 @@ Our retained evidence is organized by [model and workload](evidence/README.md). 
 | mjbove2 Reach | [report](evidence/tdmpc2-reachv2/2026-10-18-completion/report.md); A40 N1024 tail/update/action counters absent; new H200 sweep has no captures. |
 | cyz4 cheetah | [report](evidence/tdmpc2-cheetah/studies/2026-11-18-cheetah-run/completion/report.md); A40 all seven counter groups covered at N256/512/1024; A100 counters unavailable; no H200 captures. |
 | cyz4 isolated energy / shapes | [energy](evidence/tdmpc2-cheetah/studies/2026-11-18-cheetah-run/stage-energy/stage_energy_summary.csv); [shapes](evidence/tdmpc2-cheetah/studies/2026-11-18-cheetah-run/stage-energy/stage_shapes_summary.csv). |
-| Architecture | [report](evidence/cross-model-comparisons/platform-study/gpu-study-results.md); raw directory `/u/lfan2/hwwm-characterization/results` denied access. No integrated energy. H200 TD native grid has documented instability. |
+| Architecture | [report](evidence/cross-model-comparisons/platform-study/gpu-study-results.md); [raw capture index](evidence/cross-model-comparisons/platform-study/README.md). Profiler traces and `.ncu-rep` binaries are not committed. No energy or power measured. H200 TD native grid has documented instability. |
 | Tyler | A40 November: one native clean process / one diagnostic stage call. December: three diagnostic calls; original December-1 counter probe rejected `--units`. New December sweep counters are retained separately above. No committed H200 capture. |
 | vpal2 | [index](evidence/cross-model-comparisons/original-index.md); historical A40 components plus new full DINO counter captures, paired decision energy, and isolated TD energy; A100 eight planner sweep cells, N600/I30 absent. No H200 captures. |
 

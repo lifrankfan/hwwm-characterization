@@ -1,0 +1,155 @@
+{
+  "model": "tdmpc2",
+  "stage": "next",
+  "gpu": "NVIDIA A40",
+  "kernel_count": 10,
+  "replay_summed_kernel_ms": 0.217216,
+  "scalar_fp32_flops": 1755573646.0,
+  "dram_bytes": 42606720.0,
+  "scalar_tflops": 8.082156222377726,
+  "dram_gbs": 196.14908662345314,
+  "flop_per_dram_byte": 41.20414915769155,
+  "duration_weighted_occupancy_pct": 32.54300322171479,
+  "calibration": {
+    "strict_fp32_gemm": {
+      "ms_per_call": [
+        5.938585662841797,
+        6.038425445556641,
+        6.030489730834961
+      ],
+      "median_rate_per_second": 22790678635808.02
+    },
+    "streaming_copy": {
+      "ms_per_call": [
+        0.9579008102416993,
+        0.9573375701904296,
+        0.9571328163146973
+      ],
+      "median_rate_per_second": 560795824500.2417
+    },
+    "copy_note": "256 MiB source plus destination; logical read+write bytes, not measured DRAM traffic"
+  },
+  "kernels": [
+    {
+      "id": "0",
+      "name": "void at::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::<unnamed>::OpaqueType<4>, unsigned int, 2, 128, 1>(T1 *, at::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::<unnamed>::TensorSizeStride<T2, 4>, int, T2)",
+      "seconds": 8.448e-06,
+      "scalar_fp32_flops": 0.0,
+      "dram_bytes": 3495552.0,
+      "scalar_tflops": 0.0,
+      "dram_gbs": 413.7727272727273,
+      "flop_per_dram_byte": 0.0,
+      "achieved_occupancy_pct": 58.393005,
+      "l2_hit_pct": 53.839771
+    },
+    {
+      "id": "1",
+      "name": "ampere_sgemm_128x64_tn",
+      "seconds": 4.6847999999999996e-05,
+      "scalar_fp32_flops": 558366720.0,
+      "dram_bytes": 6571264.0,
+      "scalar_tflops": 11.918688524590165,
+      "dram_gbs": 140.26775956284155,
+      "flop_per_dram_byte": 84.97097666445907,
+      "achieved_occupancy_pct": 17.604372,
+      "l2_hit_pct": 98.130125
+    },
+    {
+      "id": "2",
+      "name": "void at::<unnamed>::vectorized_layer_norm_kernel<float, float>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "seconds": 1.0176e-05,
+      "scalar_fp32_flops": 19723264.0,
+      "dram_bytes": 3657472.0,
+      "scalar_tflops": 1.9382138364779873,
+      "dram_gbs": 359.42138364779873,
+      "flop_per_dram_byte": 5.392594666480017,
+      "achieved_occupancy_pct": 62.988089,
+      "l2_hit_pct": 57.659151
+    },
+    {
+      "id": "3",
+      "name": "void at::vectorized_elementwise_kernel<4, at::<unnamed>::mish_kernel(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, 2>>(int, T2, T3)",
+      "seconds": 8.768e-06,
+      "scalar_fp32_flops": 23957407.0,
+      "dram_bytes": 3858688.0,
+      "scalar_tflops": 2.7323684990875914,
+      "dram_gbs": 440.0875912408759,
+      "flop_per_dram_byte": 6.208692436392888,
+      "achieved_occupancy_pct": 34.471365,
+      "l2_hit_pct": 54.25834
+    },
+    {
+      "id": "4",
+      "name": "ampere_sgemm_32x128_tn",
+      "seconds": 5.3088e-05,
+      "scalar_fp32_flops": 538443776.0,
+      "dram_bytes": 5313024.0,
+      "scalar_tflops": 10.142476190476192,
+      "dram_gbs": 100.07956600361663,
+      "flop_per_dram_byte": 101.34412643345861,
+      "achieved_occupancy_pct": 24.890016,
+      "l2_hit_pct": 97.366599
+    },
+    {
+      "id": "5",
+      "name": "void at::<unnamed>::vectorized_layer_norm_kernel<float, float>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "seconds": 1.0111999999999999e-05,
+      "scalar_fp32_flops": 19723264.0,
+      "dram_bytes": 3402112.0,
+      "scalar_tflops": 1.950481012658228,
+      "dram_gbs": 336.4430379746836,
+      "flop_per_dram_byte": 5.797358817111253,
+      "achieved_occupancy_pct": 63.740942,
+      "l2_hit_pct": 58.227362
+    },
+    {
+      "id": "6",
+      "name": "void at::vectorized_elementwise_kernel<4, at::<unnamed>::mish_kernel(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, 2>>(int, T2, T3)",
+      "seconds": 7.936e-06,
+      "scalar_fp32_flops": 24084975.0,
+      "dram_bytes": 3496576.0,
+      "scalar_tflops": 3.034901083669355,
+      "dram_gbs": 440.5967741935484,
+      "flop_per_dram_byte": 6.8881600171138855,
+      "achieved_occupancy_pct": 35.497781,
+      "l2_hit_pct": 52.321512
+    },
+    {
+      "id": "7",
+      "name": "ampere_sgemm_32x128_tn",
+      "seconds": 5.3439999999999997e-05,
+      "scalar_fp32_flops": 538443776.0,
+      "dram_bytes": 5293056.0,
+      "scalar_tflops": 10.075669461077846,
+      "dram_gbs": 99.04670658682636,
+      "flop_per_dram_byte": 101.72644612110659,
+      "achieved_occupancy_pct": 25.038085,
+      "l2_hit_pct": 98.457559
+    },
+    {
+      "id": "8",
+      "name": "void at::<unnamed>::vectorized_layer_norm_kernel<float, float>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "seconds": 1.04e-05,
+      "scalar_fp32_flops": 19723264.0,
+      "dram_bytes": 3484544.0,
+      "scalar_tflops": 1.8964676923076922,
+      "dram_gbs": 335.0523076923077,
+      "flop_per_dram_byte": 5.660213789810087,
+      "achieved_occupancy_pct": 64.843207,
+      "l2_hit_pct": 58.857862
+    },
+    {
+      "id": "9",
+      "name": "void <unnamed>::softmax_warp_forward<float, float, float, 3, 0, 0>(T2 *, const T1 *, int, int, int, const bool *, int, bool)",
+      "seconds": 8e-06,
+      "scalar_fp32_flops": 13107200.0,
+      "dram_bytes": 4034432.0,
+      "scalar_tflops": 1.6384,
+      "dram_gbs": 504.304,
+      "flop_per_dram_byte": 3.2488340366128368,
+      "achieved_occupancy_pct": 68.44887,
+      "l2_hit_pct": 52.579244
+    }
+  ],
+  "note": "One early native invocation, replayed with cold-cache control and unlocked clocks. Scalar FADD+FMUL+2*FFMA excludes special/integer/tensor instructions. Kernel rates exclude host gaps. Calibration is an empirical reference, not proof of a binding resource ceiling."
+}

@@ -1,0 +1,549 @@
+{
+  "source": "results/study-tdmpc2-0EsB7MhJ/horizon-7/first_step-0.json",
+  "model": "tdmpc2",
+  "gpu": "NVIDIA H200",
+  "case": "first_step",
+  "parameters": {
+    "samples": 64,
+    "horizon": 7,
+    "iterations": 3,
+    "elites": 8,
+    "goal_index": 40
+  },
+  "expected_calls": {
+    "encode": 1,
+    "pi": 10,
+    "next": 27,
+    "trajectory_scoring": 3,
+    "reward": 21,
+    "Q": 3
+  },
+  "measured_calls": {
+    "encode": 1,
+    "pi": 10,
+    "next": 27,
+    "trajectory_scoring": 3,
+    "reward": 21,
+    "Q": 3
+  },
+  "shapes": [
+    {
+      "stage": "Q",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {
+          "return_type": "avg"
+        }
+      },
+      "calls_per_decision": 3.0
+    },
+    {
+      "stage": "encode",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              1,
+              17
+            ],
+            "stride": [
+              17,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 1.0
+    },
+    {
+      "stage": "next",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              24,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 6.0
+    },
+    {
+      "stage": "next",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 21.0
+    },
+    {
+      "stage": "pi",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              24,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 7.0
+    },
+    {
+      "stage": "pi",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 3.0
+    },
+    {
+      "stage": "reward",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 21.0
+    },
+    {
+      "stage": "trajectory_scoring",
+      "inputs": {
+        "inputs": [
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              64,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ]
+          },
+          {
+            "device": "cuda:0",
+            "dtype": "torch.float32",
+            "shape": [
+              7,
+              64,
+              6
+            ],
+            "stride": [
+              384,
+              6,
+              1
+            ]
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      "calls_per_decision": 3.0
+    }
+  ],
+  "matrix_shapes": [
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          256
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          256
+        ],
+        [],
+        []
+      ],
+      "calls": 1,
+      "self_cpu_us": 39.263999999999896
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          512
+        ],
+        [
+          1,
+          256
+        ],
+        [
+          256,
+          512
+        ],
+        [],
+        []
+      ],
+      "calls": 1,
+      "self_cpu_us": 14.827999999999975
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          512
+        ],
+        [
+          24,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [],
+        []
+      ],
+      "calls": 26,
+      "self_cpu_us": 372.697000000004
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          12
+        ],
+        [
+          24,
+          512
+        ],
+        [
+          512,
+          12
+        ],
+        [],
+        []
+      ],
+      "calls": 7,
+      "self_cpu_us": 103.0809999999974
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          512
+        ],
+        [
+          24,
+          518
+        ],
+        [
+          518,
+          512
+        ],
+        [],
+        []
+      ],
+      "calls": 6,
+      "self_cpu_us": 153.78999999999905
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          512
+        ],
+        [
+          64,
+          518
+        ],
+        [
+          518,
+          512
+        ],
+        [],
+        []
+      ],
+      "calls": 45,
+      "self_cpu_us": 753.761999999997
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          512
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [],
+        []
+      ],
+      "calls": 72,
+      "self_cpu_us": 915.5150000000122
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          101
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          512,
+          101
+        ],
+        [],
+        []
+      ],
+      "calls": 24,
+      "self_cpu_us": 282.67200000001685
+    },
+    {
+      "operator": "aten::addmm",
+      "inputs": [
+        [
+          12
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          512,
+          12
+        ],
+        [],
+        []
+      ],
+      "calls": 3,
+      "self_cpu_us": 44.73399999999492
+    },
+    {
+      "operator": "aten::mm",
+      "inputs": [
+        [
+          64,
+          518
+        ],
+        [
+          518,
+          512
+        ]
+      ],
+      "calls": 3,
+      "self_cpu_us": 5.990000000001601
+    },
+    {
+      "operator": "aten::bmm",
+      "inputs": [
+        [
+          5,
+          64,
+          518
+        ],
+        [
+          5,
+          518,
+          512
+        ]
+      ],
+      "calls": 3,
+      "self_cpu_us": 115.92299999999523
+    },
+    {
+      "operator": "aten::mm",
+      "inputs": [
+        [
+          64,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "calls": 3,
+      "self_cpu_us": 86.45399999999427
+    },
+    {
+      "operator": "aten::bmm",
+      "inputs": [
+        [
+          5,
+          64,
+          512
+        ],
+        [
+          5,
+          512,
+          512
+        ]
+      ],
+      "calls": 3,
+      "self_cpu_us": 76.61700000000565
+    },
+    {
+      "operator": "aten::mm",
+      "inputs": [
+        [
+          64,
+          512
+        ],
+        [
+          512,
+          101
+        ]
+      ],
+      "calls": 3,
+      "self_cpu_us": 3.838000000003376
+    },
+    {
+      "operator": "aten::bmm",
+      "inputs": [
+        [
+          5,
+          64,
+          512
+        ],
+        [
+          5,
+          512,
+          101
+        ]
+      ],
+      "calls": 3,
+      "self_cpu_us": 79.44299999998839
+    }
+  ]
+}

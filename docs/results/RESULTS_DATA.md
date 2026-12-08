@@ -2,7 +2,7 @@
 
 Our collection covers measurements from October through December 2026.
 
-We consolidate measurements from five project branches. **A40/H200 coverage varies by workload and source.** Missing measurements remain NA. Our H200 results come from the architecture branch's committed reports; its raw artifacts are inaccessible.
+We consolidate measurements from five project branches. **A40/H200 coverage varies by workload and source.** Missing measurements remain NA. Our H200 results come from the architecture branch's raw platform-study captures, retained under the model/workload evidence folders and checked against its archived report.
 
 | Analysis file | Contents |
 | --- | --- |
@@ -29,7 +29,7 @@ We consolidate measurements from five project branches. **A40/H200 coverage vari
 
 ## A40 stage characterization
 
-Our A40 characterization combines the DINO-WM and TD-MPC2 kernel-time measurements with the Reach-v3 scaling study and paired energy experiments. H200 complete stage shares/counters remain unavailable. Original repositories and measurement branches are credited in [References](../../REFERENCES.md).
+Our A40 characterization combines the DINO-WM and TD-MPC2 kernel-time measurements with the Reach-v3 scaling study and paired energy experiments. H200 stage shares exist only for the architecture PushT/cheetah-run captures; H200 counters and energy remain unavailable. Original repositories and measurement branches are credited in [References](../../REFERENCES.md).
 
 ### Compute-side and memory-side GPU time
 
@@ -95,8 +95,8 @@ Our models and methods: [upstream repositories, citations, and licenses](../../R
 | --- | --- | --- | --- | --- |
 | mjbove2 | TD-MPC2 / Reach-v2 | Planner measurements | Pending; no measurements | Planner measurements |
 | tdmpc2-profiling-cyz4 | TD-MPC2 / cheetah-run | Planner measurements | Not found | Planner measurements |
-| architecture-lifan3 | TD-MPC2 / cheetah-run | Report values; raw unavailable | Report values; raw unavailable | Not found |
-| architecture-lifan3 | DINO-WM / PushT | Report values; raw unavailable | Report values; raw unavailable | Not found |
+| architecture-lifan3 | TD-MPC2 / cheetah-run | Planner measurements | Planner measurements | Not found |
+| architecture-lifan3 | DINO-WM / PushT | Planner measurements | Planner measurements | Not found |
 | tyler | DINO-WM / Reach-v3 | Planner measurements | Not found | Planner measurements |
 | vpal2 | DINO-WM / PushT | Planner measurements | Not found | Planner measurements |
 | vpal2 | DINO-WM / Reach-v3 | Counter / energy evidence | Not found | Not found |
@@ -140,12 +140,12 @@ Latency is the mean of process-block medians unless specified otherwise. Rows ma
 | tyler-a40-nov17-iterations6 | Reach-v3 | 64 | 6 | 3 | 6216.793617 | 6226.677308 | NA | 3 | 30 | warmup/drift/replay/source checks passed |
 | [tyler-a40-nov17-native](#tyler-a40-nov17-native) | Reach-v3 | 300 | 10 | 5 | 76016.784463 | 76335.198725 | 21751.800918 | 1 | 10 | warmup/drift/replay/source checks passed |
 | [tyler-a40-dec01-comparison](#tyler-a40-dec01-comparison) | Reach-v3 | 64 | 3 | 3 | 3051.552158 | 3054.497062 | 893.652656 | 3 | 30 | warmup/drift/replay/source checks passed |
-| [arch-dino-a40-baseline](#arch-dino-a40-baseline) | PushT | 64 | 3 | 5 | 3071.08 | 3081.19 | NA | 3 | 90 | report-derived; block ranges in archived report |
-| arch-td-a40-baseline | cheetah-run | 64 | 3 | 5 | 17.56 | 17.8 | NA | 3 | 90 | report-derived; block ranges in archived report |
-| arch-td-a40-grid-n1024-i3-h5 | cheetah-run | 1024 | 3 | 5 | 17.34 | NA | NA | 3 | NA | report-derived matched-platform collection |
-| arch-td-a40-grid-n64-i6-h5 | cheetah-run | 64 | 6 | 5 | 31.27 | NA | NA | 3 | NA | report-derived matched-platform collection |
-| arch-dino-a40-grid-n16-i3-h5 | PushT | 16 | 3 | 5 | 786.93 | NA | NA | 3 | NA | report-derived matched-platform collection |
-| arch-dino-a40-grid-n64-i6-h5 | PushT | 64 | 6 | 5 | 6107.67 | NA | NA | 3 | NA | report-derived matched-platform collection |
+| [arch-dino-a40-baseline](#arch-dino-a40-baseline) | PushT | 64 | 3 | 5 | 3071.084981 | 3081.188176 | NA | 3 | 90 | all warmups converged |
+| [arch-td-a40-baseline](#arch-td-a40-baseline) | cheetah-run | 64 | 3 | 5 | 17.560139 | 17.800879 | NA | 3 | 90 | all warmups converged |
+| [arch-td-a40-grid-n1024-i3-h5](#arch-td-a40-grid-n1024-i3-h5) | cheetah-run | 1024 | 3 | 5 | 17.340493 | 17.55938 | NA | 3 | 90 | all warmups converged |
+| [arch-td-a40-grid-n64-i6-h5](#arch-td-a40-grid-n64-i6-h5) | cheetah-run | 64 | 6 | 5 | 31.274842 | 31.609424 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-a40-grid-n16-i3-h5](#arch-dino-a40-grid-n16-i3-h5) | PushT | 16 | 3 | 5 | 786.93011 | 787.805562 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-a40-grid-n64-i6-h5](#arch-dino-a40-grid-n64-i6-h5) | PushT | 64 | 6 | 5 | 6107.666976 | 6126.234258 | NA | 3 | 90 | all warmups converged |
 | [tyler-a40-dec04-n64-i3](#tyler-a40-dec04-n64-i3) | Reach-v3 | 64 | 3 | 3 | 3075.330473 | NA | 900.249801 | 3 | 18 | 0/3 stable blocks; descriptive only |
 | [tyler-a40-dec04-n16-i3](#tyler-a40-dec04-n16-i3) | Reach-v3 | 16 | 3 | 3 | 795.790517 | NA | 235.896186 | 3 | 18 | 3/3 stable blocks |
 | [tyler-a40-dec04-n64-i1](#tyler-a40-dec04-n64-i1) | Reach-v3 | 64 | 1 | 3 | 1030.756353 | NA | 299.944235 | 3 | 18 | 3/3 stable blocks |
@@ -162,23 +162,38 @@ Latency is the mean of process-block medians unless specified otherwise. Rows ma
 
 | Dataset | Task | N | I | H | Clean ms | p95 ms | GPU J/decision | Processes | Calls | Acceptance / timing status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| arch-dino-h200-baseline | PushT | 64 | 3 | 5 | 840.03 | 841.21 | NA | 3 | 90 | report-derived; block ranges in archived report |
-| arch-td-h200-baseline | cheetah-run | 64 | 3 | 5 | 9.73 | 10.75 | NA | 3 | 90 | report-derived; block ranges in archived report |
-| arch-dino-h200-grid-n16-i3-h5 | PushT | 16 | 3 | 5 | 224.56 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i3-h5 | PushT | 64 | 3 | 5 | 849.63 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n256-i3-h5 | PushT | 256 | 3 | 5 | 3296.78 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i3-h3 | PushT | 64 | 3 | 3 | 396.22 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i3-h7 | PushT | 64 | 3 | 7 | 1305.64 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i1-h5 | PushT | 64 | 1 | 5 | 285.52 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i6-h5 | PushT | 64 | 6 | 5 | 1697.15 | NA | NA | 3 | 90 | report-derived separate scaling collection |
-| arch-td-h200-grid-n64-i3-h5 | cheetah-run | 64 | 3 | 5 | 11.27 | NA | NA | 3 | NA | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n256-i3-h5 | cheetah-run | 256 | 3 | 5 | 12.04 | NA | NA | 3 | NA | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n1024-i3-h5 | cheetah-run | 1024 | 3 | 5 | 11.37 | NA | NA | 3 | NA | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n64-i3-h3 | cheetah-run | 64 | 3 | 3 | 8.45 | NA | NA | 3 | NA | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n64-i3-h7 | cheetah-run | 64 | 3 | 7 | 13.71 | NA | NA | 3 | NA | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n64-i6-h5 | cheetah-run | 64 | 6 | 5 | 20.02 | NA | NA | 3 | NA | reported original warmup-accepted grid; later stationarity concerns |
+| [arch-dino-h200-baseline](#arch-dino-h200-baseline) | PushT | 64 | 3 | 5 | 840.029356 | 841.210938 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-baseline](#arch-td-h200-baseline) | cheetah-run | 64 | 3 | 5 | 9.734627 | 10.75226 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n16-i3-h5](#arch-dino-h200-grid-n16-i3-h5) | PushT | 16 | 3 | 5 | 224.559718 | 224.918186 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n64-i3-h5](#arch-dino-h200-grid-n64-i3-h5) | PushT | 64 | 3 | 5 | 849.626332 | 850.954553 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n256-i3-h5](#arch-dino-h200-grid-n256-i3-h5) | PushT | 256 | 3 | 5 | 3296.775991 | 3299.306632 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n64-i3-h3](#arch-dino-h200-grid-n64-i3-h3) | PushT | 64 | 3 | 3 | 396.21965 | 397.405273 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n64-i3-h7](#arch-dino-h200-grid-n64-i3-h7) | PushT | 64 | 3 | 7 | 1305.642082 | 1307.12689 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n64-i1-h5](#arch-dino-h200-grid-n64-i1-h5) | PushT | 64 | 1 | 5 | 285.516507 | 291.736245 | NA | 3 | 90 | all warmups converged |
+| [arch-dino-h200-grid-n64-i6-h5](#arch-dino-h200-grid-n64-i6-h5) | PushT | 64 | 6 | 5 | 1697.153701 | 1698.485635 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-grid-n64-i3-h5](#arch-td-h200-grid-n64-i3-h5) | cheetah-run | 64 | 3 | 5 | 11.274813 | 11.992161 | NA | 3 | 300 | all warmups converged |
+| [arch-td-h200-grid-n256-i3-h5](#arch-td-h200-grid-n256-i3-h5) | cheetah-run | 256 | 3 | 5 | 12.038036 | 12.661685 | NA | 3 | 300 | all warmups converged |
+| [arch-td-h200-grid-n1024-i3-h5](#arch-td-h200-grid-n1024-i3-h5) | cheetah-run | 1024 | 3 | 5 | 11.365821 | 12.245371 | NA | 3 | 300 | all warmups converged |
+| [arch-td-h200-grid-n64-i3-h3](#arch-td-h200-grid-n64-i3-h3) | cheetah-run | 64 | 3 | 3 | 8.4507 | 8.943869 | NA | 3 | 300 | all warmups converged |
+| [arch-td-h200-grid-n64-i3-h7](#arch-td-h200-grid-n64-i3-h7) | cheetah-run | 64 | 3 | 7 | 13.714029 | 14.532029 | NA | 3 | 300 | all warmups converged |
+| [arch-td-h200-grid-n64-i1-h5](#arch-td-h200-grid-n64-i1-h5) | cheetah-run | 64 | 1 | 5 | 5.545216 | 5.917233 | NA | 3 | 300 | descriptive; warmup gate failed |
+| [arch-td-h200-grid-n64-i6-h5](#arch-td-h200-grid-n64-i6-h5) | cheetah-run | 64 | 6 | 5 | 20.023661 | 21.057 | NA | 3 | 300 | all warmups converged |
+| [arch-td-h200-orig30-n64-i3-h5](#arch-td-h200-orig30-n64-i3-h5) | cheetah-run | 64 | 3 | 5 | 10.554457 | 11.73453 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-orig30-n256-i3-h5](#arch-td-h200-orig30-n256-i3-h5) | cheetah-run | 256 | 3 | 5 | 10.377337 | 11.882392 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-orig30-n1024-i3-h5](#arch-td-h200-orig30-n1024-i3-h5) | cheetah-run | 1024 | 3 | 5 | 10.645176 | 11.339824 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-orig30-n64-i3-h3](#arch-td-h200-orig30-n64-i3-h3) | cheetah-run | 64 | 3 | 3 | 8.729485 | 8.933706 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-orig30-n64-i3-h7](#arch-td-h200-orig30-n64-i3-h7) | cheetah-run | 64 | 3 | 7 | 12.314414 | 14.322825 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-orig30-n64-i1-h5](#arch-td-h200-orig30-n64-i1-h5) | cheetah-run | 64 | 1 | 5 | 5.297699 | 5.440699 | NA | 3 | 90 | all warmups converged |
+| [arch-td-h200-orig30-n64-i6-h5](#arch-td-h200-orig30-n64-i6-h5) | cheetah-run | 64 | 6 | 5 | 18.676477 | 20.664419 | NA | 3 | 90 | descriptive; warmup gate failed |
+| [arch-td-h200-diag300-n64-i3-h5](#arch-td-h200-diag300-n64-i3-h5) | cheetah-run | 64 | 3 | 5 | 9.351227 | 10.334131 | NA | 3 | 900 | all warmups converged |
+| [arch-td-h200-diag300-n256-i3-h5](#arch-td-h200-diag300-n256-i3-h5) | cheetah-run | 256 | 3 | 5 | 10.160018 | 11.582434 | NA | 3 | 900 | all warmups converged |
+| [arch-td-h200-diag300-n1024-i3-h5](#arch-td-h200-diag300-n1024-i3-h5) | cheetah-run | 1024 | 3 | 5 | 10.253962 | 11.725429 | NA | 3 | 900 | all warmups converged |
+| [arch-td-h200-diag300-n64-i3-h3](#arch-td-h200-diag300-n64-i3-h3) | cheetah-run | 64 | 3 | 3 | 7.666795 | 8.724723 | NA | 3 | 900 | all warmups converged |
+| [arch-td-h200-diag300-n64-i3-h7](#arch-td-h200-diag300-n64-i3-h7) | cheetah-run | 64 | 3 | 7 | 12.969281 | 14.311777 | NA | 3 | 900 | all warmups converged |
+| [arch-td-h200-diag300-n64-i1-h5](#arch-td-h200-diag300-n64-i1-h5) | cheetah-run | 64 | 1 | 5 | 5.065066 | 5.494144 | NA | 3 | 900 | descriptive; warmup gate failed |
+| [arch-td-h200-diag300-n64-i6-h5](#arch-td-h200-diag300-n64-i6-h5) | cheetah-run | 64 | 6 | 5 | 17.881542 | 20.269892 | NA | 3 | 900 | all warmups converged |
 
-H200 rows are report-derived. The architecture TD eager grid has documented stationarity failures; those rows remain descriptive and are not a fully validated stable scaling curve. No H200 decision/stage energy or complete stage-share table was found.
+H200 rows come from raw architecture captures. Three TD eager grids are kept separate (`orig30`, 100-call `grid`, and 300-call `diag300`); they have documented measured-window stationarity failures and are not a fully validated stable scaling curve. Stage shares come from one instrumented process per configuration. No H200 decision or stage energy was measured.
 
 ## Configuration register
 
@@ -205,28 +220,43 @@ H200 rows are report-derived. The architecture TD eager grid has documented stat
 | tyler-a40-dec01-comparison | tyler | DINO-WM | Reach-v3 | A40 | 64 | 3 | 3 | 8 | measured |
 | vpal-a40-dino-component | vpal2 | DINO-WM | PushT | A40 | NA | NA | 5 | NA | component-only; no full-decision denominator |
 | vpal-a40-td-component | vpal2 | TD-MPC2 | cheetah-run | A40 | NA | NA | 3 | NA | component-only; no full-decision denominator |
-| arch-dino-a40-baseline | architecture-lifan3 | DINO-WM | PushT | A40 | 64 | 3 | 5 | 8 | report-derived; raw owner-only directory unavailable |
-| arch-dino-h200-baseline | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 5 | 8 | report-derived; raw owner-only directory unavailable |
-| arch-td-a40-baseline | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 64 | 3 | 5 | 8 | report-derived; raw owner-only directory unavailable |
-| arch-td-h200-baseline | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 5 | 8 | report-derived; raw owner-only directory unavailable |
-| arch-dino-h200-grid-n16-i3-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 16 | 3 | 5 | 8 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i3-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 5 | 8 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n256-i3-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 256 | 3 | 5 | 8 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i3-h3 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 3 | 8 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i3-h7 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 7 | 8 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i1-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 1 | 5 | 8 | report-derived separate scaling collection |
-| arch-dino-h200-grid-n64-i6-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 6 | 5 | 8 | report-derived separate scaling collection |
-| arch-td-h200-grid-n64-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 5 | 8 | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n256-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 256 | 3 | 5 | 8 | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n1024-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 1024 | 3 | 5 | 8 | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n64-i3-h3 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 3 | 8 | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n64-i3-h7 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 7 | 8 | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-h200-grid-n64-i6-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 6 | 5 | 8 | reported original warmup-accepted grid; later stationarity concerns |
-| arch-td-a40-grid-n1024-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 1024 | 3 | 5 | 8 | report-derived matched-platform collection |
-| arch-td-a40-grid-n64-i6-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 64 | 6 | 5 | 8 | report-derived matched-platform collection |
-| arch-dino-a40-grid-n16-i3-h5 | architecture-lifan3 | DINO-WM | PushT | A40 | 16 | 3 | 5 | 8 | report-derived matched-platform collection |
-| arch-dino-a40-grid-n64-i6-h5 | architecture-lifan3 | DINO-WM | PushT | A40 | 64 | 6 | 5 | 8 | report-derived matched-platform collection |
-| arch-td-a40-n1024-counter | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 1024 | 3 | 5 | 8 | report-derived first candidate dynamics invocation; no clean latency linked |
+| arch-dino-a40-baseline | architecture-lifan3 | DINO-WM | PushT | A40 | 64 | 3 | 5 | 8 | raw platform-study capture; three independent processes; unpaired native baseline |
+| arch-dino-h200-baseline | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 5 | 8 | raw platform-study capture; three independent processes; unpaired native baseline |
+| arch-td-a40-baseline | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 64 | 3 | 5 | 8 | raw platform-study capture; three independent processes; unpaired native baseline |
+| arch-td-h200-baseline | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 5 | 8 | raw platform-study capture; three independent processes; unpaired native baseline |
+| arch-dino-h200-grid-n16-i3-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 16 | 3 | 5 | 8 | raw separate scaling collection |
+| arch-dino-h200-grid-n64-i3-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 5 | 8 | raw separate scaling collection |
+| arch-dino-h200-grid-n256-i3-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 256 | 3 | 5 | 8 | raw separate scaling collection |
+| arch-dino-h200-grid-n64-i3-h3 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 3 | 8 | raw separate scaling collection |
+| arch-dino-h200-grid-n64-i3-h7 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 3 | 7 | 8 | raw separate scaling collection |
+| arch-dino-h200-grid-n64-i1-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 1 | 5 | 8 | raw separate scaling collection |
+| arch-dino-h200-grid-n64-i6-h5 | architecture-lifan3 | DINO-WM | PushT | H200 | 64 | 6 | 5 | 8 | raw separate scaling collection |
+| arch-td-h200-grid-n64-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 5 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established |
+| arch-td-h200-grid-n256-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 256 | 3 | 5 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established |
+| arch-td-h200-grid-n1024-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 1024 | 3 | 5 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established |
+| arch-td-h200-grid-n64-i3-h3 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 3 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established |
+| arch-td-h200-grid-n64-i3-h7 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 7 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established |
+| arch-td-h200-grid-n64-i1-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 1 | 5 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established; warmup gate failed in at least one block (descriptive only) |
+| arch-td-h200-grid-n64-i6-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 6 | 5 | 8 | 100-call extended grid; warmup-accepted; measured-window stationarity not established |
+| arch-td-h200-orig30-n64-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 5 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension |
+| arch-td-h200-orig30-n256-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 256 | 3 | 5 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension |
+| arch-td-h200-orig30-n1024-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 1024 | 3 | 5 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension |
+| arch-td-h200-orig30-n64-i3-h3 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 3 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension |
+| arch-td-h200-orig30-n64-i3-h7 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 7 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension |
+| arch-td-h200-orig30-n64-i1-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 1 | 5 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension |
+| arch-td-h200-orig30-n64-i6-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 6 | 5 | 8 | original 30-call grid; warmup-accepted; superseded by 100-call extension; warmup gate failed in at least one block (descriptive only) |
+| arch-td-h200-diag300-n64-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 5 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json |
+| arch-td-h200-diag300-n256-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 256 | 3 | 5 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json |
+| arch-td-h200-diag300-n1024-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 1024 | 3 | 5 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json |
+| arch-td-h200-diag300-n64-i3-h3 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 3 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json |
+| arch-td-h200-diag300-n64-i3-h7 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 3 | 7 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json |
+| arch-td-h200-diag300-n64-i1-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 1 | 5 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json; warmup gate failed in at least one block (descriptive only) |
+| arch-td-h200-diag300-n64-i6-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | H200 | 64 | 6 | 5 | 8 | final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json |
+| arch-td-a40-grid-n1024-i3-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 1024 | 3 | 5 | 8 | raw matched-platform scaling anchor |
+| arch-td-a40-grid-n64-i6-h5 | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 64 | 6 | 5 | 8 | raw matched-platform scaling anchor |
+| arch-dino-a40-grid-n16-i3-h5 | architecture-lifan3 | DINO-WM | PushT | A40 | 16 | 3 | 5 | 8 | raw matched-platform scaling anchor |
+| arch-dino-a40-grid-n64-i6-h5 | architecture-lifan3 | DINO-WM | PushT | A40 | 64 | 6 | 5 | 8 | raw matched-platform scaling anchor |
+| arch-td-a40-n1024-counter | architecture-lifan3 | TD-MPC2 | cheetah-run | A40 | 1024 | 3 | 5 | 8 | first candidate dynamics invocation; no clean latency linked |
 | tyler-a40-dec04-n64-i3 | tyler | DINO-WM | Reach-v3 | A40 | 64 | 3 | 3 | 8 | budgeted sweep; inspect stability and per-target completion |
 | tyler-a40-dec04-n16-i3 | tyler | DINO-WM | Reach-v3 | A40 | 16 | 3 | 3 | 8 | budgeted sweep; inspect stability and per-target completion |
 | tyler-a40-dec04-n64-i1 | tyler | DINO-WM | Reach-v3 | A40 | 64 | 1 | 3 | 8 | budgeted sweep; inspect stability and per-target completion |
@@ -261,7 +291,7 @@ H200 rows are report-derived. The architecture TD eager grid has documented stat
 | [tyler-a40-dec01-comparison](#tyler-a40-dec01-comparison) | Reach-v3 | A40 | 3020.356691 |
 | [tyler-a40-nov17-native](#tyler-a40-nov17-native) | Reach-v3 | A40 | 76237.302632 |
 | [tyler-a40-nov17-comparison](#tyler-a40-nov17-comparison) | Reach-v3 | A40 | 3115.826343 |
-| [arch-dino-a40-baseline](#arch-dino-a40-baseline) | PushT | A40 | NA |
+| [arch-dino-a40-baseline](#arch-dino-a40-baseline) | PushT | A40 | 3075.630631 |
 | [td-reach-a40-n1024-i6-h3](#td-reach-a40-n1024-i6-h3) | Reach-v2 | A40 | 29.806349 |
 | [td-reach-a40-n256-i6-h3](#td-reach-a40-n256-i6-h3) | Reach-v2 | A40 | 29.340019 |
 | [td-reach-a40-n512-i12-h3](#td-reach-a40-n512-i12-h3) | Reach-v2 | A40 | 55.751158 |
@@ -272,6 +302,41 @@ H200 rows are report-derived. The architecture TD eager grid has documented stat
 | [cyz4-cheetah-a40-n512-i12-h3](#cyz4-cheetah-a40-n512-i12-h3) | cheetah-run | A40 | 56.278371 |
 | [cyz4-cheetah-a40-n512-i3-h3](#cyz4-cheetah-a40-n512-i3-h3) | cheetah-run | A40 | 16.356759 |
 | [cyz4-candidate-control-a40-n512](#cyz4-candidate-control-a40-n512) | cheetah-run | A40 | 29.854502 |
+| [arch-dino-h200-baseline](#arch-dino-h200-baseline) | PushT | H200 | 840.49918 |
+| [arch-td-a40-baseline](#arch-td-a40-baseline) | cheetah-run | A40 | 23.75343 |
+| [arch-td-h200-baseline](#arch-td-h200-baseline) | cheetah-run | H200 | 13.7775 |
+| [arch-dino-h200-grid-n16-i3-h5](#arch-dino-h200-grid-n16-i3-h5) | PushT | H200 | 225.519712 |
+| [arch-dino-h200-grid-n64-i3-h5](#arch-dino-h200-grid-n64-i3-h5) | PushT | H200 | 849.298532 |
+| [arch-dino-h200-grid-n256-i3-h5](#arch-dino-h200-grid-n256-i3-h5) | PushT | H200 | 3293.96732 |
+| [arch-dino-h200-grid-n64-i3-h3](#arch-dino-h200-grid-n64-i3-h3) | PushT | H200 | 395.374259 |
+| [arch-dino-h200-grid-n64-i3-h7](#arch-dino-h200-grid-n64-i3-h7) | PushT | H200 | 1305.867512 |
+| [arch-dino-h200-grid-n64-i1-h5](#arch-dino-h200-grid-n64-i1-h5) | PushT | H200 | 285.287678 |
+| [arch-dino-h200-grid-n64-i6-h5](#arch-dino-h200-grid-n64-i6-h5) | PushT | H200 | 1698.123609 |
+| [arch-td-h200-grid-n64-i3-h5](#arch-td-h200-grid-n64-i3-h5) | cheetah-run | H200 | 15.089274 |
+| [arch-td-h200-grid-n256-i3-h5](#arch-td-h200-grid-n256-i3-h5) | cheetah-run | H200 | 17.409658 |
+| [arch-td-h200-grid-n1024-i3-h5](#arch-td-h200-grid-n1024-i3-h5) | cheetah-run | H200 | 15.607377 |
+| [arch-td-h200-grid-n64-i3-h3](#arch-td-h200-grid-n64-i3-h3) | cheetah-run | H200 | 11.316491 |
+| [arch-td-h200-grid-n64-i3-h7](#arch-td-h200-grid-n64-i3-h7) | cheetah-run | H200 | 18.390955 |
+| [arch-td-h200-grid-n64-i1-h5](#arch-td-h200-grid-n64-i1-h5) | cheetah-run | H200 | 7.920701 |
+| [arch-td-h200-grid-n64-i6-h5](#arch-td-h200-grid-n64-i6-h5) | cheetah-run | H200 | 29.624617 |
+| [arch-td-h200-orig30-n64-i3-h5](#arch-td-h200-orig30-n64-i3-h5) | cheetah-run | H200 | 13.764485 |
+| [arch-td-h200-orig30-n256-i3-h5](#arch-td-h200-orig30-n256-i3-h5) | cheetah-run | H200 | 16.1746 |
+| [arch-td-h200-orig30-n1024-i3-h5](#arch-td-h200-orig30-n1024-i3-h5) | cheetah-run | H200 | 13.920763 |
+| [arch-td-h200-orig30-n64-i3-h3](#arch-td-h200-orig30-n64-i3-h3) | cheetah-run | H200 | 11.202703 |
+| [arch-td-h200-orig30-n64-i3-h7](#arch-td-h200-orig30-n64-i3-h7) | cheetah-run | H200 | 19.046615 |
+| [arch-td-h200-orig30-n64-i1-h5](#arch-td-h200-orig30-n64-i1-h5) | cheetah-run | H200 | 6.621876 |
+| [arch-td-h200-orig30-n64-i6-h5](#arch-td-h200-orig30-n64-i6-h5) | cheetah-run | H200 | 27.173637 |
+| [arch-td-h200-diag300-n64-i3-h5](#arch-td-h200-diag300-n64-i3-h5) | cheetah-run | H200 | 12.366388 |
+| [arch-td-h200-diag300-n256-i3-h5](#arch-td-h200-diag300-n256-i3-h5) | cheetah-run | H200 | 15.951582 |
+| [arch-td-h200-diag300-n1024-i3-h5](#arch-td-h200-diag300-n1024-i3-h5) | cheetah-run | H200 | 16.012733 |
+| [arch-td-h200-diag300-n64-i3-h3](#arch-td-h200-diag300-n64-i3-h3) | cheetah-run | H200 | 10.228795 |
+| [arch-td-h200-diag300-n64-i3-h7](#arch-td-h200-diag300-n64-i3-h7) | cheetah-run | H200 | 16.567368 |
+| [arch-td-h200-diag300-n64-i1-h5](#arch-td-h200-diag300-n64-i1-h5) | cheetah-run | H200 | 7.925136 |
+| [arch-td-h200-diag300-n64-i6-h5](#arch-td-h200-diag300-n64-i6-h5) | cheetah-run | H200 | 26.629994 |
+| [arch-td-a40-grid-n1024-i3-h5](#arch-td-a40-grid-n1024-i3-h5) | cheetah-run | A40 | 23.800605 |
+| [arch-td-a40-grid-n64-i6-h5](#arch-td-a40-grid-n64-i6-h5) | cheetah-run | A40 | 42.126942 |
+| [arch-dino-a40-grid-n16-i3-h5](#arch-dino-a40-grid-n16-i3-h5) | PushT | A40 | 787.311018 |
+| [arch-dino-a40-grid-n64-i6-h5](#arch-dino-a40-grid-n64-i6-h5) | PushT | A40 | 6111.05993 |
 | [tyler-a40-dec04-n64-i3](#tyler-a40-dec04-n64-i3) | Reach-v3 | A40 | 3106.746651 |
 | [tyler-a40-dec04-n16-i3](#tyler-a40-dec04-n16-i3) | Reach-v3 | A40 | 803.400732 |
 | [tyler-a40-dec04-n64-i1](#tyler-a40-dec04-n64-i1) | Reach-v3 | A40 | 1036.062585 |
@@ -377,12 +442,17 @@ DINO-WM / Reach-v3 / A40 — N=64, I=3, H=3, E=8.
 
 DINO-WM / PushT / A40 — N=64, I=3, H=5, E=8.
 
-**Total: NA ms.** separate profiler kernel sum; complete compatible total unavailable. Sample: 1 process(es), NA call(s). [source](evidence/cross-model-comparisons/platform-study/gpu-study-results.md)
+**Total: 3075.630631 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.7% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-xGYFkRqf/first_step-0.json)
 
 | Stage | Stage ms | Share % | Bound class |
 | --- | --- | --- | --- |
-| Initial/goal encoding kernel sum | 485.33 | NA | unknown |
-| Predictor kernel sum | 2307.05 | NA | mixed |
+| Preprocess | 1.015883 | 0.03303 | unknown |
+| Encode observation | 488.48725 | 15.882507 | unknown |
+| Rollout (exclusive) | 4.796787 | 0.155961 | unknown |
+| Encode actions | 0.135851 | 0.004417 | unknown |
+| Predictor | 2577.812469 | 83.814111 | unknown |
+| Goal scoring (exclusive) | 0.380928 | 0.012385 | unknown |
+| Uninstrumented planner work | 3.001464 | 0.097589 | unknown |
 
 ### td-reach-a40-n1024-i6-h3
 
@@ -564,6 +634,566 @@ TD-MPC2 / cheetah-run / A40 — N=512, I=6, H=3, E=64.
 | Select action | 0.177755 | 0.595404 | unknown |
 | Action D2H | 0.044342 | 0.148528 | unknown |
 
+### arch-dino-h200-baseline
+
+DINO-WM / PushT / H200 — N=64, I=3, H=5, E=8.
+
+**Total: 840.49918 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-RWfRJjq8/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 1.918933 | 0.228309 | unknown |
+| Encode observation | 168.567914 | 20.05569 | unknown |
+| Rollout (exclusive) | 1.662079 | 0.197749 | unknown |
+| Encode actions | 0.111125 | 0.013221 | unknown |
+| Predictor | 666.419759 | 79.288567 | unknown |
+| Goal scoring (exclusive) | 0.147531 | 0.017553 | unknown |
+| Uninstrumented planner work | 1.671838 | 0.19891 | unknown |
+
+### arch-td-a40-baseline
+
+TD-MPC2 / cheetah-run / A40 — N=64, I=3, H=5, E=8.
+
+**Total: 23.75343 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 33.7% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-aPWzYZgY/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.203093 | 0.855006 | unknown |
+| Policy prior (pi) | 4.247893 | 17.883283 | unknown |
+| Latent dynamics (next) | 5.101909 | 21.478621 | unknown |
+| Trajectory scoring (exclusive) | 5.511168 | 23.201567 | unknown |
+| Reward head | 3.339605 | 14.059466 | unknown |
+| Terminal Q ensemble | 2.726571 | 11.47864 | unknown |
+| Uninstrumented planner work | 2.62319 | 11.043417 | unknown |
+
+### arch-td-h200-baseline
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=5, E=8.
+
+**Total: 13.7775 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 36.6% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-MJl1bzxg/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.141227 | 1.025053 | unknown |
+| Policy prior (pi) | 2.635712 | 19.130553 | unknown |
+| Latent dynamics (next) | 2.535989 | 18.406745 | unknown |
+| Trajectory scoring (exclusive) | 2.979008 | 21.622268 | unknown |
+| Reward head | 1.686037 | 12.237614 | unknown |
+| Terminal Q ensemble | 2.04176 | 14.819524 | unknown |
+| Uninstrumented planner work | 1.757767 | 12.758242 | unknown |
+
+### arch-dino-h200-grid-n16-i3-h5
+
+DINO-WM / PushT / H200 — N=16, I=3, H=5, E=8.
+
+**Total: 225.519712 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.4% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/samples-16/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.87104 | 0.386237 | unknown |
+| Encode observation | 50.610742 | 22.441826 | unknown |
+| Rollout (exclusive) | 0.628661 | 0.278761 | unknown |
+| Encode actions | 0.105845 | 0.046934 | unknown |
+| Predictor | 171.283573 | 75.950599 | unknown |
+| Goal scoring (exclusive) | 0.087915 | 0.038983 | unknown |
+| Uninstrumented planner work | 1.931936 | 0.85666 | unknown |
+
+### arch-dino-h200-grid-n64-i3-h5
+
+DINO-WM / PushT / H200 — N=64, I=3, H=5, E=8.
+
+**Total: 849.298532 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.1% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/baseline/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.848757 | 0.099936 | unknown |
+| Encode observation | 170.097408 | 20.027988 | unknown |
+| Rollout (exclusive) | 1.696149 | 0.199712 | unknown |
+| Encode actions | 0.108501 | 0.012775 | unknown |
+| Predictor | 674.168185 | 79.379412 | unknown |
+| Goal scoring (exclusive) | 0.145472 | 0.017128 | unknown |
+| Uninstrumented planner work | 2.23406 | 0.263048 | unknown |
+
+### arch-dino-h200-grid-n256-i3-h5
+
+DINO-WM / PushT / H200 — N=256, I=3, H=5, E=8.
+
+**Total: 3293.96732 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.0% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/samples-256/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.889547 | 0.027005 | unknown |
+| Encode observation | 615.568541 | 18.687755 | unknown |
+| Rollout (exclusive) | 5.966995 | 0.181149 | unknown |
+| Encode actions | 0.113856 | 0.003457 | unknown |
+| Predictor | 2668.323639 | 81.006379 | unknown |
+| Goal scoring (exclusive) | 0.320256 | 0.009723 | unknown |
+| Uninstrumented planner work | 2.784487 | 0.084533 | unknown |
+
+### arch-dino-h200-grid-n64-i3-h3
+
+DINO-WM / PushT / H200 — N=64, I=3, H=3, E=8.
+
+**Total: 395.374259 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds -0.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/horizon-3/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.813248 | 0.205691 | unknown |
+| Encode observation | 169.767018 | 42.938308 | unknown |
+| Rollout (exclusive) | 0.74355 | 0.188062 | unknown |
+| Encode actions | 0.035456 | 0.008968 | unknown |
+| Predictor | 221.837173 | 56.108148 | unknown |
+| Goal scoring (exclusive) | 0.145888 | 0.036899 | unknown |
+| Uninstrumented planner work | 2.031926 | 0.513925 | unknown |
+
+### arch-dino-h200-grid-n64-i3-h7
+
+DINO-WM / PushT / H200 — N=64, I=3, H=7, E=8.
+
+**Total: 1305.867512 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.1% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/horizon-7/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.947808 | 0.072581 | unknown |
+| Encode observation | 171.968566 | 13.168914 | unknown |
+| Rollout (exclusive) | 3.033345 | 0.232286 | unknown |
+| Encode actions | 0.182219 | 0.013954 | unknown |
+| Predictor | 1127.19912 | 86.318031 | unknown |
+| Goal scoring (exclusive) | 0.148469 | 0.011369 | unknown |
+| Uninstrumented planner work | 2.387986 | 0.182866 | unknown |
+
+### arch-dino-h200-grid-n64-i1-h5
+
+DINO-WM / PushT / H200 — N=64, I=1, H=5, E=8.
+
+**Total: 285.287678 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds -0.0% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/iterations-1/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.801397 | 0.280908 | unknown |
+| Encode observation | 58.524299 | 20.514135 | unknown |
+| Rollout (exclusive) | 0.566959 | 0.198732 | unknown |
+| Encode actions | 0.037205 | 0.013041 | unknown |
+| Predictor | 223.998645 | 78.516761 | unknown |
+| Goal scoring (exclusive) | 0.048864 | 0.017128 | unknown |
+| Uninstrumented planner work | 1.310309 | 0.459294 | unknown |
+
+### arch-dino-h200-grid-n64-i6-h5
+
+DINO-WM / PushT / H200 — N=64, I=6, H=5, E=8.
+
+**Total: 1698.123609 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.1% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-kU4hlLxt/iterations-6/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 0.807317 | 0.047542 | unknown |
+| Encode observation | 338.243454 | 19.918659 | unknown |
+| Rollout (exclusive) | 3.397301 | 0.200062 | unknown |
+| Encode actions | 0.217259 | 0.012794 | unknown |
+| Predictor | 1351.71641 | 79.60059 | unknown |
+| Goal scoring (exclusive) | 0.292053 | 0.017199 | unknown |
+| Uninstrumented planner work | 3.449814 | 0.203154 | unknown |
+
+### arch-td-h200-grid-n64-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=5, E=8.
+
+**Total: 15.089274 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 35.6% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/baseline/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.142464 | 0.944141 | unknown |
+| Policy prior (pi) | 2.783253 | 18.445243 | unknown |
+| Latent dynamics (next) | 2.824331 | 18.717472 | unknown |
+| Trajectory scoring (exclusive) | 3.322603 | 22.019631 | unknown |
+| Reward head | 1.888683 | 12.516723 | unknown |
+| Terminal Q ensemble | 2.113643 | 14.007583 | unknown |
+| Uninstrumented planner work | 2.014298 | 13.349207 | unknown |
+
+### arch-td-h200-grid-n256-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=256, I=3, H=5, E=8.
+
+**Total: 17.409658 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 35.6% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/samples-256/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.163957 | 0.941761 | unknown |
+| Policy prior (pi) | 3.209632 | 18.435928 | unknown |
+| Latent dynamics (next) | 3.222251 | 18.508409 | unknown |
+| Trajectory scoring (exclusive) | 3.821792 | 21.952138 | unknown |
+| Reward head | 2.225685 | 12.784199 | unknown |
+| Terminal Q ensemble | 2.398261 | 13.775465 | unknown |
+| Uninstrumented planner work | 2.368079 | 13.602101 | unknown |
+
+### arch-td-h200-grid-n1024-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=1024, I=3, H=5, E=8.
+
+**Total: 15.607377 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 39.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/samples-1024/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.15888 | 1.01798 | unknown |
+| Policy prior (pi) | 2.926837 | 18.75291 | unknown |
+| Latent dynamics (next) | 2.857504 | 18.308675 | unknown |
+| Trajectory scoring (exclusive) | 3.357291 | 21.510921 | unknown |
+| Reward head | 1.976064 | 12.66109 | unknown |
+| Terminal Q ensemble | 2.206571 | 14.137998 | unknown |
+| Uninstrumented planner work | 2.12423 | 13.610426 | unknown |
+
+### arch-td-h200-grid-n64-i3-h3
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=3, E=8.
+
+**Total: 11.316491 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 33.4% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/horizon-3/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.145419 | 1.285016 | unknown |
+| Policy prior (pi) | 2.235691 | 19.756042 | unknown |
+| Latent dynamics (next) | 1.737131 | 15.350436 | unknown |
+| Trajectory scoring (exclusive) | 2.244971 | 19.838045 | unknown |
+| Reward head | 1.138101 | 10.057016 | unknown |
+| Terminal Q ensemble | 2.057408 | 18.180618 | unknown |
+| Uninstrumented planner work | 1.757771 | 15.532828 | unknown |
+
+### arch-td-h200-grid-n64-i3-h7
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=7, E=8.
+
+**Total: 18.390955 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 36.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/horizon-7/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.188555 | 1.025258 | unknown |
+| Policy prior (pi) | 3.418048 | 18.585484 | unknown |
+| Latent dynamics (next) | 3.86608 | 21.021638 | unknown |
+| Trajectory scoring (exclusive) | 4.226112 | 22.979296 | unknown |
+| Reward head | 2.536491 | 13.792055 | unknown |
+| Terminal Q ensemble | 1.995776 | 10.851943 | unknown |
+| Uninstrumented planner work | 2.159893 | 11.744325 | unknown |
+
+### arch-td-h200-grid-n64-i1-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=1, H=5, E=8.
+
+**Total: 7.920701 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 37.3% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/iterations-1/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.154912 | 1.955786 | unknown |
+| Policy prior (pi) | 2.19328 | 27.690479 | unknown |
+| Latent dynamics (next) | 1.497739 | 18.909168 | unknown |
+| Trajectory scoring (exclusive) | 1.185344 | 14.96514 | unknown |
+| Reward head | 0.650731 | 8.215569 | unknown |
+| Terminal Q ensemble | 0.746837 | 9.42893 | unknown |
+| Uninstrumented planner work | 1.491858 | 18.834928 | unknown |
+
+### arch-td-h200-grid-n64-i6-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=6, H=5, E=8.
+
+**Total: 29.624617 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 38.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zG2rlnxp/iterations-6/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.178656 | 0.603066 | unknown |
+| Policy prior (pi) | 4.499851 | 15.189566 | unknown |
+| Latent dynamics (next) | 5.577824 | 18.828342 | unknown |
+| Trajectory scoring (exclusive) | 7.311296 | 24.679799 | unknown |
+| Reward head | 4.066731 | 13.727539 | unknown |
+| Terminal Q ensemble | 4.577216 | 15.450718 | unknown |
+| Uninstrumented planner work | 3.413044 | 11.520971 | unknown |
+
+### arch-td-h200-orig30-n64-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=5, E=8.
+
+**Total: 13.764485 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 19.0% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/baseline/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.143157 | 1.040049 | unknown |
+| Policy prior (pi) | 2.610453 | 18.965137 | unknown |
+| Latent dynamics (next) | 2.639296 | 19.174681 | unknown |
+| Trajectory scoring (exclusive) | 2.983989 | 21.678903 | unknown |
+| Reward head | 1.6936 | 12.304129 | unknown |
+| Terminal Q ensemble | 1.927061 | 14.000243 | unknown |
+| Uninstrumented planner work | 1.766927 | 12.836858 | unknown |
+
+### arch-td-h200-orig30-n256-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=256, I=3, H=5, E=8.
+
+**Total: 16.1746 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 56.5% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/samples-256/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.157632 | 0.974565 | unknown |
+| Policy prior (pi) | 3.044075 | 18.820092 | unknown |
+| Latent dynamics (next) | 3.130368 | 19.353604 | unknown |
+| Trajectory scoring (exclusive) | 3.522549 | 21.778278 | unknown |
+| Reward head | 2.102624 | 12.999542 | unknown |
+| Terminal Q ensemble | 2.214144 | 13.689019 | unknown |
+| Uninstrumented planner work | 2.003208 | 12.3849 | unknown |
+
+### arch-td-h200-orig30-n1024-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=1024, I=3, H=5, E=8.
+
+**Total: 13.920763 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 18.1% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/samples-1024/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.142699 | 1.025078 | unknown |
+| Policy prior (pi) | 2.671392 | 19.189983 | unknown |
+| Latent dynamics (next) | 2.603392 | 18.701504 | unknown |
+| Trajectory scoring (exclusive) | 2.932459 | 21.065358 | unknown |
+| Reward head | 1.801899 | 12.943965 | unknown |
+| Terminal Q ensemble | 2.011968 | 14.453001 | unknown |
+| Uninstrumented planner work | 1.756955 | 12.621112 | unknown |
+
+### arch-td-h200-orig30-n64-i3-h3
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=3, E=8.
+
+**Total: 11.202703 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 31.8% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/horizon-3/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.154187 | 1.376335 | unknown |
+| Policy prior (pi) | 2.192736 | 19.573277 | unknown |
+| Latent dynamics (next) | 1.659573 | 14.814044 | unknown |
+| Trajectory scoring (exclusive) | 2.193952 | 19.58413 | unknown |
+| Reward head | 1.145867 | 10.228484 | unknown |
+| Terminal Q ensemble | 2.138144 | 19.085966 | unknown |
+| Uninstrumented planner work | 1.718244 | 15.337764 | unknown |
+
+### arch-td-h200-orig30-n64-i3-h7
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=7, E=8.
+
+**Total: 19.046615 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 57.3% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/horizon-7/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.149184 | 0.783257 | unknown |
+| Policy prior (pi) | 3.585248 | 18.823545 | unknown |
+| Latent dynamics (next) | 4.076192 | 21.401136 | unknown |
+| Trajectory scoring (exclusive) | 4.293845 | 22.543877 | unknown |
+| Reward head | 2.571691 | 13.502088 | unknown |
+| Terminal Q ensemble | 2.2104 | 11.605212 | unknown |
+| Uninstrumented planner work | 2.160055 | 11.340884 | unknown |
+
+### arch-td-h200-orig30-n64-i1-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=1, H=5, E=8.
+
+**Total: 6.621876 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 32.8% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/iterations-1/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.1392 | 2.102123 | unknown |
+| Policy prior (pi) | 1.929365 | 29.136234 | unknown |
+| Latent dynamics (next) | 1.201867 | 18.149942 | unknown |
+| Trajectory scoring (exclusive) | 0.943765 | 14.252234 | unknown |
+| Reward head | 0.537312 | 8.114196 | unknown |
+| Terminal Q ensemble | 0.685013 | 10.344702 | unknown |
+| Uninstrumented planner work | 1.185353 | 17.900567 | unknown |
+
+### arch-td-h200-orig30-n64-i6-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=6, H=5, E=8.
+
+**Total: 27.173637 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 36.0% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-0EsB7MhJ/iterations-6/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.154688 | 0.569258 | unknown |
+| Policy prior (pi) | 4.060896 | 14.944249 | unknown |
+| Latent dynamics (next) | 5.123851 | 18.855962 | unknown |
+| Trajectory scoring (exclusive) | 6.70144 | 24.66155 | unknown |
+| Reward head | 3.823936 | 14.072227 | unknown |
+| Terminal Q ensemble | 4.349344 | 16.005748 | unknown |
+| Uninstrumented planner work | 2.959482 | 10.891006 | unknown |
+
+### arch-td-h200-diag300-n64-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=5, E=8.
+
+**Total: 12.366388 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 33.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/baseline/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.125515 | 1.014966 | unknown |
+| Policy prior (pi) | 2.390197 | 19.328177 | unknown |
+| Latent dynamics (next) | 2.255765 | 18.241101 | unknown |
+| Trajectory scoring (exclusive) | 2.636512 | 21.319984 | unknown |
+| Reward head | 1.50976 | 12.208577 | unknown |
+| Terminal Q ensemble | 1.798891 | 14.546613 | unknown |
+| Uninstrumented planner work | 1.649748 | 13.340582 | unknown |
+
+### arch-td-h200-diag300-n256-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=256, I=3, H=5, E=8.
+
+**Total: 15.951582 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 55.8% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/samples-256/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.163883 | 1.027376 | unknown |
+| Policy prior (pi) | 2.966741 | 18.598415 | unknown |
+| Latent dynamics (next) | 3.005995 | 18.844493 | unknown |
+| Trajectory scoring (exclusive) | 3.449472 | 21.62464 | unknown |
+| Reward head | 2.127072 | 13.334552 | unknown |
+| Terminal Q ensemble | 2.099189 | 13.159757 | unknown |
+| Uninstrumented planner work | 2.13923 | 13.410768 | unknown |
+
+### arch-td-h200-diag300-n1024-i3-h5
+
+TD-MPC2 / cheetah-run / H200 — N=1024, I=3, H=5, E=8.
+
+**Total: 16.012733 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 56.7% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/samples-1024/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.152384 | 0.951643 | unknown |
+| Policy prior (pi) | 2.9632 | 18.505273 | unknown |
+| Latent dynamics (next) | 3.026891 | 18.903023 | unknown |
+| Trajectory scoring (exclusive) | 3.530006 | 22.04499 | unknown |
+| Reward head | 2.140288 | 13.366163 | unknown |
+| Terminal Q ensemble | 2.175989 | 13.589118 | unknown |
+| Uninstrumented planner work | 2.023976 | 12.63979 | unknown |
+
+### arch-td-h200-diag300-n64-i3-h3
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=3, E=8.
+
+**Total: 10.228795 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 38.5% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/horizon-3/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.149803 | 1.464519 | unknown |
+| Policy prior (pi) | 2.020064 | 19.748797 | unknown |
+| Latent dynamics (next) | 1.502379 | 14.687738 | unknown |
+| Trajectory scoring (exclusive) | 2.005099 | 19.602491 | unknown |
+| Reward head | 1.048875 | 10.254137 | unknown |
+| Terminal Q ensemble | 1.890848 | 18.48554 | unknown |
+| Uninstrumented planner work | 1.611729 | 15.756778 | unknown |
+
+### arch-td-h200-diag300-n64-i3-h7
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=3, H=7, E=8.
+
+**Total: 16.567368 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 33.6% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/horizon-7/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.138112 | 0.833639 | unknown |
+| Policy prior (pi) | 3.070571 | 18.533847 | unknown |
+| Latent dynamics (next) | 3.430795 | 20.708145 | unknown |
+| Trajectory scoring (exclusive) | 3.796011 | 22.912574 | unknown |
+| Reward head | 2.264587 | 13.668958 | unknown |
+| Terminal Q ensemble | 1.904384 | 11.494789 | unknown |
+| Uninstrumented planner work | 1.96291 | 11.848048 | unknown |
+
+### arch-td-h200-diag300-n64-i1-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=1, H=5, E=8.
+
+**Total: 7.925136 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 47.7% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/iterations-1/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.162219 | 2.046888 | unknown |
+| Policy prior (pi) | 2.255243 | 28.456832 | unknown |
+| Latent dynamics (next) | 1.500448 | 18.932773 | unknown |
+| Trajectory scoring (exclusive) | 1.14592 | 14.459311 | unknown |
+| Reward head | 0.674891 | 8.515824 | unknown |
+| Terminal Q ensemble | 0.747552 | 9.432671 | unknown |
+| Uninstrumented planner work | 1.438864 | 18.155701 | unknown |
+
+### arch-td-h200-diag300-n64-i6-h5
+
+TD-MPC2 / cheetah-run / H200 — N=64, I=6, H=5, E=8.
+
+**Total: 26.629994 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 42.4% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-zqPp5mIo/iterations-6/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.147275 | 0.553041 | unknown |
+| Policy prior (pi) | 3.903403 | 14.657918 | unknown |
+| Latent dynamics (next) | 4.882336 | 18.333974 | unknown |
+| Trajectory scoring (exclusive) | 6.631616 | 24.902807 | unknown |
+| Reward head | 3.734699 | 14.024407 | unknown |
+| Terminal Q ensemble | 4.324917 | 16.240775 | unknown |
+| Uninstrumented planner work | 3.005748 | 11.287079 | unknown |
+
+### arch-td-a40-grid-n1024-i3-h5
+
+TD-MPC2 / cheetah-run / A40 — N=1024, I=3, H=5, E=8.
+
+**Total: 23.800605 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 35.7% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-mWw8oczH/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.246443 | 1.035447 | unknown |
+| Policy prior (pi) | 4.194304 | 17.622678 | unknown |
+| Latent dynamics (next) | 5.110443 | 21.471902 | unknown |
+| Trajectory scoring (exclusive) | 5.201579 | 21.854817 | unknown |
+| Reward head | 3.378859 | 14.196524 | unknown |
+| Terminal Q ensemble | 3.244373 | 13.631474 | unknown |
+| Uninstrumented planner work | 2.424605 | 10.187158 | unknown |
+
+### arch-td-a40-grid-n64-i6-h5
+
+TD-MPC2 / cheetah-run / A40 — N=64, I=6, H=5, E=8.
+
+**Total: 42.126942 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 34.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/tdmpc2-cheetah/captures/platform-study-2026-11/study-tdmpc2-eFE77ooh/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Encode observation | 0.196608 | 0.466704 | unknown |
+| Policy prior (pi) | 5.821099 | 13.817995 | unknown |
+| Latent dynamics (next) | 9.169579 | 21.766542 | unknown |
+| Trajectory scoring (exclusive) | 11.05408 | 26.23993 | unknown |
+| Reward head | 6.729728 | 15.974879 | unknown |
+| Terminal Q ensemble | 5.234688 | 12.425986 | unknown |
+| Uninstrumented planner work | 3.921161 | 9.307964 | unknown |
+
+### arch-dino-a40-grid-n16-i3-h5
+
+DINO-WM / PushT / A40 — N=16, I=3, H=5, E=8.
+
+**Total: 787.311018 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-faV5e9Wg/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 1.037152 | 0.131733 | unknown |
+| Encode observation | 130.900649 | 16.626295 | unknown |
+| Rollout (exclusive) | 1.424369 | 0.180916 | unknown |
+| Encode actions | 0.118784 | 0.015087 | unknown |
+| Predictor | 651.112109 | 82.700749 | unknown |
+| Goal scoring (exclusive) | 0.162133 | 0.020593 | unknown |
+| Uninstrumented planner work | 2.555821 | 0.324627 | unknown |
+
+### arch-dino-a40-grid-n64-i6-h5
+
+DINO-WM / PushT / A40 — N=64, I=6, H=5, E=8.
+
+**Total: 6111.05993 ms.** mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; instrumented pass adds 0.2% overhead; not clean latency. Sample: 1 process(es), 3 call(s). [source](evidence/dino-wm-pusht/captures/platform-study-2026-11/study-dino-r9pK7Hnx/first_step-0.json)
+
+| Stage | Stage ms | Share % | Bound class |
+| --- | --- | --- | --- |
+| Preprocess | 1.145984 | 0.018753 | unknown |
+| Encode observation | 964.559538 | 15.783834 | unknown |
+| Rollout (exclusive) | 9.596569 | 0.157036 | unknown |
+| Encode actions | 0.268971 | 0.004401 | unknown |
+| Predictor | 5130.093241 | 83.947683 | unknown |
+| Goal scoring (exclusive) | 0.763221 | 0.012489 | unknown |
+| Uninstrumented planner work | 4.632406 | 0.075804 | unknown |
+
 ### tyler-a40-dec04-n64-i3
 
 DINO-WM / Reach-v3 / A40 — N=64, I=3, H=3, E=8.
@@ -705,9 +1335,9 @@ DINO-WM / Reach-v3 / A40 — N=64, I=3, H=3, E=8.
 
 | Workload / source | Missing evidence |
 | --- | --- |
-| H200, all workloads | No accessible complete stage-share denominator. Architecture has reported clean latency and interventions only. |
-| Architecture cheetah-run | Complete stage maps remain in inaccessible raw artifacts. cyz4 is a separate cheetah study/configuration. |
-| Architecture PushT A40 | Two reported kernel sums retained; no compatible complete total. Their timing domain differs from clean latency. |
+| H200, all workloads | Architecture PushT and cheetah-run have instrumented-pass stage shares (one process). No H200 counters, energy, or Reach-v2/Reach-v3 captures. |
+| Architecture cheetah-run | Stage maps use exclusive CUDA-stream ranges plus an uninstrumented remainder; their timing domain differs from cyz4's CUDA-event groups. |
+| Architecture PushT | Instrumented-pass denominators include profiling overhead; they are not clean latency. |
 | vpal2 A40 historical | Original batch-1 profiles lack planner shares; newer DINO captures above provide complete native GPU kernel shares, excluding host gaps and copies. |
 | vpal2 A100 | Clean planner calls and separate microbenchmarks; no measured planner-stage breakdown. |
 
@@ -759,9 +1389,9 @@ TD Reach/cyz4 counter rows use I=6/H=3 and occurrence-weighted cold replay. Cove
 | cyz4-cheetah-a40-n1024-i6-h3 | Estimate tail | 22.38795 | 7.170811 | 320.297787 | 100 | memory-side | 57.002868 | mixed |
 | cyz4-cheetah-a40-n1024-i6-h3 | Update distribution | 0.016075 | 0.000107 | 6.679712 | 100 | memory-side | 1.188777 | unknown |
 | cyz4-cheetah-a40-n1024-i6-h3 | Select action | 0.100161 | 0.000553 | 5.518313 | 100 | memory-side | 0.982085 | unknown |
-| arch-td-a40-baseline | Candidate dynamics, N64 | 15.563408 | 1.728 | 111.009 | 100 | NA | NA | unknown |
-| arch-td-a40-n1024-counter | Candidate dynamics, N1024 | 41.203371 | 8.082 | 196.149 | 100 | NA | NA | unknown |
-| arch-dino-a40-baseline | Predictor, one early window | 21.960958 | 10.335 | 470.595 | 100 | NA | NA | mixed |
+| arch-td-a40-baseline | Candidate dynamics, N64 | 15.563568 | 1.727695 | 111.008916 | 100 | NA | NA | unknown |
+| arch-td-a40-n1024-counter | Candidate dynamics, N1024 | 41.204149 | 8.082156 | 196.149087 | 100 | NA | NA | unknown |
+| arch-dino-a40-baseline | Predictor, one early window | 21.961935 | 10.335176 | 470.594956 | 100 | NA | NA | mixed |
 | vpal-a40-dec-dino-pusht | wm/predict_final | 21.892998 | 10.141981 | 463.252264 | 100 | memory-side | 82.470743 | unknown |
 | vpal-a40-dec-dino-pusht | wm/predict_step_2 | 26.412691 | 11.376761 | 430.730881 | 100 | memory-side | 76.681106 | unknown |
 | vpal-a40-dec-dino-pusht | wm/predict_step_1 | 31.114434 | 12.07873 | 388.203445 | 100 | memory-side | 69.110135 | unknown |
@@ -993,12 +1623,12 @@ Paired-pass baselines differ from clean baselines above. No energy savings are i
 | cyz4-cheetah-a40-n512-i6-h3 | torch.inference_mode | 25.713347 | 24.033856 | 6.531592 | 3 | NA | NA | NA |
 | tyler-a40-nov17-comparison | within-decision visual/proprio history reuse | 3109.442431 | 2783.127996 | 10.494307 | 3 | 30 | NA | NA |
 | tyler-a40-dec01-comparison | within-decision visual/proprio history reuse | 3063.664684 | 2743.822569 | 10.439854 | 3 | 30 | NA | NA |
-| arch-td-a40-baseline | CUDA graph replay | 17.62 | 3.51 | 80.09 | 3 | 90 | NA | NA |
-| arch-td-h200-baseline | CUDA graph replay | 10.61 | 3.1 | 70.81 | 3 | 90 | NA | NA |
-| arch-dino-a40-baseline | within-decision history reuse | 3091.21 | 2765.42 | 10.54 | 3 | 90 | NA | NA |
-| arch-dino-h200-baseline | within-decision history reuse | 847.56 | 739.27 | 12.78 | 3 | 90 | NA | NA |
-| arch-td-a40-grid-n1024-i3-h5 | CUDA graph replay | 18.06 | 9.66 | 46.511628 | 3 | 90 | NA | NA |
-| arch-td-a40-grid-n64-i6-h5 | CUDA graph replay | 31.25 | 6.34 | 79.712 | 3 | 90 | NA | NA |
+| arch-td-a40-baseline | CUDA graph replay | 17.624879 | 3.508866 | 80.091404 | 3 | NA | NA | NA |
+| arch-td-a40-grid-n1024-i3-h5 | CUDA graph replay | 18.060979 | 9.661596 | 46.505688 | 3 | NA | NA | NA |
+| arch-td-a40-grid-n64-i6-h5 | CUDA graph replay | 31.250327 | 6.33967 | 79.713267 | 3 | NA | NA | NA |
+| arch-td-h200-baseline | CUDA graph replay | 10.611801 | 3.097818 | 70.807799 | 3 | NA | NA | NA |
+| arch-dino-a40-baseline | within-decision history reuse | 3091.2113 | 2765.424192 | 10.539141 | 3 | NA | NA | NA |
+| arch-dino-h200-baseline | within-decision history reuse | 847.564587 | 739.271754 | 12.776942 | 3 | NA | NA | NA |
 | vpal-dec03-energy-dino-a40-n64-first_step | history reuse | 3045.808699 | 2724.631097 | 10.544904 | 1 | 1 | 882.2128 | 785.741237 |
 | vpal-dec03-energy-dino-a40-n64-warm_start | history reuse | 3051.29076 | 2731.980248 | 10.464768 | 1 | 1 | 886.798333 | 791.279247 |
 | vpal-dec03-energy-tdmpc2-a40-n512-i6-h3-first_step | CUDA graph | 23.746207 | 8.683697 | 63.431226 | 1 | 1 | 3.347056 | 2.135176 |
@@ -1050,17 +1680,42 @@ Separate-pass allocated peaks; capacity is not DRAM traffic. Raw bytes and addit
 | tyler-a40-dec01-comparison | 2 | True | 4118.435547 |
 | vpal-a40-dino-component | NA | NA | 588.361816 |
 | vpal-a40-td-component | NA | NA | 70.016602 |
-| arch-dino-a40-baseline | NA | NA | 4065.16 |
-| arch-dino-h200-baseline | NA | NA | 4088.16 |
-| arch-td-a40-baseline | NA | NA | 41.73 |
-| arch-td-h200-baseline | NA | NA | 65.61 |
-| arch-dino-h200-grid-n16-i3-h5 | NA | NA | 1177.8 |
-| arch-dino-h200-grid-n64-i3-h5 | NA | NA | 4088.16 |
-| arch-dino-h200-grid-n256-i3-h5 | NA | NA | 15729.48 |
-| arch-dino-h200-grid-n64-i3-h3 | NA | NA | 3952.83 |
-| arch-dino-h200-grid-n64-i3-h7 | NA | NA | 4165.49 |
-| arch-dino-h200-grid-n64-i1-h5 | NA | NA | 3972.16 |
-| arch-dino-h200-grid-n64-i6-h5 | NA | NA | 4088.16 |
+| arch-dino-a40-baseline | NA | NA | 4065.158691 |
+| arch-dino-h200-baseline | NA | NA | 4088.158203 |
+| arch-td-a40-baseline | NA | NA | 41.732422 |
+| arch-td-h200-baseline | NA | NA | 65.607422 |
+| arch-dino-h200-grid-n16-i3-h5 | NA | NA | 1177.800293 |
+| arch-dino-h200-grid-n64-i3-h5 | NA | NA | 4088.158691 |
+| arch-dino-h200-grid-n256-i3-h5 | NA | NA | 15729.482422 |
+| arch-dino-h200-grid-n64-i3-h3 | NA | NA | 3952.828613 |
+| arch-dino-h200-grid-n64-i3-h7 | NA | NA | 4165.492188 |
+| arch-dino-h200-grid-n64-i1-h5 | NA | NA | 3972.163574 |
+| arch-dino-h200-grid-n64-i6-h5 | NA | NA | 4088.158691 |
+| arch-td-h200-grid-n64-i3-h5 | NA | NA | 65.607422 |
+| arch-td-h200-grid-n256-i3-h5 | NA | NA | 76.619141 |
+| arch-td-h200-grid-n1024-i3-h5 | NA | NA | 118.584961 |
+| arch-td-h200-grid-n64-i3-h3 | NA | NA | 65.599609 |
+| arch-td-h200-grid-n64-i3-h7 | NA | NA | 65.615723 |
+| arch-td-h200-grid-n64-i1-h5 | NA | NA | 65.604004 |
+| arch-td-h200-grid-n64-i6-h5 | NA | NA | 65.607422 |
+| arch-td-h200-orig30-n64-i3-h5 | NA | NA | 65.607422 |
+| arch-td-h200-orig30-n256-i3-h5 | NA | NA | 76.619141 |
+| arch-td-h200-orig30-n1024-i3-h5 | NA | NA | 118.584961 |
+| arch-td-h200-orig30-n64-i3-h3 | NA | NA | 65.599609 |
+| arch-td-h200-orig30-n64-i3-h7 | NA | NA | 65.615723 |
+| arch-td-h200-orig30-n64-i1-h5 | NA | NA | 65.604004 |
+| arch-td-h200-orig30-n64-i6-h5 | NA | NA | 65.607422 |
+| arch-td-h200-diag300-n64-i3-h5 | NA | NA | 65.607422 |
+| arch-td-h200-diag300-n256-i3-h5 | NA | NA | 76.619141 |
+| arch-td-h200-diag300-n1024-i3-h5 | NA | NA | 118.584961 |
+| arch-td-h200-diag300-n64-i3-h3 | NA | NA | 65.599609 |
+| arch-td-h200-diag300-n64-i3-h7 | NA | NA | 65.615723 |
+| arch-td-h200-diag300-n64-i1-h5 | NA | NA | 65.604004 |
+| arch-td-h200-diag300-n64-i6-h5 | NA | NA | 65.607422 |
+| arch-td-a40-grid-n1024-i3-h5 | NA | NA | 94.709961 |
+| arch-td-a40-grid-n64-i6-h5 | NA | NA | 41.732422 |
+| arch-dino-a40-grid-n16-i3-h5 | NA | NA | 1154.800293 |
+| arch-dino-a40-grid-n64-i6-h5 | NA | NA | 4065.158691 |
 | tyler-a40-dec04-n64-i3 | 0 | False | 4062.428223 |
 | tyler-a40-dec04-n64-i3 | 1 | False | 4062.428223 |
 | tyler-a40-dec04-n64-i3 | 2 | False | 4062.428223 |
@@ -1106,7 +1761,7 @@ Our retained evidence is organized by [model and workload](evidence/README.md). 
 | mjbove2 Reach | [report](evidence/tdmpc2-reachv2/2026-10-18-completion/report.md); A40 N1024 tail/update/action counters absent; new H200 sweep has no captures. |
 | cyz4 cheetah | [report](evidence/tdmpc2-cheetah/studies/2026-11-18-cheetah-run/completion/report.md); A40 all seven counter groups covered at N256/512/1024; A100 counters unavailable; no H200 captures. |
 | cyz4 isolated energy / shapes | [energy](evidence/tdmpc2-cheetah/studies/2026-11-18-cheetah-run/stage-energy/stage_energy_summary.csv); [shapes](evidence/tdmpc2-cheetah/studies/2026-11-18-cheetah-run/stage-energy/stage_shapes_summary.csv). |
-| Architecture | [report](evidence/cross-model-comparisons/platform-study/gpu-study-results.md); raw directory `/u/lfan2/hwwm-characterization/results` denied access. No integrated energy. H200 TD native grid has documented instability. |
+| Architecture | [report](evidence/cross-model-comparisons/platform-study/gpu-study-results.md); [raw capture index](evidence/cross-model-comparisons/platform-study/README.md). Profiler traces and `.ncu-rep` binaries are not committed. No energy or power measured. H200 TD native grid has documented instability. |
 | Tyler | A40 November: one native clean process / one diagnostic stage call. December: three diagnostic calls; original December-1 counter probe rejected `--units`. New December sweep counters are retained separately above. No committed H200 capture. |
 | vpal2 | [index](evidence/cross-model-comparisons/original-index.md); historical A40 components plus new full DINO counter captures, paired decision energy, and isolated TD energy; A100 eight planner sweep cells, N600/I30 absent. No H200 captures. |
 

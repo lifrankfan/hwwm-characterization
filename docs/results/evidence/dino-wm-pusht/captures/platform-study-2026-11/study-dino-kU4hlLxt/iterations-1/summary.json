@@ -1,0 +1,19 @@
+[
+  {
+    "case": "first_step",
+    "model": "dino",
+    "gpu": "NVIDIA H200",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 285.5165069922805,
+    "min_block_median_ms": 284.98276849859394,
+    "max_block_median_ms": 286.1579889722634,
+    "mean_block_p95_ms": 291.7362452339148,
+    "reports": [
+      "results/study-dino-kU4hlLxt/iterations-1/first_step-0.json",
+      "results/study-dino-kU4hlLxt/iterations-1/first_step-1.json",
+      "results/study-dino-kU4hlLxt/iterations-1/first_step-2.json"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+Tue Nov 10 16:24:48 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:C7:00.0 Off |                    0 |
+|  0%   26C    P8             27W /  300W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+end_to_end {'wall_ms_median': 119.22889202833176, 'wall_ms_p95': 119.43547998089343, 'wall_ms_samples': [119.37103897798806, 119.43547998089343, 119.21740102116019, 119.22889202833176, 119.22002490609884], 'cuda_stream_ms_samples': [119.30604553222656, 119.40003204345703, 119.18185424804688, 119.19379425048828, 119.18428802490234], 'cuda_stream_ms_median': 119.19379425048828, 'peak_allocated_mib': 1101.12939453125, 'peak_reserved_mib': 1558.0, 'peak_incremental_allocated_mib': 922.9765625}
+STAGE:2026-11-10 16:25:05 2923453:2923453 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-11-10 16:25:05 2923453:2923453 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-11-10 16:25:05 2923453:2923453 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+Saved results/dino-23726057.json

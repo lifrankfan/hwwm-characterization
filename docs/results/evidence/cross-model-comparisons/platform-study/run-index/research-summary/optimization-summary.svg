@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="486pt" viewBox="0 0 864 486" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-17T16:32:09.804773</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.5.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 486 
+L 864 486 
+L 864 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 73.44 388.8 
+L 838.08 388.8 
+L 838.08 140.94 
+L 73.44 140.94 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="fill: #0b0b0b; font: 15px 'sans-serif'; text-anchor: middle" x="169.02" y="403.697656" transform="rotate(-0, 169.02, 403.697656)">A40</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="fill: #0b0b0b; font: 15px 'sans-serif'; text-anchor: middle" x="328.32" y="403.697656" transform="rotate(-0, 328.32, 403.697656)">H200</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="fill: #0b0b0b; font: 15px 'sans-serif'; text-anchor: middle" x="583.2" y="403.697656" transform="rotate(-0, 583.2, 403.697656)">A40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="fill: #0b0b0b; font: 15px 'sans-serif'; text-anchor: middle" x="742.5" y="403.697656" transform="rotate(-0, 742.5, 403.697656)">H200</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 73.44 388.8 
+L 838.08 388.8 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #e1e0d9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_5">
+      <text style="fill: #898781; font: 14px 'sans-serif'; text-anchor: end" x="69.94" y="394.118906" transform="rotate(-0, 69.94, 394.118906)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 73.44 333.474107 
+L 838.08 333.474107 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #e1e0d9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_6">
+      <text style="fill: #898781; font: 14px 'sans-serif'; text-anchor: end" x="69.94" y="338.793013" transform="rotate(-0, 69.94, 338.793013)">25</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 73.44 278.148214 
+L 838.08 278.148214 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #e1e0d9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_7">
+      <text style="fill: #898781; font: 14px 'sans-serif'; text-anchor: end" x="69.94" y="283.467121" transform="rotate(-0, 69.94, 283.467121)">50</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 73.44 222.822321 
+L 838.08 222.822321 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #e1e0d9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="fill: #898781; font: 14px 'sans-serif'; text-anchor: end" x="69.94" y="228.141228" transform="rotate(-0, 69.94, 228.141228)">75</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 73.44 167.496429 
+L 838.08 167.496429 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #e1e0d9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="fill: #898781; font: 14px 'sans-serif'; text-anchor: end" x="69.94" y="172.815335" transform="rotate(-0, 69.94, 172.815335)">100%</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="fill: #52514e; font: 14px 'sans-serif'; text-anchor: middle" x="23.00375" y="264.87" transform="rotate(-90, 23.00375, 264.87)">Decision latency, native = 100%</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 102.9105 388.8 
+L 166.6305 388.8 
+L 166.6305 167.496429 
+L 102.9105 167.496429 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #c3c2b7"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 171.4095 388.8 
+L 235.1295 388.8 
+L 235.1295 344.741566 
+L 171.4095 344.741566 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 262.2105 388.8 
+L 325.9305 388.8 
+L 325.9305 167.496429 
+L 262.2105 167.496429 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #c3c2b7"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 330.7095 388.8 
+L 394.4295 388.8 
+L 394.4295 324.196618 
+L 330.7095 324.196618 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 517.0905 388.8 
+L 580.8105 388.8 
+L 580.8105 167.496429 
+L 517.0905 167.496429 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #c3c2b7"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 585.5895 388.8 
+L 649.3095 388.8 
+L 649.3095 190.819923 
+L 585.5895 190.819923 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 676.3905 388.8 
+L 740.1105 388.8 
+L 740.1105 167.496429 
+L 676.3905 167.496429 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #c3c2b7"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 744.8895 388.8 
+L 808.6095 388.8 
+L 808.6095 195.772257 
+L 744.8895 195.772257 
+z
+" clip-path="url(#p16160d91b5)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 73.44 388.8 
+L 838.08 388.8 
+" style="fill: none; stroke: #c3c2b7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 203.2695 345.196426 
+L 203.2695 344.065478 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5"/>
+   </g>
+   <g id="text_11">
+    <text style="fill: #0b0b0b; font: 13px 'sans-serif'; text-anchor: middle" x="134.7705" y="186.22654" transform="rotate(-0, 134.7705, 186.22654)">17.6 ms</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #ffffff; font: 13px 'sans-serif'; text-anchor: middle" x="203.2695" y="363.926538" transform="rotate(-0, 203.2695, 363.926538)">3.5 ms</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #0b0b0b; font: 700 20px 'sans-serif'; text-anchor: middle" x="203.2695" y="335.480032" transform="rotate(-0, 203.2695, 335.480032)">−80%</text>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 362.5695 329.420722 
+L 362.5695 321.018394 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5"/>
+   </g>
+   <g id="text_14">
+    <text style="fill: #0b0b0b; font: 13px 'sans-serif'; text-anchor: middle" x="294.0705" y="186.22654" transform="rotate(-0, 294.0705, 186.22654)">10.6 ms</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #ffffff; font: 13px 'sans-serif'; text-anchor: middle" x="362.5695" y="348.150834" transform="rotate(-0, 362.5695, 348.150834)">3.1 ms</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #0b0b0b; font: 700 20px 'sans-serif'; text-anchor: middle" x="362.5695" y="312.432947" transform="rotate(-0, 362.5695, 312.432947)">−71%</text>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 617.4495 190.840704 
+L 617.4495 190.791051 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5"/>
+   </g>
+   <g id="text_17">
+    <text style="fill: #0b0b0b; font: 13px 'sans-serif'; text-anchor: middle" x="548.9505" y="186.22654" transform="rotate(-0, 548.9505, 186.22654)">3,091 ms</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #ffffff; font: 13px 'sans-serif'; text-anchor: middle" x="617.4495" y="209.570816" transform="rotate(-0, 617.4495, 209.570816)">2,765 ms</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #0b0b0b; font: 700 20px 'sans-serif'; text-anchor: middle" x="617.4495" y="182.205604" transform="rotate(-0, 617.4495, 182.205604)">−11%</text>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 776.7495 195.843166 
+L 776.7495 195.64414 
+" clip-path="url(#p16160d91b5)" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5"/>
+   </g>
+   <g id="text_20">
+    <text style="fill: #0b0b0b; font: 13px 'sans-serif'; text-anchor: middle" x="708.2505" y="186.22654" transform="rotate(-0, 708.2505, 186.22654)">848 ms</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #ffffff; font: 13px 'sans-serif'; text-anchor: middle" x="776.7495" y="214.573278" transform="rotate(-0, 776.7495, 214.573278)">739 ms</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #0b0b0b; font: 700 20px 'sans-serif'; text-anchor: middle" x="776.7495" y="187.058694" transform="rotate(-0, 776.7495, 187.058694)">−13%</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #0b0b0b; font: 700 17px 'sans-serif'; text-anchor: middle" x="248.67" y="434.912879" transform="rotate(-0, 248.67, 434.912879)">TD-MPC2</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #52514e; font: 13px 'sans-serif'; text-anchor: middle" x="248.67" y="449.57779" transform="rotate(-0, 248.67, 449.57779)">native vs. graph replay</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #0b0b0b; font: 700 17px 'sans-serif'; text-anchor: middle" x="662.85" y="434.912879" transform="rotate(-0, 662.85, 434.912879)">DINO-WM</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #52514e; font: 13px 'sans-serif'; text-anchor: middle" x="662.85" y="449.57779" transform="rotate(-0, 662.85, 449.57779)">native vs. cached initial encoding</text>
+   </g>
+  </g>
+  <g id="text_27">
+   <text style="fill: #0b0b0b; font: 700 17px 'sans-serif'" transform="translate(25.92 29.927344)">Graph replay cuts TD-MPC2 decision latency by 71–80%;</text>
+   <text style="fill: #0b0b0b; font: 700 17px 'sans-serif'" transform="translate(25.92 49.096437)">encoder caching cuts DINO-WM decision latency by only 11–13%</text>
+  </g>
+  <g id="text_28">
+   <text style="fill: #52514e; font: 14px 'sans-serif'; text-anchor: start" x="25.92" y="90.827812" transform="rotate(-0, 25.92, 90.827812)">64 candidates, horizon 5, 3 planning iterations, FP32</text>
+  </g>
+  <g id="text_29">
+   <text style="fill: #898781; font: 11px 'sans-serif'; text-anchor: start" x="25.92" y="471.42" transform="rotate(-0, 25.92, 471.42)">Bars: mean of three process-block medians, 30 alternating native/optimized pairs each; whiskers: block range. Latencies are not a model ranking.</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_12">
+    <path d="M 31.608 122.33 
+L 45.608 122.33 
+L 45.608 109.8 
+L 31.608 109.8 
+z
+" style="fill: #c3c2b7; stroke: #c3c2b7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_30">
+    <text style="fill: #0b0b0b; font: 14px 'sans-serif'; text-anchor: start" x="56.808" y="120.86" transform="rotate(-0, 56.808, 120.86)">Native</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 124.539563 122.33 
+L 138.539563 122.33 
+L 138.539563 109.8 
+L 124.539563 109.8 
+z
+" style="fill: #2a78d6; stroke: #2a78d6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_31">
+    <text style="fill: #0b0b0b; font: 14px 'sans-serif'; text-anchor: start" x="149.739563" y="120.86" transform="rotate(-0, 149.739563, 120.86)">Optimized</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p16160d91b5">
+   <rect x="73.44" y="140.94" width="764.64" height="247.86"/>
+  </clipPath>
+ </defs>
+</svg>

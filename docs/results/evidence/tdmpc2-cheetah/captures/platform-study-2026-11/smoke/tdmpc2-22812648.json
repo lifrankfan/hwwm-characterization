@@ -1,0 +1,112 @@
+{
+  "model": "tdmpc2",
+  "torch": "2.7.1+cu126",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "cuda_runtime": "12.6",
+  "dtype": "float32",
+  "seed": 1,
+  "float32_matmul_precision": "highest",
+  "checkpoint": "checkpoints/tdmpc2/cheetah-run-1.pt",
+  "checkpoint_sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+  "workload": {
+    "task": "cheetah-run",
+    "observation": "DMControl reset state, seed 1",
+    "observation_dim": 17,
+    "action_dim": 6,
+    "model_size": 5,
+    "effective_iterations": 2,
+    "compile": false,
+    "t0": true,
+    "num_pi_trajs": 24
+  },
+  "parameters": {
+    "samples": 64,
+    "elites": 8,
+    "horizon": 3,
+    "iterations": 2,
+    "warmup": 2,
+    "repeats": 5
+  },
+  "action": [
+    1.0,
+    0.44719767570495605,
+    1.0,
+    0.2835615873336792,
+    -1.0,
+    1.0
+  ],
+  "stages": {
+    "observation_h2d": {
+      "wall_ms_median": 0.07161404937505722,
+      "wall_ms_p95": 0.09331502951681614,
+      "cuda_stream_ms_median": 0.04678399860858917,
+      "peak_allocated_mib": 38.279296875,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 0.00048828125
+    },
+    "encode_observation": {
+      "wall_ms_median": 0.21568499505519867,
+      "wall_ms_p95": 0.21885999012738466,
+      "cuda_stream_ms_median": 0.19049599766731262,
+      "peak_allocated_mib": 39.28173828125,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 1.0029296875
+    },
+    "dynamics_step": {
+      "wall_ms_median": 0.3016359405592084,
+      "wall_ms_p95": 0.3072660183534026,
+      "cuda_stream_ms_median": 0.2766079902648926,
+      "peak_allocated_mib": 39.6552734375,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 1.37646484375
+    },
+    "reward_prediction": {
+      "wall_ms_median": 0.2557589905336499,
+      "wall_ms_p95": 0.43301109690219164,
+      "cuda_stream_ms_median": 0.23119999468326569,
+      "peak_allocated_mib": 39.6552734375,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 1.37646484375
+    },
+    "policy_prior": {
+      "wall_ms_median": 0.5593079840764403,
+      "wall_ms_p95": 0.5695270374417305,
+      "cuda_stream_ms_median": 0.533951997756958,
+      "peak_allocated_mib": 39.52880859375,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 1.25
+    },
+    "terminal_value": {
+      "wall_ms_median": 0.8958189282566309,
+      "wall_ms_p95": 0.9071599924936891,
+      "cuda_stream_ms_median": 0.8692160248756409,
+      "peak_allocated_mib": 41.533203125,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 3.25439453125
+    },
+    "trajectory_scoring": {
+      "wall_ms_median": 3.11064999550581,
+      "wall_ms_p95": 3.1790989451110363,
+      "cuda_stream_ms_median": 3.082240104675293,
+      "peak_allocated_mib": 41.66552734375,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 3.38671875
+    },
+    "planning": {
+      "wall_ms_median": 9.234817931428552,
+      "wall_ms_p95": 9.447777993045747,
+      "cuda_stream_ms_median": 9.20787239074707,
+      "peak_allocated_mib": 41.85400390625,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 3.5751953125
+    },
+    "end_to_end": {
+      "wall_ms_median": 9.244116023182869,
+      "wall_ms_p95": 9.270714945159853,
+      "cuda_stream_ms_median": 9.213279724121094,
+      "peak_allocated_mib": 41.8544921875,
+      "peak_reserved_mib": 94.0,
+      "peak_incremental_allocated_mib": 3.57568359375
+    }
+  }
+}

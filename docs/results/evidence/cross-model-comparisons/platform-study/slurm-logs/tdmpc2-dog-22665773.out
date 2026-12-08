@@ -1,0 +1,72 @@
+Sun Oct  4 17:02:00 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:C7:00.0 Off |                    0 |
+|  0%   36C    P0             40W /  300W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+GPU: NVIDIA A40 torch: 2.7.1+cu126
+Work dir: /u/lfan2/hwwm-characterization/tdmpc2/tdmpc2/logs/dog-run/1/gpu_smoke_default
+Episode length: 500
+Discount factor: 0.99
+------------------------------------------
+  Task:           Dog Run
+  Steps:          2,600
+  Observations:   (223,)
+  Actions:        38
+  Experiment:     gpu_smoke_default
+------------------------------------------
+Wandb disabled.
+Architecture: TD-MPC2 World Model
+Encoder: ModuleDict(
+  (state): Sequential(
+    (0): NormedLinear(in_features=223, out_features=256, bias=True, act=Mish)
+    (1): NormedLinear(in_features=256, out_features=512, bias=True, act=SimNorm)
+  )
+)
+Dynamics: Sequential(
+  (0): NormedLinear(in_features=550, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): NormedLinear(in_features=512, out_features=512, bias=True, act=SimNorm)
+)
+Reward: Sequential(
+  (0): NormedLinear(in_features=550, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=101, bias=True)
+)
+Policy prior: Sequential(
+  (0): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=76, bias=True)
+)
+Q-functions: Vectorized 5x Sequential(
+  (0): NormedLinear(in_features=550, out_features=512, bias=True, dropout=0.01, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=101, bias=True)
+)
+Learnable parameters: 5,159,082
+ eval             E: 0                     I: 0                     R: 4.1                   S: 0.0                   T: 0:00:12            
+ train            E: 0                     I: 500                   R: 4.5                   S: 0.0                   T: 0:00:13            
+Buffer capacity: 2,600
+Storage required: 0.00 GB
+Using CUDA:0 memory for storage.
+ train            E: 1                     I: 1,000                 R: 6.7                   S: 0.0                   T: 0:00:14            
+ train            E: 2                     I: 1,500                 R: 6.8                   S: 0.0                   T: 0:00:16            
+ train            E: 3                     I: 2,000                 R: 7.8                   S: 0.0                   T: 0:00:17            
+ train            E: 4                     I: 2,500                 R: 6.3                   S: 0.0                   T: 0:00:18            
+Pretraining agent on seed data...
+
+Training completed successfully

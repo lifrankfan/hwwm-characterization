@@ -1,0 +1,4 @@
+configuration,directory,block,native_ms,optimized_ms,speedup
+"N64, I3",results/study-tdmpc2-wBKsqqeP,0,11.536317499121651,3.0953779933042824,3.7269495111990367
+"N64, I3",results/study-tdmpc2-wBKsqqeP,1,10.121657513082027,3.1000954913906753,3.264950238207515
+"N64, I3",results/study-tdmpc2-wBKsqqeP,2,10.177429008763283,3.09798150556162,3.2851806863573447

@@ -1,0 +1,17 @@
+{
+  "seconds": {
+    "scaled": 0.24906345599999996,
+    "base": 0.249063456,
+    "relative_error": 1.1143977547484492e-16
+  },
+  "scalar_fp32_flops": {
+    "scaled": 2574114597185.0,
+    "base": 2574114597185.0,
+    "relative_error": 0.0
+  },
+  "dram_bytes": {
+    "scaled": 117208006000.0,
+    "base": 117208008960.0,
+    "relative_error": 2.5254246926165003e-08
+  }
+}

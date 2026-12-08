@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "configuration": "baseline",
+      "samples": 64,
+      "horizon": 5,
+      "iterations": 3,
+      "a40_mean_block_median_ms": 17.560138842479017,
+      "a40_min_block_median_ms": 17.441180505556986,
+      "a40_max_block_median_ms": 17.624564527068287,
+      "a40_calls_per_block": 30,
+      "a40_directory": "results/study-tdmpc2-aPWzYZgY",
+      "h200_mean_block_median_ms": 11.274812840080509,
+      "h200_min_block_median_ms": 11.064699530834332,
+      "h200_max_block_median_ms": 11.487101000966504,
+      "h200_calls_per_block": 100,
+      "h200_directory": "results/study-tdmpc2-zG2rlnxp/baseline",
+      "a40_to_h200_ratio": 1.5574661053401244
+    },
+    {
+      "configuration": "candidates-1024",
+      "samples": 1024,
+      "horizon": 5,
+      "iterations": 3,
+      "a40_mean_block_median_ms": 17.34049334966888,
+      "a40_min_block_median_ms": 17.275668506044894,
+      "a40_max_block_median_ms": 17.427954473532736,
+      "a40_calls_per_block": 30,
+      "a40_directory": "results/study-tdmpc2-mWw8oczH",
+      "h200_mean_block_median_ms": 11.365821002982557,
+      "h200_min_block_median_ms": 11.077501520048827,
+      "h200_max_block_median_ms": 11.764161492465064,
+      "h200_calls_per_block": 100,
+      "h200_directory": "results/study-tdmpc2-zG2rlnxp/samples-1024",
+      "a40_to_h200_ratio": 1.5256701073436298
+    },
+    {
+      "configuration": "iterations-6",
+      "samples": 64,
+      "horizon": 5,
+      "iterations": 6,
+      "a40_mean_block_median_ms": 31.27484168120039,
+      "a40_min_block_median_ms": 30.98980849608779,
+      "a40_max_block_median_ms": 31.42801352078095,
+      "a40_calls_per_block": 30,
+      "a40_directory": "results/study-tdmpc2-eFE77ooh",
+      "h200_mean_block_median_ms": 20.023661490995437,
+      "h200_min_block_median_ms": 19.283987989183515,
+      "h200_max_block_median_ms": 21.09181697596796,
+      "h200_calls_per_block": 100,
+      "h200_directory": "results/study-tdmpc2-zG2rlnxp/iterations-6",
+      "a40_to_h200_ratio": 1.5618942467272814
+    }
+  ],
+  "note": "Matched model/checkpoint/workload/precision/software; host configuration and unlocked clocks differ. Ratios describe tested platforms, not GPU-only causal speedups."
+}

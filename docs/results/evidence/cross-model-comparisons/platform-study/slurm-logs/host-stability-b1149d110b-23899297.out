@@ -1,0 +1,63 @@
+Fri Nov 13 14:33:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:18:00.0 Off |                    0 |
+| N/A   26C    P0             82W /  700W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/horizon-3/first_step-0.json", "status": "complete", "median_ms": 7.57897348375991}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/horizon-3/first_step-0.json", "status": "complete", "median_ms": 7.639001472853124}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/samples-1024/first_step-1.json", "status": "complete", "median_ms": 11.998390487860888}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/samples-1024/first_step-1.json", "status": "complete", "median_ms": 10.38833596976474}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/baseline/first_step-1.json", "status": "complete", "median_ms": 9.913081536069512}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/baseline/first_step-1.json", "status": "complete", "median_ms": 10.080642998218536}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/iterations-6/first_step-2.json", "status": "complete", "median_ms": 18.218244949821383}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/iterations-6/first_step-2.json", "status": "complete", "median_ms": 17.676229472272098}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/iterations-6/first_step-1.json", "status": "complete", "median_ms": 18.028573947958648}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/iterations-6/first_step-1.json", "status": "complete", "median_ms": 17.94263196643442}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/iterations-1/first_step-1.json", "status": "complete", "median_ms": 4.8352680169045925}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/iterations-1/first_step-1.json", "status": "complete", "median_ms": 4.745974496472627}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/horizon-7/first_step-2.json", "status": "complete", "median_ms": 12.356108520179987}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/horizon-7/first_step-2.json", "status": "complete", "median_ms": 12.520311516709626}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/horizon-3/first_step-2.json", "status": "complete", "median_ms": 7.745262992102653}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/horizon-3/first_step-2.json", "status": "complete", "median_ms": 7.294663053471595}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/horizon-3/first_step-1.json", "status": "warmup_not_converged", "median_ms": 7.762794499285519}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/horizon-3/first_step-1.json", "status": "complete", "median_ms": 7.8443894744850695}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/iterations-6/first_step-0.json", "status": "complete", "median_ms": 18.08410248486325}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/iterations-6/first_step-0.json", "status": "complete", "median_ms": 18.01236398750916}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/samples-1024/first_step-2.json", "status": "complete", "median_ms": 10.35091350786388}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/samples-1024/first_step-2.json", "status": "complete", "median_ms": 10.40615199599415}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/samples-256/first_step-2.json", "status": "complete", "median_ms": 10.443420498631895}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/samples-256/first_step-2.json", "status": "complete", "median_ms": 10.233522509224713}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/samples-1024/first_step-0.json", "status": "complete", "median_ms": 10.223668476101011}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/samples-1024/first_step-0.json", "status": "complete", "median_ms": 10.597684420645237}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/samples-256/first_step-1.json", "status": "complete", "median_ms": 10.58974995976314}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/samples-256/first_step-1.json", "status": "complete", "median_ms": 10.445954510942101}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/samples-256/first_step-0.json", "status": "complete", "median_ms": 10.45832148520276}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/samples-256/first_step-0.json", "status": "complete", "median_ms": 10.539405979216099}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/baseline/first_step-2.json", "status": "complete", "median_ms": 10.1422059815377}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/baseline/first_step-2.json", "status": "complete", "median_ms": 10.16911951592192}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/iterations-1/first_step-2.json", "status": "complete", "median_ms": 4.863007576204836}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/iterations-1/first_step-2.json", "status": "complete", "median_ms": 4.942853469401598}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/horizon-7/first_step-1.json", "status": "complete", "median_ms": 12.647941010072827}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/horizon-7/first_step-1.json", "status": "complete", "median_ms": 12.494984490331262}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/horizon-7/first_step-0.json", "status": "complete", "median_ms": 12.553206004668027}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/horizon-7/first_step-0.json", "status": "complete", "median_ms": 14.725120039656758}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/baseline/first_step-0.json", "status": "complete", "median_ms": 11.815873498562723}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/baseline/first_step-0.json", "status": "warmup_not_converged", "median_ms": 9.89410502370447}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/original/iterations-1/first_step-0.json", "status": "complete", "median_ms": 4.640939529053867}
+{"output": "/u/lfan2/hwwm-characterization/results/host-stability-bCryy8jo/pinned_single/iterations-1/first_step-0.json", "status": "complete", "median_ms": 4.799068497959524}
+{"blocks": 42, "warmup_passed": 40, "measured_window_passed": 18, "both_passed": 18, "note": "Descriptive fixed-window diagnostic; retrospectively applied to older runs. Does not change their original gate or establish a root cause."}

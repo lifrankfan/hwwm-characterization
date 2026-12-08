@@ -1,0 +1,3 @@
+case,model,gpu,execution,blocks,all_warmups_converged,mean_block_median_ms,min_block_median_ms,max_block_median_ms,mean_block_p95_ms
+first_step,tdmpc2,NVIDIA H200,graph,3,True,3.0770058219786733,3.0767534917686135,3.077370987739414,3.0814500040529915
+warm_start,tdmpc2,NVIDIA H200,graph,3,True,3.077104668288181,3.076693508774042,3.077889996347949,3.085409090272151

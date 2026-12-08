@@ -1,0 +1,32 @@
+[
+  {
+    "case": "first_step",
+    "model": "dino",
+    "gpu": "NVIDIA A40",
+    "execution": "cached",
+    "blocks": 1,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 2737.6796699827537,
+    "min_block_median_ms": 2737.6796699827537,
+    "max_block_median_ms": 2737.6796699827537,
+    "mean_block_p95_ms": 2738.6486179661006,
+    "reports": [
+      "results/study-dino-pp79VVT3/first_step-0.json"
+    ]
+  },
+  {
+    "case": "warm_start",
+    "model": "dino",
+    "gpu": "NVIDIA A40",
+    "execution": "cached",
+    "blocks": 1,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 2756.7424960434437,
+    "min_block_median_ms": 2756.7424960434437,
+    "max_block_median_ms": 2756.7424960434437,
+    "mean_block_p95_ms": 2758.030978939496,
+    "reports": [
+      "results/study-dino-pp79VVT3/warm_start-0.json"
+    ]
+  }
+]

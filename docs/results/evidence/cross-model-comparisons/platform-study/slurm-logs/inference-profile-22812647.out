@@ -1,0 +1,54 @@
+Sun Oct 11 15:40:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:C7:00.0 Off |                    0 |
+| N/A   34C    P0             68W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Using cache found in /u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/lfan2/hwwm-characterization/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+preprocess_and_h2d {'wall_ms_median': 1.2673260644078255, 'wall_ms_p95': 1.5724590048193932, 'cuda_stream_ms_median': 1.2334400415420532, 'peak_allocated_mib': 428.3291015625, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 2.3251953125}
+encode_observation {'wall_ms_median': 5.610660999082029, 'wall_ms_p95': 5.619597970508039, 'cuda_stream_ms_median': 5.583072185516357, 'peak_allocated_mib': 556.30810546875, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 130.30419921875}
+encode_goal {'wall_ms_median': 5.000898032449186, 'wall_ms_p95': 5.052093998529017, 'cuda_stream_ms_median': 4.963776111602783, 'peak_allocated_mib': 430.64111328125, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 4.63720703125}
+encode_actions {'wall_ms_median': 0.15510094817727804, 'wall_ms_p95': 0.1613220665603876, 'cuda_stream_ms_median': 0.12160000205039978, 'peak_allocated_mib': 554.0283203125, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 128.0244140625}
+predict_window {'wall_ms_median': 200.40415099356323, 'wall_ms_p95': 200.55762899573892, 'cuda_stream_ms_median': 200.3718719482422, 'peak_allocated_mib': 4038.1171875, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 3612.11328125}
+candidate_rollout {'wall_ms_median': 732.7111440245062, 'wall_ms_p95': 732.9990229336545, 'cuda_stream_ms_median': 732.6788330078125, 'peak_allocated_mib': 4191.7734375, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 3765.76953125}
+goal_scoring {'wall_ms_median': 0.18273189198225737, 'wall_ms_p95': 0.18745101988315582, 'cuda_stream_ms_median': 0.14982399344444275, 'peak_allocated_mib': 444.37939453125, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 18.37548828125}
+elite_selection_and_distribution_update {'wall_ms_median': 0.15656393952667713, 'wall_ms_p95': 0.16520009376108646, 'cuda_stream_ms_median': 0.12457600235939026, 'peak_allocated_mib': 426.0068359375, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 0.0029296875}
+action_selection_and_d2h {'wall_ms_median': 0.0989759573712945, 'wall_ms_p95': 0.1522260718047619, 'cuda_stream_ms_median': 0.06889600306749344, 'peak_allocated_mib': 426.00390625, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 0.0}
+end_to_end {'wall_ms_median': 2207.5181589461863, 'wall_ms_p95': 2208.289886941202, 'cuda_stream_ms_median': 2207.481689453125, 'peak_allocated_mib': 4312.11865234375, 'peak_reserved_mib': 5354.0, 'peak_incremental_allocated_mib': 3886.11474609375}
+STAGE:2026-10-11 15:41:06 1317917:1317917 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2026-10-11 15:41:10 1317917:1317917 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2026-10-11 15:41:10 1317917:1317917 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+Saved results/dino-22812647.json

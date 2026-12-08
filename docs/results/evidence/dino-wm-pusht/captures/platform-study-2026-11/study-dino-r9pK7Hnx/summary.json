@@ -1,0 +1,19 @@
+[
+  {
+    "case": "first_step",
+    "model": "dino",
+    "gpu": "NVIDIA A40",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 6107.666975828276,
+    "min_block_median_ms": 6103.037817490986,
+    "max_block_median_ms": 6113.609263498802,
+    "mean_block_p95_ms": 6126.234258307765,
+    "reports": [
+      "results/study-dino-r9pK7Hnx/first_step-0.json",
+      "results/study-dino-r9pK7Hnx/first_step-1.json",
+      "results/study-dino-r9pK7Hnx/first_step-2.json"
+    ]
+  }
+]

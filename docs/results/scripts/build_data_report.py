@@ -389,7 +389,9 @@ def collect_tyler():
 def component_measurement_files():
     roots = ["dino-wm-pusht/captures", "dino-wm-pusht/component-profiles",
              "tdmpc2-cheetah/component-profiles", "cross-model-comparisons/legacy"]
-    return sorted(path for name in roots for path in (OUT / "evidence" / name).rglob("*.json"))
+    # Platform-study captures are planner measurements read by collect_architecture().
+    return sorted(path for name in roots for path in (OUT / "evidence" / name).rglob("*.json")
+                  if "platform-study-2026-11" not in path.parts)
 
 
 def collect_vpal():
@@ -453,91 +455,158 @@ def collect_vpal():
         walk(data, [])
 
 
+ARCH_TD = OUT / 'evidence/tdmpc2-cheetah/captures/platform-study-2026-11'
+ARCH_DN = OUT / 'evidence/dino-wm-pusht/captures/platform-study-2026-11'
+ARCH_INDEX = OUT / 'evidence/cross-model-comparisons/platform-study/run-index'
+ARCH_STAGE_NAMES = {
+    "td": {"encode": "Encode observation", "pi": "Policy prior (pi)", "next": "Latent dynamics (next)",
+           "reward": "Reward head", "Q": "Terminal Q ensemble", "trajectory_scoring": "Trajectory scoring (exclusive)"},
+    "dino": {"preprocess": "Preprocess", "encode_obs": "Encode observation", "encode_act": "Encode actions",
+             "predict": "Predictor", "rollout": "Rollout (exclusive)", "goal_scoring": "Goal scoring (exclusive)"},
+}
+ARCH_REMAINDER = "Uninstrumented planner work"
+
+
+def arch_blocks(folder, case="first_step"):
+    return [read_json(p) for p in sorted(Path(folder).glob(f"{case}-[0-9].json"))]
+
+
+def arch_summary(folder, case="first_step"):
+    rows = [r for r in read_csv(Path(folder) / "summary.csv") if r["case"] == case]
+    assert len(rows) == 1, folder
+    return rows[0]
+
+
+def arch_dataset(identity, key, gpu, folder, status, report_value=None, report_p95=None):
+    """One raw architecture study directory -> dataset, latency, memory, and stage rows."""
+    model, task = ("TD-MPC2", "cheetah-run") if key == "td" else ("DINO-WM", "PushT")
+    blocks = arch_blocks(folder)
+    summary = arch_summary(folder)
+    p = blocks[0]["parameters"]
+    assert all(b["gpu"].endswith(gpu) and b["parameters"] == p and b["strict_fp32"] for b in blocks), folder
+    converged = summary["all_warmups_converged"] == "True"
+    full_status = status if converged else status + "; warmup gate failed in at least one block (descriptive only)"
+    d = dataset(identity, "architecture-lifan3", model, task, gpu, p["samples"], p["iterations"], p["horizon"],
+                Path(folder) / "summary.csv", elites=p["elites"], status=full_status,
+                horizon_semantics="total supplied action chunks; history 3" if key == "dino" else "latent transitions",
+                input_source="PushT validation episode 0 / goal frame 40" if key == "dino" else "cheetah-run reset observation, seed 1",
+                boundary=blocks[0]["boundary"])
+    medians = [b["clean"]["median_ms"] for b in blocks]
+    value = float(summary["mean_block_median_ms"])
+    assert math.isclose(mean(medians), value, rel_tol=1e-9), folder
+    if report_value is not None:
+        assert abs(round(value, 2) - report_value) <= 0.011, (identity, value, report_value)
+        checks.append(dict(check="raw_matches_archived_report_latency", dataset_id=identity, passed=True))
+    if report_p95 is not None:
+        assert abs(round(float(summary["mean_block_p95_ms"]), 2) - report_p95) <= 0.011, (identity, report_p95)
+    add_latency(d, medians, [b["clean"]["p95_ms"] for b in blocks], len(blocks),
+                sum(len(b["clean"]["samples_ms"]) for b in blocks), Path(folder) / "summary.csv",
+                status="all warmups converged" if converged else "descriptive; warmup gate failed")
+    memory.append(dict(dataset_id=identity,
+                       peak_allocated_bytes=max(b["memory"]["peak_allocated_bytes"] for b in blocks),
+                       resident_allocated_bytes=blocks[0]["memory"]["baseline_allocated_bytes"],
+                       peak_reserved_bytes=max(b["memory"]["peak_reserved_bytes"] for b in blocks),
+                       scope="max over independent processes; separate allocator pass", source=relative(Path(folder) / "summary.csv")))
+    attributed = [b for b in blocks if b.get("attribution")]
+    if attributed:
+        a = attributed[0]["attribution"]
+        decisions = len(a["samples_ms"])
+        totals = defaultdict(float)
+        for r in a["records"]:
+            totals[ARCH_STAGE_NAMES[key][r["stage"]]] += r["exclusive_stream_ms"] / decisions
+        wall = mean(a["samples_ms"])
+        assert sum(totals.values()) <= wall, identity
+        totals[ARCH_REMAINDER] = wall - sum(totals.values())
+        source = Path(folder) / f"first_step-{blocks.index(attributed[0])}.json"
+        add_stages(d, dict(totals), source,
+                   "mean attributed decision wall; exclusive CUDA-stream stage ranges plus uninstrumented remainder; "
+                   f"instrumented pass adds {100 * a['relative_overhead']:.1f}% overhead; not clean latency",
+                   1, decisions, total=wall)
+    return d
+
+
 def collect_architecture():
     report = (OUT / 'evidence/cross-model-comparisons/platform-study/gpu-study-results.md')
     inputs.add(report)
-    for model, task, gpu, value, p95, peak in [
-        ("DINO-WM", "PushT", "A40", 3071.08, 3081.19, 4065.16),
-        ("DINO-WM", "PushT", "H200", 840.03, 841.21, 4088.16),
-        ("TD-MPC2", "cheetah-run", "A40", 17.56, 17.80, 41.73),
-        ("TD-MPC2", "cheetah-run", "H200", 9.73, 10.75, 65.61),
+    accepted = "raw platform-study capture; three independent processes"
+    for key, gpu, folder, value, p95, peak in [
+        ("dino", "A40", ARCH_DN / "study-dino-xGYFkRqf", 3071.08, 3081.19, 4065.16),
+        ("dino", "H200", ARCH_DN / "study-dino-RWfRJjq8", 840.03, 841.21, 4088.16),
+        ("td", "A40", ARCH_TD / "study-tdmpc2-aPWzYZgY", 17.56, 17.80, 41.73),
+        ("td", "H200", ARCH_TD / "study-tdmpc2-MJl1bzxg", 9.73, 10.75, 65.61),
     ]:
-        key = "dino" if model == "DINO-WM" else "td"
-        d = dataset(f"arch-{key}-{gpu.lower()}-baseline", "architecture-lifan3", model, task, gpu, 64, 3, 5, report,
-                    elites=8, status="report-derived; raw owner-only directory unavailable",
-                    horizon_semantics="total supplied action chunks; history 3; 9 predictions" if key == "dino" else "latent transitions",
-                    input_source="PushT validation episode 0 / goal frame 40" if key == "dino" else "cheetah-run reset observation",
-                    boundary="CPU inputs to first physical CPU action")
-        add_latency(d, [value], [p95], 3, 90, status="report-derived; block ranges in archived report")
-        # A single report average is not itself a block range.
-        latency[-1]["block_median_min_ms"] = latency[-1]["block_median_max_ms"] = None
-        memory.append(dict(dataset_id=d["dataset_id"], peak_allocated_bytes=peak * 2**20,
-                           source=relative(report), status="report-derived separate-pass peak"))
-    for key, gpu, name, base, opt, reduction in [
-        ("td", "a40", "CUDA graph replay", 17.62, 3.51, 80.09),
-        ("td", "h200", "CUDA graph replay", 10.61, 3.10, 70.81),
-        ("dino", "a40", "within-decision history reuse", 3091.21, 2765.42, 10.54),
-        ("dino", "h200", "within-decision history reuse", 847.56, 739.27, 12.78),
+        identity = f"arch-{key}-{gpu.lower()}-baseline"
+        arch_dataset(identity, key, gpu, folder, accepted + "; unpaired native baseline", value, p95)
+        assert abs(memory[-1]["peak_allocated_bytes"] / 2**20 - peak) < 0.01, identity
+    # H200 DINO scaling grid (one collection, seven configurations).
+    for n, i, h, value, peak, config in [(16,3,5,224.56,1177.80,"samples-16"),(64,3,5,849.63,4088.16,"baseline"),
+                                         (256,3,5,3296.78,15729.48,"samples-256"),(64,3,3,396.22,3952.83,"horizon-3"),
+                                         (64,3,7,1305.64,4165.49,"horizon-7"),(64,1,5,285.52,3972.16,"iterations-1"),
+                                         (64,6,5,1697.15,4088.16,"iterations-6")]:
+        identity = f"arch-dino-h200-grid-n{n}-i{i}-h{h}"
+        arch_dataset(identity, "dino", "H200", ARCH_DN / "study-dino-kU4hlLxt" / config,
+                     "raw separate scaling collection", value)
+        assert abs(memory[-1]["peak_allocated_bytes"] / 2**20 - peak) < 0.01, identity
+    # Three H200 TD-MPC2 eager grids. The report table used the 100-call extension.
+    td_grid = {"baseline": (64,3,5), "samples-256": (256,3,5), "samples-1024": (1024,3,5), "horizon-3": (64,3,3),
+               "horizon-7": (64,3,7), "iterations-1": (64,1,5), "iterations-6": (64,6,5)}
+    reported = {(64,3,5): 11.27, (256,3,5): 12.04, (1024,3,5): 11.37, (64,3,3): 8.45, (64,3,7): 13.71, (64,6,5): 20.02}
+    for prefix, folder, status in [
+        ("grid", "study-tdmpc2-zG2rlnxp", "100-call extended grid; warmup-accepted; measured-window stationarity not established"),
+        ("orig30", "study-tdmpc2-0EsB7MhJ", "original 30-call grid; warmup-accepted; superseded by 100-call extension"),
+        ("diag300", "study-tdmpc2-zqPp5mIo", "final 300-call diagnostic; 20/21 blocks passed warmup; see measured-stability.json"),
     ]:
-        interventions.append(dict(dataset_id=f"arch-{key}-{gpu}-baseline", intervention=name,
-                                  baseline_ms=base, optimized_ms=opt, reduction_pct=reduction, processes=3, pairs=90,
-                                  scope="report-derived paired experiment; exact fixture checks; distinct from unpaired clean baseline",
-                                  source=relative(report)))
-    for n, i, h, value, peak in [(16,3,5,224.56,1177.80),(64,3,5,849.63,4088.16),
-                                (256,3,5,3296.78,15729.48),(64,3,3,396.22,3952.83),
-                                (64,3,7,1305.64,4165.49),(64,1,5,285.52,3972.16),(64,6,5,1697.15,4088.16)]:
-        d = dataset(f"arch-dino-h200-grid-n{n}-i{i}-h{h}", "architecture-lifan3", "DINO-WM", "PushT", "H200", n,i,h,report,
-                    elites=8, horizon_semantics="total supplied action chunks; history 3",
-                    status="report-derived separate scaling collection")
-        add_latency(d,[value],processes=3,calls=90,status=d["status"])
-        latency[-1]["block_median_min_ms"] = latency[-1]["block_median_max_ms"] = None
-        memory.append(dict(dataset_id=d["dataset_id"],peak_allocated_bytes=peak*2**20,source=relative(report)))
-    for model, task, gpu, n, i, h, value, status in [
-        ("TD-MPC2", "cheetah-run", "H200", 64,3,5,11.27,"reported original warmup-accepted grid; later stationarity concerns"),
-        ("TD-MPC2", "cheetah-run", "H200", 256,3,5,12.04,"reported original warmup-accepted grid; later stationarity concerns"),
-        ("TD-MPC2", "cheetah-run", "H200", 1024,3,5,11.37,"reported original warmup-accepted grid; later stationarity concerns"),
-        ("TD-MPC2", "cheetah-run", "H200", 64,3,3,8.45,"reported original warmup-accepted grid; later stationarity concerns"),
-        ("TD-MPC2", "cheetah-run", "H200", 64,3,7,13.71,"reported original warmup-accepted grid; later stationarity concerns"),
-        ("TD-MPC2", "cheetah-run", "H200", 64,6,5,20.02,"reported original warmup-accepted grid; later stationarity concerns"),
-        ("TD-MPC2", "cheetah-run", "A40", 1024,3,5,17.34,"report-derived matched-platform collection"),
-        ("TD-MPC2", "cheetah-run", "A40", 64,6,5,31.27,"report-derived matched-platform collection"),
-        ("DINO-WM", "PushT", "A40", 16,3,5,786.93,"report-derived matched-platform collection"),
-        ("DINO-WM", "PushT", "A40", 64,6,5,6107.67,"report-derived matched-platform collection"),
+        for config, (n, i, h) in td_grid.items():
+            arch_dataset(f"arch-td-h200-{prefix}-n{n}-i{i}-h{h}", "td", "H200", ARCH_TD / folder / config, status,
+                         reported.get((n, i, h)) if prefix == "grid" else None)
+    for key, n, i, h, folder, value in [
+        ("td", 1024, 3, 5, ARCH_TD / "study-tdmpc2-mWw8oczH", 17.34),
+        ("td", 64, 6, 5, ARCH_TD / "study-tdmpc2-eFE77ooh", 31.27),
+        ("dino", 16, 3, 5, ARCH_DN / "study-dino-faV5e9Wg", 786.93),
+        ("dino", 64, 6, 5, ARCH_DN / "study-dino-r9pK7Hnx", 6107.67),
     ]:
-        key = "td" if model == "TD-MPC2" else "dino"
-        d = dataset(f"arch-{key}-{gpu.lower()}-grid-n{n}-i{i}-h{h}", "architecture-lifan3",model,task,gpu,n,i,h,report,
-                    elites=8,status=status,
-                    horizon_semantics="latent transitions" if key == "td" else "total supplied action chunks; history 3")
-        add_latency(d,[value],processes=3,status=status)
-        latency[-1]["block_median_min_ms"] = latency[-1]["block_median_max_ms"] = None
-    for n,i,base,opt in [(1024,3,18.06,9.66),(64,6,31.25,6.34)]:
-        interventions.append(dict(dataset_id=f"arch-td-a40-grid-n{n}-i{i}-h5", intervention="CUDA graph replay",
-                                  baseline_ms=base,optimized_ms=opt,reduction_pct=100*(1-opt/base),processes=3,pairs=90,
-                                  scope="report-derived paired scaling anchor; reduction calculated from rounded report medians",
-                                  source=relative(report)))
+        arch_dataset(f"arch-{key}-a40-grid-n{n}-i{i}-h{h}", key, "A40", folder, "raw matched-platform scaling anchor", value)
+    # Paired interventions: native and optimized arms alternate inside each process.
+    for model, gpu, intervention, report_values in [
+        ("tdmpc2", "a40", "CUDA graph replay", {"N64, I3": (17.62, 3.51), "N1024, I3": (18.06, 9.66), "N64, I6": (31.25, 6.34)}),
+        ("tdmpc2", "h200", "CUDA graph replay", {"N64, I3": (10.61, 3.10)}),
+        ("dino", "a40", "within-decision history reuse", {"N64, I3": (3091.21, 2765.42)}),
+        ("dino", "h200", "within-decision history reuse", {"N64, I3": (847.56, 739.27)}),
+    ]:
+        source = ARCH_INDEX / "research-summary" / f"{model}-{gpu}-paired.csv"
+        groups = defaultdict(list)
+        for r in read_csv(source):
+            groups[r["configuration"]].append(r)
+        assert set(groups) == set(report_values), source
+        key = "td" if model == "tdmpc2" else "dino"
+        for config, rows in groups.items():
+            base, opt = mean(float(r["native_ms"]) for r in rows), mean(float(r["optimized_ms"]) for r in rows)
+            assert abs(round(base, 2) - report_values[config][0]) <= 0.011 and abs(round(opt, 2) - report_values[config][1]) <= 0.011, (source, config)
+            n, i = map(int, re.match(r"N(\d+), I(\d+)", config).groups())
+            identity = f"arch-{key}-{gpu}-baseline" if (n, i) == (64, 3) else f"arch-{key}-{gpu}-grid-n{n}-i{i}-h5"
+            interventions.append(dict(dataset_id=identity, intervention=intervention, baseline_ms=base, optimized_ms=opt,
+                                      reduction_pct=100 * (1 - opt / base), processes=len(rows),
+                                      scope="paired native/optimized arms in each process; exact action/score checks; distinct from unpaired clean baseline",
+                                      source=relative(source)))
     # Counter fixture has its own identity; do not attach replay time to clean latency.
-    dataset("arch-td-a40-n1024-counter", "architecture-lifan3", "TD-MPC2", "cheetah-run", "A40",1024,3,5,report,
-            elites=8,status="report-derived first candidate dynamics invocation; no clean latency linked")
-    for identity, stage, ai, rate, bw, compute, bwref, duration, coverage, bound in [
-        ("arch-td-a40-baseline","Candidate dynamics, N64",117.815/7.570,1.728,111.009,23.002,560.886,.068192,100,"unknown"),
-        ("arch-td-a40-n1024-counter","Candidate dynamics, N1024",8.082e3/196.149,8.082,196.149,None,None,.217216,100,"unknown"),
-        ("arch-dino-a40-baseline","Predictor, one early window",2574/117.208,10.335,470.595,22.59,560.86,249.06,100,"mixed"),
+    dataset("arch-td-a40-n1024-counter", "architecture-lifan3", "TD-MPC2", "cheetah-run", "A40", 1024, 3, 5,
+            ARCH_TD / "counter-tdmpc2-next-3oiapLdi" / "summary.json",
+            elites=8, status="first candidate dynamics invocation; no clean latency linked")
+    for identity, stage, folder, bound in [
+        ("arch-td-a40-baseline", "Candidate dynamics, N64", ARCH_TD / "counter-tdmpc2-next-VHVl81wH", "unknown"),
+        ("arch-td-a40-n1024-counter", "Candidate dynamics, N1024", ARCH_TD / "counter-tdmpc2-next-3oiapLdi", "unknown"),
+        ("arch-dino-a40-baseline", "Predictor, one early window", ARCH_DN / "counter-dino-predict-ZWqjBHFu", "mixed"),
     ]:
-        counters.append(dict(dataset_id=identity, stage=stage, scope="one selected invocation; values rounded in source report",
-                             AI_flop_per_byte=ai,replay_TFLOPs=rate,DRAM_GBps=bw,
-                             compute_reference_TFLOPs=compute,bandwidth_reference_GBps=bwref,
-                             replay_ms=duration,kernel_time_coverage_pct=coverage,bound_class=bound,
-                             roofline_side=None,applicable_roof_pct=None,
+        s = read_json(folder / "summary.json")
+        compute = s["calibration"]["strict_fp32_gemm"]["median_rate_per_second"] / 1e12
+        bandwidth = s["calibration"]["streaming_copy"]["median_rate_per_second"] / 1e9
+        counters.append(dict(dataset_id=identity, stage=stage, scope="one selected invocation; Nsight Compute replay",
+                             AI_flop_per_byte=s["flop_per_dram_byte"], replay_TFLOPs=s["scalar_tflops"], DRAM_GBps=s["dram_gbs"],
+                             compute_reference_TFLOPs=compute, bandwidth_reference_GBps=bandwidth,
+                             replay_ms=s["replay_summed_kernel_ms"], kernel_time_coverage_pct=100, bound_class=bound,
+                             roofline_side=None, applicable_roof_pct=None,
                              limitation="Logical streaming-copy reference is not a validated universal DRAM ceiling; coverage is selected invocation only",
-                             source=relative(report)))
-    # Partial kernel sums cannot become shares of a clean planner call.
-    for stage, value, bound in [("Initial/goal encoding kernel sum",485.33,"unknown"),
-                                ("Predictor kernel sum",2307.05,"mixed")]:
-        stages.append(dict(dataset_id="arch-dino-a40-baseline",stage=stage,stage_ms=value,total_ms=None,share_pct=None,
-                           denominator_kind="separate profiler kernel sum; complete compatible total unavailable",
-                           stage_processes=1,stage_calls=None,bound_class=bound,
-                           bound_evidence="Reported early-window compute-efficient GEMM and memory traffic; raw captures unavailable" if bound=="mixed" else "No stage counter evidence",
-                           source=relative(report)))
+                             source=relative(folder / "summary.json")))
 
 
 def write_csv(name, rows):
@@ -588,7 +657,7 @@ def add_analysis_fields():
             cc = matching(counters, branch, task, gpu)
             ee = matching(energy, branch, task, gpu)
             mm = matching(micro, branch, task, gpu)
-            reported = branch == "architecture-lifan3" and bool(clean)
+            reported = False  # architecture raw captures are now retained
             if reported:
                 status = "report_derived_raw_unavailable"
             elif clean:

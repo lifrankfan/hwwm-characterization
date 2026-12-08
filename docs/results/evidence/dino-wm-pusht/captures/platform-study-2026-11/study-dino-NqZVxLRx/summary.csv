@@ -1,0 +1,3 @@
+case,model,gpu,execution,blocks,all_warmups_converged,mean_block_median_ms,min_block_median_ms,max_block_median_ms,mean_block_p95_ms
+first_step,dino,NVIDIA H200,cached,3,True,738.952863010733,738.6936210095882,739.1946045099758,740.7501696735077
+warm_start,dino,NVIDIA H200,cached,3,True,739.1785441626174,738.3932560042012,739.6131539717317,742.4355868754598

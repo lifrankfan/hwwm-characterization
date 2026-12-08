@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1130" viewBox="0 0 1220 1130" role="img" aria-labelledby="title desc">
+<title id="title">DINO-WM inference and CEM execution</title>
+<desc id="desc">CPU observation history and goal are preprocessed. Goal features are encoded once. CEM repeats candidate sampling, candidate-history encoding, feature rollout, goal scoring, and elite mean/std update. The final mean is converted to the first physical action; no environment execution is included.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#0f172a">
+<rect x="30" y="102" width="530" height="98" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<rect x="640" y="102" width="530" height="98" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="30" y="242" width="530" height="80" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="30" y="363" width="1060" height="525" rx="10" fill="#fffafd" stroke="#be185d" stroke-dasharray="5 4"/>
+<rect x="60" y="421" width="500" height="80" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="60" y="545" width="500" height="80" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="60" y="669" width="500" height="98" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+<rect x="640" y="669" width="400" height="98" rx="8" fill="#fef3c7" stroke="#b45309"/>
+<rect x="640" y="803" width="400" height="63" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<rect x="60" y="934" width="980" height="80" rx="8" fill="#fce7f3" stroke="#be185d"/>
+<polyline points="560,151 635,151" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="295,200 295,237" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="295,322 295,339 15,339 15,461 55,461" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="310,501 310,540" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="310,625 310,664" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="560,718 635,718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="905,200 905,218 1120,218 1120,718 1045,718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="840,767 840,798" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="1040,834 1070,834 1070,461 565,461" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="840,866 840,929" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="24" y="38" font-size="28" font-weight="700">
+<tspan x="24" dy="0">DINO-WM inference: goal-directed CEM</tspan>
+</text>
+<text x="24" y="69" font-size="18">
+<tspan x="24" dy="0">The encoder extracts features; a separate transformer predicts them. CEM searches with fixed weights.</tspan>
+</text>
+<text x="42" y="131" font-size="18">
+<tspan x="42" dy="0">CPU observation history + goal</tspan>
+<tspan x="42" dy="24">Preprocess and transfer both to GPU</tspan>
+</text>
+<text x="652" y="131" font-size="18">
+<tspan x="652" dy="0">Encode goal once</tspan>
+<tspan x="652" dy="24">Visual + proprioception features</tspan>
+</text>
+<text x="42" y="271" font-size="18">
+<tspan x="42" dy="0">Initialize CEM mean and standard deviation</tspan>
+</text>
+<text x="48" y="392" font-size="20" font-weight="700">
+<tspan x="48" dy="0">Planning loop: repeat K search iterations</tspan>
+</text>
+<text x="72" y="450" font-size="18">
+<tspan x="72" dy="0">Sample N candidate action sequences</tspan>
+<tspan x="72" dy="24">Include the current mean as candidate zero</tspan>
+</text>
+<text x="72" y="574" font-size="18">
+<tspan x="72" dy="0">Encode repeated candidate histories</tspan>
+<tspan x="72" dy="24">N × M images; proprioception + actions</tspan>
+</text>
+<text x="72" y="698" font-size="18">
+<tspan x="72" dy="0">Predict future feature windows</tspan>
+<tspan x="72" dy="24">Repeat H − M + 1 times per rollout</tspan>
+<tspan x="72" dy="24">Insert supplied action embeddings</tspan>
+</text>
+<text x="652" y="698" font-size="18">
+<tspan x="652" dy="0">Compare final features with goal</tspan>
+<tspan x="652" dy="24">Visual MSE + proprioception MSE</tspan>
+</text>
+<text x="652" y="832" font-size="18">
+<tspan x="652" dy="0">Lowest-cost elites → mean / std</tspan>
+</text>
+<text x="72" y="963" font-size="18">
+<tspan x="72" dy="0">Return final mean sequence; transfer to CPU; denormalize action chunks</tspan>
+<tspan x="72" dy="24">Select the first physical action; no environment step in this benchmark</tspan>
+</text>
+<text x="24" y="1054" font-size="18">
+<tspan x="24" dy="0">Decoder, learned reward, actor, critic, and ending prediction are not required by this planning path.</tspan>
+</text>
+<text x="24" y="1085" font-size="18">
+<tspan x="24" dy="0">M=3 history frames, H=5 action chunks → 3 predictor calls per rollout. An outer MPC wrapper can replan.</tspan>
+</text>
+</g></svg>

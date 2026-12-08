@@ -1,10 +1,10 @@
 # DINO-WM / PushT
 
-Our PushT collection contains historical A100 planner measurements, A40 component profiles, full DINO kernel-counter exports, and paired history-reuse energy measurements.
+Our PushT collection contains historical A100 planner measurements, A40/H200 platform-study captures, A40 component profiles, full DINO kernel-counter exports, and paired history-reuse energy measurements.
 
 | Measurement area | Contents |
 | --- | --- |
-| [captures](captures/) | Historical parameter sweep and raw planner measurements. |
+| [captures](captures/) | Historical parameter sweep and raw planner measurements, plus the [A40/H200 platform-study captures](captures/platform-study-2026-11/) (baselines, H200 scaling grid, A40 anchors, history-reuse pairs, predictor counters). |
 | [reports](reports/) | Retained A100 planner summaries. |
 | [component-profiles](component-profiles/) | Component-level profiles and characterization. |
 | [counters](counters/) | Full-decision A40 kernel-counter exports. |

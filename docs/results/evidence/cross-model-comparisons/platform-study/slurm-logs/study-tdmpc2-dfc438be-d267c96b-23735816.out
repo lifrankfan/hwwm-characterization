@@ -1,0 +1,26 @@
+Tue Nov 10 18:07:17 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:44:00.0 Off |                    0 |
+| N/A   29C    P0             81W /  700W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-wBKsqqeP/first_step-0.json", "status": "complete", "median_ms": 3.0767534917686135}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-wBKsqqeP/first_step-1.json", "status": "complete", "median_ms": 3.077370987739414}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-wBKsqqeP/first_step-2.json", "status": "complete", "median_ms": 3.0768929864279926}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-wBKsqqeP/warm_start-0.json", "status": "complete", "median_ms": 3.0767304997425526}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-wBKsqqeP/warm_start-1.json", "status": "complete", "median_ms": 3.077889996347949}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-wBKsqqeP/warm_start-2.json", "status": "complete", "median_ms": 3.076693508774042}

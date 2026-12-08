@@ -1,0 +1,202 @@
+{
+  "plan": "docs/gpu-research-plan.md",
+  "items": [
+    {
+      "requirement": "Reproducible drivers and execution protocol",
+      "status": "reviewed",
+      "evidence": [
+        "benchmarks/study.py",
+        "benchmarks/study.sbatch",
+        "docs/gpu-study-protocol.md",
+        "results/research-summary/artifacts.json"
+      ],
+      "limits": "Executed source snapshots and hashes are checked by audit_study.py.",
+      "missing": []
+    },
+    {
+      "requirement": "dino a40 native baseline and shape/dependency capture",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-dino-xGYFkRqf/first_step-0.json",
+        "results/research-summary/dino-a40-first_step-stages.json"
+      ],
+      "limits": "Independent block and warm-start validity are checked by the collection audit; recorded nonconvergence is retained.",
+      "missing": []
+    },
+    {
+      "requirement": "dino a40 paired causal intervention and five-seed equivalence",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-dino-IjzeClBG/first_step-0.json",
+        "results/study-dino-OUBlM4BI/first_step-0.json",
+        "results/study-dino-OUBlM4BI/warm_start-0.json",
+        "results/research-summary/dino-a40-paired.png"
+      ],
+      "limits": "",
+      "missing": []
+    },
+    {
+      "requirement": "dino h200 native baseline and shape/dependency capture",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-dino-RWfRJjq8/first_step-0.json",
+        "results/research-summary/dino-h200-first_step-stages.json"
+      ],
+      "limits": "Independent block and warm-start validity are checked by the collection audit; recorded nonconvergence is retained.",
+      "missing": []
+    },
+    {
+      "requirement": "dino h200 paired causal intervention and five-seed equivalence",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-dino-NqZVxLRx/first_step-0.json",
+        "results/study-dino-wINqgZVY/first_step-0.json",
+        "results/study-dino-wINqgZVY/warm_start-0.json",
+        "results/research-summary/dino-h200-paired.png"
+      ],
+      "limits": "",
+      "missing": []
+    },
+    {
+      "requirement": "dino cross-GPU confirmation",
+      "status": "reviewed",
+      "evidence": [
+        "results/research-summary/dino-cross-gpu.json",
+        "results/research-summary/dino-cross-gpu.png"
+      ],
+      "limits": "Matched arithmetic/software; host and clocks confound hardware-only attribution. Figures visually inspected.",
+      "missing": []
+    },
+    {
+      "requirement": "tdmpc2 a40 native baseline and shape/dependency capture",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-tdmpc2-aPWzYZgY/first_step-0.json",
+        "results/research-summary/tdmpc2-a40-first_step-stages.json"
+      ],
+      "limits": "Independent block and warm-start validity are checked by the collection audit; recorded nonconvergence is retained.",
+      "missing": []
+    },
+    {
+      "requirement": "tdmpc2 a40 paired causal intervention and five-seed equivalence",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-tdmpc2-zzyVxRfM/first_step-0.json",
+        "results/study-tdmpc2-jbPZ7fVL/first_step-0.json",
+        "results/study-tdmpc2-jbPZ7fVL/warm_start-0.json",
+        "results/research-summary/tdmpc2-a40-paired.png"
+      ],
+      "limits": "",
+      "missing": []
+    },
+    {
+      "requirement": "tdmpc2 h200 native baseline and shape/dependency capture",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-tdmpc2-MJl1bzxg/first_step-0.json",
+        "results/research-summary/tdmpc2-h200-first_step-stages.json"
+      ],
+      "limits": "Independent block and warm-start validity are checked by the collection audit; recorded nonconvergence is retained.",
+      "missing": []
+    },
+    {
+      "requirement": "tdmpc2 h200 paired causal intervention and five-seed equivalence",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-tdmpc2-wBKsqqeP/first_step-0.json",
+        "results/study-tdmpc2-mGceRQnl/first_step-0.json",
+        "results/study-tdmpc2-mGceRQnl/warm_start-0.json",
+        "results/research-summary/tdmpc2-h200-paired.png"
+      ],
+      "limits": "",
+      "missing": []
+    },
+    {
+      "requirement": "tdmpc2 cross-GPU confirmation",
+      "status": "reviewed",
+      "evidence": [
+        "results/research-summary/tdmpc2-cross-gpu.json",
+        "results/research-summary/tdmpc2-cross-gpu.png"
+      ],
+      "limits": "Matched arithmetic/software; host and clocks confound hardware-only attribution. Figures visually inspected.",
+      "missing": []
+    },
+    {
+      "requirement": "DINO three-axis scaling",
+      "status": "reviewed",
+      "evidence": [
+        "results/study-dino-kU4hlLxt/grid-summary.json",
+        "results/study-dino-kU4hlLxt/scaling.png",
+        "results/study-dino-kU4hlLxt/memory.png"
+      ],
+      "limits": "",
+      "missing": []
+    },
+    {
+      "requirement": "TD-MPC2 three-axis scaling",
+      "status": "incomplete",
+      "evidence": [
+        "results/study-tdmpc2-zG2rlnxp/grid-summary.json",
+        "docs/gpu-study-protocol.md"
+      ],
+      "limits": "Candidate/horizon axes pass; one-iteration point has two nonconverged blocks. Prospective diagnostic job 23817223 remains outstanding; no pass inferred.",
+      "missing": []
+    },
+    {
+      "requirement": "Selected counter evidence: results/counter-tdmpc2-next-VHVl81wH",
+      "status": "reviewed",
+      "evidence": [
+        "results/counter-tdmpc2-next-VHVl81wH/summary.json",
+        "results/counter-tdmpc2-next-VHVl81wH/fixture.json",
+        "results/counter-tdmpc2-next-VHVl81wH/counters-base.csv",
+        "results/counter-tdmpc2-next-VHVl81wH/unit-validation.json"
+      ],
+      "limits": "Bounded invocation coverage, cache-flushed replay and scalar-only FLOPs; empirical reference is not a universal roof.",
+      "missing": []
+    },
+    {
+      "requirement": "Selected counter evidence: results/counter-dino-predict-ZWqjBHFu",
+      "status": "reviewed",
+      "evidence": [
+        "results/counter-dino-predict-ZWqjBHFu/summary.json",
+        "results/counter-dino-predict-ZWqjBHFu/fixture.json",
+        "results/counter-dino-predict-ZWqjBHFu/counters-base.csv",
+        "results/counter-dino-predict-ZWqjBHFu/unit-validation.json"
+      ],
+      "limits": "Bounded invocation coverage, cache-flushed replay and scalar-only FLOPs; empirical reference is not a universal roof.",
+      "missing": []
+    },
+    {
+      "requirement": "Selected counter evidence: results/counter-tdmpc2-next-3oiapLdi",
+      "status": "reviewed",
+      "evidence": [
+        "results/counter-tdmpc2-next-3oiapLdi/summary.json",
+        "results/counter-tdmpc2-next-3oiapLdi/fixture.json",
+        "results/counter-tdmpc2-next-3oiapLdi/counters-base.csv",
+        "results/counter-tdmpc2-next-3oiapLdi/unit-validation.json"
+      ],
+      "limits": "Bounded invocation coverage, cache-flushed replay and scalar-only FLOPs; empirical reference is not a universal roof.",
+      "missing": []
+    },
+    {
+      "requirement": "Evidence-backed final report",
+      "status": "incomplete",
+      "evidence": [
+        "docs/gpu-study-results.md",
+        "results/research-summary/completion-audit.json"
+      ],
+      "limits": "Report retains unresolved timing status. Final audit and accounting must be refreshed after diagnostic; completion not established.",
+      "missing": []
+    },
+    {
+      "requirement": "Primary systems literature and contribution assessment",
+      "status": "reviewed",
+      "evidence": [
+        "docs/gpu-study-results.md"
+      ],
+      "limits": "Targeted primary-source comparison includes direct TD-MPC2 graph/launch-overhead overlap, attention IO, roofline and GPU MPC. No first-use or literature-wide novelty claimed; deployment claims limited to tested FP32 fixtures.",
+      "missing": []
+    }
+  ],
+  "note": "Manual scope/evidence map supplements, and does not replace, raw collection verification."
+}

@@ -25,6 +25,7 @@ references.bib            bibliography for papers/slides
 | Energy and optimizations | [energy.csv](tables/energy.csv), [decision blocks](tables/decision_energy_blocks.csv), [interventions.csv](tables/interventions.csv) |
 | All remaining tables and column rules | [tables/README.md](tables/README.md) |
 | Attribution and licensing | [REFERENCES.md](../../REFERENCES.md), [third_party/README.md](../../third_party/README.md) |
+| Coverage gaps and Delta rerun queue | [RERUN_PLAN.md](RERUN_PLAN.md) |
 
 Our reports and CSVs are regenerated with `python3 -B docs/results/scripts/build_data_report.py` and validated with `python3 -B docs/results/scripts/validate_bundle.py`, from the repository root. Reproduction requires Python 3.9+ and its standard library; analysis runs locally without GPU execution or network access.
 

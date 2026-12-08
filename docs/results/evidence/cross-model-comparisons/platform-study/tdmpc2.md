@@ -4,7 +4,7 @@ This guide traces an observation to a returned action and maps the computation t
 
 TD-MPC2 combines an encoder, latent dynamics, reward and value prediction, a policy / actor, and an MPPI planner. With MPC enabled, the actor proposes trajectories and the planner selects the action. Actor-only mode (`mpc: false`) skips search. [Paper](https://arxiv.org/abs/2310.16828).
 
-Implementation: [networks](../tdmpc2/tdmpc2/common/world_model.py), [layers](../tdmpc2/tdmpc2/common/layers.py), [agent](../tdmpc2/tdmpc2/tdmpc2.py), [configuration](../tdmpc2/tdmpc2/config.yaml), [benchmark](../benchmarks/profile_inference.py).
+Implementation: [networks](../../../../../tdmpc2/tdmpc2/common/world_model.py), [layers](../../../../../tdmpc2/tdmpc2/common/layers.py), [agent](../../../../../tdmpc2/tdmpc2/tdmpc2.py), [configuration](../../../../../tdmpc2/tdmpc2/config.yaml), [benchmark](../../shared-methodology/measurement-harness/profile_inference.py).
 
 ## Components and layers
 
@@ -56,7 +56,7 @@ The terminal actor action queries Q; it is not executed. Optional termination su
 
 ## Profiling map
 
-These are the exact JSON keys and trace labels in [profile_inference.py](../benchmarks/profile_inference.py). Standalone calls use prepared fixtures; they do not split one recorded planning call into disjoint timings.
+These are the exact JSON keys and trace labels in [profile_inference.py](../../shared-methodology/measurement-harness/profile_inference.py). Standalone calls use prepared fixtures; they do not split one recorded planning call into disjoint timings.
 
 | Benchmark label        | Upstream call / operation                | What is measured                                                                                                     |
 | ---------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -102,7 +102,7 @@ Upstream defaults are `N=512`, `H=3`, `K=6`, `P=24`, and 64 elites. The benchmar
 
 ## Run a short profile
 
-After [setup](../SETUP.md), submit from the repository root:
+After [setup](../../shared-methodology/environment/SETUP.md), submit from the repository root:
 
 ```bash
 export SLURM_ACCOUNT="<your-slurm-account>"
@@ -110,10 +110,10 @@ bash benchmarks/profile.sbatch tdmpc2 \
   --horizon 3 --iterations 2 --warmup 2 --repeats 5 --trace
 ```
 
-The launcher requests a GPU and blocks duplicate jobs. JSON reports and optional Chrome traces go to `results/`; Slurm output goes to `logs/`. This command changes the workload from benchmark defaults. See [SETUP.md](../SETUP.md) for running directly in an existing allocation.
+The launcher requests a GPU and blocks duplicate jobs. JSON reports and optional Chrome traces go to `results/`; Slurm output goes to `logs/`. This command changes the workload from benchmark defaults. See [SETUP.md](../../shared-methodology/environment/SETUP.md) for running directly in an existing allocation.
 
 ## Learning background
 
 Recorded trajectories train latent consistency, reward, Q, and optional termination predictions. The actor has its own optimizer and learns from scaled Q plus an entropy bonus. Slowly updated target Q-networks stabilize learning. There is no image reconstruction loss. These updates do not run during profiling.
 
-For implementation details, inspect `_update()` and `update_pi()` in the [agent](../tdmpc2/tdmpc2/tdmpc2.py); general training stages are in [World models](world-models.md#training).
+For implementation details, inspect `_update()` and `update_pi()` in the [agent](../../../../../tdmpc2/tdmpc2/tdmpc2.py); general training stages are in [World models](world-models.md#training).

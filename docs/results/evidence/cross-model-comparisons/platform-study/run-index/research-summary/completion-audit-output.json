@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "requirement": "Retained weight, configuration and dataset artifacts",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino paired causal intervention",
+      "passed": false,
+      "reason": "[Errno 2] No such file or directory: '/u/lfan2/hwwm-characterization/results/study-dino-NqZVxLRx/manifest.json'"
+    },
+    {
+      "requirement": "h200 dino exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": false,
+      "reason": "[Errno 2] No such file or directory: '/u/lfan2/hwwm-characterization/results/study-dino-wINqgZVY/first_step-0.json'"
+    },
+    {
+      "requirement": "h200 tdmpc2 baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "dino complete candidate, horizon and iteration grids",
+      "passed": true
+    },
+    {
+      "requirement": "A40 dino candidate_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "A40 dino iteration_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "tdmpc2 complete candidate, horizon and iteration grids",
+      "passed": false,
+      "reason": "[Errno 2] No such file or directory: '/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/baseline/manifest.json'"
+    },
+    {
+      "requirement": "A40 tdmpc2 candidate_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "A40 tdmpc2 iteration_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "Bounded counters and calibration: results/counter-tdmpc2-next-VHVl81wH",
+      "passed": true
+    },
+    {
+      "requirement": "Bounded counters and calibration: results/counter-dino-predict-ZWqjBHFu",
+      "passed": true
+    },
+    {
+      "requirement": "Bounded counters and calibration: results/counter-tdmpc2-next-3oiapLdi",
+      "passed": true
+    }
+  ],
+  "passed": 23,
+  "total": 26,
+  "manual_review": "Review final scientific claims, plot previews, citations and scheduler completion separately."
+}

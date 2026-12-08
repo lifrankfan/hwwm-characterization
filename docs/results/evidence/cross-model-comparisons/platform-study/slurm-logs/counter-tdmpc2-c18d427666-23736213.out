@@ -1,0 +1,43 @@
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+=================================
+Environment Variable Information:
+=================================
+WARNING: CUDA_VISIBLE_DEVICES is set to 0,1,2,3 on dcgmi process. This does not affect which GPUs are selected for diagnostics. Unset CUDA_VISIBLE_DEVICES on dcgmi process. Set CUDA_VISIBLE_DEVICES on nv-hostengine to select GPUs.
+
+Variable Name: CUDA_VISIBLE_DEVICES
+Host: localhost
+Hostengine Process Value: (not set)
+Dcgmi Process Value: 0,1,2,3
+Status: Failed to get hostengine environment variable
+Please set the CUDA_VISIBLE_DEVICES env on nv-hostengine
+
+Successfully paused profiling.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2542247 (/u/lfan2/hwwm-characterization/.envs/tdmpc2/bin/python3.11)
+==PROF== Profiling "CatArrayBatchedCopy_aligned16..." - 0 (1/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "ampere_sgemm_128x64_tn" - 1 (2/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "vectorized_layer_norm_kernel" - 2 (3/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 3 (4/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "ampere_sgemm_32x128_tn" - 4 (5/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "vectorized_layer_norm_kernel" - 5 (6/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 6 (7/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "ampere_sgemm_32x128_tn" - 7 (8/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "vectorized_layer_norm_kernel" - 8 (9/128): 0%....50%....100% - 4 passes
+==PROF== Profiling "softmax_warp_forward" - 9 (10/128): 0%....50%....100% - 4 passes
+==PROF== Disconnected from process 2542247
+==PROF== Report: /u/lfan2/hwwm-characterization/results/counter-tdmpc2-next-3oiapLdi/counters.ncu-rep
+=================================
+Environment Variable Information:
+=================================
+WARNING: CUDA_VISIBLE_DEVICES is set to 0,1,2,3 on dcgmi process. This does not affect which GPUs are selected for diagnostics. Unset CUDA_VISIBLE_DEVICES on dcgmi process. Set CUDA_VISIBLE_DEVICES on nv-hostengine to select GPUs.
+
+Variable Name: CUDA_VISIBLE_DEVICES
+Host: localhost
+Hostengine Process Value: (not set)
+Dcgmi Process Value: 0,1,2,3
+Status: Failed to get hostengine environment variable
+Please set the CUDA_VISIBLE_DEVICES env on nv-hostengine
+
+Successfully resumed profiling.

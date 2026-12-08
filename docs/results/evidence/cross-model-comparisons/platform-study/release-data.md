@@ -65,7 +65,7 @@ tar -xzf characterization-2026-11-13.tar.gz
 This restores `results/` under the checkout root so relative documentation links
 work. Extract into a fresh checkout to avoid replacing locally modified results.
 The archive does not contain pretrained weights or datasets; obtain those through
-[SETUP.md](../SETUP.md) only if running inference or the full artifact audit.
+[SETUP.md](../../shared-methodology/environment/SETUP.md) only if running inference or the full artifact audit.
 
 Analysis of existing samples and traces does not need a GPU. Use the DINO
 environment for plotting. Full capture metadata auditing also requires the pinned

@@ -1,0 +1,19 @@
+[
+  {
+    "case": "first_step",
+    "model": "tdmpc2",
+    "gpu": "NVIDIA H200",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": false,
+    "mean_block_median_ms": 5.545216175960377,
+    "min_block_median_ms": 5.377540510380641,
+    "max_block_median_ms": 5.7258699962403625,
+    "mean_block_p95_ms": 5.917232743619631,
+    "reports": [
+      "results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-0.json",
+      "results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-1.json",
+      "results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-2.json"
+    ]
+  }
+]

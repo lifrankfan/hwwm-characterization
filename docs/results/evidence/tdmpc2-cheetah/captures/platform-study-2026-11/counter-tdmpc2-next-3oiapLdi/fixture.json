@@ -1,0 +1,77 @@
+{
+  "model": "tdmpc2",
+  "stage": "next",
+  "gpu": "NVIDIA A40",
+  "torch": "2.7.1+cu126",
+  "cuda_runtime": "12.6",
+  "workload": {
+    "task": "cheetah-run",
+    "observation": "DMControl reset state, seed 1",
+    "observation_dim": 17,
+    "action_dim": 6,
+    "model_size": 5,
+    "effective_iterations": 3,
+    "compile": false,
+    "num_pi_trajs": 24
+  },
+  "checkpoint_sha256": "906924fee08bf43743b01f187db5cd9f355d717395c399f754c5ee4e4782b059",
+  "inputs": [
+    {
+      "shape": [
+        1024,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    },
+    {
+      "shape": [
+        1024,
+        6
+      ],
+      "stride": [
+        6,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    },
+    null
+  ],
+  "kwargs": {},
+  "calibration": {
+    "strict_fp32_gemm": {
+      "ms_per_call": [
+        5.938585662841797,
+        6.038425445556641,
+        6.030489730834961
+      ],
+      "median_rate_per_second": 22790678635808.02
+    },
+    "streaming_copy": {
+      "ms_per_call": [
+        0.9579008102416993,
+        0.9573375701904296,
+        0.9571328163146973
+      ],
+      "median_rate_per_second": 560795824500.2417
+    },
+    "copy_note": "256 MiB source plus destination; logical read+write bytes, not measured DRAM traffic"
+  },
+  "hardware": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=name,uuid,driver_version,clocks.sm,clocks.mem,power.limit",
+      "--format=csv"
+    ],
+    "returncode": 0,
+    "stdout": "name, uuid, driver_version, clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]\nNVIDIA A40, GPU-aba40436-f0df-128d-3890-ad42747b9039, 595.71.05, 1740 MHz, 7251 MHz, 300.00 W\n",
+    "stderr": ""
+  },
+  "note": "First matching native candidate-batch invocation; isolated replay; no whole-stage or whole-decision coverage inferred",
+  "finite": true
+}

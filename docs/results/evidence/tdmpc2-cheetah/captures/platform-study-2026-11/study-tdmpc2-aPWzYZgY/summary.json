@@ -1,0 +1,36 @@
+[
+  {
+    "case": "first_step",
+    "model": "tdmpc2",
+    "gpu": "NVIDIA A40",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 17.560138842479017,
+    "min_block_median_ms": 17.441180505556986,
+    "max_block_median_ms": 17.624564527068287,
+    "mean_block_p95_ms": 17.800878568474825,
+    "reports": [
+      "results/study-tdmpc2-aPWzYZgY/first_step-0.json",
+      "results/study-tdmpc2-aPWzYZgY/first_step-1.json",
+      "results/study-tdmpc2-aPWzYZgY/first_step-2.json"
+    ]
+  },
+  {
+    "case": "warm_start",
+    "model": "tdmpc2",
+    "gpu": "NVIDIA A40",
+    "execution": "eager",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 17.763321986421943,
+    "min_block_median_ms": 17.57621398428455,
+    "max_block_median_ms": 18.00728347734548,
+    "mean_block_p95_ms": 18.09164063888602,
+    "reports": [
+      "results/study-tdmpc2-aPWzYZgY/warm_start-0.json",
+      "results/study-tdmpc2-aPWzYZgY/warm_start-1.json",
+      "results/study-tdmpc2-aPWzYZgY/warm_start-2.json"
+    ]
+  }
+]

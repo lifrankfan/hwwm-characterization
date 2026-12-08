@@ -1,0 +1,41 @@
+Wed Nov 11 04:51:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:44:00.0 Off |                    0 |
+| N/A   34C    P0             82W /  700W |       0MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/baseline/first_step-0.json", "status": "complete", "median_ms": 11.064699530834332}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/baseline/first_step-1.json", "status": "complete", "median_ms": 11.272637988440692}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/baseline/first_step-2.json", "status": "complete", "median_ms": 11.487101000966504}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/samples-256/first_step-0.json", "status": "complete", "median_ms": 12.443615501979366}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/samples-256/first_step-1.json", "status": "complete", "median_ms": 11.554392491234466}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/samples-256/first_step-2.json", "status": "complete", "median_ms": 12.116100027924404}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/samples-1024/first_step-0.json", "status": "complete", "median_ms": 11.077501520048827}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/samples-1024/first_step-1.json", "status": "complete", "median_ms": 11.764161492465064}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/samples-1024/first_step-2.json", "status": "complete", "median_ms": 11.25579999643378}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/horizon-3/first_step-0.json", "status": "complete", "median_ms": 8.4211214852985}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/horizon-3/first_step-1.json", "status": "complete", "median_ms": 8.491577493259683}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/horizon-3/first_step-2.json", "status": "complete", "median_ms": 8.439402008662}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/horizon-7/first_step-0.json", "status": "complete", "median_ms": 13.552204996813089}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/horizon-7/first_step-1.json", "status": "complete", "median_ms": 13.828731462126598}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/horizon-7/first_step-2.json", "status": "complete", "median_ms": 13.761150010395795}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-0.json", "status": "warmup_not_converged", "median_ms": 5.532238021260127}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-1.json", "status": "warmup_not_converged", "median_ms": 5.7258699962403625}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/iterations-1/first_step-2.json", "status": "complete", "median_ms": 5.377540510380641}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/iterations-6/first_step-0.json", "status": "complete", "median_ms": 21.09181697596796}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/iterations-6/first_step-1.json", "status": "complete", "median_ms": 19.695179507834837}
+{"output": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zG2rlnxp/iterations-6/first_step-2.json", "status": "complete", "median_ms": 19.283987989183515}

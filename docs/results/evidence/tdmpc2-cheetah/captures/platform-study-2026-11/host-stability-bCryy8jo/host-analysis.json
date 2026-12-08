@@ -1,0 +1,1266 @@
+{
+  "rows": [
+    {
+      "policy": "original",
+      "configuration": "horizon-3",
+      "block": 0,
+      "median_ms": 7.57897348375991,
+      "p95_ms": 7.969417504500598,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          7.6362285180948675,
+          7.419780013151467,
+          7.6056849793531
+        ],
+        "p95_ms": [
+          7.974512776127085,
+          7.748699060175568,
+          8.870574494358152
+        ],
+        "median_relative_span": 0.02917182242057694,
+        "p95_relative_span": 0.14478242418117154,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-3",
+      "block": 0,
+      "median_ms": 7.639001472853124,
+      "p95_ms": 7.999385742004961,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          7.709565514232963,
+          7.488028553780168,
+          7.624599558766931
+        ],
+        "p95_ms": [
+          8.959853963460773,
+          7.923728396417573,
+          7.900919433450326
+        ],
+        "median_relative_span": 0.029585485533566363,
+        "p95_relative_span": 0.13402674700455855,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-1024",
+      "block": 1,
+      "median_ms": 11.998390487860888,
+      "p95_ms": 12.22480345168151,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.494432994164526,
+          12.014954001642764,
+          12.026319978758693
+        ],
+        "p95_ms": [
+          12.187679501948878,
+          12.22480905125849,
+          12.24641960579902
+        ],
+        "median_relative_span": 0.14597139125534256,
+        "p95_relative_span": 0.004819629843461858,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-1024",
+      "block": 1,
+      "median_ms": 10.38833596976474,
+      "p95_ms": 10.6886220513843,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.368585994001478,
+          10.454814007971436,
+          10.287213488481939
+        ],
+        "p95_ms": [
+          10.69313885527663,
+          10.708003438776359,
+          10.63731114845723
+        ],
+        "median_relative_span": 0.01629212027894148,
+        "p95_relative_span": 0.006645691691493165,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "baseline",
+      "block": 1,
+      "median_ms": 9.913081536069512,
+      "p95_ms": 10.169949807459489,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          9.961712930817157,
+          9.870888548903167,
+          9.672579995822161
+        ],
+        "p95_ms": [
+          10.146248387172818,
+          10.12728918576613,
+          10.313186451094225
+        ],
+        "median_relative_span": 0.029892017964170844,
+        "p95_relative_span": 0.018356073566988915,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "baseline",
+      "block": 1,
+      "median_ms": 10.080642998218536,
+      "p95_ms": 10.476159781683236,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.095981997437775,
+          10.110405448358506,
+          10.001783433835953
+        ],
+        "p95_ms": [
+          10.548330208985135,
+          10.353118827333674,
+          10.617788595845923
+        ],
+        "median_relative_span": 0.010860264595920472,
+        "p95_relative_span": 0.025564254880711307,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-6",
+      "block": 2,
+      "median_ms": 18.218244949821383,
+      "p95_ms": 18.749589199433103,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          18.208750465419143,
+          18.205998465418816,
+          18.227616033982486
+        ],
+        "p95_ms": [
+          18.56085094041191,
+          18.99839678080752,
+          18.656153773190454
+        ],
+        "median_relative_span": 0.0011873871463150552,
+        "p95_relative_span": 0.023573587320986307,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-6",
+      "block": 2,
+      "median_ms": 17.676229472272098,
+      "p95_ms": 18.3159563341178,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          17.723444500006735,
+          17.55048002814874,
+          17.74010853841901
+        ],
+        "p95_ms": [
+          18.17170468857512,
+          18.204602133482695,
+          18.697758548660204
+        ],
+        "median_relative_span": 0.010804747788443831,
+        "p95_relative_span": 0.028949064994206332,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-6",
+      "block": 1,
+      "median_ms": 18.028573947958648,
+      "p95_ms": 18.41918585705571,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          17.995675560086966,
+          18.083554517943412,
+          17.93036249000579
+        ],
+        "p95_ms": [
+          18.5002482321579,
+          18.601100344676524,
+          18.31283772480674
+        ],
+        "median_relative_span": 0.00854372174700922,
+        "p95_relative_span": 0.01574101317346903,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-6",
+      "block": 1,
+      "median_ms": 17.94263196643442,
+      "p95_ms": 18.626249488443136,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          17.81571301398799,
+          17.834295984357595,
+          18.041995004750788
+        ],
+        "p95_ms": [
+          18.417327903443947,
+          18.95031805615872,
+          18.368246435420588
+        ],
+        "median_relative_span": 0.012701259308854768,
+        "p95_relative_span": 0.03168901412470655,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-1",
+      "block": 1,
+      "median_ms": 4.8352680169045925,
+      "p95_ms": 5.097605945775285,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          4.821578448172659,
+          4.841756483074278,
+          4.838244523853064
+        ],
+        "p95_ms": [
+          5.079342518001795,
+          5.05801837425679,
+          5.127516319043934
+        ],
+        "median_relative_span": 0.004184943814253666,
+        "p95_relative_span": 0.013740152693169385,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-1",
+      "block": 1,
+      "median_ms": 4.745974496472627,
+      "p95_ms": 5.0480613426771015,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          4.708186024799943,
+          4.721964010968804,
+          4.795113054569811
+        ],
+        "p95_ms": [
+          5.018459539860487,
+          5.049380846321583,
+          5.052659346256405
+        ],
+        "median_relative_span": 0.018462955650432548,
+        "p95_relative_span": 0.006814801658611935,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-7",
+      "block": 2,
+      "median_ms": 12.356108520179987,
+      "p95_ms": 12.95868011075072,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          12.31776352506131,
+          12.442024482879788,
+          12.29028298985213
+        ],
+        "p95_ms": [
+          12.757642945507541,
+          13.380131428129967,
+          12.945546238915995
+        ],
+        "median_relative_span": 0.012346460464168933,
+        "p95_relative_span": 0.04879337705885776,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-7",
+      "block": 2,
+      "median_ms": 12.520311516709626,
+      "p95_ms": 12.871245056157932,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          12.503434554673731,
+          12.587744509801269,
+          12.44868605863303
+        ],
+        "p95_ms": [
+          12.792012142017484,
+          12.962548749055713,
+          12.85546537837945
+        ],
+        "median_relative_span": 0.011170532417098235,
+        "p95_relative_span": 0.013331491961149251,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-3",
+      "block": 2,
+      "median_ms": 7.745262992102653,
+      "p95_ms": 8.110161568038166,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          7.713967934250832,
+          7.7669634483754635,
+          7.755053520668298
+        ],
+        "p95_ms": [
+          8.065187116153538,
+          8.00095129525289,
+          8.896856411593035
+        ],
+        "median_relative_span": 0.00687007187174401,
+        "p95_relative_span": 0.111974824402656,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-3",
+      "block": 2,
+      "median_ms": 7.294663053471595,
+      "p95_ms": 7.929389184573665,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          7.254453492350876,
+          7.347619044594467,
+          7.314057496841997
+        ],
+        "p95_ms": [
+          7.938749261666089,
+          7.911172113381326,
+          7.920277630910277
+        ],
+        "median_relative_span": 0.012842532155154688,
+        "p95_relative_span": 0.0034858486061904556,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-3",
+      "block": 1,
+      "median_ms": 7.762794499285519,
+      "p95_ms": 8.05246997042559,
+      "warmup_passed": false,
+      "measured_windows": {
+        "medians_ms": [
+          7.754146470688283,
+          7.75481853634119,
+          7.782626955304295
+        ],
+        "p95_ms": [
+          8.794274739921093,
+          8.015327964676544,
+          7.994597032666206
+        ],
+        "median_relative_span": 0.003672936115363753,
+        "p95_relative_span": 0.10002726891516549,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-3",
+      "block": 1,
+      "median_ms": 7.8443894744850695,
+      "p95_ms": 8.130693441489711,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          7.840877980925143,
+          7.857760472688824,
+          7.824675994925201
+        ],
+        "p95_ms": [
+          8.088533015688881,
+          8.164093206869438,
+          8.088975382270291
+        ],
+        "median_relative_span": 0.004228223352005934,
+        "p95_relative_span": 0.009341643414695481,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-6",
+      "block": 0,
+      "median_ms": 18.08410248486325,
+      "p95_ms": 18.527184741105884,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          18.10566446511075,
+          18.152457545511425,
+          17.980028467718512
+        ],
+        "p95_ms": [
+          18.482115818187594,
+          18.529497482813895,
+          18.487645778805017
+        ],
+        "median_relative_span": 0.009590033636625953,
+        "p95_relative_span": 0.0025636493728533895,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-6",
+      "block": 0,
+      "median_ms": 18.01236398750916,
+      "p95_ms": 21.003093576291576,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          17.913318995852023,
+          17.998819530475885,
+          18.11722747515887
+        ],
+        "p95_ms": [
+          18.953629612224177,
+          18.307216267567128,
+          21.995394094847143
+        ],
+        "median_relative_span": 0.011383065268589452,
+        "p95_relative_span": 0.20146032981616938,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-1024",
+      "block": 2,
+      "median_ms": 10.35091350786388,
+      "p95_ms": 10.639210790395737,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.375805548392236,
+          10.383884946350008,
+          10.308469994924963
+        ],
+        "p95_ms": [
+          10.616782441502437,
+          10.649455088423565,
+          10.602625185856596
+        ],
+        "median_relative_span": 0.007315823925584865,
+        "p95_relative_span": 0.004416821470727673,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-1024",
+      "block": 2,
+      "median_ms": 10.40615199599415,
+      "p95_ms": 10.884454124607148,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.374089062679559,
+          10.428682959172875,
+          10.427057510241866
+        ],
+        "p95_ms": [
+          10.688696446595713,
+          10.706827230751514,
+          11.408758600009605
+        ],
+        "median_relative_span": 0.0052625243684976085,
+        "p95_relative_span": 0.06736669499518132,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-256",
+      "block": 2,
+      "median_ms": 10.443420498631895,
+      "p95_ms": 10.826333140721545,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.517909016925842,
+          10.402742074802518,
+          10.379674436990172
+        ],
+        "p95_ms": [
+          10.751366533804685,
+          11.245451599825174,
+          10.695144347846508
+        ],
+        "median_relative_span": 0.013317814616905677,
+        "p95_relative_span": 0.05145393405461341,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-256",
+      "block": 2,
+      "median_ms": 10.233522509224713,
+      "p95_ms": 10.599626263137907,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.25348255643621,
+          10.262019466608763,
+          10.195600043516606
+        ],
+        "p95_ms": [
+          11.258039128733797,
+          10.550108295865357,
+          10.533165815286338
+        ],
+        "median_relative_span": 0.006514518302862698,
+        "p95_relative_span": 0.06881818117735133,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-1024",
+      "block": 0,
+      "median_ms": 10.223668476101011,
+      "p95_ms": 10.55770373204723,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.233679553493857,
+          10.206522943917662,
+          10.229189472738653
+        ],
+        "p95_ms": [
+          11.854170286096632,
+          10.494881577324122,
+          10.510807274840772
+        ],
+        "median_relative_span": 0.002660711167300988,
+        "p95_relative_span": 0.12951920407653497,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-1024",
+      "block": 0,
+      "median_ms": 10.597684420645237,
+      "p95_ms": 10.937884327722713,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.620267014019191,
+          10.607699456159025,
+          10.562080948147923
+        ],
+        "p95_ms": [
+          10.976193653186783,
+          10.97292189951986,
+          10.816477064508945
+        ],
+        "median_relative_span": 0.0055089585240748916,
+        "p95_relative_span": 0.01476604514809179,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-256",
+      "block": 1,
+      "median_ms": 10.58974995976314,
+      "p95_ms": 10.893884400138631,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.606694035232067,
+          10.626197035890073,
+          10.341390501707792
+        ],
+        "p95_ms": [
+          10.893911810126156,
+          11.290725617436692,
+          10.78280055662617
+        ],
+        "median_relative_span": 0.027540448659708474,
+        "p95_relative_span": 0.047105115052730406,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-256",
+      "block": 1,
+      "median_ms": 10.445954510942101,
+      "p95_ms": 10.824449610663578,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.459089011419564,
+          10.439604055136442,
+          10.438499506562948
+        ],
+        "p95_ms": [
+          11.354102200129999,
+          10.770933015737683,
+          10.687319241696969
+        ],
+        "median_relative_span": 0.001972458287100662,
+        "p95_relative_span": 0.06239010394969321,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-256",
+      "block": 0,
+      "median_ms": 10.45832148520276,
+      "p95_ms": 11.011826375033706,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.496362578123808,
+          10.447674489114434,
+          10.44851605547592
+        ],
+        "p95_ms": [
+          11.310344090452416,
+          10.6618054327555,
+          11.244374024681745
+        ],
+        "median_relative_span": 0.004660184336725185,
+        "p95_relative_span": 0.060828221053861764,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-256",
+      "block": 0,
+      "median_ms": 10.539405979216099,
+      "p95_ms": 11.379854887491092,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.655586957000196,
+          10.54025097982958,
+          10.489385458640754
+        ],
+        "p95_ms": [
+          11.334240605356172,
+          11.767765233526006,
+          10.802590695675462
+        ],
+        "median_relative_span": 0.01584473170661598,
+        "p95_relative_span": 0.08934658037510636,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "baseline",
+      "block": 2,
+      "median_ms": 10.1422059815377,
+      "p95_ms": 10.515189036959782,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.128454538062215,
+          10.135880031157285,
+          10.169729532208294
+        ],
+        "p95_ms": [
+          10.512278188252822,
+          11.00982309435494,
+          10.412441223161295
+        ],
+        "median_relative_span": 0.004075152234822154,
+        "p95_relative_span": 0.057371932132960074,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "baseline",
+      "block": 2,
+      "median_ms": 10.16911951592192,
+      "p95_ms": 10.4890528076794,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          10.178633499890566,
+          10.173354996368289,
+          10.139271966181695
+        ],
+        "p95_ms": [
+          10.431857011280954,
+          11.050547059858216,
+          10.44187675579451
+        ],
+        "median_relative_span": 0.003882086784944324,
+        "p95_relative_span": 0.05930775775666922,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-1",
+      "block": 2,
+      "median_ms": 4.863007576204836,
+      "p95_ms": 5.088200472528115,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          4.816171538550407,
+          4.917820042464882,
+          4.879709042143077
+        ],
+        "p95_ms": [
+          5.089570546988398,
+          5.0843352801166475,
+          5.075348174432293
+        ],
+        "median_relative_span": 0.02110566517426621,
+        "p95_relative_span": 0.0028022456917837194,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-1",
+      "block": 2,
+      "median_ms": 4.942853469401598,
+      "p95_ms": 5.19331147079356,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          4.766213009133935,
+          4.960714548360556,
+          4.9735489883460104
+        ],
+        "p95_ms": [
+          5.068834399571642,
+          5.217640905175358,
+          5.19331147079356
+        ],
+        "median_relative_span": 0.04350119871158472,
+        "p95_relative_span": 0.029357144833196985,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-7",
+      "block": 1,
+      "median_ms": 12.647941010072827,
+      "p95_ms": 13.44075173838064,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          12.633080536033958,
+          12.879722577054054,
+          12.527653016149998
+        ],
+        "p95_ms": [
+          13.055355194956064,
+          13.544713013106957,
+          12.887781474273652
+        ],
+        "median_relative_span": 0.028103393385032784,
+        "p95_relative_span": 0.05097320591171255,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-7",
+      "block": 1,
+      "median_ms": 12.494984490331262,
+      "p95_ms": 12.872472265735269,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          12.463500490412116,
+          12.486319930758327,
+          12.540864001493901
+        ],
+        "p95_ms": [
+          12.80472784419544,
+          13.021046447101977,
+          12.90181064978242
+        ],
+        "median_relative_span": 0.006207205683611833,
+        "p95_relative_span": 0.01689365096538125,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-7",
+      "block": 0,
+      "median_ms": 12.553206004668027,
+      "p95_ms": 13.054926722543314,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          12.481723038945347,
+          12.558017508126795,
+          12.589807505719364
+        ],
+        "p95_ms": [
+          12.808826559921727,
+          13.858569203875959,
+          12.91640923009254
+        ],
+        "median_relative_span": 0.008659418770691558,
+        "p95_relative_span": 0.08195463019530863,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-7",
+      "block": 0,
+      "median_ms": 14.725120039656758,
+      "p95_ms": 14.978607720695436,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          14.579350012354553,
+          14.749885478522629,
+          14.712314528878778
+        ],
+        "p95_ms": [
+          14.943205460440367,
+          14.985402405727655,
+          14.995816035661846
+        ],
+        "median_relative_span": 0.01169705549448802,
+        "p95_relative_span": 0.0035207021251736532,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "baseline",
+      "block": 0,
+      "median_ms": 11.815873498562723,
+      "p95_ms": 12.047553801676258,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          11.827563517726958,
+          11.818569037131965,
+          11.782641988247633
+        ],
+        "p95_ms": [
+          12.048534402856603,
+          12.038712861249223,
+          12.05774384434335
+        ],
+        "median_relative_span": 0.003812517559655205,
+        "p95_relative_span": 0.001580815433798061,
+        "passed": true
+      },
+      "stable": true
+    },
+    {
+      "policy": "original",
+      "configuration": "baseline",
+      "block": 0,
+      "median_ms": 9.89410502370447,
+      "p95_ms": 10.287255514413118,
+      "warmup_passed": false,
+      "measured_windows": {
+        "medians_ms": [
+          9.796540020033717,
+          10.003627452533692,
+          9.892333473544568
+        ],
+        "p95_ms": [
+          10.233538172906265,
+          10.297543031629175,
+          10.22992153884843
+        ],
+        "median_relative_span": 0.02113883392263856,
+        "p95_relative_span": 0.006610167294436268,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-1",
+      "block": 0,
+      "median_ms": 4.640939529053867,
+      "p95_ms": 4.994184343377128,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          4.808958503417671,
+          4.637307021766901,
+          4.534091975074261
+        ],
+        "p95_ms": [
+          5.026153952348977,
+          4.982703778659925,
+          4.812823690008372
+        ],
+        "median_relative_span": 0.060622177462314804,
+        "p95_relative_span": 0.04432538486366912,
+        "passed": false
+      },
+      "stable": false
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-1",
+      "block": 0,
+      "median_ms": 4.799068497959524,
+      "p95_ms": 5.09482171619311,
+      "warmup_passed": true,
+      "measured_windows": {
+        "medians_ms": [
+          4.839943547267467,
+          4.6872374950908124,
+          4.876842489466071
+        ],
+        "p95_ms": [
+          5.085074139060453,
+          5.046581965871155,
+          5.147629015846178
+        ],
+        "median_relative_span": 0.04045133078361014,
+        "p95_relative_span": 0.02002286907423283,
+        "passed": false
+      },
+      "stable": false
+    }
+  ],
+  "contrasts": [
+    {
+      "configuration": "horizon-3",
+      "block": 0,
+      "pinned_to_original_ratio": 1.007920332380347
+    },
+    {
+      "configuration": "samples-1024",
+      "block": 1,
+      "pinned_to_original_ratio": 1.154986758493585
+    },
+    {
+      "configuration": "baseline",
+      "block": 1,
+      "pinned_to_original_ratio": 1.0169030650599755
+    },
+    {
+      "configuration": "iterations-6",
+      "block": 2,
+      "pinned_to_original_ratio": 1.0306635234850012
+    },
+    {
+      "configuration": "iterations-6",
+      "block": 1,
+      "pinned_to_original_ratio": 0.995233012784466
+    },
+    {
+      "configuration": "iterations-1",
+      "block": 1,
+      "pinned_to_original_ratio": 1.0188145807564561
+    },
+    {
+      "configuration": "horizon-7",
+      "block": 2,
+      "pinned_to_original_ratio": 1.013289216120226
+    },
+    {
+      "configuration": "horizon-3",
+      "block": 2,
+      "pinned_to_original_ratio": 1.0617711791933437
+    },
+    {
+      "configuration": "horizon-3",
+      "block": 1,
+      "pinned_to_original_ratio": 1.0105110312023666
+    },
+    {
+      "configuration": "iterations-6",
+      "block": 0,
+      "pinned_to_original_ratio": 1.0039827363806237
+    },
+    {
+      "configuration": "samples-1024",
+      "block": 2,
+      "pinned_to_original_ratio": 1.0053365809779307
+    },
+    {
+      "configuration": "samples-256",
+      "block": 2,
+      "pinned_to_original_ratio": 1.0205108250084929
+    },
+    {
+      "configuration": "samples-1024",
+      "block": 0,
+      "pinned_to_original_ratio": 1.0365833404534321
+    },
+    {
+      "configuration": "samples-256",
+      "block": 1,
+      "pinned_to_original_ratio": 1.0137656591047197
+    },
+    {
+      "configuration": "samples-256",
+      "block": 0,
+      "pinned_to_original_ratio": 1.0077531078125743
+    },
+    {
+      "configuration": "baseline",
+      "block": 2,
+      "pinned_to_original_ratio": 0.9973534056373237
+    },
+    {
+      "configuration": "iterations-1",
+      "block": 2,
+      "pinned_to_original_ratio": 1.0164190353285598
+    },
+    {
+      "configuration": "horizon-7",
+      "block": 1,
+      "pinned_to_original_ratio": 1.012241433341508
+    },
+    {
+      "configuration": "horizon-7",
+      "block": 0,
+      "pinned_to_original_ratio": 1.1730166806934488
+    },
+    {
+      "configuration": "baseline",
+      "block": 0,
+      "pinned_to_original_ratio": 1.1942336846287813
+    },
+    {
+      "configuration": "iterations-1",
+      "block": 0,
+      "pinned_to_original_ratio": 1.0340726199761312
+    }
+  ],
+  "configurations": [
+    {
+      "policy": "original",
+      "configuration": "baseline",
+      "stable": false,
+      "median_range_ms": [
+        9.89410502370447,
+        10.16911951592192
+      ],
+      "mean_block_median_ms": 9.992102025231967
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-3",
+      "stable": false,
+      "median_range_ms": [
+        7.294663053471595,
+        7.762794499285519
+      ],
+      "mean_block_median_ms": 7.545477012172341
+    },
+    {
+      "policy": "original",
+      "configuration": "horizon-7",
+      "stable": false,
+      "median_range_ms": [
+        12.356108520179987,
+        12.553206004668027
+      ],
+      "mean_block_median_ms": 12.468099671726426
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-1",
+      "stable": false,
+      "median_range_ms": [
+        4.640939529053867,
+        4.863007576204836
+      ],
+      "mean_block_median_ms": 4.749973867243777
+    },
+    {
+      "policy": "original",
+      "configuration": "iterations-6",
+      "stable": false,
+      "median_range_ms": [
+        17.676229472272098,
+        18.028573947958648
+      ],
+      "mean_block_median_ms": 17.905722469246637
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-1024",
+      "stable": false,
+      "median_range_ms": [
+        10.223668476101011,
+        10.38833596976474
+      ],
+      "mean_block_median_ms": 10.32097265124321
+    },
+    {
+      "policy": "original",
+      "configuration": "samples-256",
+      "stable": false,
+      "median_range_ms": [
+        10.233522509224713,
+        10.45832148520276
+      ],
+      "mean_block_median_ms": 10.379266168456525
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "baseline",
+      "stable": false,
+      "median_range_ms": [
+        10.080642998218536,
+        11.815873498562723
+      ],
+      "mean_block_median_ms": 10.679574159439653
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-3",
+      "stable": false,
+      "median_range_ms": [
+        7.639001472853124,
+        7.8443894744850695
+      ],
+      "mean_block_median_ms": 7.742884646480282
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "horizon-7",
+      "stable": false,
+      "median_range_ms": [
+        12.520311516709626,
+        14.725120039656758
+      ],
+      "mean_block_median_ms": 13.297790855479738
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-1",
+      "stable": false,
+      "median_range_ms": [
+        4.799068497959524,
+        4.942853469401598
+      ],
+      "mean_block_median_ms": 4.859063328088571
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "iterations-6",
+      "stable": true,
+      "median_range_ms": [
+        17.94263196643442,
+        18.218244949821383
+      ],
+      "mean_block_median_ms": 18.081659800373018
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-1024",
+      "stable": false,
+      "median_range_ms": [
+        10.40615199599415,
+        11.998390487860888
+      ],
+      "mean_block_median_ms": 11.000742301500091
+    },
+    {
+      "policy": "pinned_single",
+      "configuration": "samples-256",
+      "stable": false,
+      "median_range_ms": [
+        10.443420498631895,
+        10.58974995976314
+      ],
+      "mean_block_median_ms": 10.524192145870378
+    }
+  ],
+  "stable_configurations": {
+    "original": 0,
+    "pinned_single": 1
+  },
+  "note": "Composite host-policy contrast; no isolation of affinity versus thread count or proof of a scheduler root cause. Every process retained. Stable requires both prospective warmup and measured-window gates."
+}

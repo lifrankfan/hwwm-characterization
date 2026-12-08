@@ -262,7 +262,7 @@ def append_report(api, tables):
     """Concise current evidence before the retained detailed historical tables."""
     lines = ["## A40 stage characterization", "",
              "Our A40 characterization combines the DINO-WM and TD-MPC2 kernel-time measurements with the Reach-v3 scaling study and paired energy experiments. "
-             "H200 complete stage shares/counters remain unavailable. Original repositories and measurement branches are credited in [References](../../REFERENCES.md).", "",
+             "H200 stage shares exist only for the architecture PushT/cheetah-run captures; H200 counters and energy remain unavailable. Original repositories and measurement branches are credited in [References](../../REFERENCES.md).", "",
              "### Compute-side and memory-side GPU time", "",
              "These are measured native kernel time splits by **roofline side**, using scalar-FP32 counters and cold-replay DRAM traffic. "
              "They do not establish that every kernel saturates compute or memory. Zero rows for DINO reward/value/policy heads mean those components are absent from this workload.", "",

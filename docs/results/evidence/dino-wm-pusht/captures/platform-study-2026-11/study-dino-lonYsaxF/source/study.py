@@ -1,0 +1,345 @@
+"""Native planner replay, clean latency blocks, and separately instrumented attribution."""
+import argparse
+from collections import Counter
+from contextlib import contextmanager
+import functools
+import hashlib
+import json
+import os
+from pathlib import Path
+import random
+import statistics
+import subprocess
+import sys
+import time
+
+import numpy as np
+import torch
+
+import profile_inference as loaders
+
+ROOT = Path(os.environ.get('HWWM_PROFILE_ROOT', Path(__file__).resolve().parents[1]))
+loaders.ROOT = ROOT
+
+
+def percentile(values, fraction):
+    ordered = sorted(values)
+    index = (len(ordered) - 1) * fraction
+    lower = int(index)
+    return ordered[lower] + (ordered[min(lower + 1, len(ordered) - 1)] - ordered[lower]) * (index - lower)
+
+
+def convergence(samples, window, median_limit=.02, p95_limit=.05):
+    if len(samples) < 3 * window:
+        return dict(converged=False)
+    windows = [samples[-3 * window:][i * window:(i + 1) * window] for i in range(3)]
+    medians = [statistics.median(w) for w in windows]
+    tails = [percentile(w, .95) for w in windows]
+    median_span = (max(medians) - min(medians)) / min(medians)
+    tail_span = (max(tails) - min(tails)) / min(tails)
+    return dict(converged=median_span <= median_limit and tail_span <= p95_limit,
+                median_relative_span=median_span, p95_relative_span=tail_span)
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(json.dumps(value, indent=2) + '\n')
+    temporary.replace(path)
+
+
+def command(argv):
+    result = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True)
+    return dict(argv=argv, returncode=result.returncode, stdout=result.stdout, stderr=result.stderr)
+
+
+def source_hashes():
+    paths = list((ROOT / 'benchmarks').glob('*.py'))
+    for name in ['dino_wm', 'tdmpc2']:
+        paths.extend((ROOT / name).rglob('*.py'))
+    return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(paths) if '.git' not in p.parts}
+
+
+def tensor_description(value):
+    if isinstance(value, torch.Tensor):
+        return dict(shape=list(value.shape), stride=list(value.stride()),
+                    dtype=str(value.dtype), device=str(value.device))
+    if isinstance(value, dict):
+        return {k: tensor_description(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [tensor_description(v) for v in value]
+    return value if isinstance(value, (str, int, float, bool, type(None))) else type(value).__name__
+
+
+class Replay:
+    def __init__(self, args, runtime):
+        self.args, self.runtime = args, runtime
+        self.previous_actions = None
+        self.previous_mean = None
+        if args.case == 'warm_start':
+            if args.model == 'dino':
+                actions, _ = runtime['planner'].plan(runtime['initial'], runtime['goal'])
+                self.previous_actions = actions[:, 1:].detach().clone()
+            else:
+                runtime['agent'].act(runtime['observation'], t0=True, eval_mode=True)
+                self.previous_mean = runtime['agent']._prev_mean.detach().clone()
+        torch.cuda.synchronize()
+        self.cpu_rng = torch.get_rng_state().clone()
+        self.cuda_rng = torch.cuda.get_rng_state().clone()
+        self.numpy_rng = np.random.get_state()
+        self.python_rng = random.getstate()
+
+    def reset(self):
+        torch.set_rng_state(self.cpu_rng)
+        torch.cuda.set_rng_state(self.cuda_rng)
+        np.random.set_state(self.numpy_rng)
+        random.setstate(self.python_rng)
+        if self.args.model == 'tdmpc2':
+            previous = self.runtime['agent']._prev_mean
+            if self.previous_mean is None:
+                previous.zero_()
+            else:
+                previous.copy_(self.previous_mean)
+
+    def decision(self):
+        r = self.runtime
+        if self.args.model == 'dino':
+            actions, _ = r['planner'].plan(r['initial'], r['goal'], actions=self.previous_actions)
+            physical = r['preprocessor'].denormalize_actions(
+                actions.cpu().reshape(1, -1, r['physical_action_dim']))
+            return physical[0, 0]
+        return r['agent'].act(r['observation'], t0=self.args.case == 'first_step', eval_mode=True)
+
+    def state(self):
+        result = dict(cpu_rng=torch.get_rng_state().clone(), cuda_rng=torch.cuda.get_rng_state().clone())
+        if self.args.model == 'tdmpc2':
+            result['previous_mean'] = self.runtime['agent']._prev_mean.detach().clone().cpu()
+        return result
+
+    def sample(self):
+        self.reset()
+        torch.cuda.synchronize()
+        start = time.perf_counter()
+        value = self.decision()
+        torch.cuda.synchronize()
+        elapsed = (time.perf_counter() - start) * 1000
+        loaders.finite(value)
+        return elapsed, value.detach().cpu().clone()
+
+
+@contextmanager
+def instrument(args, runtime):
+    """Nested ranges preserve native calls; exclusive spans subtract immediate children."""
+    records, stack, originals = [], [], []
+
+    def attach(owner, attribute, label):
+        original = getattr(owner, attribute)
+        had_local = attribute in owner.__dict__
+        local = owner.__dict__.get(attribute)
+
+        @functools.wraps(original)
+        def wrapped(*values, **kwargs):
+            start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            record = dict(stage=label, parent=stack[-1] if stack else None,
+                          inputs=tensor_description(values), kwargs=tensor_description(kwargs),
+                          children=[], start=start, end=end)
+            index = len(records)
+            records.append(record)
+            if stack:
+                records[stack[-1]]['children'].append(index)
+            stack.append(index)
+            try:
+                with torch.profiler.record_function('native/' + label):
+                    start.record()
+                    result = original(*values, **kwargs)
+                    end.record()
+                return result
+            finally:
+                stack.pop()
+        setattr(owner, attribute, wrapped)
+        originals.append((owner, attribute, had_local, local))
+
+    try:
+        model = runtime['model']
+        names = ['encode_obs', 'encode_act', 'predict', 'rollout'] if args.model == 'dino' else ['encode', 'next', 'reward', 'pi', 'Q']
+        for name in names:
+            attach(model, name, name)
+        if args.model == 'dino':
+            attach(runtime['planner'], 'objective_fn', 'goal_scoring')
+            attach(runtime['preprocessor'], 'transform_obs', 'preprocess')
+        else:
+            attach(runtime['agent'], '_estimate_value', 'trajectory_scoring')
+        yield records
+    finally:
+        for owner, attribute, had_local, local in reversed(originals):
+            if had_local:
+                setattr(owner, attribute, local)
+            else:
+                delattr(owner, attribute)
+
+
+def resolve_records(records):
+    torch.cuda.synchronize()
+    inclusive = [r['start'].elapsed_time(r['end']) for r in records]
+    return [dict(stage=r['stage'], parent=r['parent'], inputs=r['inputs'], kwargs=r['kwargs'],
+                 inclusive_stream_ms=inclusive[i],
+                 exclusive_stream_ms=inclusive[i] - sum(inclusive[c] for c in r['children']))
+            for i, r in enumerate(records)]
+
+
+def validate_replay(replay):
+    _, first = replay.sample()
+    first_state = replay.state()
+    _, second = replay.sample()
+    second_state = replay.state()
+    torch.testing.assert_close(first, second, rtol=0, atol=0)
+    for key in first_state:
+        torch.testing.assert_close(first_state[key], second_state[key], rtol=0, atol=0)
+    return first, first_state
+
+
+def worker(args):
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
+    np.random.seed(args.seed)
+    random.seed(args.seed)
+    torch.set_num_threads(int(os.environ.get('OMP_NUM_THREADS', '8')))
+    torch.set_float32_matmul_precision('highest')
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    args.runtime, args.native_only = {}, True
+    started = time.perf_counter()
+    _, checkpoint, workload, _ = (loaders.dino if args.model == 'dino' else loaders.tdmpc)(args)
+    replay = Replay(args, args.runtime)
+    setup_seconds = time.perf_counter() - started
+    report = dict(schema_version=1, model=args.model, execution=args.execution, case=args.case,
+        block=args.block_index, seed=args.seed, workload=workload,
+        parameters={k: getattr(args, k) for k in ['samples', 'horizon', 'iterations', 'elites', 'goal_index']},
+        boundary='CPU observation and goal where required to first physical CPU action; fixed replay input',
+        setup_seconds=setup_seconds, checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        source_hashes=source_hashes(), torch=torch.__version__, cuda_runtime=torch.version.cuda,
+        gpu=torch.cuda.get_device_name(), strict_fp32=True,
+        cpu_affinity=sorted(os.sched_getaffinity(0)),
+        hardware=command(['nvidia-smi', '--query-gpu=name,uuid,driver_version,pstate,clocks.sm,clocks.mem,power.limit', '--format=csv']),
+        repository=command(['git', 'rev-parse', 'HEAD']), submodules=command(['git', 'submodule', 'status']),
+        slurm_job_id=os.getenv('SLURM_JOB_ID'), status='running')
+    save(args.output, report)
+    first_call_ms, _ = replay.sample()
+    report['first_call_ms'] = first_call_ms
+    report['first_call_note'] = 'Includes lazy compilation for first_step; warm_start preparation may already compile t0=True'
+    samples = []
+    for _ in range(args.max_warmup):
+        elapsed, _ = replay.sample()
+        samples.append(elapsed)
+        if len(samples) % args.window == 0 and convergence(samples, args.window)['converged']:
+            break
+    report['warmup'] = dict(samples_ms=samples, window=args.window,
+        median_limit=.02, p95_limit=.05, max_calls=args.max_warmup, **convergence(samples, args.window))
+    reference, reference_state = validate_replay(replay)
+    report['replay_exact'] = True
+    wall = [replay.sample()[0] for _ in range(args.repeats)]
+    report['clean'] = dict(samples_ms=wall, median_ms=statistics.median(wall), p95_ms=percentile(wall, .95))
+    # Memory is a separate pass: no allocator resets in clean latency samples.
+    replay.reset()
+    torch.cuda.synchronize()
+    resident = torch.cuda.memory_allocated()
+    torch.cuda.reset_peak_memory_stats()
+    value = replay.decision()
+    torch.cuda.synchronize()
+    loaders.finite(value)
+    report['memory'] = dict(baseline_allocated_bytes=resident,
+        peak_allocated_bytes=torch.cuda.max_memory_allocated(), peak_reserved_bytes=torch.cuda.max_memory_reserved())
+    report['action'] = reference.tolist()
+    save(args.output, report)
+    if args.diagnostics and args.execution == 'eager':
+        # Attribution and profiler passes are independent of clean measurement.
+        instrumented_wall, resolved = [], []
+        with instrument(args, args.runtime) as records:
+            for _ in range(3):
+                elapsed, value = replay.sample()
+                instrumented_wall.append(elapsed)
+                torch.testing.assert_close(reference, value, rtol=0, atol=0)
+                state = replay.state()
+                for key in state:
+                    torch.testing.assert_close(reference_state[key], state[key], rtol=0, atol=0)
+            resolved = resolve_records(records)
+        report['attribution'] = dict(records=resolved, exact_action_rng_state=True,
+            samples_ms=instrumented_wall,
+            relative_overhead=statistics.median(instrumented_wall) / statistics.median(wall) - 1,
+            note='Nested stream spans include gaps; sum exclusive ranges only; uninstrumented planner work remains')
+        with instrument(args, args.runtime) as records:
+            replay.reset()
+            torch.cuda.synchronize()
+            with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
+                    torch.profiler.ProfilerActivity.CUDA], record_shapes=True) as prof:
+                with torch.profiler.record_function('native/decision'):
+                    value = replay.decision()
+                    torch.cuda.synchronize()
+            torch.testing.assert_close(reference, value, rtol=0, atol=0)
+            prof.export_chrome_trace(str(args.output.with_suffix('.trace.json')))
+            report['shape_census'] = [dict(operator=e.key, inputs=e.input_shapes, calls=e.count,
+                self_cpu_us=e.self_cpu_time_total) for e in prof.key_averages(group_by_input_shape=True)]
+            report['trace_stage_calls'] = dict(Counter(r['stage'] for r in records))
+    report['status'] = 'complete' if report['warmup']['converged'] else 'warmup_not_converged'
+    save(args.output, report)
+    print(json.dumps(dict(output=str(args.output), status=report['status'],
+                          median_ms=report['clean']['median_ms'])), flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('model', choices=['dino', 'tdmpc2'])
+    p.add_argument('--task', default='cheetah-run')
+    p.add_argument('--checkpoint', type=Path)
+    p.add_argument('--samples', type=int, default=64)
+    p.add_argument('--elites', type=int, default=8)
+    p.add_argument('--horizon', type=int, default=5)
+    p.add_argument('--iterations', type=int, default=3)
+    p.add_argument('--goal-index', type=int, default=40, help='Fixed DINO goal frame across all sweeps')
+    p.add_argument('--execution', choices=['eager', 'compiled'], default='eager')
+    p.add_argument('--case', choices=['first_step', 'warm_start', 'both'], default='both')
+    p.add_argument('--blocks', type=int, default=3)
+    p.add_argument('--repeats', type=int, default=30)
+    p.add_argument('--window', type=int, default=5)
+    p.add_argument('--max-warmup', type=int, default=100)
+    p.add_argument('--seed', type=int, default=1)
+    p.add_argument('--diagnostics', action='store_true')
+    p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
+    p.add_argument('--block-index', type=int, default=0, help=argparse.SUPPRESS)
+    args = p.parse_args()
+    if not (args.samples >= args.elites >= 2 and args.horizon >= 3 and args.iterations > 0
+            and args.window > 0 and args.max_warmup >= 3 * args.window
+            and args.repeats > 0 and args.blocks > 0):
+        p.error('Invalid workload or measurement counts')
+    if args.model == 'dino' and args.execution == 'compiled':
+        p.error('DINO compiled execution is not implemented')
+    if args.worker:
+        with torch.inference_mode():
+            worker(args)
+        return
+    args.output.mkdir(parents=True, exist_ok=True)
+    manifest = dict(arguments=vars(args).copy(), source_hashes=source_hashes(), processes=[])
+    manifest['arguments'] = {k: str(v) if isinstance(v, Path) else v for k, v in manifest['arguments'].items()}
+    save(args.output / 'manifest.json', manifest)
+    for case in (['first_step', 'warm_start'] if args.case == 'both' else [args.case]):
+        for block in range(args.blocks):
+            child = [sys.executable, str(Path(__file__).resolve()), args.model, '--worker',
+                '--case', case, '--block-index', str(block), '--output', str(args.output / f'{case}-{block}.json')]
+            for key in ['task', 'samples', 'elites', 'horizon', 'iterations', 'goal_index',
+                        'execution', 'repeats', 'window', 'max_warmup', 'seed']:
+                child.extend(['--' + key.replace('_', '-'), str(getattr(args, key))])
+            if args.checkpoint:
+                child.extend(['--checkpoint', str(args.checkpoint)])
+            if args.diagnostics and block == 0:
+                child.append('--diagnostics')
+            result = subprocess.run(child, cwd=ROOT)
+            manifest['processes'].append(dict(case=case, block=block, returncode=result.returncode, argv=child))
+            save(args.output / 'manifest.json', manifest)
+            if result.returncode:
+                raise SystemExit(result.returncode)
+
+
+if __name__ == '__main__':
+    main()

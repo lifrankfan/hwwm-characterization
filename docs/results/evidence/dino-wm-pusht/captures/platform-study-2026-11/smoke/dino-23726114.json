@@ -1,0 +1,93 @@
+{
+  "model": "dino",
+  "torch": "2.3.0+cu121",
+  "gpu": "NVIDIA H200",
+  "execution": "eager",
+  "protocol": "fixed observation; evolving RNG; first-step planning; isolated stages overlap",
+  "provenance": {
+    "repository": {
+      "returncode": 0,
+      "stdout": "ae40e1dd5fa6e3910709aaa4ef645d07bd602bb0\n",
+      "stderr": ""
+    },
+    "submodules": {
+      "returncode": 0,
+      "stdout": " 0a9492fa12044b852ae9e001cc74604b79c8bb0c dino_wm (heads/main)\n e9f59321933cbc8e11a002b842adc7d4ffae8ff1 tdmpc2 (heads/main)\n",
+      "stderr": ""
+    },
+    "working_tree": {
+      "returncode": 0,
+      "stdout": " M .gitignore\n m dino_wm\n?? AGENTS.md\n?? ECE-Deck-Template-Equations.pptx\n?? SETUP.md\n?? benchmarks/\n?? docs/gpu-research-plan.md\n?? setup/\n",
+      "stderr": ""
+    },
+    "profiler_sha256": "bdd13c8a4a648dbcd8672625990fffcbd45ab8bc60c6fa93c8e16c1d20e3906a",
+    "gpu": {
+      "returncode": 0,
+      "stdout": "name, uuid, driver_version, pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]\nNVIDIA H200, GPU-067f584f-ba21-b282-a4e7-9a697e8594cc, 595.71.05, P0, 1980 MHz, 3201 MHz, 700.00 W\n",
+      "stderr": ""
+    },
+    "cpu_affinity": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "slurm_job_id": "23726114"
+  },
+  "cuda_runtime": "12.1",
+  "dtype": "float32",
+  "seed": 1,
+  "float32_matmul_precision": "highest",
+  "checkpoint": "checkpoints/outputs/pusht/checkpoints/model_latest.pth",
+  "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+  "workload": {
+    "task": "pusht",
+    "observation": "dataset validation episode 0",
+    "history": 3,
+    "frameskip": 5,
+    "action_dim": 10,
+    "physical_action_dim": 2,
+    "image_size": 224,
+    "decoder": "excluded: not used for action selection"
+  },
+  "parameters": {
+    "samples": 16,
+    "elites": 4,
+    "horizon": 3,
+    "iterations": 1,
+    "warmup": 2,
+    "repeats": 5
+  },
+  "action": [
+    0.13244105875492096,
+    -0.047306615859270096
+  ],
+  "stages": {
+    "end_to_end": {
+      "wall_ms_median": 38.85472100228071,
+      "wall_ms_p95": 39.00605603121221,
+      "wall_ms_samples": [
+        38.97238499484956,
+        38.85472100228071,
+        39.00605603121221,
+        38.8237580191344,
+        38.84189703967422
+      ],
+      "cuda_stream_ms_samples": [
+        38.91027069091797,
+        38.822017669677734,
+        38.97468948364258,
+        38.792415618896484,
+        38.8120002746582
+      ],
+      "cuda_stream_ms_median": 38.822017669677734,
+      "peak_allocated_mib": 1124.12939453125,
+      "peak_reserved_mib": 1442.0,
+      "peak_incremental_allocated_mib": 922.9765625
+    }
+  }
+}

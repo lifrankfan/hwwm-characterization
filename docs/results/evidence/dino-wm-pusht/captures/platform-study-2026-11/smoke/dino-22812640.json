@@ -1,0 +1,95 @@
+{
+  "model": "dino",
+  "torch": "2.3.0+cu121",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "checkpoint": "checkpoints/outputs/pusht/checkpoints/model_latest.pth",
+  "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+  "workload": {
+    "task": "pusht",
+    "observation": "dataset validation episode 0",
+    "history": 3,
+    "frameskip": 5,
+    "action_dim": 10,
+    "physical_action_dim": 2,
+    "image_size": 224,
+    "decoder": "excluded: not used for action selection"
+  },
+  "parameters": {
+    "samples": 64,
+    "elites": 8,
+    "horizon": 5,
+    "iterations": 3,
+    "warmup": 2,
+    "repeats": 5
+  },
+  "action": [
+    0.030225740745663643,
+    0.24341680109500885
+  ],
+  "stages": {
+    "preprocess_and_h2d": {
+      "wall_ms_median": 1.1586298933252692,
+      "wall_ms_p95": 1.5048490604385734,
+      "cuda_stream_ms_median": 1.1254080533981323,
+      "peak_allocated_mib": 428.32861328125,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 2.3251953125
+    },
+    "encode_observation": {
+      "wall_ms_median": 5.60523709282279,
+      "wall_ms_p95": 5.613471963442862,
+      "cuda_stream_ms_median": 5.581215858459473,
+      "peak_allocated_mib": 556.3076171875,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 130.30419921875
+    },
+    "encode_goal": {
+      "wall_ms_median": 4.936414072290063,
+      "wall_ms_p95": 4.973653936758637,
+      "cuda_stream_ms_median": 4.902944087982178,
+      "peak_allocated_mib": 430.640625,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 4.63720703125
+    },
+    "encode_actions": {
+      "wall_ms_median": 0.14831800945103168,
+      "wall_ms_p95": 0.16057107131928205,
+      "cuda_stream_ms_median": 0.11910399794578552,
+      "peak_allocated_mib": 554.02783203125,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 128.0244140625
+    },
+    "predict_window": {
+      "wall_ms_median": 199.86478402279317,
+      "wall_ms_p95": 199.9953290214762,
+      "cuda_stream_ms_median": 199.83782958984375,
+      "peak_allocated_mib": 4038.11669921875,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 3612.11328125
+    },
+    "candidate_rollout": {
+      "wall_ms_median": 730.751010007225,
+      "wall_ms_p95": 730.988985975273,
+      "cuda_stream_ms_median": 730.6838989257812,
+      "peak_allocated_mib": 4191.77294921875,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 3765.76953125
+    },
+    "goal_scoring": {
+      "wall_ms_median": 0.18711003940552473,
+      "wall_ms_p95": 0.18846301827579737,
+      "cuda_stream_ms_median": 0.150751993060112,
+      "peak_allocated_mib": 444.37890625,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 18.37548828125
+    },
+    "end_to_end": {
+      "wall_ms_median": 2203.301438014023,
+      "wall_ms_p95": 2221.770460018888,
+      "cuda_stream_ms_median": 2203.239501953125,
+      "peak_allocated_mib": 4312.1181640625,
+      "peak_reserved_mib": 5354.0,
+      "peak_incremental_allocated_mib": 3886.11474609375
+    }
+  }
+}

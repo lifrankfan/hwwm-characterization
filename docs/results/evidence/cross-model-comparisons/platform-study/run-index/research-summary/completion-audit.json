@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "requirement": "Retained weight, configuration and dataset artifacts",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "a40 dino exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "a40 tdmpc2 exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "h200 dino exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 baselines and recorded warm-start uncertainty",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 raw native trace, shape and dependency map",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 paired causal intervention",
+      "passed": true
+    },
+    {
+      "requirement": "h200 tdmpc2 exact scores/actions/state/RNG for five seeds and both cases",
+      "passed": true
+    },
+    {
+      "requirement": "dino complete candidate, horizon and iteration grids",
+      "passed": true
+    },
+    {
+      "requirement": "A40 dino candidate_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "A40 dino iteration_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "tdmpc2 complete candidate, horizon and iteration grids",
+      "passed": false,
+      "reason": "/u/lfan2/hwwm-characterization/results/study-tdmpc2-zqPp5mIo/iterations-1/first_step-1.json: warmup_not_converged"
+    },
+    {
+      "requirement": "A40 tdmpc2 candidate_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "A40 tdmpc2 iteration_anchor",
+      "passed": true
+    },
+    {
+      "requirement": "Bounded counters and calibration: results/counter-tdmpc2-next-VHVl81wH",
+      "passed": true
+    },
+    {
+      "requirement": "Bounded counters and calibration: results/counter-dino-predict-ZWqjBHFu",
+      "passed": true
+    },
+    {
+      "requirement": "Bounded counters and calibration: results/counter-tdmpc2-next-3oiapLdi",
+      "passed": true
+    }
+  ],
+  "passed": 25,
+  "total": 26,
+  "manual_review": "See docs/characterization-review.md for scoped evidence, figure, citation and scheduler review; automated checks do not establish publication novelty.",
+  "scope": "Original collection gates include warmup convergence, not stability of subsequent clean windows.",
+  "retrospective_measured_stability": {
+    "blocks": 21,
+    "warmup_passed": 20,
+    "measured_window_passed": 5,
+    "both_passed": 4,
+    "note": "Descriptive fixed-window diagnostic; retrospectively applied to older runs. Does not change their original gate or establish a root cause."
+  },
+  "prospective_host_experiment": {
+    "job": 23899297,
+    "directory": "results/host-stability-bCryy8jo",
+    "protocol": "docs/host-stability-protocol.md",
+    "protocol_sha256": "50c767da44251051e851ac1914ed180bc382834b1c4811051e5265af4c88a2c8",
+    "state": "COMPLETED 0:0; all 42 processes validated; complete stable grid not achieved under either policy",
+    "completed_at": "2026-11-13T14:43:47-06:00",
+    "elapsed_seconds": 649,
+    "analysis": "results/host-stability-bCryy8jo/host-analysis.json",
+    "original": {
+      "warmup_passed": 19,
+      "measured_window_passed": 8,
+      "both_passed": 8,
+      "stable_configurations": 0
+    },
+    "pinned_single": {
+      "warmup_passed": 21,
+      "measured_window_passed": 10,
+      "both_passed": 10,
+      "stable_configurations": 1,
+      "stable_configuration": "iterations-6"
+    },
+    "stopping": "Single predeclared batch completed; no additional batches or relaxed gates"
+  },
+  "host_policy_validation": {
+    "integrity_passed": true,
+    "validated_processes": 42,
+    "stable_configurations": {
+      "original": 0,
+      "pinned_single": 1
+    },
+    "complete_stable_grid": false,
+    "status": "Validated negative control result; do not reinterpret as a stable full grid."
+  },
+  "scientific_status": {
+    "collection_closed": true,
+    "full_success_criteria_met": false,
+    "unresolved": [
+      "Complete stable native TD-MPC2 H200 scaling grid",
+      "Root cause of measured-window timing variation"
+    ],
+    "supported": [
+      "Exact paired graph replay effects on A40 and H200",
+      "Exact paired DINO encoding-reuse effects on A40 and H200",
+      "Measured shape/traffic mechanisms and added dependent-work cost within reported limits"
+    ],
+    "follow_up_disposition": "No new measurements scheduled; full success must not be claimed"
+  }
+}

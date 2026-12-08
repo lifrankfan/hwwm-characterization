@@ -1,0 +1,19 @@
+[
+  {
+    "case": "first_step",
+    "model": "tdmpc2",
+    "gpu": "NVIDIA A40",
+    "execution": "graph",
+    "blocks": 3,
+    "all_warmups_converged": true,
+    "mean_block_median_ms": 3.5001561724736043,
+    "min_block_median_ms": 3.4991595312021673,
+    "max_block_median_ms": 3.5012229927815497,
+    "mean_block_p95_ms": 3.5054987888239943,
+    "reports": [
+      "results/study-tdmpc2-zzyVxRfM/first_step-0.json",
+      "results/study-tdmpc2-zzyVxRfM/first_step-1.json",
+      "results/study-tdmpc2-zzyVxRfM/first_step-2.json"
+    ]
+  }
+]

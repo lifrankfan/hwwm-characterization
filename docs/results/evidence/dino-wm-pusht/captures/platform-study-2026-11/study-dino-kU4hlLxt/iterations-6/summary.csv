@@ -1,0 +1,2 @@
+case,model,gpu,execution,blocks,all_warmups_converged,mean_block_median_ms,min_block_median_ms,max_block_median_ms,mean_block_p95_ms
+first_step,dino,NVIDIA H200,eager,3,True,1697.1537008260686,1696.9743434747215,1697.4035895254929,1698.4856345166918

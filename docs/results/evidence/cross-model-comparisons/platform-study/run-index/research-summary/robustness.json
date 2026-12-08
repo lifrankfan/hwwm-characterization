@@ -1,0 +1,986 @@
+{
+  "measured_drift": {
+    "rows": [
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/baseline/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            9.16249951114878,
+            9.014534472953528,
+            9.056508948560804
+          ],
+          "p95_ms": [
+            9.998958994401619,
+            9.929610171820968,
+            9.932789305457845
+          ],
+          "median_relative_span": 0.016414052066603617,
+          "p95_relative_span": 0.006984042815442445,
+          "passed": true
+        },
+        "median_ms": 9.0644764713943,
+        "accepted": true
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/baseline/first_step-1.json",
+        "block": 1,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            9.879775519948453,
+            9.111974504776299,
+            9.05806350056082
+          ],
+          "p95_ms": [
+            10.68442627438344,
+            9.87732214271091,
+            9.822093817638233
+          ],
+          "median_relative_span": 0.09071608068730774,
+          "p95_relative_span": 0.08779517613613663,
+          "passed": false
+        },
+        "median_ms": 9.215601021423936,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/baseline/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            10.161504498682916,
+            9.42687748465687,
+            9.128439996857196
+          ],
+          "p95_ms": [
+            11.076345824403688,
+            10.962400265270844,
+            10.160129552241415
+          ],
+          "median_relative_span": 0.11316988468800702,
+          "p95_relative_span": 0.09017761707183626,
+          "passed": false
+        },
+        "median_ms": 9.773602476343513,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/horizon-3/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 3,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            7.654284010641277,
+            7.455554441548884,
+            7.2759524919092655
+          ],
+          "p95_ms": [
+            8.638967177830637,
+            8.547462261049077,
+            8.643280825344846
+          ],
+          "median_relative_span": 0.051997524606257325,
+          "p95_relative_span": 0.011210176935488265,
+          "passed": false
+        },
+        "median_ms": 7.501452520955354,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/horizon-3/first_step-1.json",
+        "block": 1,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 3,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            8.658642531372607,
+            7.707534008659422,
+            7.586146937683225
+          ],
+          "p95_ms": [
+            8.95547314430587,
+            8.220345852896571,
+            8.325294603127986
+          ],
+          "median_relative_span": 0.1413755365535956,
+          "p95_relative_span": 0.08942778133237117,
+          "passed": false
+        },
+        "median_ms": 7.842155988328159,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/horizon-3/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 3,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            7.608784013427794,
+            7.636388996616006,
+            7.698165543843061
+          ],
+          "p95_ms": [
+            8.438520866911858,
+            8.682165411300957,
+            8.736244397005066
+          ],
+          "median_relative_span": 0.011747150432648427,
+          "p95_relative_span": 0.03528148295047852,
+          "passed": true
+        },
+        "median_ms": 7.656777044758201,
+        "accepted": true
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/horizon-7/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 7,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            12.407385976985097,
+            12.601391470525414,
+            12.116932950448245
+          ],
+          "p95_ms": [
+            13.782564114080742,
+            14.341612020507455,
+            13.914522784762084
+          ],
+          "median_relative_span": 0.039981942795123515,
+          "p95_relative_span": 0.040561966684818124,
+          "passed": false
+        },
+        "median_ms": 12.36551598412916,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/horizon-7/first_step-1.json",
+        "block": 1,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 7,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            13.355950475670397,
+            13.482646027114242,
+            13.03406897932291
+          ],
+          "p95_ms": [
+            14.491545362398028,
+            14.533644553739578,
+            14.375503693008795
+          ],
+          "median_relative_span": 0.034415733759192865,
+          "p95_relative_span": 0.011000717895379932,
+          "passed": false
+        },
+        "median_ms": 13.233989477157593,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/horizon-7/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 7,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            13.237225008197129,
+            13.270665018353611,
+            13.505910523235798
+          ],
+          "p95_ms": [
+            14.562784705776721,
+            14.470511325635016,
+            14.522873371606693
+          ],
+          "median_relative_span": 0.020297722133776987,
+          "p95_relative_span": 0.006376649592073486,
+          "passed": false
+        },
+        "median_ms": 13.308338006027043,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/iterations-1/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 1,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            5.1049484754912555,
+            5.117073946166784,
+            5.2426435286179185
+          ],
+          "p95_ms": [
+            5.58355402899906,
+            5.60118950670585,
+            5.656882654875517
+          ],
+          "median_relative_span": 0.026972858548471913,
+          "p95_relative_span": 0.013132966117210081,
+          "passed": false
+        },
+        "median_ms": 5.146301991771907,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/iterations-1/first_step-1.json",
+        "block": 1,
+        "status": "warmup_not_converged",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 1,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": false,
+        "clean_windows": {
+          "medians_ms": [
+            5.081681476440281,
+            5.076855537481606,
+            5.123093957081437
+          ],
+          "p95_ms": [
+            5.563820624956861,
+            5.56550063774921,
+            5.668928037630394
+          ],
+          "median_relative_span": 0.009107688658552583,
+          "p95_relative_span": 0.018891229563021347,
+          "passed": true
+        },
+        "median_ms": 5.093823012430221,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/iterations-1/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 1,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            4.955470038112253,
+            4.893371486105025,
+            5.015322531107813
+          ],
+          "p95_ms": [
+            5.310705926967785,
+            5.34054719028063,
+            5.197560554370284
+          ],
+          "median_relative_span": 0.024921681370211612,
+          "p95_relative_span": 0.027510335745894916,
+          "passed": false
+        },
+        "median_ms": 4.955073993187398,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/iterations-6/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 6,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            18.827827007044107,
+            18.702789035160094,
+            18.867404491174966
+          ],
+          "p95_ms": [
+            20.606762723764405,
+            20.65192836453207,
+            20.599480462260544
+          ],
+          "median_relative_span": 0.008801652828645217,
+          "p95_relative_span": 0.002546078886193839,
+          "passed": true
+        },
+        "median_ms": 18.753746000584215,
+        "accepted": true
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/iterations-6/first_step-1.json",
+        "block": 1,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 6,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            18.829768989235163,
+            18.413382000289857,
+            18.2776500005275
+          ],
+          "p95_ms": [
+            20.58831048780121,
+            20.532746572280303,
+            19.970731029752642
+          ],
+          "median_relative_span": 0.030207329098200657,
+          "p95_relative_span": 0.03092422891923634,
+          "passed": false
+        },
+        "median_ms": 18.475155520718545,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/iterations-6/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 64,
+          "horizon": 5,
+          "iterations": 6,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            16.531404457055032,
+            16.03187748696655,
+            17.27961702272296
+          ],
+          "p95_ms": [
+            19.778165401658043,
+            18.862548924516886,
+            19.662525894818828
+          ],
+          "median_relative_span": 0.07782865960463989,
+          "p95_relative_span": 0.04854150310253511,
+          "passed": false
+        },
+        "median_ms": 16.415725578553975,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/samples-1024/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 1024,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            10.205866012256593,
+            10.327113966923207,
+            10.31687599606812
+          ],
+          "p95_ms": [
+            11.600635980721563,
+            11.74913210561499,
+            11.773831845493987
+          ],
+          "median_relative_span": 0.011880222072384988,
+          "p95_relative_span": 0.014929859454278925,
+          "passed": true
+        },
+        "median_ms": 10.29811700573191,
+        "accepted": true
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/samples-1024/first_step-1.json",
+        "block": 1,
+        "status": "complete",
+        "parameters": {
+          "samples": 1024,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            10.157401906326413,
+            10.39228291483596,
+            10.206067992839962
+          ],
+          "p95_ms": [
+            11.760236870031804,
+            11.664716713130474,
+            11.694887705380097
+          ],
+          "median_relative_span": 0.02312412275064687,
+          "p95_relative_span": 0.008188810688716236,
+          "passed": false
+        },
+        "median_ms": 10.211087530478835,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/samples-1024/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 1024,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            10.054677026346326,
+            10.19668352091685,
+            10.445445019286126
+          ],
+          "p95_ms": [
+            11.666749347932637,
+            11.711995053337887,
+            11.712624889332801
+          ],
+          "median_relative_span": 0.03886430085380848,
+          "p95_relative_span": 0.003932161395778472,
+          "passed": false
+        },
+        "median_ms": 10.252681968268007,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/samples-256/first_step-0.json",
+        "block": 0,
+        "status": "complete",
+        "parameters": {
+          "samples": 256,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            9.472835983615369,
+            9.585900988895446,
+            10.318571527022868
+          ],
+          "p95_ms": [
+            11.21555138961412,
+            11.123044427949935,
+            11.780848487978801
+          ],
+          "median_relative_span": 0.08928007883492557,
+          "p95_relative_span": 0.059138850365097785,
+          "passed": false
+        },
+        "median_ms": 9.884087019599974,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/samples-256/first_step-1.json",
+        "block": 1,
+        "status": "complete",
+        "parameters": {
+          "samples": 256,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            10.175732430070639,
+            10.491247521713376,
+            10.212359426077455
+          ],
+          "p95_ms": [
+            11.012168123852462,
+            11.719449236989021,
+            11.697924486361444
+          ],
+          "median_relative_span": 0.031006622256531478,
+          "p95_relative_span": 0.0642272352893507,
+          "passed": false
+        },
+        "median_ms": 10.284740943461657,
+        "accepted": false
+      },
+      {
+        "path": "results/study-tdmpc2-zqPp5mIo/samples-256/first_step-2.json",
+        "block": 2,
+        "status": "complete",
+        "parameters": {
+          "samples": 256,
+          "horizon": 5,
+          "iterations": 3,
+          "elites": 8,
+          "goal_index": 40
+        },
+        "cpu_affinity": [
+          24,
+          25,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "warmup_converged": true,
+        "clean_windows": {
+          "medians_ms": [
+            10.373195516876876,
+            10.230234009213746,
+            10.509215004276484
+          ],
+          "p95_ms": [
+            11.655602464452386,
+            11.757229798240587,
+            11.627384426537901
+          ],
+          "median_relative_span": 0.027270245706156628,
+          "p95_relative_span": 0.011167203812951415,
+          "passed": false
+        },
+        "median_ms": 10.311226535122842,
+        "accepted": false
+      }
+    ],
+    "blocks": 21,
+    "warmup_passed": 20,
+    "measured_window_passed": 5,
+    "both_passed": 4,
+    "note": "Descriptive fixed-window diagnostic; retrospectively applied to older runs. Does not change their original gate or establish a root cause."
+  },
+  "paired_order": [
+    {
+      "device": "a40",
+      "model": "dino",
+      "block": 0,
+      "directory": "results/study-dino-IjzeClBG",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.8945003609231607,
+      "native_first_median_ratio": 0.8947126013373277,
+      "optimized_first_median_ratio": 0.894379651850912
+    },
+    {
+      "device": "a40",
+      "model": "dino",
+      "block": 1,
+      "directory": "results/study-dino-IjzeClBG",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.8945894257821347,
+      "native_first_median_ratio": 0.8944667805846699,
+      "optimized_first_median_ratio": 0.8947094783139657
+    },
+    {
+      "device": "a40",
+      "model": "dino",
+      "block": 2,
+      "directory": "results/study-dino-IjzeClBG",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.8945073731914112,
+      "native_first_median_ratio": 0.8944274534100074,
+      "optimized_first_median_ratio": 0.8945475031005409
+    },
+    {
+      "device": "a40",
+      "model": "tdmpc2",
+      "block": 0,
+      "directory": "results/study-tdmpc2-zzyVxRfM",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.20205226261090142,
+      "native_first_median_ratio": 0.20280312482666998,
+      "optimized_first_median_ratio": 0.2018715853613354
+    },
+    {
+      "device": "a40",
+      "model": "tdmpc2",
+      "block": 1,
+      "directory": "results/study-tdmpc2-zzyVxRfM",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.19693455040595437,
+      "native_first_median_ratio": 0.19713797163967228,
+      "optimized_first_median_ratio": 0.1968096090153706
+    },
+    {
+      "device": "a40",
+      "model": "tdmpc2",
+      "block": 2,
+      "directory": "results/study-tdmpc2-zzyVxRfM",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.19797907847299262,
+      "native_first_median_ratio": 0.19842390786377118,
+      "optimized_first_median_ratio": 0.1979067909679046
+    },
+    {
+      "device": "h200",
+      "model": "dino",
+      "block": 0,
+      "directory": "results/study-dino-NqZVxLRx",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.8716133729984041,
+      "native_first_median_ratio": 0.8726094675833285,
+      "optimized_first_median_ratio": 0.871043235593639
+    },
+    {
+      "device": "h200",
+      "model": "dino",
+      "block": 1,
+      "directory": "results/study-dino-NqZVxLRx",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.8725136572085934,
+      "native_first_median_ratio": 0.8731463634389645,
+      "optimized_first_median_ratio": 0.8723861272937756
+    },
+    {
+      "device": "h200",
+      "model": "dino",
+      "block": 2,
+      "directory": "results/study-dino-NqZVxLRx",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.8720986832453554,
+      "native_first_median_ratio": 0.8730558002667465,
+      "optimized_first_median_ratio": 0.8715787564729821
+    },
+    {
+      "device": "h200",
+      "model": "tdmpc2",
+      "block": 0,
+      "directory": "results/study-tdmpc2-wBKsqqeP",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.26901681585887105,
+      "native_first_median_ratio": 0.2698763105138604,
+      "optimized_first_median_ratio": 0.2673368522252342
+    },
+    {
+      "device": "h200",
+      "model": "tdmpc2",
+      "block": 1,
+      "directory": "results/study-tdmpc2-wBKsqqeP",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.3057053570551712,
+      "native_first_median_ratio": 0.3086489645614935,
+      "optimized_first_median_ratio": 0.3051833913283867
+    },
+    {
+      "device": "h200",
+      "model": "tdmpc2",
+      "block": 2,
+      "directory": "results/study-tdmpc2-wBKsqqeP",
+      "pairs": 30,
+      "optimized_faster": 30,
+      "median_pair_ratio": 0.30426514686777095,
+      "native_first_median_ratio": 0.3038060998304697,
+      "optimized_first_median_ratio": 0.3047241939050722
+    }
+  ],
+  "note": "Post hoc sensitivity analysis. Calls are not independent experimental replicates; no p-values or population confidence intervals are inferred. Original warmup acceptance remains unchanged."
+}

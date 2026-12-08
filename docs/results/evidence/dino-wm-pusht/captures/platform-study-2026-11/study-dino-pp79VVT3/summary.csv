@@ -1,0 +1,3 @@
+case,model,gpu,execution,blocks,all_warmups_converged,mean_block_median_ms,min_block_median_ms,max_block_median_ms,mean_block_p95_ms
+first_step,dino,NVIDIA A40,cached,1,True,2737.6796699827537,2737.6796699827537,2737.6796699827537,2738.6486179661006
+warm_start,dino,NVIDIA A40,cached,1,True,2756.7424960434437,2756.7424960434437,2756.7424960434437,2758.030978939496

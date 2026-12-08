@@ -1,0 +1,4 @@
+configuration,directory,block,native_ms,optimized_ms,speedup
+"N64, I3",results/study-dino-NqZVxLRx,0,847.664397500921,739.0872049727477,1.146907146812502
+"N64, I3",results/study-dino-NqZVxLRx,1,847.2446684900206,739.4831959973089,1.1457253837220445
+"N64, I3",results/study-dino-NqZVxLRx,2,847.7846955065615,739.2448599857744,1.1468252826578678

@@ -1,0 +1,663 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="1125" viewBox="0 0 1850 1125" role="img" aria-labelledby="title desc">
+<title id="title">World-model training: stages and component calls</title>
+<desc id="desc">Training stages are rows, eight model variants are columns. Colored chips identify components called during each stage using the palette from the architecture comparison. Filled, dashed, and outlined chips distinguish standard calls, optional variants, and externally supplied components. Rows are a stage catalog, not one mandatory sequential pipeline.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#0f172a}.title{font-size:28px;font-weight:700}.section{font-size:23px;font-weight:700}.note{font-size:17px}.model{font-size:17px;font-weight:700}.stage{font-size:17px;font-weight:700}.chip{font-size:14px}.none{font-size:19px;fill:#64748b}.cell{font-size:16px}</style>
+<text x="18" y="36" class="title">
+<tspan x="18" dy="0">World-model training</tspan>
+</text>
+<text x="18" y="65" class="note">
+<tspan x="18" dy="0">Architecture = what exists. Execution = when components are called during training; their layers run with each call.</tspan>
+</text>
+<text x="18" y="93" class="note">
+<tspan x="18" dy="0">Rows are a catalog, not one universal schedule. Repeated, interleaved, and omitted stages depend on the model and mode.</tspan>
+</text>
+<rect x="18" y="113" width="218" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="25" y="129" class="chip">
+<tspan x="25" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="246" y="113" width="218" height="22" rx="4" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="253" y="129" class="chip">
+<tspan x="253" dy="0">History / memory</tspan>
+</text>
+<rect x="474" y="113" width="218" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="481" y="129" class="chip">
+<tspan x="481" dy="0">Dynamics</tspan>
+</text>
+<rect x="702" y="113" width="218" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/>
+<text x="709" y="129" class="chip">
+<tspan x="709" dy="0">Reward / goal cost</tspan>
+</text>
+<rect x="930" y="113" width="218" height="22" rx="4" fill="#ffe4e6" stroke="#be123c"/>
+<text x="937" y="129" class="chip">
+<tspan x="937" dy="0">Ending predictor</tspan>
+</text>
+<rect x="1158" y="113" width="218" height="22" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+<text x="1165" y="129" class="chip">
+<tspan x="1165" dy="0">Critic</tspan>
+</text>
+<rect x="1386" y="113" width="218" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="1393" y="129" class="chip">
+<tspan x="1393" dy="0">Actor</tspan>
+</text>
+<rect x="1614" y="113" width="218" height="22" rx="4" fill="#fce7f3" stroke="#be185d"/>
+<text x="1621" y="129" class="chip">
+<tspan x="1621" dy="0">Online planner</tspan>
+</text>
+<rect x="18" y="143" width="218" height="22" rx="4" fill="#e2e8f0" stroke="#475569"/>
+<text x="25" y="159" class="chip">
+<tspan x="25" dy="0">Observation decoder</tspan>
+</text>
+<rect x="246" y="143" width="218" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="253" y="159" class="chip">
+<tspan x="253" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="474" y="143" width="218" height="22" rx="4" fill="#e0e7ff" stroke="#3730a3"/>
+<text x="481" y="159" class="chip">
+<tspan x="481" dy="0">Reasoning model</tspan>
+</text>
+<rect x="702" y="143" width="218" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="709" y="159" class="chip">
+<tspan x="709" dy="0">Generative predictor</tspan>
+</text>
+<rect x="930" y="143" width="218" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="937" y="159" class="chip">
+<tspan x="937" dy="0">Action generation</tspan>
+</text>
+<rect x="1158" y="143" width="218" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1165" y="159" class="chip">
+<tspan x="1165" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1386" y="143" width="218" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1393" y="159" class="chip">
+<tspan x="1393" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1614" y="143" width="218" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1621" y="159" class="chip">
+<tspan x="1621" dy="0">Target networks</tspan>
+</text>
+<text x="18" y="195" class="note">
+<tspan x="18" dy="0">Filled = called in this path; dashed = optional / variant; white outlined = externally added; — = not used in this path.</tspan>
+</text>
+<text x="18" y="222" class="note">
+<tspan x="18" dy="0">Same colors as the component comparison. Dynamics / generation share teal; actor / action generation share purple.</tspan>
+</text>
+<text x="18" y="248" class="section">
+<tspan x="18" dy="0">Training</tspan>
+</text>
+<rect x="340" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="346" y="286" class="model">
+<tspan x="346" dy="0">DINO-WM</tspan>
+</text>
+<rect x="526" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="532" y="286" class="model">
+<tspan x="532" dy="0">TD-MPC2</tspan>
+</text>
+<rect x="712" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="718" y="286" class="model">
+<tspan x="718" dy="0">DreamerV3</tspan>
+</text>
+<rect x="898" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="904" y="286" class="model">
+<tspan x="904" dy="0">V-JEPA 2-AC</tspan>
+</text>
+<rect x="1084" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1090" y="286" class="model">
+<tspan x="1090" dy="0">Cosmos Predict2.5</tspan>
+</text>
+<rect x="1270" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1276" y="286" class="model">
+<tspan x="1276" dy="0">Cosmos Transfer2.5</tspan>
+</text>
+<rect x="1456" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1462" y="286" class="model">
+<tspan x="1462" dy="0">Cosmos Reason</tspan>
+</text>
+<rect x="1642" y="262" width="181" height="39" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="1648" y="286" class="model">
+<tspan x="1648" dy="0">Cosmos 3</tspan>
+</text>
+<rect x="18" y="306" width="316" height="59" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="330" class="stage">
+<tspan x="27" dy="0">Acquire / sample experience</tspan>
+</text>
+<rect x="340" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="345" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="352" y="327" class="chip">
+<tspan x="352" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="345" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="352" y="352" class="chip">
+<tspan x="352" dy="0">Runtime operations</tspan>
+</text>
+<rect x="526" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="538" y="327" class="chip">
+<tspan x="538" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="531" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="538" y="352" class="chip">
+<tspan x="538" dy="0">Runtime operations</tspan>
+</text>
+<rect x="712" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="724" y="327" class="chip">
+<tspan x="724" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="717" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="724" y="352" class="chip">
+<tspan x="724" dy="0">Runtime operations</tspan>
+</text>
+<rect x="898" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="903" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="910" y="327" class="chip">
+<tspan x="910" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="903" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="910" y="352" class="chip">
+<tspan x="910" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1084" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1089" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1096" y="327" class="chip">
+<tspan x="1096" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="1089" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1096" y="352" class="chip">
+<tspan x="1096" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1270" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1275" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1282" y="327" class="chip">
+<tspan x="1282" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="1275" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1282" y="352" class="chip">
+<tspan x="1282" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1456" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1461" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1468" y="327" class="chip">
+<tspan x="1468" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="1461" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1468" y="352" class="chip">
+<tspan x="1468" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1642" y="306" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="311" width="171" height="22" rx="4" fill="#fef9c3" stroke="#854d0e"/>
+<text x="1654" y="327" class="chip">
+<tspan x="1654" dy="0">Dataset / replay</tspan>
+</text>
+<rect x="1647" y="336" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1654" y="352" class="chip">
+<tspan x="1654" dy="0">Runtime operations</tspan>
+</text>
+<rect x="18" y="370" width="316" height="84" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="394" class="stage">
+<tspan x="27" dy="0">Prepare conditions / masks /</tspan>
+<tspan x="27" dy="20">targets</tspan>
+</text>
+<rect x="340" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="345" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="352" y="391" class="chip">
+<tspan x="352" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="345" y="400" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="352" y="416" class="chip">
+<tspan x="352" dy="0">Runtime operations</tspan>
+</text>
+<rect x="526" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="538" y="391" class="chip">
+<tspan x="538" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="531" y="400" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="538" y="416" class="chip">
+<tspan x="538" dy="0">Target networks</tspan>
+</text>
+<rect x="531" y="425" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="538" y="441" class="chip">
+<tspan x="538" dy="0">Runtime operations</tspan>
+</text>
+<rect x="712" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="724" y="391" class="chip">
+<tspan x="724" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="717" y="400" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="724" y="416" class="chip">
+<tspan x="724" dy="0">Runtime operations</tspan>
+</text>
+<rect x="898" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="903" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="910" y="391" class="chip">
+<tspan x="910" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="903" y="400" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="910" y="416" class="chip">
+<tspan x="910" dy="0">Target networks</tspan>
+</text>
+<rect x="903" y="425" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="910" y="441" class="chip">
+<tspan x="910" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1084" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1089" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1096" y="391" class="chip">
+<tspan x="1096" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1089" y="400" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1096" y="416" class="chip">
+<tspan x="1096" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1270" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1275" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1282" y="391" class="chip">
+<tspan x="1282" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1275" y="400" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1282" y="416" class="chip">
+<tspan x="1282" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1456" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1461" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1468" y="391" class="chip">
+<tspan x="1468" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1461" y="400" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1468" y="416" class="chip">
+<tspan x="1468" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1642" y="370" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="375" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="4 3"/>
+<text x="1654" y="391" class="chip">
+<tspan x="1654" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1647" y="400" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1654" y="416" class="chip">
+<tspan x="1654" dy="0">Runtime operations</tspan>
+</text>
+<rect x="18" y="459" width="316" height="159" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="483" class="stage">
+<tspan x="27" dy="0">Run model predictions</tspan>
+</text>
+<rect x="340" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="345" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="352" y="480" class="chip">
+<tspan x="352" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="345" y="489" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="352" y="505" class="chip">
+<tspan x="352" dy="0">Dynamics</tspan>
+</text>
+<rect x="345" y="514" width="171" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-dasharray="4 3"/>
+<text x="352" y="530" class="chip">
+<tspan x="352" dy="0">Observation decoder</tspan>
+</text>
+<rect x="526" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="538" y="480" class="chip">
+<tspan x="538" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="531" y="489" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="538" y="505" class="chip">
+<tspan x="538" dy="0">Dynamics</tspan>
+</text>
+<rect x="531" y="514" width="171" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/>
+<text x="538" y="530" class="chip">
+<tspan x="538" dy="0">Reward / goal cost</tspan>
+</text>
+<rect x="531" y="539" width="171" height="22" rx="4" fill="#ffe4e6" stroke="#be123c" stroke-dasharray="4 3"/>
+<text x="538" y="555" class="chip">
+<tspan x="538" dy="0">Ending predictor</tspan>
+</text>
+<rect x="531" y="564" width="171" height="22" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+<text x="538" y="580" class="chip">
+<tspan x="538" dy="0">Critic</tspan>
+</text>
+<rect x="712" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="724" y="480" class="chip">
+<tspan x="724" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="717" y="489" width="171" height="22" rx="4" fill="#e0f2fe" stroke="#0369a1"/>
+<text x="724" y="505" class="chip">
+<tspan x="724" dy="0">History / memory</tspan>
+</text>
+<rect x="717" y="514" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="724" y="530" class="chip">
+<tspan x="724" dy="0">Dynamics</tspan>
+</text>
+<rect x="717" y="539" width="171" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/>
+<text x="724" y="555" class="chip">
+<tspan x="724" dy="0">Reward / goal cost</tspan>
+</text>
+<rect x="717" y="564" width="171" height="22" rx="4" fill="#ffe4e6" stroke="#be123c"/>
+<text x="724" y="580" class="chip">
+<tspan x="724" dy="0">Ending predictor</tspan>
+</text>
+<rect x="717" y="589" width="171" height="22" rx="4" fill="#e2e8f0" stroke="#475569"/>
+<text x="724" y="605" class="chip">
+<tspan x="724" dy="0">Observation decoder</tspan>
+</text>
+<rect x="898" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="903" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="910" y="480" class="chip">
+<tspan x="910" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="903" y="489" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="910" y="505" class="chip">
+<tspan x="910" dy="0">Dynamics</tspan>
+</text>
+<rect x="1084" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1089" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1096" y="480" class="chip">
+<tspan x="1096" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1089" y="489" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="1096" y="505" class="chip">
+<tspan x="1096" dy="0">Generative predictor</tspan>
+</text>
+<rect x="1270" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1275" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1282" y="480" class="chip">
+<tspan x="1282" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1275" y="489" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="1282" y="505" class="chip">
+<tspan x="1282" dy="0">Generative predictor</tspan>
+</text>
+<rect x="1456" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1461" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1468" y="480" class="chip">
+<tspan x="1468" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1461" y="489" width="171" height="22" rx="4" fill="#e0e7ff" stroke="#3730a3"/>
+<text x="1468" y="505" class="chip">
+<tspan x="1468" dy="0">Reasoning model</tspan>
+</text>
+<rect x="1642" y="459" width="181" height="159" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="464" width="171" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="1654" y="480" class="chip">
+<tspan x="1654" dy="0">Encoder / conditions</tspan>
+</text>
+<rect x="1647" y="489" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-dasharray="4 3"/>
+<text x="1654" y="505" class="chip">
+<tspan x="1654" dy="0">Generative predictor</tspan>
+</text>
+<rect x="1647" y="514" width="171" height="22" rx="4" fill="#e0e7ff" stroke="#3730a3" stroke-dasharray="4 3"/>
+<text x="1654" y="530" class="chip">
+<tspan x="1654" dy="0">Reasoning model</tspan>
+</text>
+<rect x="1647" y="539" width="171" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-dasharray="4 3"/>
+<text x="1654" y="555" class="chip">
+<tspan x="1654" dy="0">Action generation</tspan>
+</text>
+<rect x="18" y="623" width="316" height="109" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="647" class="stage">
+<tspan x="27" dy="0">Imagine training trajectories</tspan>
+</text>
+<rect x="340" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="419" y="653" class="none">
+<tspan x="419" dy="0">—</tspan>
+</text>
+<rect x="526" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="605" y="653" class="none">
+<tspan x="605" dy="0">—</tspan>
+</text>
+<rect x="712" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="628" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="724" y="644" class="chip">
+<tspan x="724" dy="0">Dynamics</tspan>
+</text>
+<rect x="717" y="653" width="171" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="724" y="669" class="chip">
+<tspan x="724" dy="0">Actor</tspan>
+</text>
+<rect x="717" y="678" width="171" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/>
+<text x="724" y="694" class="chip">
+<tspan x="724" dy="0">Reward / goal cost</tspan>
+</text>
+<rect x="717" y="703" width="171" height="22" rx="4" fill="#ffe4e6" stroke="#be123c"/>
+<text x="724" y="719" class="chip">
+<tspan x="724" dy="0">Ending predictor</tspan>
+</text>
+<rect x="898" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="977" y="653" class="none">
+<tspan x="977" dy="0">—</tspan>
+</text>
+<rect x="1084" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="1163" y="653" class="none">
+<tspan x="1163" dy="0">—</tspan>
+</text>
+<rect x="1270" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="1349" y="653" class="none">
+<tspan x="1349" dy="0">—</tspan>
+</text>
+<rect x="1456" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="1535" y="653" class="none">
+<tspan x="1535" dy="0">—</tspan>
+</text>
+<rect x="1642" y="623" width="181" height="109" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="628" width="171" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-dasharray="4 3"/>
+<text x="1654" y="644" class="chip">
+<tspan x="1654" dy="0">Dynamics</tspan>
+</text>
+<rect x="1647" y="653" width="171" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-dasharray="4 3"/>
+<text x="1654" y="669" class="chip">
+<tspan x="1654" dy="0">Actor</tspan>
+</text>
+<rect x="18" y="737" width="316" height="84" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="761" class="stage">
+<tspan x="27" dy="0">Evaluate actor / critic targets</tspan>
+</text>
+<rect x="340" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="419" y="767" class="none">
+<tspan x="419" dy="0">—</tspan>
+</text>
+<rect x="526" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="742" width="171" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="538" y="758" class="chip">
+<tspan x="538" dy="0">Actor</tspan>
+</text>
+<rect x="531" y="767" width="171" height="22" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+<text x="538" y="783" class="chip">
+<tspan x="538" dy="0">Critic</tspan>
+</text>
+<rect x="531" y="792" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="538" y="808" class="chip">
+<tspan x="538" dy="0">Target networks</tspan>
+</text>
+<rect x="712" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="742" width="171" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="724" y="758" class="chip">
+<tspan x="724" dy="0">Actor</tspan>
+</text>
+<rect x="717" y="767" width="171" height="22" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+<text x="724" y="783" class="chip">
+<tspan x="724" dy="0">Critic</tspan>
+</text>
+<rect x="717" y="792" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="724" y="808" class="chip">
+<tspan x="724" dy="0">Target networks</tspan>
+</text>
+<rect x="898" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="977" y="767" class="none">
+<tspan x="977" dy="0">—</tspan>
+</text>
+<rect x="1084" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="1163" y="767" class="none">
+<tspan x="1163" dy="0">—</tspan>
+</text>
+<rect x="1270" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="1349" y="767" class="none">
+<tspan x="1349" dy="0">—</tspan>
+</text>
+<rect x="1456" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<text x="1535" y="767" class="none">
+<tspan x="1535" dy="0">—</tspan>
+</text>
+<rect x="1642" y="737" width="181" height="84" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="742" width="171" height="22" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-dasharray="4 3"/>
+<text x="1654" y="758" class="chip">
+<tspan x="1654" dy="0">Actor</tspan>
+</text>
+<rect x="1647" y="767" width="171" height="22" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="4 3"/>
+<text x="1654" y="783" class="chip">
+<tspan x="1654" dy="0">Critic</tspan>
+</text>
+<rect x="18" y="826" width="316" height="54" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="850" class="stage">
+<tspan x="27" dy="0">Compute losses</tspan>
+</text>
+<rect x="340" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="345" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="352" y="847" class="chip">
+<tspan x="352" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="526" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="538" y="847" class="chip">
+<tspan x="538" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="712" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="724" y="847" class="chip">
+<tspan x="724" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="898" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="903" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="910" y="847" class="chip">
+<tspan x="910" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1084" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1089" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1096" y="847" class="chip">
+<tspan x="1096" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1270" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1275" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1282" y="847" class="chip">
+<tspan x="1282" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1456" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1461" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1468" y="847" class="chip">
+<tspan x="1468" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1642" y="826" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="831" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1654" y="847" class="chip">
+<tspan x="1654" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="18" y="885" width="316" height="54" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="909" class="stage">
+<tspan x="27" dy="0">Backpropagate / update weights</tspan>
+</text>
+<rect x="340" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="345" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="352" y="906" class="chip">
+<tspan x="352" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="526" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="538" y="906" class="chip">
+<tspan x="538" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="712" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="724" y="906" class="chip">
+<tspan x="724" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="898" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="903" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="910" y="906" class="chip">
+<tspan x="910" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1084" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1089" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1096" y="906" class="chip">
+<tspan x="1096" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1270" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1275" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1282" y="906" class="chip">
+<tspan x="1282" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1456" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1461" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1468" y="906" class="chip">
+<tspan x="1468" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="1642" y="885" width="181" height="54" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="890" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="1654" y="906" class="chip">
+<tspan x="1654" dy="0">Loss / optimizer</tspan>
+</text>
+<rect x="18" y="944" width="316" height="59" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="27" y="968" class="stage">
+<tspan x="27" dy="0">Update learning / runtime state</tspan>
+</text>
+<rect x="340" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="345" y="949" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="352" y="965" class="chip">
+<tspan x="352" dy="0">Runtime operations</tspan>
+</text>
+<rect x="526" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="531" y="949" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="538" y="965" class="chip">
+<tspan x="538" dy="0">Target networks</tspan>
+</text>
+<rect x="531" y="974" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="538" y="990" class="chip">
+<tspan x="538" dy="0">Runtime operations</tspan>
+</text>
+<rect x="712" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="717" y="949" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="724" y="965" class="chip">
+<tspan x="724" dy="0">Target networks</tspan>
+</text>
+<rect x="717" y="974" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="724" y="990" class="chip">
+<tspan x="724" dy="0">Runtime operations</tspan>
+</text>
+<rect x="898" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="903" y="949" width="171" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/>
+<text x="910" y="965" class="chip">
+<tspan x="910" dy="0">Target networks</tspan>
+</text>
+<rect x="903" y="974" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="910" y="990" class="chip">
+<tspan x="910" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1084" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1089" y="949" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1096" y="965" class="chip">
+<tspan x="1096" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1270" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1275" y="949" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1282" y="965" class="chip">
+<tspan x="1282" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1456" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1461" y="949" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1468" y="965" class="chip">
+<tspan x="1468" dy="0">Runtime operations</tspan>
+</text>
+<rect x="1642" y="944" width="181" height="59" rx="4" fill="white" stroke="#cbd5e1"/>
+<rect x="1647" y="949" width="171" height="22" rx="4" fill="#f8fafc" stroke="#64748b"/>
+<text x="1654" y="965" class="chip">
+<tspan x="1654" dy="0">Runtime operations</tspan>
+</text>
+<text x="18" y="1034" class="note">
+<tspan x="18" dy="0">Rows summarize learning workflows, not one universal order. Some stages are interleaved or repeated.</tspan>
+</text>
+<text x="18" y="1062" class="note">
+<tspan x="18" dy="0">Frozen encoders and target branches do not receive every update. Targets may use separate network parameters.</tspan>
+</text>
+<text x="18" y="1090" class="note">
+<tspan x="18" dy="0">Training changes network weights; planning changes candidate actions. These are different execution loops.</tspan>
+</text>
+</svg>

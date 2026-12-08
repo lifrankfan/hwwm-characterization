@@ -4,7 +4,7 @@ This guide traces observation history and a goal observation to a returned actio
 
 DINO-WM combines a pretrained DINOv2 visual encoder, proprioception/action embeddings, an action-conditioned transformer predictor, and a goal-feature objective. The benchmark uses CEM to search action sequences for PushT. It needs no learned actor, reward model, critic, termination predictor, or observation decoder.
 
-Implementation: [world model](../dino_wm/models/visual_world_model.py), [DINOv2 wrapper](../dino_wm/models/dino.py), [transformer](../dino_wm/models/vit.py), [embeddings](../dino_wm/models/proprio.py), [CEM](../dino_wm/planning/cem.py), [goal objective](../dino_wm/planning/objectives.py), [preprocessor](../dino_wm/preprocessor.py), [benchmark](../benchmarks/profile_inference.py).
+Implementation: [world model](../../../../../dino_wm/models/visual_world_model.py), [DINOv2 wrapper](../../../../../dino_wm/models/dino.py), [transformer](../../../../../dino_wm/models/vit.py), [embeddings](../../../../../dino_wm/models/proprio.py), [CEM](../../../../../dino_wm/planning/cem.py), [goal objective](../../../../../dino_wm/planning/objectives.py), [preprocessor](../../../../../dino_wm/preprocessor.py), [benchmark](../../shared-methodology/measurement-harness/profile_inference.py).
 
 ## Components and layers
 
@@ -61,11 +61,11 @@ alpha = 1
 
 The means reduce over the respective feature dimensions. There is no accumulated learned reward, terminal Q, or ending mask. The objective's `base=2` setting is unused in `mode='last'`.
 
-An outer [MPC wrapper](../dino_wm/planning/mpc.py) can execute part of a plan and replan with environment feedback. The benchmark calls **CEM directly** and returns one action without stepping the environment; it does not measure an entire closed-loop MPC episode.
+An outer [MPC wrapper](../../../../../dino_wm/planning/mpc.py) can execute part of a plan and replan with environment feedback. The benchmark calls **CEM directly** and returns one action without stepping the environment; it does not measure an entire closed-loop MPC episode.
 
 ## Profiling map
 
-These are the exact JSON keys and trace labels in [profile_inference.py](../benchmarks/profile_inference.py). Standalone calls use prepared fixtures, not disjoint slices of one planning call.
+These are the exact JSON keys and trace labels in [profile_inference.py](../../shared-methodology/measurement-harness/profile_inference.py). Standalone calls use prepared fixtures, not disjoint slices of one planning call.
 
 | Benchmark label | Call / operation | What is measured |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ Let `N` be candidates, `H` action chunks, `K` CEM iterations, `M` history frames
 
 For the supplied checkpoint, `M=3`, `frameskip=5`, physical action width 2, and chunk width `A=10`. Main shapes include actions `[N,H,10]`, predictor input `[N,588,404]`, and combined rollout latents `[N,H+1,196,404]`.
 
-The upstream [CEM configuration](../dino_wm/conf/planner/cem.yaml) uses 300 samples, 30 elites, horizon 5, and 30 optimization steps. The benchmark uses **64 candidates, 8 elites, horizon 5, and 3 iterations** by default: nine predictor calls, plus three candidate-history encoding calls and one goal encoding per end-to-end call. Image encoding inside each rollout processes `N × M` images.
+The upstream [CEM configuration](../../../../../dino_wm/conf/planner/cem.yaml) uses 300 samples, 30 elites, horizon 5, and 30 optimization steps. The benchmark uses **64 candidates, 8 elites, horizon 5, and 3 iterations** by default: nine predictor calls, plus three candidate-history encoding calls and one goal encoding per end-to-end call. Image encoding inside each rollout processes `N × M` images.
 
 ## Measurement boundaries and limitations
 
@@ -111,11 +111,11 @@ The upstream [CEM configuration](../dino_wm/conf/planner/cem.yaml) uses 300 samp
 - **Timing / memory:** synchronized wall median/p95, CUDA-event stream span, and allocated/reserved/incremental peaks follow the same harness as TD-MPC2. CUDA span includes launch gaps; memory includes models and live fixtures. Warm-up, validation, and separately collected traces are outside timing.
 - **Overlap:** `candidate_rollout` already contains observation/action encoding and prediction; `end_to_end` contains the complete search. **Do not sum stage timings or memory peaks.** These are execution-cost measurements, not PushT success rates or a matched comparison with TD-MPC2.
 
-The [setup patch](../setup/dino-pusht.patch) pins compatible DINOv2 loading and removes unused environment imports. The checkpoint loads directly onto CUDA because its attention mask is not a registered buffer; the harness follows the native device-loading behavior.
+The [setup patch](../../shared-methodology/environment/dino-pusht.patch) pins compatible DINOv2 loading and removes unused environment imports. The checkpoint loads directly onto CUDA because its attention mask is not a registered buffer; the harness follows the native device-loading behavior.
 
 ## Run a short profile
 
-After [setup](../SETUP.md), submit from the repository root:
+After [setup](../../shared-methodology/environment/SETUP.md), submit from the repository root:
 
 ```bash
 export SLURM_ACCOUNT="<your-slurm-account>"
@@ -123,10 +123,10 @@ bash benchmarks/profile.sbatch dino \
   --horizon 5 --iterations 3 --warmup 2 --repeats 5 --trace
 ```
 
-JSON reports and optional Chrome traces go to `results/`; Slurm output goes to `logs/`. The safe launcher requests a GPU and prevents duplicate submissions. See [SETUP.md](../SETUP.md) for direct execution in an existing allocation. The harness's `--task` option configures TD-MPC2; DINO-WM's task is determined by its checkpoint and must be PushT.
+JSON reports and optional Chrome traces go to `results/`; Slurm output goes to `logs/`. The safe launcher requests a GPU and prevents duplicate submissions. See [SETUP.md](../../shared-methodology/environment/SETUP.md) for direct execution in an existing allocation. The harness's `--task` option configures TD-MPC2; DINO-WM's task is determined by its checkpoint and must be PushT.
 
 ## Learning background
 
 The supplied configuration freezes DINOv2 and trains the predictor and conditioning embeddings to match future encoded visual/proprioception features. Predicted action channels are excluded from the feature-prediction loss. Decoder losses operate on detached latent features and do not train the predictor through reconstruction. No training updates run during profiling.
 
-Inspect `VWorldModel.forward()` in the [world model](../dino_wm/models/visual_world_model.py) for losses; general learning stages are in [World models](world-models.md#training).
+Inspect `VWorldModel.forward()` in the [world model](../../../../../dino_wm/models/visual_world_model.py) for losses; general learning stages are in [World models](world-models.md#training).

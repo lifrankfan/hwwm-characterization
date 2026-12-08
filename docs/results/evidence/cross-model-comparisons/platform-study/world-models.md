@@ -54,7 +54,7 @@ These five categories organize this document; they are not a standard five-stage
 
 **The narrow latent world-model core is Representation + Dynamics:** encoder, any state estimator / memory, and dynamics model. Broader definitions include reward, ending prediction, or observation decoding. A model using physical state directly can omit the learned encoder.
 
-The **controller** selects actions. Software boundaries can be broader: TD-MPC2's class named `WorldModel` also contains actor and critic networks. These remain distinct functional roles. [Implementation](../tdmpc2/tdmpc2/common/world_model.py).
+The **controller** selects actions. Software boundaries can be broader: TD-MPC2's class named `WorldModel` also contains actor and critic networks. These remain distinct functional roles. [Implementation](../../../../../tdmpc2/tdmpc2/common/world_model.py).
 
 ## Components and their internal layers
 
@@ -84,7 +84,7 @@ A **latent state** need not have named physical coordinates. Memory handles info
 
 LayerNorm normalizes features with learned scale and shift. TD-MPC2's SimNorm instead applies softmax within latent groups. Normalization, action sampling, and output-distribution decoding are operations, not separate planning stages.
 
-Layer implementations: [DINO-WM](../dino_wm/models/vit.py), [TD-MPC2](../tdmpc2/tdmpc2/common/layers.py), [DreamerV3](https://arxiv.org/html/2301.04104v2). Exact stacks depend on the model variant.
+Layer implementations: [DINO-WM](../../../../../dino_wm/models/vit.py), [TD-MPC2](../../../../../tdmpc2/tdmpc2/common/layers.py), [DreamerV3](https://arxiv.org/html/2301.04104v2). Exact stacks depend on the model variant.
 
 ## Model comparison
 
@@ -98,7 +98,7 @@ Filled cells mean present; dashed cells optional / variant-specific; white outli
 
 | Model / family                      | Main design                                                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DINO-WM**                   | DINOv2 encoder + feature/action history + transformer dynamics; goal-feature cost; CEM planner with MPC. No actor or critic required; decoder optional for visualization. DINOv2 alone is the encoder, not the complete world model.[Components](../dino_wm/models/visual_world_model.py), [Planner](../dino_wm/planning/cem.py)                                       |
+| **DINO-WM**                   | DINOv2 encoder + feature/action history + transformer dynamics; goal-feature cost; CEM planner with MPC. No actor or critic required; decoder optional for visualization. DINOv2 alone is the encoder, not the complete world model.[Components](../../../../../dino_wm/models/visual_world_model.py), [Planner](../../../../../dino_wm/planning/cem.py)                                       |
 | **TD-MPC2**                   | MLP / CNN encoder + MLP dynamics; learned reward, Q ensemble, optional termination; actor proposals + MPPI planner with MPC. Actor-only mode available; no observation decoder.[Details](tdmpc2.md)                                                                                                                                                                   |
 | **DreamerV3**                 | Encoder + recurrent stochastic world model; reward, continuation, and critic support actor learning in imagination. Standard deployment uses state inference + actor without online action search. Reconstruction supports model learning.[Paper](https://arxiv.org/html/2301.04104v2)                                                                                |
 | **JEPA / V-JEPA 2-AC**        | Base V-JEPA 2 learns action-free video features. V-JEPA 2-AC adds action-conditioned latent prediction and image-goal planning with MPC; pixel decoding and task rewards are not required for the reported planning setup.[Meta paper](https://ai.meta.com/research/publications/v-jepa-2-self-supervised-video-models-enable-understanding-prediction-and-planning/) |
@@ -135,7 +135,7 @@ The component comparison shows **what exists**; this visual shows **what is call
 | **Decode observations**                     | Observation decoder                                                                  | Produce images / video / reconstructed observations where required                                    |
 | **Postprocess, execute, refresh**           | Output transforms, environment interface, runtime state; replay if recording         | Execute or emit outputs, obtain new observations, update history                                      |
 
-Rollout and scoring may be interleaved. A pixel-space objective can require observation decoding during scoring. For the sampled planning implementations, see [DINO-WM](../dino_wm/planning/cem.py) and [TD-MPC2](../tdmpc2/tdmpc2/tdmpc2.py).
+Rollout and scoring may be interleaved. A pixel-space objective can require observation decoding during scoring. For the sampled planning implementations, see [DINO-WM](../../../../../dino_wm/planning/cem.py) and [TD-MPC2](../../../../../tdmpc2/tdmpc2/tdmpc2.py).
 
 ## Planning loop and inference stages
 

@@ -1,0 +1,256 @@
+{
+  "phase": "Scientific follow-up complete with negative host-control result; stable full TD-MPC2 scaling requirement remains unmet",
+  "plan": "docs/gpu-research-plan.md",
+  "a40": {
+    "tdmpc2": {
+      "baseline_job": 23735277,
+      "baseline": "results/study-tdmpc2-aPWzYZgY",
+      "graph_pilot_job": 23735352,
+      "graph_pilot": "results/study-tdmpc2-NWLd6gAX",
+      "graph_full_job": 23735441,
+      "graph_full": "results/study-tdmpc2-NUibojjm",
+      "graph_full_state": "COMPLETED; six blocks converged and exact intervention checks passed",
+      "graph_first_step_mean_block_median_ms": 3.4990726659695306,
+      "eager_first_step_mean_block_median_ms": 17.560138842479017,
+      "paired_job": 23735818,
+      "paired": "results/study-tdmpc2-zzyVxRfM",
+      "candidate_anchor_job": 23735751,
+      "candidate_anchor": "results/study-tdmpc2-mWw8oczH",
+      "iteration_anchor_job": 23735752,
+      "iteration_anchor": "results/study-tdmpc2-eFE77ooh",
+      "graph_candidate_job": 23735901,
+      "graph_candidate": "results/study-tdmpc2-kGWg4mlE",
+      "graph_iteration_job": 23735902,
+      "graph_iteration": "results/study-tdmpc2-61smAS0i",
+      "score_validation_job": 23735943,
+      "score_validation": "results/study-tdmpc2-jbPZ7fVL",
+      "score_validation_state": "COMPLETED; per-iteration scores/action/state/RNG exact across five seeds and both cases",
+      "graph_candidate_mean_block_median_ms": 9.650068163561324,
+      "graph_iteration_mean_block_median_ms": 6.327631165428708
+    },
+    "dino": {
+      "baseline_job": 23735278,
+      "baseline": "results/study-dino-xGYFkRqf",
+      "cached_pilot_job": 23735353,
+      "cached_pilot": "results/study-dino-pp79VVT3",
+      "cached_full_job": 23735530,
+      "cached_full": "results/study-dino-oyvJjHBm",
+      "paired_job": 23735819,
+      "paired": "results/study-dino-IjzeClBG",
+      "candidate_anchor_job": 23735753,
+      "candidate_anchor": "results/study-dino-faV5e9Wg",
+      "iteration_anchor_job": 23735754,
+      "iteration_anchor": "results/study-dino-r9pK7Hnx",
+      "score_validation_job": 23735944,
+      "score_validation": "results/study-dino-OUBlM4BI",
+      "score_validation_state": "COMPLETED; per-iteration scores/full plans/actions/RNG exact across five seeds and both cases",
+      "paired_state": "COMPLETED; three blocks and paired exact-action checks passed",
+      "paired_native_mean_block_median_ms": 3091.211300343275,
+      "paired_cached_mean_block_median_ms": 2765.4241918159337
+    }
+  },
+  "h200": {
+    "tdmpc2": {
+      "smoke_job": 23726113,
+      "smoke_state": "COMPLETED",
+      "baseline_job": 23726438,
+      "baseline": "results/study-tdmpc2-MJl1bzxg",
+      "grid_job": 23735275,
+      "grid": "results/study-tdmpc2-0EsB7MhJ",
+      "graph_pilot_job": 23735122,
+      "graph_pilot": "results/study-tdmpc2-v8LPnf33",
+      "paired_full_job": 23735816,
+      "paired_full": "results/study-tdmpc2-wBKsqqeP",
+      "score_validation_job": 23735945,
+      "score_validation": "results/study-tdmpc2-mGceRQnl",
+      "extended_grid_job": 23736593,
+      "extended_grid": "results/study-tdmpc2-zG2rlnxp",
+      "extended_grid_reason": "Original six-iteration block failed convergence; larger windows and 100 measured calls prospectively characterize host variability",
+      "score_validation_state": "COMPLETED; every iteration score exact for five seeds and both cases",
+      "paired_full_state": "COMPLETED; three blocks for each case, all optimized warmups converged",
+      "paired_native_mean_block_median_ms": 10.611801340322321,
+      "paired_graph_mean_block_median_ms": 3.0978183300855258,
+      "diagnostic_grid_job": 23817223,
+      "diagnostic_grid": "results/study-tdmpc2-zqPp5mIo",
+      "diagnostic_grid_reason": "Two one-iteration blocks failed 20-call median gate; prospective 100-call windows, 1500 warmup cap, 300 measured calls, unchanged thresholds, all seven configurations",
+      "diagnostic_time_limit_change": {
+        "job": 23817223,
+        "from": "00:10:00",
+        "to": "01:00:00",
+        "method": "scontrol update on existing pending job",
+        "reason": "User requested exactly one hour to test scheduling behavior"
+      },
+      "diagnostic_grid_state": "COMPLETED 0:0; 20/21 blocks converged; iterations-1/first_step-1 failed median gate (2.685% > 2%); no further reruns",
+      "diagnostic_partition_change": {
+        "job": 23817223,
+        "from": "gpuH200x8",
+        "to": "gpuH200x8-interactive",
+        "method": "scontrol update on existing pending job; job name recomputed for launcher guard",
+        "approved_billing_multiplier": 2
+      },
+      "diagnostic_completed_at": "2026-11-12T14:10:06-06:00"
+    },
+    "dino": {
+      "smoke_job": 23726114,
+      "smoke_state": "COMPLETED",
+      "baseline_job": 23726439,
+      "baseline": "results/study-dino-RWfRJjq8",
+      "grid_job": 23735276,
+      "grid": "results/study-dino-kU4hlLxt",
+      "cached_pilot_job": 23735123,
+      "cached_pilot": "results/study-dino-dgmEeE6N",
+      "paired_full_job": 23735817,
+      "paired_full": "results/study-dino-NqZVxLRx",
+      "score_validation_job": 23735946,
+      "score_validation": "results/study-dino-wINqgZVY",
+      "grid_state": "COMPLETED; seven configurations, 21 process blocks, all gates passed",
+      "paired_full_state": "COMPLETED; all six blocks converged and paired intervention validated",
+      "score_validation_state": "COMPLETED; exact scores/actions/state/RNG across five seeds and both cases"
+    }
+  },
+  "failed_checks": [
+    {
+      "job": 23726021,
+      "reason": "launcher derived checkout from Slurm spool script; fixed with exported root"
+    },
+    {
+      "job": 23726039,
+      "reason": "cancelled stale queued script after launcher fix"
+    }
+  ],
+  "next": [
+    "No further batch reruns under this protocol; retain every failure",
+    "Use the final evidence-status table to distinguish supported mechanisms from unresolved absolute timing stability",
+    "Broader deployment, energy and publication novelty studies require separately scoped work"
+  ],
+  "counter_probe": {
+    "job": 23735420,
+    "directory": "results/counter-tdmpc2-next-VHVl81wH",
+    "device": "A40",
+    "stage": "next"
+  },
+  "counter_probes": [
+    {
+      "job": 23735420,
+      "directory": "results/counter-tdmpc2-next-VHVl81wH",
+      "device": "A40",
+      "stage": "next"
+    },
+    {
+      "job": 23735731,
+      "directory": "results/counter-dino-predict-ZWqjBHFu",
+      "device": "A40",
+      "stage": "predict"
+    },
+    {
+      "job": 23736213,
+      "directory": "results/counter-tdmpc2-next-3oiapLdi",
+      "device": "A40",
+      "stage": "next",
+      "samples": 1024
+    }
+  ],
+  "figures": [
+    "results/research-summary/tdmpc2-a40-paired.png",
+    "results/research-summary/tdmpc2-a40-paired.pdf",
+    "results/research-summary/dino-a40-paired.png",
+    "results/research-summary/tdmpc2-h200-paired.png",
+    "results/study-dino-kU4hlLxt/scaling.png",
+    "results/study-dino-kU4hlLxt/memory.png",
+    "results/research-summary/dino-cross-gpu.png",
+    "results/research-summary/tdmpc2-cross-gpu.png",
+    "results/research-summary/dino-h200-paired.png"
+  ],
+  "pending_h200_limits_minutes": {
+    "23735122": 3,
+    "23735123": 5,
+    "23735275": 10,
+    "23735276": 45,
+    "23735816": 5,
+    "23735817": 20,
+    "23735945": 3,
+    "23735946": 5
+  },
+  "auxiliary_jobs": [
+    {
+      "job": 23726055,
+      "role": "A40 TD-MPC2 smoke"
+    },
+    {
+      "job": 23726057,
+      "role": "A40 DINO smoke"
+    },
+    {
+      "job": 23726353,
+      "role": "A40 TD-MPC2 protocol pilot"
+    },
+    {
+      "job": 23726354,
+      "role": "A40 DINO protocol pilot"
+    },
+    {
+      "job": 23819208,
+      "role": "User-requested H200 interactive allocation attempt",
+      "partition": "gpuH200x8-interactive",
+      "time_limit": "01:00:00",
+      "immediate_seconds": 30,
+      "outcome": "salloc timed out without allocating resources; batch job preserved"
+    },
+    {
+      "job": 23819225,
+      "role": "User-requested five-minute H200 interactive allocation attempt",
+      "partition": "gpuH200x8-interactive",
+      "time_limit": "01:00:00",
+      "immediate_seconds": 300,
+      "outcome": "salloc timed out without allocating resources; original batch job preserved"
+    }
+  ],
+  "results_report": "docs/gpu-study-results.md",
+  "completion_audit": "results/research-summary/completion-audit.json",
+  "artifact_manifest": "results/research-summary/artifacts.json",
+  "tdmpc2_reconstructed_fixture": "results/research-summary/tdmpc2-reset-fixture.json",
+  "cross_gpu_comparisons": {
+    "dino": "results/research-summary/dino-cross-gpu.json",
+    "tdmpc2": "results/research-summary/tdmpc2-cross-gpu.json"
+  },
+  "release_review": "docs/characterization-review.md",
+  "release_instructions": "docs/release-data.md",
+  "host_stability": {
+    "job": 23899297,
+    "directory": "results/host-stability-bCryy8jo",
+    "protocol": "docs/host-stability-protocol.md",
+    "protocol_sha256": "50c767da44251051e851ac1914ed180bc382834b1c4811051e5265af4c88a2c8",
+    "state": "COMPLETED 0:0; all 42 processes validated; complete stable grid not achieved under either policy",
+    "completed_at": "2026-11-13T14:43:47-06:00",
+    "elapsed_seconds": 649,
+    "analysis": "results/host-stability-bCryy8jo/host-analysis.json",
+    "original": {
+      "warmup_passed": 19,
+      "measured_window_passed": 8,
+      "both_passed": 8,
+      "stable_configurations": 0
+    },
+    "pinned_single": {
+      "warmup_passed": 21,
+      "measured_window_passed": 10,
+      "both_passed": 10,
+      "stable_configurations": 1,
+      "stable_configuration": "iterations-6"
+    },
+    "stopping": "Single predeclared batch completed; no additional batches or relaxed gates"
+  },
+  "scientific_status": {
+    "collection_closed": true,
+    "full_success_criteria_met": false,
+    "unresolved": [
+      "Complete stable native TD-MPC2 H200 scaling grid",
+      "Root cause of measured-window timing variation"
+    ],
+    "supported": [
+      "Exact paired graph replay effects on A40 and H200",
+      "Exact paired DINO encoding-reuse effects on A40 and H200",
+      "Measured shape/traffic mechanisms and added dependent-work cost within reported limits"
+    ],
+    "follow_up_disposition": "No new measurements scheduled; full success must not be claimed"
+  }
+}
