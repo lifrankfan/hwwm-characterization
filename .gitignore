@@ -31,7 +31,7 @@ build/
 dist/
 .pytest_cache/
 .ipynb_checkpoints/
-/.venv/
+/.venv
 venv/
 
 # ── Tooling / editors / OS ──────────────────────────────────────────────
@@ -57,7 +57,10 @@ venv/
 /patches/
 /setup/
 /SETUP.md
-/.envs/
-/.venv/
-/envs/
-/.cache/
+/.envs
+/.venv
+/envs
+/.cache
+/checkpoints
+/data
+/characterization_final_results/

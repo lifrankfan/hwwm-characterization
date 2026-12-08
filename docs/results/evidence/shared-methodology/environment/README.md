@@ -17,7 +17,7 @@ python3 docs/results/evidence/shared-methodology/environment/materialize.py --ch
 | `profiling/common/`, `profiling/dino_wm/`, `profiling/tdmpc2/cheetah/*.py`, `results/a40_2026-12/{ncu,energy}/scripts/` | vpal2 | Component profiles, full-decision DINO counters, NVML decision energy |
 
 - **Verification.** Every copy is checked against its git blob hash in `runtime_layout.json` before it is written. Recorded source hashes therefore match the retained runs.
-- **Path patch.** `launcher-paths.patch` is applied after copying. It replaces personal absolute paths in Slurm launchers (`/u/<user>/...` interpreters, checkpoints, input banks) with repository-relative defaults, which stay overridable through the same environment variables. Python measurement code is never patched.
+- **Path patch.** `launcher-paths.patch` is applied after copying. It replaces personal absolute paths (`/u/<user>/...` interpreters, checkpoints, input banks, datasets) with repository-relative defaults, which stay overridable through the same environment variables. It touches 24 launchers and path resolution in 8 Python files; no timing, metric, counter, threshold or analysis code changes. Because the patched files differ from the originals, a new run's recorded source hashes differ from the retained run's for those files only.
 - **Git.** The runtime paths are listed in `.gitignore`; edit the evidence copy or the patch, never the runtime copy.
 - **Rebuilding the layout.** `build_runtime_layout.py` regenerates `runtime_layout.json` from the measurement commits named in [REFERENCES.md](../../../../../REFERENCES.md).
 
