@@ -30,7 +30,7 @@ measurements.
 - CUDA peak allocated/reserved memory
 - 100 ms NVML GPU power, utilization, clocks, temperature, and memory use
 - Idle power windows before and after the Python process
-- Hardware, Python, repository, and submodule capture metadata
+- Hardware, Python, repository, and submodule provenance
 
 Nsight Systems stage traces and Nsight Compute kernel counters were not
 collected at freeze time. Slides and reports label those sections as pending.

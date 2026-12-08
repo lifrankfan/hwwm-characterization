@@ -6,6 +6,6 @@
     "figure 9"
   ],
   "action": "Stopped main jobs 22995618 and 22995619; reduced queued supplements to search-state validation and bounded stage counters.",
-  "retained": "Completed raw precision/quality captures retained for capture_metadata only, excluded from performance conclusions. Legacy hand-body distance is not the native TCP distance.",
+  "retained": "Completed raw precision/quality captures retained for provenance only, excluded from performance conclusions. Legacy hand-body distance is not the native TCP distance.",
   "timestamp_utc": "2026-10-18T23:12:58.424049+00:00"
 }

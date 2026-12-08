@@ -267,7 +267,7 @@ def main():
         report = dict(model=args.model, torch=torch.__version__, gpu=torch.cuda.get_device_name(),
             execution=args.execution,
             protocol='fixed observation; evolving RNG; first-step planning; isolated stages overlap',
-            capture_metadata=dict(
+            provenance=dict(
                 repository=capture(['git', 'rev-parse', 'HEAD']),
                 submodules=capture(['git', 'submodule', 'status']),
                 working_tree=capture(['git', 'status', '--short']),

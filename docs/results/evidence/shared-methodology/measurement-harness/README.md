@@ -1,8 +1,8 @@
 # Benchmark and analysis scripts
 
-Run commands from the repository root. Start with [SETUP.md](../environment/SETUP.md), the
-[study protocol](../../cross-model-comparisons/platform-study/gpu-study-protocol.md), and the
-[data handoff](../../cross-model-comparisons/platform-study/run-data.md). Upstream model integration stays here rather
+Run commands from the repository root. Start with [SETUP.md](../SETUP.md), the
+[study protocol](../docs/gpu-study-protocol.md), and the
+[data handoff](../docs/run-data.md). Upstream model integration stays here rather
 than in the pinned submodules.
 
 | Scripts | Purpose |
@@ -13,7 +13,7 @@ than in the pinned submodules.
 | `plot_paired.py`, `compare_gpus.py` | Within-allocation intervention figures and qualified cross-platform summaries |
 | `export_stage_maps.py` | Native dependency, shape, layout, and call-count maps |
 | `gpu_probe.py`, `counters.sbatch`, `analyze_counters.py` | Separate Nsight Compute fixtures, calibration, counters, and unit validation |
-| `artifact_capture_metadata.py` | Retained input/checkpoint hashes and optional CPU reset-fixture reconstruction |
+| `artifact_provenance.py` | Retained input/checkpoint hashes and optional CPU reset-fixture reconstruction |
 | `host_stability.py`, `host_stability.sbatch`, `analyze_host_policy.py`, `plot_host_policy.py` | Fixed-budget prospective host-policy contrast and validation |
 | `analyze_robustness.py` | Retrospective clean-window drift and paired-order sensitivity |
 | `package_results.py` | Build and verify a checksummed data archive for GitHub Releases |

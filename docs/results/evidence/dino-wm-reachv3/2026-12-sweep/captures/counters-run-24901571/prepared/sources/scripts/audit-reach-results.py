@@ -164,7 +164,7 @@ def document(package,audit):
       ('Q6','Is the improvement deployable?','Not established','Baseline memory, GPU energy, allocation cost and transfers are measured. Separate historical N=16 development trials provide limited task context only.','energy-blocks.csv; memory.csv; transfers.csv; historical/README.md','No paired quality/precision study at N=300; no heterogeneous transfer/replacement experiment; no real-time or quality-equivalence claim.')]
     writecsv(tables/'plan-question-audit.csv',[dict(id=i,question=q,status=s,answer=a,evidence=e,remaining_gap=g) for i,q,s,a,e,g in questions])
     checklist=[
-      ('P0','Task/checkpoint/config/input capture_metadata','Present','metadata/manifest.json','History/goal convention verified; archived plan differs from root only by added links.'),
+      ('P0','Task/checkpoint/config/input provenance','Present','metadata/manifest.json','History/goal convention verified; archived plan differs from root only by added links.'),
       ('P0','Native/staged equivalence','Present with scope limit','raw/22996465/stages/equivalence.json','Audit checks costs, elite indices, mean/std, terminal predicted latents; ten paired final-action checks. Not all intermediate layers or task quality.'),
       ('P0','Requested versus executed counts','Recovered','tables/verified-invocation-counts.csv','Ten decisions each have 10 CEM iterations, 50 predictor calls, 10 history encodes, 10 initial and 40 subsequent action encodes.'),
       ('P0','Startup, warmup, block uncertainty','Recovered/partial','tables/startup-warmup.csv','First calls separately recorded; two fixed warmups appear stable. No adaptive convergence criterion or isolated model-load timestamp.'),
@@ -187,12 +187,12 @@ def document(package,audit):
     writecsv(tables/'plan-checklist.csv',[dict(priority=p,item=i,status=s,evidence=e,limitation=l) for p,i,s,e,l in checklist])
     # Include historical records only when available; retain them in a separate scope.
     hist=package/'historical';hist.mkdir(exist_ok=True)
-    source_root=Path(__file__).resolve().parents[1]/'outputs/reach-v3-continuation-v1';capture_metadata={}
+    source_root=Path(__file__).resolve().parents[1]/'outputs/reach-v3-continuation-v1';provenance={}
     for name in ['closed-loop-eval-recovered.json','action-replay-validation.json']:
         src=source_root/name
         if src.exists():
-            text=src.read_text().replace(str(source_root.parent.parent),'REPO_ROOT');(hist/name).write_text(text);capture_metadata[name]=dict(original_sha256=sha(src),packaged_sha256=sha(hist/name),scope='Separate development experiment, not this characterization')
-    if capture_metadata:dump(hist/'capture-details.json',capture_metadata)
+            text=src.read_text().replace(str(source_root.parent.parent),'REPO_ROOT');(hist/name).write_text(text);provenance[name]=dict(original_sha256=sha(src),packaged_sha256=sha(hist/name),scope='Separate development experiment, not this characterization')
+    if provenance:dump(hist/'provenance.json',provenance)
     (hist/'README.md').write_text('''# Separate historical Reach-v3 quality context
 
 The [recovered evaluation](closed-loop-eval-recovered.json) contains two completed
@@ -213,7 +213,7 @@ The record identifies a checkpoint path but does not establish a matched-weight,
 matched-config, paired-seed quality comparison with the characterization. Do not
 pool historical timings, stage percentages or energy into the current study.
 
-See [capture-details.json](capture-details.json) for source and packaged hashes. No new
+See [provenance.json](provenance.json) for source and packaged hashes. No new
 simulation, neural inference or GPU work was performed for this audit.
 ''')
     doc=['# Plan coverage audit — Reach-v3 / DINO-WM','', 'Audited **2026-11-15**, against the [requested plan](methodology/characterization_plan.md). This audit used the existing raw calls, power telemetry, traces, hardware records, frozen measurement code and validation tests. **No GPU jobs or new inference were run.**','',
@@ -328,7 +328,7 @@ def plots(package):
     writecsv(tables/'hardware-recommendations.csv',[dict(stage=x[0],evidence=x[1],shape_or_execution=x[2],candidate=x[3],confidence_limit=x[4]) for x in rec])
 
 def finalize(package):
-    # Keep original export capture_metadata, adding an explicit revision trail instead of pretending rewritten tables are raw.
+    # Keep original export provenance, adding an explicit revision trail instead of pretending rewritten tables are raw.
     manifest_path=package/'metadata/export-manifest.json';export=json.loads(manifest_path.read_text());indexed={x['path']:x for x in export['artifacts']}
     src=Path(__file__).resolve();dest=package/'code/audit/audit-reach-results.py';dest.parent.mkdir(parents=True,exist_ok=True)
     if src!=dest.resolve():shutil.copy2(src,dest)

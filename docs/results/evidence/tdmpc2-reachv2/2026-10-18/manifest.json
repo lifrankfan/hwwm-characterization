@@ -7,7 +7,7 @@
   "model_revision": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
   "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
   "input_bank": "/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
-  "input_details": {
+  "input_provenance": {
     "schema_version": 1,
     "input_kind": "real_environment_trajectory",
     "task": "mw-reach",
@@ -3057,7 +3057,7 @@
   ],
   "quality": {
     "current": "not evaluated; no matched-device quality conclusion",
-    "historical": "10 earlier episodes, seed-1 checkpoint, final success 1.0; historical summary has no checkpoint hash/precision capture_metadata, so not accepted as matched-quality validation"
+    "historical": "10 earlier episodes, seed-1 checkpoint, final success 1.0; historical summary has no checkpoint hash/precision provenance, so not accepted as matched-quality validation"
   },
   "limitations": [
     "Only one checkpoint and one 64-observation trajectory bank",

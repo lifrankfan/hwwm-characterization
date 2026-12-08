@@ -18,5 +18,5 @@ The record identifies a checkpoint path but does not establish a matched-weight,
 matched-config, paired-seed quality comparison with the characterization. Do not
 pool historical timings, stage percentages or energy into the current study.
 
-See [capture-details.json](capture-details.json) for source and packaged hashes. No new
+See [provenance.json](provenance.json) for source and packaged hashes. No new
 simulation, neural inference or GPU work was performed for this audit.

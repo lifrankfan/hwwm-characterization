@@ -172,7 +172,7 @@ def gpu_memory() -> dict:
             "cpu_peak_rss_bytes": rss_bytes(), "cpu_rss_scope": "process_lifetime_high_water_mark"}
 
 
-def source_capture_metadata() -> dict:
+def source_provenance() -> dict:
     def git(*args):
         try:
             return subprocess.run(["git", *args], cwd=REPO_ROOT, check=True, text=True,
@@ -376,7 +376,7 @@ def build_runtime(raw_cfg, output_dir: Path, options: dict, overrides: dict | No
                 "observation_order": "cycle_in_saved_order_starting_at_zero", "evaluation_seed": cfg.seed,
                 "input_collection_seed": fixture.get("collection_seed"), "percentile_method": "nearest_rank",
                 "boundary": "cpu_observation_to_cpu_action", "memory_post_load": gpu_memory(),
-                "launch_command": list(sys.argv), **system_metadata(), **source_capture_metadata()}
+                "launch_command": list(sys.argv), **system_metadata(), **source_provenance()}
     identity = {k: metadata[k] for k in ("configuration", "checkpoint_sha256", "input_sha256", "precision", "eval_mode", "t0", "state_policy")}
     metadata["config_id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:16]
     metadata["run_id"] = output_dir.name
@@ -477,7 +477,7 @@ def collect_inputs(raw_cfg, output_dir: Path, options: dict) -> dict:
             "compile": False, "execution_mode": "eager", "observation_order": records,
             "observation_shape": list(bank.shape[1:]), "observation_dtype": str(bank.dtype),
             "observation_content_sha256": hashlib.sha256(bank.numpy().tobytes()).hexdigest(),
-            "file_sha256": file_sha256(destination), **source_capture_metadata()}
+            "file_sha256": file_sha256(destination), **source_provenance()}
     atomic_json(fixture_sidecar(destination), meta)
     atomic_json(output_dir / "input_collection.json", meta)
     return {"status": "complete", "input_bank": str(destination), "input_count": count,

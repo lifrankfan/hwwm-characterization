@@ -31,7 +31,7 @@ build/
 dist/
 .pytest_cache/
 .ipynb_checkpoints/
-.venv/
+/.venv/
 venv/
 
 # ── Tooling / editors / OS ──────────────────────────────────────────────
@@ -46,3 +46,18 @@ venv/
 !docs/results/**
 /docs/results/**/__pycache__/
 /docs/results/**/*.py[cod]
+
+# ── Runtime harness layout (materialize.py) and local environments ─────
+# Recreated byte-identically from docs/results/evidence; never edit or commit.
+/benchmarks/
+/profiling/
+/experiments/
+/scripts/
+/environments/
+/patches/
+/setup/
+/SETUP.md
+/.envs/
+/.venv/
+/envs/
+/.cache/

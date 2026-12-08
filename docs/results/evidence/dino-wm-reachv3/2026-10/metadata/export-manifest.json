@@ -1258,7 +1258,7 @@
       "added_by_audit": "2026-11-15"
     },
     {
-      "path": "historical/capture-details.json",
+      "path": "historical/provenance.json",
       "kind": "audit-derived-or-documentation",
       "packaged_sha256": "a58914fc59bb82008088f30b0a4e7489ba7ff5e8fd2792ccc275410b75a6ff9d",
       "bytes": 601,

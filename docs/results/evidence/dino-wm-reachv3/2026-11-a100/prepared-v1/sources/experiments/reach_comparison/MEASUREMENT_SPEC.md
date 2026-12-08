@@ -12,7 +12,7 @@ Adding metrics alone cannot make differently configured tasks a controlled compa
 
 | Area | Already available for Reach | Addition or correction needed |
 |---|---|---|
-| capture metadata | Checkpoint/config/input/source identities and hardware records | Explicit comparison manifest, fixture IDs and horizon/output semantics in every export; retain the frozen encoder identity separately |
+| Provenance | Checkpoint/config/input/source identities and hardware records | Explicit comparison manifest, fixture IDs and horizon/output semantics in every export; retain the frozen encoder identity separately |
 | Clean latency | Three processes × ten calls; wall/CPU/CUDA span; first and warmup calls | Controlled fixed-RNG replay case, adaptive warmup, separate startup boundaries, separate memory/power passes, and more independent comparison blocks where needed |
 | Stages | Exclusive synchronized intervals, paired overhead, native/staged checks | Shared reporting groups; preserve measurement-kind distinctions from PushT CUDA stream spans and profiler kernel time |
 | Shapes/counts | Audit-verified counts, matrix/attention/reduction shapes, launch attributes | Layout and native-call-instance coverage across configurations, plus comparable per-decision work definitions |

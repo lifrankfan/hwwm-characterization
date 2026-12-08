@@ -1,5 +1,5 @@
 priority,item,status,evidence,limitation
-P0,Task/checkpoint/config/input capture_metadata,Present,metadata/manifest.json,History/goal convention verified; archived plan differs from root only by added links.
+P0,Task/checkpoint/config/input provenance,Present,metadata/manifest.json,History/goal convention verified; archived plan differs from root only by added links.
 P0,Native/staged equivalence,Present with scope limit,raw/22996465/stages/equivalence.json,"Audit checks costs, elite indices, mean/std, terminal predicted latents; ten paired final-action checks. Not all intermediate layers or task quality."
 P0,Requested versus executed counts,Recovered,tables/verified-invocation-counts.csv,"Ten decisions each have 10 CEM iterations, 50 predictor calls, 10 history encodes, 10 initial and 40 subsequent action encodes."
 P0,"Startup, warmup, block uncertainty",Recovered/partial,tables/startup-warmup.csv,First calls separately recorded; two fixed warmups appear stable. No adaptive convergence criterion or isolated model-load timestamp.

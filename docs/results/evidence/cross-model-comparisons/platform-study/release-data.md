@@ -28,7 +28,7 @@ Included: complete retained result directories, original measurement JSON,
 samples, traces, source snapshots, manifests, plots, CSV, counter reports,
 calibration, accounting, and validity audits. Earlier failed collections remain
 included. Excluded: Codex watcher state, Python bytecode, locks, local text logs,
-Slurm stdout, inputs/weights, environments, and caches. Raw capture metadata is not
+Slurm stdout, inputs/weights, environments, and caches. Raw provenance is not
 rewritten; it includes original filesystem paths and device identifiers. The
 original Delta logs remain available separately as described in the
 [handoff](run-data.md).
@@ -68,7 +68,7 @@ The archive does not contain pretrained weights or datasets; obtain those throug
 [SETUP.md](../../shared-methodology/environment/SETUP.md) only if running inference or the full artifact audit.
 
 Analysis of existing samples and traces does not need a GPU. Use the DINO
-environment for plotting. Full capture metadata auditing also requires the pinned
+environment for plotting. Full provenance auditing also requires the pinned
 submodules, DINO patch, cached pinned DINOv2 source, and downloaded artifacts. The
 recorded audit remains useful without those inputs but is not a new verification
 of files on the recipient's machine.

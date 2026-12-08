@@ -53,13 +53,13 @@ WORKER=(experiments/reach_ncu/ncu_worker.py --prepared "$PREP" --samples $N --el
 {
   echo "job=$SLURM_JOB_ID node=$(hostname) tag=$TAG metric_set=${METRIC_SET:-full}"
   "$NCU" --version; "$NSYS" --version; git rev-parse HEAD || true
-} | tee "$out/capture-details.txt"
+} | tee "$out/provenance.txt"
 nvidia-smi -q > "$out/nvidia-smi-start.txt"
 
 # 0) Counter permission + metric availability (Tyler's earlier run died here on `--units`).
 "$NCU" --query-metrics --chip ga102 > "$out/ncu-query-metrics.txt" 2>&1 || true
 for m in ${METRICS//,/ }; do
-  grep -q "^${m%%.*}" "$out/ncu-query-metrics.txt" || echo "WARNING: metric base not listed: $m" | tee -a "$out/capture-details.txt"
+  grep -q "^${m%%.*}" "$out/ncu-query-metrics.txt" || echo "WARNING: metric base not listed: $m" | tee -a "$out/provenance.txt"
 done
 
 SECONDS=0

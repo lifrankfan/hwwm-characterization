@@ -1,8 +1,8 @@
 # Inference setup and profiling
 
-For the GPU research study, follow the [research plan](../../cross-model-comparisons/platform-study/gpu-research-plan.md)
-and [study execution protocol](../../cross-model-comparisons/platform-study/gpu-study-protocol.md). Retained run locations,
-data access, and current validity limits are in the [engineer handoff](../../cross-model-comparisons/platform-study/run-data.md). The study uses
+For the GPU research study, follow the [research plan](docs/gpu-research-plan.md)
+and [study execution protocol](docs/gpu-study-protocol.md). Retained run locations,
+data access, and current validity limits are in the [engineer handoff](docs/run-data.md). The study uses
 independent process blocks, controlled replay, convergence gates, and separate
 native attribution. The compact profiler below remains useful for installation
 checks and isolated stage measurements.

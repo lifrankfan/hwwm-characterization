@@ -2,7 +2,7 @@
 
 **Most time is spent in repeated rollout scoring and terminal value estimation.** The workload combines small neural operations with substantial launch/submission gaps. Candidate scaling increases GPU work without much change in whole-call latency; iteration scaling adds serial work and nearly proportional latency.
 
-Scope: TD-MPC2 Reach-v2 on A100 and A40, fixed strict FP32, N=256/512/1024 and I=3/6/12 varied separately. Per the user’s updated instruction, precision sensitivity and task quality are deferred; Figure 9 is omitted. Previously collected raw data are retained for capture metadata but do not support quality or precision conclusions.
+Scope: TD-MPC2 Reach-v2 on A100 and A40, fixed strict FP32, N=256/512/1024 and I=3/6/12 varied separately. Per the user’s updated instruction, precision sensitivity and task quality are deferred; Figure 9 is omitted. Previously collected raw data are retained for provenance but do not support quality or precision conclusions.
 
 ## Latency and dominant stages
 

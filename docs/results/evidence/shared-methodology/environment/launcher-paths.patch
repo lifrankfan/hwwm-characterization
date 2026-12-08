@@ -1,0 +1,1019 @@
+--- a/profiling/tdmpc2/cheetah/reachv2/setup_capture.sh
++++ b/profiling/tdmpc2/cheetah/reachv2/setup_capture.sh
+@@ -1,21 +1,23 @@
+ #!/bin/bash
+ # Shared Delta configuration for all Cheetah Run allocations.
+-module load pytorch-conda
+-conda activate tdmpc2
++STUDY_REPO=${SLURM_SUBMIT_DIR:?Submit from the repository root}
++export PYTHON_BIN=${PYTHON_BIN:-"$STUDY_REPO/.envs/tdmpc2/bin/python"}
++# Activate the conda environment that owns PYTHON_BIN (repository .envs by default).
++module load miniforge3-python
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate "$(dirname "$(dirname "$PYTHON_BIN")")"
+ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1 MUJOCO_GL=egl
+ export PATH="/usr/local/bin:$PATH:/usr/local/cuda-12.9/bin"
+ export NSYS_BIN=${NSYS_BIN:-/usr/local/bin/nsys}
+ export NCU_BIN=${NCU_BIN:-/usr/local/cuda-12.9/bin/ncu}
+ 
+-STUDY_REPO=${SLURM_SUBMIT_DIR:?Submit from the repository root}
+ HARNESS="$STUDY_REPO/profiling/tdmpc2/cheetah/reachv2"
+ : "${RUN_ID:?Set RUN_ID to the selected Cheetah study ID}"
+ [[ "$RUN_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+ RAW_ROOT="$STUDY_REPO/results/tdmpc2/cheetah/$RUN_ID"
+ REPORT_ROOT="$STUDY_REPO/experiments/tdmpc2/cheetah/$RUN_ID"
+-export PYTHON_BIN=${PYTHON_BIN:-/u/czhu3/.conda/envs/tdmpc2/bin/python}
+ export TDMPC2_ROOT=${TDMPC2_ROOT:-"$STUDY_REPO/tdmpc2"}
+-export CHECKPOINT=${CHECKPOINT:-"$TDMPC2_ROOT/checkpoints/cheetah-run-1.pt"}
++export CHECKPOINT=${CHECKPOINT:-"$STUDY_REPO/checkpoints/tdmpc2/cheetah-run-1.pt"}
+ export INPUT_BANK=${INPUT_BANK:-"$RAW_ROOT/inputs/cheetah-run.pt"}
+ for item in "$PYTHON_BIN" "$TDMPC2_ROOT/tdmpc2/config.yaml" "$CHECKPOINT"; do
+     [[ -f "$item" && -r "$item" ]] || { printf 'Missing or unreadable: %s\n' "$item" >&2; return 1; }
+--- a/benchmarks/tdmpc2/profile.sbatch
++++ b/benchmarks/tdmpc2/profile.sbatch
+@@ -24,7 +24,7 @@
+ # Slurm copies this script to a spool directory. Pass the repository explicitly
+ # during submission rather than deriving it from that copied script's location.
+ if [[ -z "${SLURM_JOB_ID:-}" ]]; then
+-    repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
++    repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
+     mkdir -p "$repo_dir/logs"
+     submit_options=(--export="ALL,TDMPC2_PROFILE_ROOT=$repo_dir"
+                     --output="$repo_dir/logs/slurm-profile-%j.out"
+@@ -36,18 +36,19 @@
+ fi
+ 
+ repo_dir="${TDMPC2_PROFILE_ROOT:-${SLURM_SUBMIT_DIR:-}}"
+-if [[ ! -f "$repo_dir/benchmarks/profile_inference.py" ]]; then
+-    echo 'Cannot find profiler. Submit using bash benchmarks/profile.sbatch, or run sbatch from the TD-MPC2 repository root.' >&2
++if [[ ! -f "$repo_dir/benchmarks/tdmpc2/profile_inference.py" ]]; then
++    echo 'Cannot find profiler. Submit using bash benchmarks/tdmpc2/profile.sbatch, or run sbatch from the repository root.' >&2
+     exit 1
+ fi
+ cd -- "$repo_dir"
+ 
+ # Match eval_cheetah.slurm's shell options: site Conda hooks require nounset off.
+-module load pytorch-conda
+-conda activate tdmpc2
++module load miniforge3-python
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate "${TDMPC2_ENV:-$repo_dir/.envs/tdmpc2}"
+ 
+ export MUJOCO_GL="${MUJOCO_GL:-egl}"
+ echo "Profiling on $(hostname), Slurm job $SLURM_JOB_ID"
+ nvidia-smi
+ "${PYTHON:-python}" -c 'import torch; name = torch.cuda.get_device_name(0); print("Selected GPU:", name); assert "A100" in name, f"A100 required, got {name}"'
+-exec "${PYTHON:-python}" "$repo_dir/benchmarks/profile_inference.py" --execution eager "$@"
++exec "${PYTHON:-python}" "$repo_dir/benchmarks/tdmpc2/profile_inference.py" --execution eager "$@"
+--- a/benchmarks/tdmpc2/roofline.sbatch
++++ b/benchmarks/tdmpc2/roofline.sbatch
+@@ -19,7 +19,7 @@
+ # Slurm copies this script to a spool directory. Pass the repository explicitly
+ # during submission rather than deriving it from that copied script's location.
+ if [[ -z "${SLURM_JOB_ID:-}" ]]; then
+-    repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
++    repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
+     mkdir -p "$repo_dir/logs"
+     submit_options=(--export="ALL,TDMPC2_PROFILE_ROOT=$repo_dir"
+                     --output="$repo_dir/logs/slurm-roofline-%j.out"
+@@ -31,15 +31,16 @@
+ fi
+ 
+ repo_dir="${TDMPC2_PROFILE_ROOT:-${SLURM_SUBMIT_DIR:-}}"
+-if [[ ! -f "$repo_dir/benchmarks/profile_inference.py" ]]; then
+-    echo 'Cannot find profiler. Submit using bash benchmarks/roofline.sbatch, or run sbatch from the TD-MPC2 repository root.' >&2
++if [[ ! -f "$repo_dir/benchmarks/tdmpc2/profile_inference.py" ]]; then
++    echo 'Cannot find profiler. Submit using bash benchmarks/tdmpc2/roofline.sbatch, or run sbatch from the repository root.' >&2
+     exit 1
+ fi
+ cd -- "$repo_dir"
+ 
+ # Match eval_cheetah.slurm's shell options: site Conda hooks require nounset off.
+-module load pytorch-conda
+-conda activate tdmpc2
++module load miniforge3-python
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate "${TDMPC2_ENV:-$repo_dir/.envs/tdmpc2}"
+ 
+ export MUJOCO_GL="${MUJOCO_GL:-egl}"
+ echo "Profiling on $(hostname), Slurm job $SLURM_JOB_ID"
+@@ -63,5 +64,5 @@
+ trap 'exit 143' TERM
+ 
+ # Minimal default: one workload, all seven stages. Explicit sweep values override it.
+-"${PYTHON:-python}" "$repo_dir/benchmarks/profile_inference.py" \
++"${PYTHON:-python}" "$repo_dir/benchmarks/tdmpc2/profile_inference.py" \
+     --execution eager --roofline --roofline-values 512 "$@"
+--- a/benchmarks/tdmpc2/profile_inference.py
++++ b/benchmarks/tdmpc2/profile_inference.py
+@@ -17,7 +17,9 @@
+ import time
+ from datetime import datetime, timezone
+ 
+-ROOT = Path(__file__).resolve().parents[1]
++# Repository layout: benchmarks/tdmpc2/ beside the pinned tdmpc2/ submodule.
++REPO = Path(__file__).resolve().parents[2]
++ROOT = Path(os.environ.get("TDMPC2_ROOT", REPO / "tdmpc2")).resolve()
+ PINNED_COMMIT = "e9f59321933cbc8e11a002b842adc7d4ffae8ff1"
+ STAGES = (
+     "encode_observation", "prepare_proposals", "sample_candidates",
+@@ -32,7 +34,7 @@
+ def arguments(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--task", default="cheetah-run", help="Single-task DMControl task")
+-    parser.add_argument("--checkpoint-dir", type=Path, default=ROOT / "checkpoints")
++    parser.add_argument("--checkpoint-dir", type=Path, default=REPO / "checkpoints" / "tdmpc2")
+     parser.add_argument("--checkpoint", type=Path, help="Profile only this checkpoint")
+     parser.add_argument("--preset", choices=PRESETS, default="upstream")
+     for name in PRESETS["upstream"]:
+@@ -41,7 +43,7 @@
+     parser.add_argument("--seed", type=int, default=1)
+     parser.add_argument("--warmup", type=int, default=20)
+     parser.add_argument("--repeats", type=int, default=100)
+-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results")
++    parser.add_argument("--output-dir", type=Path, default=REPO / "results" / "tdmpc2" / "benchmarks")
+     parser.add_argument("--trace", action="store_true")
+     parser.add_argument('--cold-worker', choices=['eager', 'compiled', 'instrumented'], help=argparse.SUPPRESS)
+     parser.add_argument('--roofline', action='store_true', help='Collect warmed eager stage hardware counters with Nsight Compute')
+--- a/benchmarks/tdmpc2/summarize_profiles.py
++++ b/benchmarks/tdmpc2/summarize_profiles.py
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ import sys
+ 
+-DEFAULT_RESULTS = Path(__file__).resolve().parents[1] / 'results'
++DEFAULT_RESULTS = Path(__file__).resolve().parents[2] / 'results' / 'tdmpc2' / 'benchmarks'
+ STAGES = ('encode_observation', 'prepare_proposals', 'sample_candidates',
+           'roll_out_and_score', 'estimate_tail', 'update_distribution', 'select_action')
+ 
+--- a/profiling/tdmpc2/reachv2/candidate_capture.sbatch
++++ b/profiling/tdmpc2/reachv2/candidate_capture.sbatch
+@@ -11,9 +11,9 @@
+ STUDY_REPO=${SLURM_SUBMIT_DIR}
+ export TDMPC2_ROOT="$STUDY_REPO/tdmpc2"
+ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1
+-PYTHON_BIN=${PYTHON_BIN:-/u/mbove/miniconda3/envs/tdmpc2/bin/python}
+-CHECKPOINT=${CHECKPOINT:-/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt}
+-INPUT_BANK=${INPUT_BANK:-/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt}
++PYTHON_BIN=${PYTHON_BIN:-"$STUDY_REPO/.envs/tdmpc2/bin/python"}
++CHECKPOINT=${CHECKPOINT:-"$STUDY_REPO/checkpoints/tdmpc2/mw-reach-1.pt"}
++INPUT_BANK=${INPUT_BANK:-"$STUDY_REPO/results/tdmpc2/reachv2/inputs/reach.pt"}
+ "$PYTHON_BIN" "$STUDY_REPO/profiling/tdmpc2/reachv2/run_candidate_study.py" --output "$1" --checkpoint "$CHECKPOINT" --input-bank "$INPUT_BANK"
+ nvidia-smi -q > "$1/nvidia-smi-end.txt"
+ lscpu > "$1/lscpu.txt"
+--- a/profiling/tdmpc2/reachv2/capture.sbatch
++++ b/profiling/tdmpc2/reachv2/capture.sbatch
+@@ -12,8 +12,11 @@
+ export TDMPC2_ROOT="$STUDY_REPO/tdmpc2"
+ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+ export PYTHONUNBUFFERED=1
++PYTHON_BIN=${PYTHON_BIN:-"$STUDY_REPO/.envs/tdmpc2/bin/python"}
++CHECKPOINT=${CHECKPOINT:-"$STUDY_REPO/checkpoints/tdmpc2/mw-reach-1.pt"}
++INPUT_BANK=${INPUT_BANK:-"$STUDY_REPO/results/tdmpc2/reachv2/inputs/reach.pt"}
+ mkdir -p "$1"
+ nvidia-smi -q > "$1/nvidia-smi-start.txt"
+ lscpu > "$1/lscpu.txt"
+-/u/mbove/miniconda3/envs/tdmpc2/bin/python "$STUDY_REPO/profiling/tdmpc2/reachv2/run_study.py" --output "$1" --checkpoint /u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt --input-bank /u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt
++"$PYTHON_BIN" "$STUDY_REPO/profiling/tdmpc2/reachv2/run_study.py" --output "$1" --checkpoint "$CHECKPOINT" --input-bank "$INPUT_BANK"
+ nvidia-smi -q > "$1/nvidia-smi-end.txt"
+--- a/profiling/tdmpc2/reachv2/completion_capture.sbatch
++++ b/profiling/tdmpc2/reachv2/completion_capture.sbatch
+@@ -8,13 +8,15 @@
+ #SBATCH --mem=16G
+ #SBATCH --time=01:00:00
+ set -eo pipefail
+-source /u/mbove/setup_tdmpc2.sh
+-set -u
+ STUDY_REPO=${SLURM_SUBMIT_DIR}
++PYTHON_BIN=${PYTHON_BIN:-"$STUDY_REPO/.envs/tdmpc2/bin/python"}
++module load miniforge3-python
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate "$(dirname "$(dirname "$PYTHON_BIN")")"
++set -u
+ export TDMPC2_ROOT="$STUDY_REPO/tdmpc2"
+ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1
+-PYTHON_BIN=${PYTHON_BIN:-/u/mbove/miniconda3/envs/tdmpc2/bin/python}
+-CHECKPOINT=${CHECKPOINT:-/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt}
+-INPUT_BANK=${INPUT_BANK:-/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt}
++CHECKPOINT=${CHECKPOINT:-"$STUDY_REPO/checkpoints/tdmpc2/mw-reach-1.pt"}
++INPUT_BANK=${INPUT_BANK:-"$STUDY_REPO/results/tdmpc2/reachv2/inputs/reach.pt"}
+ "$PYTHON_BIN" "$STUDY_REPO/profiling/tdmpc2/reachv2/run_completion.py" --output "$1" --checkpoint "$CHECKPOINT" --input-bank "$INPUT_BANK"
+ nvidia-smi -q > "$1/nvidia-smi-end.txt"
+--- a/profiling/tdmpc2/reachv2/supplement_capture.sbatch
++++ b/profiling/tdmpc2/reachv2/supplement_capture.sbatch
+@@ -8,13 +8,15 @@
+ #SBATCH --mem=16G
+ #SBATCH --time=00:25:00
+ set -eo pipefail
+-source /u/mbove/setup_tdmpc2.sh
+-set -u
+ STUDY_REPO=${SLURM_SUBMIT_DIR}
++PYTHON_BIN=${PYTHON_BIN:-"$STUDY_REPO/.envs/tdmpc2/bin/python"}
++module load miniforge3-python
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate "$(dirname "$(dirname "$PYTHON_BIN")")"
++set -u
+ export TDMPC2_ROOT="$STUDY_REPO/tdmpc2"
+ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1
+-PYTHON_BIN=${PYTHON_BIN:-/u/mbove/miniconda3/envs/tdmpc2/bin/python}
+-CHECKPOINT=${CHECKPOINT:-/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt}
+-INPUT_BANK=${INPUT_BANK:-/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt}
++CHECKPOINT=${CHECKPOINT:-"$STUDY_REPO/checkpoints/tdmpc2/mw-reach-1.pt"}
++INPUT_BANK=${INPUT_BANK:-"$STUDY_REPO/results/tdmpc2/reachv2/inputs/reach.pt"}
+ "$PYTHON_BIN" "$STUDY_REPO/profiling/tdmpc2/reachv2/run_completion_supplement.py" --output "$1" --checkpoint "$CHECKPOINT" --input-bank "$INPUT_BANK"
+ nvidia-smi -q > "$1/nvidia-smi-end.txt"
+--- a/profiling/tdmpc2/reachv2/stage_energy_capture.sbatch
++++ b/profiling/tdmpc2/reachv2/stage_energy_capture.sbatch
+@@ -9,9 +9,15 @@
+ #SBATCH --mem=16G
+ #SBATCH --time=00:12:00
+ set -eo pipefail
+-source /u/mbove/setup_tdmpc2.sh
++STUDY_REPO=${SLURM_SUBMIT_DIR}
++PYTHON_BIN=${PYTHON_BIN:-"$STUDY_REPO/.envs/tdmpc2/bin/python"}
++module load miniforge3-python
++source "$(conda info --base)/etc/profile.d/conda.sh"
++conda activate "$(dirname "$(dirname "$PYTHON_BIN")")"
+ set -u
+-export TDMPC2_ROOT=/u/mbove/CS598_HSA/tdmpc2
++export TDMPC2_ROOT=${TDMPC2_ROOT:-"$STUDY_REPO/tdmpc2"}
++CHECKPOINT=${CHECKPOINT:-"$STUDY_REPO/checkpoints/tdmpc2/mw-reach-1.pt"}
++INPUT_BANK=${INPUT_BANK:-"$STUDY_REPO/results/tdmpc2/reachv2/inputs/reach.pt"}
+ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1
+-/u/mbove/miniconda3/envs/tdmpc2/bin/python "$SLURM_SUBMIT_DIR/profiling/tdmpc2/reachv2/run_stage_energy.py" --output "$1"
++"$PYTHON_BIN" "$STUDY_REPO/profiling/tdmpc2/reachv2/run_stage_energy.py" --output "$1" --checkpoint "$CHECKPOINT" --input-bank "$INPUT_BANK"
+ nvidia-smi -q > "$1/nvidia-smi-end.txt"
+--- a/profiling/tdmpc2/reachv2/run_stage_energy.py
++++ b/profiling/tdmpc2/reachv2/run_stage_energy.py
+@@ -143,14 +143,15 @@
+ 
+ 
+ def main():
+-    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True); args=parser.parse_args()
++    parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True)
++    parser.add_argument('--checkpoint',type=Path,default=ROOT/'checkpoints/tdmpc2/mw-reach-1.pt'); parser.add_argument('--input-bank',type=Path,default=ROOT/'results/tdmpc2/reachv2/inputs/reach.pt'); args=parser.parse_args()
+     out=args.output.resolve(); out.mkdir(parents=True,exist_ok=False)
+     if 'A40' not in torch.cuda.get_device_name(): raise RuntimeError('A40 required')
+     with initialize_config_dir(config_dir=str(MODEL_ROOT/'tdmpc2'),version_base=None):
+-        cfg=compose(config_name='config',return_hydra_config=True,overrides=['task=mw-reach','model_size=5','compile=false','save_video=false','seed=1','checkpoint=/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt','hydra/launcher=basic'])
++        cfg=compose(config_name='config',return_hydra_config=True,overrides=['task=mw-reach','model_size=5','compile=false','save_video=false','seed=1','checkpoint='+str(args.checkpoint.absolute()),'hydra/launcher=basic'])
+     HydraConfig.instance().set_config(cfg)
+     with open_dict(cfg): del cfg['hydra']
+-    options={**PROFILE_DEFAULTS,'mode':'stage_energy','power_enforce_duration':True,'power_max_calls':1000000,'warmup_calls':200,'input_bank':'/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt'}
++    options={**PROFILE_DEFAULTS,'mode':'stage_energy','power_enforce_duration':True,'power_max_calls':1000000,'warmup_calls':200,'input_bank':str(args.input_bank.absolute())}
+     ctx=build_runtime(cfg,out,options); ctx.warmup()
+     n=ctx.agent.cfg
+     if (n.num_samples,n.iterations,n.horizon,n.num_pi_trajs,n.num_elites)!=(512,6,3,24,64):
+--- a/results/a40_2026-12/energy/scripts/stage_energy_sweep.sbatch
++++ b/results/a40_2026-12/energy/scripts/stage_energy_sweep.sbatch
+@@ -1,11 +1,12 @@
+ #!/bin/bash
+ # TD-MPC2 isolated stage-bundle energy at a chosen N/I/H (any GPU).
+ # Copy run_stage_energy_sweep.py and this file into profiling/tdmpc2/cheetah/reachv2/
+-# of a tdmpc2-profiling-cyz4 checkout, then submit FROM THE REPO ROOT:
++# (submit_all.sh does this), then submit FROM THE REPO ROOT:
+ #   RUN_ID=2026-11-18-cheetah-run sbatch --account=<acct> --partition=gpuA40x4 \
+ #     profiling/tdmpc2/cheetah/reachv2/stage_energy_sweep.sbatch n64-i3-h5 --samples 64 --iterations 3 --horizon 5 --elites 8
+-# setup_capture.sh defaults point at Claire's env and checkpoints; override PYTHON_BIN,
+-# TDMPC2_ROOT, CHECKPOINT and INPUT_BANK if you can't read /u/czhu3.
++# setup_capture.sh defaults to the repository's .envs/tdmpc2, tdmpc2/ submodule,
++# checkpoints/tdmpc2/ and the RUN_ID input bank; override PYTHON_BIN, TDMPC2_ROOT,
++# CHECKPOINT and INPUT_BANK to use other locations.
+ #SBATCH --job-name=td-stage-energy
+ #SBATCH --nodes=1
+ #SBATCH --gpus-per-node=1
+--- a/results/a40_2026-12/energy/scripts/submit_all.sh
++++ b/results/a40_2026-12/energy/scripts/submit_all.sh
+@@ -2,10 +2,11 @@
+ # Submit every energy job. Each GPU-hour estimate is approximate.
+ #   export SLURM_ACCOUNT=<allocation>          # e.g. the team's Delta GPU account
+ #   export HWWM_PROFILE_ROOT=<architecture-lifan3 checkout with .envs>
+-#   export CYZ4_ROOT=<tdmpc2-profiling-cyz4 checkout>
++#   export CYZ4_ROOT=<checkout with profiling/tdmpc2/cheetah/reachv2>   # default: this repository
+ #   bash submit_all.sh            # DRY_RUN=1 bash submit_all.sh to only print
+ set -euo pipefail
+ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
++CYZ4_ROOT="${CYZ4_ROOT:-$(cd "$HERE/../../../.." && pwd -P)}"
+ : "${SLURM_ACCOUNT:?}" "${HWWM_PROFILE_ROOT:?}" "${CYZ4_ROOT:?}"
+ run() { echo "+ $*"; [[ "${DRY_RUN:-0}" == 1 ]] || "$@"; }
+ BASE=(--samples 64 --iterations 3 --horizon 5 --elites 8)   # poster baseline N64 I3 H5
+--- a/profiling/common/download_weights.sh
++++ b/profiling/common/download_weights.sh
+@@ -3,12 +3,20 @@
+ 
+ set -euo pipefail
+ 
+-MODEL_ROOT="${MODEL_ROOT:-/projects/bikd/models/vpal}"
+-DINO_DIR="${MODEL_ROOT}/dino_wm"
+-TDMPC2_DIR="${MODEL_ROOT}/tdmpc2"
+-TORCH_CACHE="${MODEL_ROOT}/torch"
+-
+-install -d -m 2770 "${DINO_DIR}" "${TDMPC2_DIR}" "${TORCH_CACHE}"
++REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
++# Default: the repository layout used by SETUP.md (checkpoints/, .cache/torch).
++# Set MODEL_ROOT to use the original <MODEL_ROOT>/{dino_wm,tdmpc2,torch} layout.
++if [ -n "${MODEL_ROOT:-}" ]; then
++    DINO_DIR="${MODEL_ROOT}/dino_wm"
++    TDMPC2_DIR="${MODEL_ROOT}/tdmpc2"
++    TORCH_CACHE="${MODEL_ROOT}/torch"
++    install -d -m 2770 "${DINO_DIR}" "${TDMPC2_DIR}" "${TORCH_CACHE}"
++else
++    DINO_DIR="${REPO}/checkpoints"
++    TDMPC2_DIR="${REPO}/checkpoints/tdmpc2"
++    TORCH_CACHE="${REPO}/.cache/torch"
++    mkdir -p "${DINO_DIR}" "${TDMPC2_DIR}" "${TORCH_CACHE}"
++fi
+ 
+ if [ ! -s "${DINO_DIR}/outputs.zip" ]; then
+     curl -fL -C - https://osf.io/download/xvzs4/ -o "${DINO_DIR}/outputs.zip"
+@@ -27,7 +35,7 @@
+ # Cache a Python-3.9-compatible upstream revision and its official ViT-S/14 weights.
+ export TORCH_HOME="${TORCH_CACHE}"
+ export PYTHONNOUSERSITE=1
+-/projects/bikd/envs/vpal/dino_wm/bin/python -c '
++"${DINO_PYTHON:-${REPO}/.envs/dino_wm/bin/python}" -c '
+ import torch
+ torch.hub._validate_not_a_forked_repo = lambda a, b, c: True
+ model = torch.hub.load(
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_characterize_a100.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_characterize_a100.sbatch
+@@ -8,9 +8,11 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=64G
+ #SBATCH --time=00:20:00
+-#SBATCH --output=/projects/bikd/runs/vpal/wm-characterization/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -22,14 +24,14 @@
+ trap on_exit EXIT
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-RUN_DIR="/projects/bikd/runs/vpal/wm-characterization/${SLURM_JOB_ID}/dino_wm"
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++RUN_DIR="${RUN_BASE:-$REPO/results}/wm-characterization/${SLURM_JOB_ID}/dino_wm"
+ mkdir -p "${RUN_DIR}"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ python -u profiling/dino_wm/pusht/characterize_dino_wm.py \
+-  --repo /u/vpal/hwwm-characterization/dino_wm \
+-  --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-  --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++  --repo "$REPO/dino_wm" \
++  --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++  --train-config "$CKPT/hydra.yaml" \
+   --output "${RUN_DIR}"
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_e2e_a100.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_e2e_a100.sbatch
+@@ -8,9 +8,11 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=96G
+ #SBATCH --time=12:00:00
+-#SBATCH --output=/projects/bikd/runs/vpal/dino-pusht-e2e/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ 
+ SECONDS=0
+ POWER_PID=""
+@@ -29,20 +31,20 @@
+ 
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ 
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-export DATASET_DIR=/projects/bikd/data/vpal/dino_wm
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++export DATASET_DIR="${DATASET_DIR:-$REPO/data}"
+ 
+-RUN_ROOT="/projects/bikd/runs/vpal/dino-pusht-e2e/${SLURM_JOB_ID}"
++RUN_ROOT="${RUN_BASE:-$REPO/results}/dino-pusht-e2e/${SLURM_JOB_ID}"
+ RUN_DIR="${RUN_ROOT}/clean_sweep"
+ mkdir -p "${RUN_DIR}"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ 
+ git rev-parse HEAD > "${RUN_ROOT}/repo_commit.txt"
+ git -C dino_wm rev-parse HEAD > "${RUN_ROOT}/dino_wm_commit.txt"
+-cp docs/profiling/DINO_WM_END_TO_END_PROFILING_PLAN.md "${RUN_ROOT}/"
++cp docs/results/evidence/shared-methodology/presentation-notes/profiling/DINO_WM_END_TO_END_PROFILING_PLAN.md "${RUN_ROOT}/"
+ cp profiling/dino_wm/pusht/profile_dino_pusht_planner.py "${RUN_ROOT}/"
+ cp profiling/dino_wm/pusht/slurm/dino_pusht_e2e_a100.sbatch "${RUN_ROOT}/"
+ 
+@@ -61,9 +63,9 @@
+ date +%s%N > "${RUN_ROOT}/idle_before_end_ns.txt"
+ 
+ python -u profiling/dino_wm/pusht/profile_dino_pusht_planner.py \
+-    --repo /u/vpal/hwwm-characterization/dino_wm \
+-    --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-    --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++    --repo "$REPO/dino_wm" \
++    --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++    --train-config "$CKPT/hydra.yaml" \
+     --output "${RUN_DIR}" \
+     --mode sweep \
+     --samples 100,300,600 \
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_nsys_a100.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_nsys_a100.sbatch
+@@ -8,9 +8,11 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=96G
+ #SBATCH --time=08:00:00
+-#SBATCH --output=/projects/bikd/runs/vpal/dino-pusht-e2e/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -24,14 +26,14 @@
+ module load miniforge3-python
+ module load nvhpc/26.5
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-export DATASET_DIR=/projects/bikd/data/vpal/dino_wm
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++export DATASET_DIR="${DATASET_DIR:-$REPO/data}"
+ 
+-RUN_ROOT="/projects/bikd/runs/vpal/dino-pusht-e2e/${SLURM_JOB_ID}"
++RUN_ROOT="${RUN_BASE:-$REPO/results}/dino-pusht-e2e/${SLURM_JOB_ID}"
+ mkdir -p "${RUN_ROOT}/nsys"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ 
+ profile_point() {
+     samples="$1"
+@@ -49,9 +51,9 @@
+         --stats=true \
+         --output="${point_dir}/dino_pusht_${label}" \
+         python -u profiling/dino_wm/pusht/profile_dino_pusht_planner.py \
+-            --repo /u/vpal/hwwm-characterization/dino_wm \
+-            --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-            --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++            --repo "$REPO/dino_wm" \
++            --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++            --train-config "$CKPT/hydra.yaml" \
+             --output "${point_dir}" \
+             --mode stages \
+             --samples "${samples}" \
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_pilot_a100.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_pilot_a100.sbatch
+@@ -8,9 +8,11 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=64G
+ #SBATCH --time=00:45:00
+-#SBATCH --output=/projects/bikd/runs/vpal/dino-pusht-e2e/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -23,19 +25,19 @@
+ 
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-export DATASET_DIR=/projects/bikd/data/vpal/dino_wm
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++export DATASET_DIR="${DATASET_DIR:-$REPO/data}"
+ 
+-RUN_DIR="/projects/bikd/runs/vpal/dino-pusht-e2e/${SLURM_JOB_ID}/pilot"
++RUN_DIR="${RUN_BASE:-$REPO/results}/dino-pusht-e2e/${SLURM_JOB_ID}/pilot"
+ mkdir -p "${RUN_DIR}"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ 
+ python -u profiling/dino_wm/pusht/profile_dino_pusht_planner.py \
+-    --repo /u/vpal/hwwm-characterization/dino_wm \
+-    --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-    --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++    --repo "$REPO/dino_wm" \
++    --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++    --train-config "$CKPT/hydra.yaml" \
+     --output "${RUN_DIR}" \
+     --mode sweep \
+     --samples 100 \
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_profile.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_profile.sbatch
+@@ -8,9 +8,11 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=24G
+ #SBATCH --time=00:10:00
+-#SBATCH --output=/projects/bikd/runs/vpal/wm-profile/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -23,18 +25,18 @@
+ 
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ 
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-RUN_DIR="/projects/bikd/runs/vpal/wm-profile/${SLURM_JOB_ID}/dino_wm"
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++RUN_DIR="${RUN_BASE:-$REPO/results}/wm-profile/${SLURM_JOB_ID}/dino_wm"
+ mkdir -p "${RUN_DIR}"
+ 
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ python -u profiling/dino_wm/pusht/profile_dino_wm.py \
+-    --repo /u/vpal/hwwm-characterization/dino_wm \
+-    --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-    --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++    --repo "$REPO/dino_wm" \
++    --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++    --train-config "$CKPT/hydra.yaml" \
+     --output "${RUN_DIR}" \
+     --batch-size 1 \
+     --horizon 5 \
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_stages_a100.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_stages_a100.sbatch
+@@ -8,9 +8,11 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=96G
+ #SBATCH --time=04:00:00
+-#SBATCH --output=/projects/bikd/runs/vpal/dino-pusht-e2e/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -23,20 +25,20 @@
+ 
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-export DATASET_DIR=/projects/bikd/data/vpal/dino_wm
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++export DATASET_DIR="${DATASET_DIR:-$REPO/data}"
+ 
+-RUN_ROOT="/projects/bikd/runs/vpal/dino-pusht-e2e/${SLURM_JOB_ID}"
++RUN_ROOT="${RUN_BASE:-$REPO/results}/dino-pusht-e2e/${SLURM_JOB_ID}"
+ RUN_DIR="${RUN_ROOT}/stage_profile"
+ mkdir -p "${RUN_DIR}"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ 
+ python -u profiling/dino_wm/pusht/profile_dino_pusht_planner.py \
+-    --repo /u/vpal/hwwm-characterization/dino_wm \
+-    --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-    --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++    --repo "$REPO/dino_wm" \
++    --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++    --train-config "$CKPT/hydra.yaml" \
+     --output "${RUN_DIR}" \
+     --mode stages \
+     --samples 100,300,600 \
+--- a/profiling/dino_wm/pusht/slurm/dino_pusht_sweep_array_a100.sbatch
++++ b/profiling/dino_wm/pusht/slurm/dino_pusht_sweep_array_a100.sbatch
+@@ -9,16 +9,18 @@
+ #SBATCH --mem=96G
+ #SBATCH --time=02:00:00
+ #SBATCH --array=0-8%1
+-#SBATCH --output=/projects/bikd/runs/vpal/dino-pusht-e2e/slurm/%x-%A_%a.out
++#SBATCH --output=logs/%x-%A_%a.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
++CKPT="${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}"
+ 
+ SAMPLE_LEVELS=(100 100 100 300 300 300 600 600 600)
+ ITERATION_LEVELS=(5 10 30 5 10 30 5 10 30)
+ SAMPLES="${SAMPLE_LEVELS[${SLURM_ARRAY_TASK_ID}]}"
+ ITERATIONS="${ITERATION_LEVELS[${SLURM_ARRAY_TASK_ID}]}"
+ LABEL="samples_${SAMPLES}_iterations_${ITERATIONS}"
+-RUN_ROOT="/projects/bikd/runs/vpal/dino-pusht-e2e/${SLURM_ARRAY_JOB_ID}/${SLURM_ARRAY_TASK_ID}_${LABEL}"
++RUN_ROOT="${RUN_BASE:-$REPO/results}/dino-pusht-e2e/${SLURM_ARRAY_JOB_ID}/${SLURM_ARRAY_TASK_ID}_${LABEL}"
+ RUN_DIR="${RUN_ROOT}/clean_sweep"
+ POWER_PID=""
+ SECONDS=0
+@@ -40,18 +42,18 @@
+ 
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ 
+ export PYTHONNOUSERSITE=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-export DATASET_DIR=/projects/bikd/data/vpal/dino_wm
++export TORCH_HOME="${TORCH_HOME:-$REPO/.cache/torch}"
++export DATASET_DIR="${DATASET_DIR:-$REPO/data}"
+ 
+ mkdir -p "${RUN_DIR}"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ 
+ git rev-parse HEAD > "${RUN_ROOT}/repo_commit.txt"
+ git -C dino_wm rev-parse HEAD > "${RUN_ROOT}/dino_wm_commit.txt"
+-cp docs/profiling/DINO_WM_END_TO_END_PROFILING_PLAN.md "${RUN_ROOT}/"
++cp docs/results/evidence/shared-methodology/presentation-notes/profiling/DINO_WM_END_TO_END_PROFILING_PLAN.md "${RUN_ROOT}/"
+ cp profiling/dino_wm/pusht/profile_dino_pusht_planner.py "${RUN_ROOT}/"
+ cp profiling/dino_wm/pusht/slurm/dino_pusht_sweep_array_a100.sbatch "${RUN_ROOT}/"
+ 
+@@ -70,9 +72,9 @@
+ date +%s%N > "${RUN_ROOT}/idle_before_end_ns.txt"
+ 
+ python -u profiling/dino_wm/pusht/profile_dino_pusht_planner.py \
+-    --repo /u/vpal/hwwm-characterization/dino_wm \
+-    --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth \
+-    --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml \
++    --repo "$REPO/dino_wm" \
++    --checkpoint "$CKPT/checkpoints/model_latest.pth" \
++    --train-config "$CKPT/hydra.yaml" \
+     --output "${RUN_DIR}" \
+     --mode sweep \
+     --samples "${SAMPLES}" \
+--- a/profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_characterize_a100.sbatch
++++ b/profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_characterize_a100.sbatch
+@@ -8,9 +8,10 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=32G
+ #SBATCH --time=00:15:00
+-#SBATCH --output=/projects/bikd/runs/vpal/wm-characterization/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -22,13 +23,13 @@
+ trap on_exit EXIT
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/tdmpc2
++conda activate "${TDMPC2_ENV:-$REPO/.envs/tdmpc2}"
+ export PYTHONNOUSERSITE=1
+-RUN_DIR="/projects/bikd/runs/vpal/wm-characterization/${SLURM_JOB_ID}/tdmpc2"
++RUN_DIR="${RUN_BASE:-$REPO/results}/wm-characterization/${SLURM_JOB_ID}/tdmpc2"
+ mkdir -p "${RUN_DIR}"
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ python -u profiling/tdmpc2/cheetah/characterize_tdmpc2_wm.py \
+-  --repo /u/vpal/hwwm-characterization/tdmpc2/tdmpc2 \
+-  --checkpoint /projects/bikd/models/vpal/tdmpc2/cheetah-run-1.pt \
+-  --config /u/vpal/hwwm-characterization/tdmpc2/tdmpc2/config.yaml \
++  --repo "$REPO/tdmpc2/tdmpc2" \
++  --checkpoint "${TDMPC2_CHECKPOINT:-$REPO/checkpoints/tdmpc2/cheetah-run-1.pt}" \
++  --config "$REPO/tdmpc2/tdmpc2/config.yaml" \
+   --output "${RUN_DIR}"
+--- a/profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_profile.sbatch
++++ b/profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_profile.sbatch
+@@ -8,9 +8,10 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=16G
+ #SBATCH --time=00:05:00
+-#SBATCH --output=/projects/bikd/runs/vpal/wm-profile/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ 
+ set -euo pipefail
++REPO="${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"  # submit from the repository root
+ SECONDS=0
+ on_exit() {
+     status=$?
+@@ -23,17 +24,17 @@
+ 
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/tdmpc2
++conda activate "${TDMPC2_ENV:-$REPO/.envs/tdmpc2}"
+ 
+ export PYTHONNOUSERSITE=1
+-RUN_DIR="/projects/bikd/runs/vpal/wm-profile/${SLURM_JOB_ID}/tdmpc2"
++RUN_DIR="${RUN_BASE:-$REPO/results}/wm-profile/${SLURM_JOB_ID}/tdmpc2"
+ mkdir -p "${RUN_DIR}"
+ 
+-cd /u/vpal/hwwm-characterization
++cd "$REPO"
+ python -u profiling/tdmpc2/cheetah/profile_tdmpc2_wm.py \
+-    --repo /u/vpal/hwwm-characterization/tdmpc2/tdmpc2 \
+-    --checkpoint /projects/bikd/models/vpal/tdmpc2/cheetah-run-1.pt \
+-    --config /u/vpal/hwwm-characterization/tdmpc2/tdmpc2/config.yaml \
++    --repo "$REPO/tdmpc2/tdmpc2" \
++    --checkpoint "${TDMPC2_CHECKPOINT:-$REPO/checkpoints/tdmpc2/cheetah-run-1.pt}" \
++    --config "$REPO/tdmpc2/tdmpc2/config.yaml" \
+     --output "${RUN_DIR}" \
+     --batch-size 1 \
+     --horizon 3 \
+--- a/results/a40_2026-12/energy/scripts/energy_study.sbatch
++++ b/results/a40_2026-12/energy/scripts/energy_study.sbatch
+@@ -1,8 +1,9 @@
+ #!/bin/bash -l
+ # Decision energy, native vs optimized (TD-MPC2 CUDA graph / DINO-WM history reuse).
+-# Runs on an architecture-lifan3 checkout with its .envs (see that branch's SETUP.md).
++# Runs on a checkout with benchmarks/study.py and .envs (see SETUP.md). HWWM_PROFILE_ROOT
++# defaults to the repository that contains this script.
+ #
+-#   export SLURM_ACCOUNT=<allocation>  HWWM_PROFILE_ROOT=/path/to/architecture-lifan3/checkout
++#   export SLURM_ACCOUNT=<allocation>  [HWWM_PROFILE_ROOT=/path/to/checkout]
+ #   PARTITION=gpuA40x4  bash energy_study.sbatch tdmpc2 --execution graph
+ #   PARTITION=gpuH200x8 bash energy_study.sbatch dino   --execution cached --warmup 3 --block-seconds 30
+ #SBATCH --nodes=1
+@@ -13,9 +14,10 @@
+ set -euo pipefail
+ MODEL="${1:?Pass dino or tdmpc2}"; shift
+ if [[ -z "${SLURM_JOB_ID:-}" ]]; then
+-    : "${SLURM_ACCOUNT:?Set SLURM_ACCOUNT}"; : "${HWWM_PROFILE_ROOT:?Set HWWM_PROFILE_ROOT to an architecture-lifan3 checkout}"
+-    PARTITION="${PARTITION:-gpuA40x4}"
+     HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
++    HWWM_PROFILE_ROOT="${HWWM_PROFILE_ROOT:-$(cd "$HERE/../../../.." && pwd -P)}"
++    : "${SLURM_ACCOUNT:?Set SLURM_ACCOUNT}"
++    PARTITION="${PARTITION:-gpuA40x4}"
+     RUN_DIR="$(mktemp -d "$HWWM_PROFILE_ROOT/results/energy-$MODEL-$PARTITION-XXXXXXXX")"
+     mkdir -p "$RUN_DIR/source" "$HWWM_PROFILE_ROOT/logs"
+     cp "$HWWM_PROFILE_ROOT/benchmarks/study.py" "$HWWM_PROFILE_ROOT/benchmarks/profile_inference.py" \
+--- a/results/a40_2026-12/ncu/scripts/ncu_worker.py
++++ b/results/a40_2026-12/ncu/scripts/ncu_worker.py
+@@ -19,7 +19,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path(os.environ.get('HWWM_ROOT') or Path(__file__).resolve().parents[4])  # results/a40_2026-12/ncu/scripts -> repo root
+ sys.path.insert(0, str(ROOT / 'experiments/reach_comparison'))
+ _spec = importlib.util.spec_from_file_location('comparison_worker', ROOT / 'experiments/reach_comparison/worker.py')
+ old = importlib.util.module_from_spec(_spec)
+--- a/results/a40_2026-12/ncu/scripts/run-a40-ncu.sbatch
++++ b/results/a40_2026-12/ncu/scripts/run-a40-ncu.sbatch
+@@ -11,17 +11,19 @@
+ #SBATCH --output=characterization_final_results/dino-a40-ncu-%j.log
+ #
+ # DINO-WM Reach-v3 stage roofline counters on one A40 (Michael's TD-MPC2 method).
+-# Submit from the root of a checkout of the `tyler` branch that contains
+-# experiments/reach_ncu/:
++# Submit from the repository root (needs Tyler's experiments/reach_comparison/ and the Reach assets):
+ #
+-#   sbatch experiments/reach_ncu/run-a40-ncu.sbatch                      # N64 I3 H3, whole decision
+-#   CFG=n300 (needs a longer, non-interactive allocation) experiments/reach_ncu/run-a40-ncu.sbatch   # N300 I10 H5, iteration 0
++#   mkdir -p characterization_final_results
++#   sbatch results/a40_2026-12/ncu/scripts/run-a40-ncu.sbatch            # N64 I3 H3, whole decision
++#   CFG=n300 (needs a longer, non-interactive allocation) results/a40_2026-12/ncu/scripts/run-a40-ncu.sbatch   # N300 I10 H5, iteration 0
+ #
+-# Overridable: REACH_PYTHON, REACH_FINAL_PREPARED, TORCH_HOME, NCU, NSYS, METRIC_SET (full|roofline),
++# Overridable: HWWM_ROOT, HERE, REACH_PYTHON, REACH_FINAL_PREPARED, TORCH_HOME, NCU, NSYS, METRIC_SET (full|roofline),
+ #              PROFILE_ITERS, NCU_TIMEOUT.
+ set -euo pipefail
+ root=${HWWM_ROOT:-${SLURM_SUBMIT_DIR:?Submit from repository root}}
+ cd "$root"
++export HWWM_ROOT=$root
++HERE=${HERE:-$root/results/a40_2026-12/ncu/scripts}
+ export TZ=UTC OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONUNBUFFERED=1
+ export TORCH_HOME=${TORCH_HOME:-$root/data/torch}
+ 
+@@ -48,7 +50,7 @@
+ 
+ out=$root/characterization_final_results/captures/dino_wm/reach_v3/a40/ncu-$TAG-${SLURM_JOB_ID}
+ mkdir -p "$out"
+-WORKER=(experiments/reach_ncu/ncu_worker.py --prepared "$PREP" --samples $N --elites $E --iterations $I
++WORKER=("$HERE/ncu_worker.py" --prepared "$PREP" --samples $N --elites $E --iterations $I
+         --horizon $H --profile-iterations $PI)
+ {
+   echo "job=$SLURM_JOB_ID node=$(hostname) tag=$TAG metric_set=${METRIC_SET:-full}"
+@@ -82,7 +84,7 @@
+ 
+ # 3) Stage roofline (CPU only; can be re-run anywhere with the three files above).
+ echo "== analysis $(date -u +%T)"
+-"$PY" experiments/reach_ncu/analyze_ncu.py --ncu-csv "$out/ncu_raw.csv" --nsys-sqlite "$out/native.sqlite" \
++"$PY" "$HERE/analyze_ncu.py" --ncu-csv "$out/ncu_raw.csv" --nsys-sqlite "$out/native.sqlite" \
+   --iterations $I --profile-iterations $PI --output "$out/analysis" || echo "analysis failed; raw files kept"
+ nvidia-smi -q > "$out/nvidia-smi-end.txt"
+ echo "Saved $out"
+--- a/results/a40_2026-12/ncu/scripts/run-a40-pusht-ncu.sbatch
++++ b/results/a40_2026-12/ncu/scripts/run-a40-pusht-ncu.sbatch
+@@ -8,27 +8,30 @@
+ #SBATCH --gpus-per-node=1
+ #SBATCH --mem=64G
+ #SBATCH --time=00:59:00
+-#SBATCH --output=/projects/bikd/runs/vpal/dino-pusht-e2e/slurm/%x-%j.out
++#SBATCH --output=logs/%x-%j.out
+ #
+ # DINO-WM PushT, N=64 I=3 H=3 (top-k 30), one A40: nsys timeline + ncu counters of the
+ # same staged decision, then time-weighted stage roofline (Michael's TD-MPC2 method).
+ # Phase budgets (s): nsys 600, ncu 2100, analysis ~60, inside the 59-minute limit.
++# Submit from the repository root: mkdir -p logs && sbatch results/a40_2026-12/ncu/scripts/run-a40-pusht-ncu.sbatch
++# Overridable paths: REPO, HERE, DINO_ENV, TORCH_HOME, DATASET_DIR, CHECKPOINT_DIR, RUN_BASE, NCU, NSYS.
+ set -euo pipefail
+ SECONDS=0
+ module load miniforge3-python
+ source "$(conda info --base)/etc/profile.d/conda.sh"
+-conda activate /projects/bikd/envs/vpal/dino_wm
++REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
++conda activate "${DINO_ENV:-$REPO/.envs/dino_wm}"
+ export PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1
+-export TORCH_HOME=/projects/bikd/models/vpal/torch
+-export DATASET_DIR=/projects/bikd/data/vpal/dino_wm
++export TORCH_HOME=${TORCH_HOME:-$REPO/.cache/torch}
++export DATASET_DIR=${DATASET_DIR:-$REPO/data}
+ 
+-REPO=${REPO:-/u/vpal/hwwm-characterization}
+-HERE=${HERE:-$REPO/experiments/pusht_ncu}
++HERE=${HERE:-$REPO/results/a40_2026-12/ncu/scripts}
++CKPT=${CHECKPOINT_DIR:-$REPO/checkpoints/outputs/pusht}
+ N=${N:-64}; I=${I:-3}; H=${H:-3}; TOPK=${TOPK:-30}
+ HPC=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/profilers/13.2
+ NCU=${NCU:-$(command -v ncu || echo "$HPC/Nsight_Compute/ncu")}
+ NSYS=${NSYS:-$(command -v nsys || echo "$HPC/Nsight_Systems/target-linux-x64/nsys")}
+-OUT=/projects/bikd/runs/vpal/dino-pusht-e2e/${SLURM_JOB_ID}/ncu_n${N}_i${I}_h${H}
++OUT=${RUN_BASE:-$REPO/results/dino-pusht-e2e}/${SLURM_JOB_ID}/ncu_n${N}_i${I}_h${H}
+ mkdir -p "$OUT"
+ cd "$REPO"
+ 
+@@ -38,8 +41,8 @@
+ 
+ APP=(python -u "$HERE/pusht_strict_fp32.py" profiling/dino_wm/pusht/profile_dino_pusht_planner.py
+      --repo "$REPO/dino_wm"
+-     --checkpoint /projects/bikd/models/vpal/dino_wm/outputs/pusht/checkpoints/model_latest.pth
+-     --train-config /projects/bikd/models/vpal/dino_wm/outputs/pusht/hydra.yaml
++     --checkpoint "$CKPT/checkpoints/model_latest.pth"
++     --train-config "$CKPT/hydra.yaml"
+      --mode stages --samples "$N" --iterations "$I" --horizon "$H" --topk "$TOPK"
+      --warmup 2 --cuda-profiler-api)
+ { echo "job=$SLURM_JOB_ID node=$(hostname) N=$N I=$I H=$H topk=$TOPK metrics=${METRIC_SET:-full}"
+--- a/experiments/reach_comparison/protocol.py
++++ b/experiments/reach_comparison/protocol.py
+@@ -2,9 +2,24 @@
+ import hashlib
+ import json
+ import math
++import os
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[2]
++
++
++def torch_home():
++    # Repo-relative default; TORCH_HOME overrides (as in the shell launchers).
++    return Path(os.environ.get('TORCH_HOME') or ROOT / 'data/torch')
++
++
++def dataset_path(cfg):
++    # Checkpoint configs record the training machine's absolute data path.
++    # REACH_DATA_PATH overrides; otherwise a missing path maps to data/<name>.
++    data = Path(os.environ.get('REACH_DATA_PATH') or cfg.env.dataset.data_path)
++    return data if os.path.isdir(data) else ROOT / 'data' / data.name
++
++
+ NATIVE = dict(samples=300, elites=30, iterations=10, horizon=5)
+ MATCHED = dict(samples=64, elites=8, iterations=3, horizon=3)
+ CONFIGS = {'native': NATIVE, 'comparison': MATCHED,
+--- a/experiments/reach_comparison/study.py
++++ b/experiments/reach_comparison/study.py
+@@ -11,7 +11,7 @@
+ import sys
+ import time
+ import json
+-from protocol import ROOT, CONFIGS, PHASES, PLANNED_SECONDS, digest, dump, source_files, action_contract, phase_plan
++from protocol import ROOT, torch_home, dataset_path, CONFIGS, PHASES, PLANNED_SECONDS, digest, dump, source_files, action_contract, phase_plan
+ 
+ HERE = Path(__file__).resolve().parent
+ 
+@@ -31,17 +31,17 @@
+     cfg = OmegaConf.load(config)
+     if cfg.env.name != 'reach-v3' or cfg.frameskip != 1 or cfg.num_pred != 1:
+         raise ValueError('Requires task-trained Reach-v3, frameskip=1, num_pred=1')
+-    data = Path(cfg.env.dataset.data_path).resolve()
++    data = dataset_path(cfg).resolve()
+     episodes = sorted((data/'val').glob('episode_*.npz'))
+     if not episodes or not (ROOT/'dino_wm/models/visual_world_model.py').is_file():
+         raise FileNotFoundError('Real validation episodes and populated DINO-WM submodule required')
+     with np.load(episodes[0], allow_pickle=False) as x:
+         if len(x['visual']) <= cfg.num_hist or x['action'].shape[-1] != 4:
+             raise ValueError('Invalid replay fixture')
+-    cache = ROOT/'data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1'
++    cache = torch_home()/'hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1'
+     if not cache.is_dir():
+         raise FileNotFoundError(f'Run existing environment/asset setup first: {cache}')
+-    cached_weights = list((ROOT/'data/torch/hub/checkpoints').glob('*.pth'))
++    cached_weights = list((torch_home()/'hub/checkpoints').glob('*.pth'))
+     files = source_files() + [ckpt, config, data/'stats.npz'] + episodes
+     files += list(cache.rglob('*.py')) + cached_weights
+     metadata = data/'metadata.json'
+--- a/scripts/reach-characterize.py
++++ b/scripts/reach-characterize.py
+@@ -65,7 +65,7 @@
+     cfg = OmegaConf.load(config)
+     if cfg.env.name != 'reach-v3' or cfg.frameskip != 1:
+         raise ValueError('Expected Reach-v3 with frameskip=1')
+-    data = Path(cfg.env.dataset.data_path)
++    data = sweep.dataset_path(cfg)
+     bank = []
+     for f in sorted((data/'val').glob('episode_*.npz')):
+         with np.load(f) as x:
+--- a/scripts/reach-interactive.sh
++++ b/scripts/reach-interactive.sh
+@@ -7,7 +7,7 @@
+   echo 'Run this inside your interactive GPU allocation.' >&2; exit 2
+ fi
+ export SLURM_JOB_GPUS="${SLURM_JOB_GPUS:-${SLURM_STEP_GPUS:?No GPU allocated}}"
+-root=${HWWM_ROOT:-/u/tandreas/hwwm-characterization}
++root=${HWWM_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}
+ prepared=${REACH_PREPARED:-$root/outputs/dino-wm/reach-v3/a100/prepared-v2}
+ export HWWM_ROOT="$root" REACH_PREPARED="$prepared"
+ if [[ ${REACH_CHUNK_BOUNDED:-} != yes ]]; then
+--- a/scripts/reach-sweep.py
++++ b/scripts/reach-sweep.py
+@@ -18,6 +18,18 @@
+ AXES = dict(samples=[100, 300, 600], iterations=[5, 10, 30])
+ 
+ 
++def torch_home():
++    # Repo-relative default; TORCH_HOME overrides (as in the shell launchers).
++    return Path(os.environ.get('TORCH_HOME') or ROOT / 'data/torch')
++
++
++def dataset_path(cfg):
++    # Checkpoint configs record the training machine's absolute data path.
++    # REACH_DATA_PATH overrides; otherwise a missing path maps to data/<name>.
++    data = Path(os.environ.get('REACH_DATA_PATH') or cfg.env.dataset.data_path)
++    return data if os.path.isdir(data) else ROOT / 'data' / data.name
++
++
+ def points(cell=None):
+     result = [dict(axis='grid', cell=i * 3 + j, **{**BASE, 'samples': n, 'iterations': k})
+               for i, n in enumerate(AXES['samples']) for j, k in enumerate(AXES['iterations'])]
+@@ -46,8 +58,8 @@
+     sys.path.insert(0, str(ROOT / 'dino_wm'))
+     from datasets.img_transforms import default_transform
+     from reach_planning import load_world_model
+-    os.environ['TORCH_HOME'] = str(ROOT / 'data/torch')
+-    cache = ROOT / 'data/torch/hub'
++    os.environ['TORCH_HOME'] = str(torch_home())
++    cache = torch_home() / 'hub'
+     repo = cache / 'facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1'
+     if not repo.is_dir():
+         raise FileNotFoundError(f'Missing cached DINOv2 source: {repo}')
+@@ -60,7 +72,7 @@
+     with patch('torch.hub.load', offline_load), patch('torch.hub.download_url_to_file', side_effect=RuntimeError('Missing cached weights; offline profiling never downloads')):
+         model, cfg = load_world_model(args.checkpoint, args.config)
+     model.to(device)
+-    data = Path(cfg.env.dataset.data_path)
++    data = dataset_path(cfg)
+     files = sorted((data / 'val').glob('episode_*.npz'))
+     if not files:
+         raise FileNotFoundError(f'No validation episodes in {data}')
+@@ -125,14 +137,14 @@
+     from omegaconf import OmegaConf
+     import numpy as np
+     cfg = OmegaConf.load(args.config)
+-    data = Path(cfg.env.dataset.data_path)
++    data = dataset_path(cfg)
+     episode = sorted((data / 'val').glob('episode_*.npz'))[0]
+     with np.load(episode, allow_pickle=False) as saved:
+         assert len(saved['visual']) > cfg.num_hist
+         assert saved['action'].shape[1] == 4
+     assert args.checkpoint.is_file()
+     assert (data / 'stats.npz').is_file()
+-    cache = ROOT / 'data/torch/hub'
++    cache = torch_home() / 'hub'
+     assert list(cache.glob('facebookresearch_dinov2_85a*'))
+     assert list((cache / 'checkpoints').glob('*vits14*'))
+     print(json.dumps(dict(status='CPU preflight passed', checkpoint=str(args.checkpoint),
+@@ -183,7 +195,7 @@
+                   plan=points(args.cell), budget_seconds=args.seconds,
+                   cpu_threads=torch.get_num_threads(), python=sys.version,
+                   repo_commit=subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
+-                  stats_sha256=digest(Path(cfg.env.dataset.data_path) / 'stats.npz'),
++                  stats_sha256=digest(dataset_path(cfg) / 'stats.npz'),
+                   boundary='CPU observations to CPU normalized future action sequence; no simulator',
+                   input_source='fixed real Reach validation episode'))
+         for point in points(args.cell):

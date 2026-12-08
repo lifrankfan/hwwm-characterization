@@ -199,7 +199,7 @@ The original controller averaged **{episode['mean_control_cycle_seconds']:.3f}
 s/action**; video duration is not controller runtime.
 
 `reach-v3-success.png` is the final poster. `replay-report.json` preserves source
-capture_metadata, per-action benchmark distances, validation, and encoding metadata.
+provenance, per-action benchmark distances, validation, and encoding metadata.
 The original result was one success among two completed development trials; a
 third trial timed out. This selected successful replay is a demonstration,
 not an estimate of general success rate or an official MT1 result.

@@ -79,7 +79,7 @@ rsync -a <delta-user>@<delta-login>:/path/to/shared/characterization/logs/ logs/
 
 Copy complete run directories, including `source/`, manifests, raw samples,
 traces, fixtures, `.ncu-rep` files, calibration, and analysis outputs. Some retained
-JSON contains absolute original paths; do not rewrite raw capture metadata. The audit
+JSON contains absolute original paths; do not rewrite raw provenance. The audit
 can recover snapshotted driver paths locally, but other analysis may require path
 adaptation after relocation. Input data and weights are separate downloads in
 [SETUP.md](../../shared-methodology/environment/SETUP.md); verify their hashes against the artifact manifest.

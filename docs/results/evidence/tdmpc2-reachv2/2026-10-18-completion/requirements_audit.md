@@ -5,7 +5,7 @@ Scope: **TD-MPC2 Reach-v2 main performance metrics**. The user explicitly deferr
 | Requirement | Evidence | Status |
 |---|---|---|
 | Discover source, checkpoint, real inputs, resources and billing before allocation | Three study manifests; asset hashes; account snapshots; pinned upstream revision | Complete |
-| Exact workload/config, environment and source capture metadata | Per-pass metadata/source hashes; `environment_contract.json`; archived capture sources | Complete |
+| Exact workload/config, environment and source provenance | Per-pass metadata/source hashes; `environment_contract.json`; archived capture sources | Complete |
 | Native GPU / CPU-action / NumPy delivery boundaries | Three processes × two branches × three endpoints; `boundaries.csv`; exact 156 B H2D / 16 B D2H counts | Complete; closed-loop evaluation deferred |
 | Seven exclusive TD groups and transfer groups; full five-network Q | Existing equivalence/count tests; repeated I=3/6/12 stage passes | Complete |
 | Restore RNG; compare action, intermediates, elite indices and distributions | Original/candidate validation; supplemental N/I per-iteration comparisons for four branch/evaluation combinations each | Complete |

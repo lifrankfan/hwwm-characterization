@@ -2111,7 +2111,7 @@
     1024
   ],
   "ordering": "Clean and stage blocks rotate N order 256/512/1024,512/1024/256,1024/256/512",
-  "per_run_capture_metadata": "Every mode stores metadata.json and summary.json; per-device source_hashes.json and phases.json preserve capture-time modified source hashes and exact commands.",
+  "per_run_provenance": "Every mode stores metadata.json and summary.json; per-device source_hashes.json and phases.json preserve capture-time modified source hashes and exact commands.",
   "precision": "strict_fp32",
   "quality": "not evaluated in this follow-up",
   "raw_hashes": {

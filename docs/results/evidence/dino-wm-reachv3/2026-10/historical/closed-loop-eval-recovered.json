@@ -8,7 +8,7 @@
     "consecutive_expert_successes": 1
   },
   "recovery_note": "Episode records copied exactly from flushed JSON lines in closed-loop-eval.log after the 180-second process timeout; missing third trial is not counted.",
-  "metadata_capture_metadata": "Workload from submitted fixed continuation preset; hardware from same-job kernel profile; Torch version from the installed Reach environment.",
+  "metadata_provenance": "Workload from submitted fixed continuation preset; hardware from same-job kernel profile; Torch version from the installed Reach environment.",
   "workload": {
     "samples": 16,
     "iterations": 2,

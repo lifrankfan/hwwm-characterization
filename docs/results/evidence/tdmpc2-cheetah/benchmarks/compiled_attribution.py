@@ -51,7 +51,7 @@ def launch(args, checkpoint):
         from analyze_compiled_attribution import analyze
         analyze(run)
         manifest['status'] = 'collected'
-        manifest['validation'] = 'Attribution coverage is reported separately; inspect the trace and capture_metadata before accepting mappings.'
+        manifest['validation'] = 'Attribution coverage is reported separately; inspect the trace and provenance before accepting mappings.'
     except Exception as error:
         manifest.update(status='failed', error=f'{type(error).__name__}: {error}')
         raise

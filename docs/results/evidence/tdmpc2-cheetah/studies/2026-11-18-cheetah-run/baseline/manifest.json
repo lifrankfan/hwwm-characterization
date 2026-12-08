@@ -31,7 +31,7 @@
       }
     }
   },
-  "input_details": {
+  "input_provenance": {
     "schema_version": 1,
     "input_kind": "real_environment_trajectory",
     "task": "cheetah-run",

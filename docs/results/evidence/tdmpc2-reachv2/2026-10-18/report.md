@@ -25,7 +25,7 @@ Prioritize profiling the largest stage and its candidate-batch matrix operations
 
 Hardware-counter and timeline status are in `capture_status.csv`; missing traffic is null, never zero. `calibrate/roofs.json` provides empirical strict-FP32 GEMM and streaming-copy ceilings, but a planner roofline needs compatible measured DRAM bytes. No precision-quality tradeoff or matched-quality device recommendation is established.
 
-Historical quality: 10 previous episodes reported 100% final success, but absent checkpoint-hash/precision capture metadata prevents treating these as matched quality for this study. Current captures replay observations, so their action agreement is not a task-success measurement.
+Historical quality: 10 previous episodes reported 100% final success, but absent checkpoint-hash/precision provenance prevents treating these as matched quality for this study. Current captures replay observations, so their action agreement is not a task-success measurement.
 
 Highest-value follow-up: 0.5 GPU-hours for paired-seed closed-loop quality and targeted counters for the dominant stage, subject to counter permission and remaining allocation.
 

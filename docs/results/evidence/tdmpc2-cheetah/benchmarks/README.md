@@ -53,7 +53,7 @@ ignore these files. Graph-node tracing can significantly perturb latency; use
 the baseline for deployment latency and the trace for attribution evidence.
 
 All kernels initially remain unattributed. Artifact matches are investigation
-leads, not proof. Inspect compiler operation/call-site capture metadata (including
+leads, not proof. Inspect compiler operation/call-site provenance (including
 proposal versus scoring calls) and capture/replay identities before assigning
 individual kernel event IDs. Use `mapping_template.json` as a starting point:
 
@@ -63,7 +63,7 @@ individual kernel event IDs. Use `mapping_template.json` as a starting point:
   "assignments": [{
     "event_ids": [1],
     "stages": ["encode_observation"],
-    "rationale": "Explain the operation capture metadata and replay-node connection",
+    "rationale": "Explain the operation provenance and replay-node connection",
     "evidence": [{"path": "compiler_artifacts/review.txt", "line": 1,
                   "quote": "Exact supporting text"}]
   }]
@@ -83,7 +83,7 @@ assignment. Human review must establish that evidence actually proves the mappin
 Shares use summed planner kernel durations, excluding copies; they are not
 elapsed-stage latency shares. Reports also retain per-decision busy time, overlap,
 transfers, baseline/profiled latency, and attribution coverage. Unmapped stages
-show zero attributed share, which does not mean zero work. If replay capture metadata
+show zero attributed share, which does not mean zero work. If replay provenance
 cannot be established, retain the unattributed result rather than changing the
 planner or assigning durations arbitrarily.
 

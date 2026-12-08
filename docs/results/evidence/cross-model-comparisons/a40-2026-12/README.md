@@ -57,7 +57,7 @@ a40_2026-12/
 ### `ncu/`
 This is hardware-counter evidence behind the DINO-WM bars. It uses the same method as the
 TD-MPC2 bars: scalar FP32 FLOPs over DRAM bytes, cold-cache kernel replay, time-weighted per stage.
-Each run folder has `capture-details.txt` (job, node, tool versions, commit) and `analysis/`
+Each run folder has `provenance.txt` (job, node, tool versions, commit) and `analysis/`
 with `group_roofline.csv`, `stage_roofline.csv`, `iteration_consistency.csv`, `kernels.csv`, `summary.json`.
 `scripts/README_reach_ncu.md` explains how to rerun them. The script copies are the latest versions from the project folder.
 

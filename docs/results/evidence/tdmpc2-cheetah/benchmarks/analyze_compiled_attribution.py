@@ -97,7 +97,7 @@ def reviewed_assignments(run, mapping_path, trace_hash, valid_ids):
         if not stages or len(set(stages)) != len(stages) or not set(stages) <= set(STAGES):
             raise ValueError('Mapping must list valid, unique contributing stages')
         if not item.get('rationale') or not item.get('evidence'):
-            raise ValueError('Mapping requires rationale and capture_metadata evidence')
+            raise ValueError('Mapping requires rationale and provenance evidence')
         for evidence in item['evidence']:
             source = (run / evidence['path']).resolve()
             if run.resolve() not in source.parents or source.suffix not in ('.py', '.txt', '.json', '.log'):
@@ -138,7 +138,7 @@ def analyze(run, mapping_path=None):
         assignment = assignments.get(kernel['event_id'])
         stages = assignment['stages'] if assignment else []
         kernel.update(category=stages[0] if len(stages) == 1 else 'shared' if stages else 'unattributed',
-                      contributing_stages=stages, capture_metadata=assignment,
+                      contributing_stages=stages, provenance=assignment,
                       artifact_candidates=candidates.get(kernel['name'], []))
         records.append(kernel)
     baseline = json.loads((run / 'baseline.json').read_text())
@@ -189,7 +189,7 @@ def analyze(run, mapping_path=None):
     result = dict(kind='compiled_kernel_attribution', trace_sha256=trace_hash, cases=cases,
                   kernel_records=records, transfer_records=transfers, compiler_artifacts=artifacts,
                   attribution_policy='Reviewed source-operation and launch/replay evidence only; no stage assignment from names alone.',
-                  recommendation='Inspect capture/replay node identities and compiler capture_metadata. Extend to other checkpoints only after representative stage mappings are reviewed; missing mappings remain unattributed.')
+                  recommendation='Inspect capture/replay node identities and compiler provenance. Extend to other checkpoints only after representative stage mappings are reviewed; missing mappings remain unattributed.')
     (run / 'compiled_attribution.json').write_text(json.dumps(result, indent=2) + '\n')
     template = dict(trace_sha256=trace_hash, assignments=[], instructions=__doc__)
     template_path = run / 'mapping_template.json'

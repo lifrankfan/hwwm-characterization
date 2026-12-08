@@ -4,7 +4,7 @@
 
 Reviewed source: `DINO_WM_PushT_Results_corrected_final.pptx.pdf`, an 18-slide PDF export of **DINO-WM PushT performance characterization**, Varun Pal, CS 598 HSAI, October 2026. Slide numbers below are PDF page numbers (title = slide 1).
 
-This handoff transcribes the slide text, tables, and chart labels. It is not a reanalysis of raw logs or source code. Repository paths and job identifiers below are capture metadata printed in the deck; those files were not supplied or inspected. Only one deck was attached.
+This handoff transcribes the slide text, tables, and chart labels. It is not a reanalysis of raw logs or source code. Repository paths and job identifiers below are provenance printed in the deck; those files were not supplied or inspected. Only one deck was attached.
 
 **Critical distinction:** the deck contains a completed eight-configuration planner sweep, a separate historical batch-1 microbenchmark, and several explicitly pending profiling experiments. Do not combine these into one measured stage breakdown.
 
@@ -245,7 +245,7 @@ Linear latency and near-100% GPU utilization alone do not identify the limiting 
 9. Preserve the historical microbenchmark's separate-component totals and directly measured pass without forcing them to agree.
 10. Inspect raw data before resolving timing-domain labels, aggregation of mean power, fixed-cost wording, or the full checkpoint hash.
 
-## 12. capture metadata to request for follow-up
+## 12. Provenance to request for follow-up
 
 These locations are copied from the slides and may only exist in the author's environment:
 

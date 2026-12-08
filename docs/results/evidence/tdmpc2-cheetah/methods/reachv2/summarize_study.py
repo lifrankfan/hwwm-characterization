@@ -88,7 +88,7 @@ obs_width = fixture['observation_shape'][0]
 action_width = fixture['environment']['action_dim']
 manifest = dict(
     task='TD-MPC2 Cheetah Run', status='baseline_capture',
-    environment=environment, input_details=fixture,
+    environment=environment, input_provenance=fixture,
     checkpoint=environment['checkpoint'], input_bank=str(bank),
     num_environments=1, num_samples=512, iterations_requested=6,
     horizon=3, num_pi_trajs=24, num_elites=64, precision='strict_fp32', compile=False,

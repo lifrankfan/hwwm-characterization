@@ -1,4 +1,4 @@
-"""CPU-only tests of budget, configuration routing, capture_metadata and partial evidence."""
+"""CPU-only tests of budget, configuration routing, provenance and partial evidence."""
 import json
 from pathlib import Path
 import subprocess

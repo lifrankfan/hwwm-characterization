@@ -66,7 +66,7 @@ After paired studies finish, generate PNG/PDF figures and source CSV with the DI
 
 `analyze_grid.py` checks complete grid coverage, exports CSV, and plots scaling. Use the same plotting environment. Its analytic FLOP counts include only `mm`, `addmm`, and `bmm`, with batch and invocation counts; they exclude special operations and do not represent executed hardware instructions.
 
-## capture metadata and validity
+## Provenance and validity
 
 Retain manifests, snapshotted drivers, raw measurements, checkpoint/source hashes, GPU configuration, CPU affinity, and scheduler accounting. A source-change gate detects changes to repository Python during each worker. Reports preserve partial state if a later diagnostic fails. Check report status, warmup, replay checks, source consistency, and expected block/configuration counts before accepting a result.
 
@@ -86,8 +86,8 @@ bash benchmarks/counters.sbatch dino predict
 python benchmarks/analyze_counters.py results/<counter-directory>
 python benchmarks/export_stage_maps.py results/<study-directory>/first_step-0.json
 python benchmarks/status_study.py
-python benchmarks/artifact_capture_metadata.py
-.envs/tdmpc2/bin/python benchmarks/artifact_capture_metadata.py --capture-reset
+python benchmarks/artifact_provenance.py
+.envs/tdmpc2/bin/python benchmarks/artifact_provenance.py --capture-reset
 ```
 
 Counter jobs use exclusive nodes, pause/resume DCGM when available, and retain the fixture, calibration, native Nsight report, and CSV. They collect up to 128 kernels from a single warmed native stage fixture. Record actual count and coverage before interpreting aggregates. The parser handles decimal SI byte/instruction prefixes and time units, counts FMA twice, and can be checked against a base-unit Nsight export. Status polling retains Slurm accounting and includes all GPUs allocated by exclusive counter jobs in occupied GPU-hours.

@@ -48,7 +48,7 @@ class AttributionTest(unittest.TestCase):
             (root / 'evidence.txt').write_text('Reviewed node 11 source operations and replay correlation\n')
             mapping = dict(trace_sha256=digest(root / 'compiled.sqlite'), assignments=[dict(
                 event_ids=[1, 3], stages=['encode_observation', 'prepare_proposals'],
-                rationale='Synthetic test with mixed capture_metadata',
+                rationale='Synthetic test with mixed provenance',
                 evidence=[dict(path='evidence.txt', line=1, quote='Reviewed node 11')])])
             (root / 'mapping.json').write_text(json.dumps(mapping))
             with contextlib.redirect_stdout(io.StringIO()):

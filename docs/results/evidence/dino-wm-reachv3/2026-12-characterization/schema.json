@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Integration field contract. Not a claim that measurements exist; all rows require capture_metadata and units.",
+  "description": "Integration field contract. Not a claim that measurements exist; all rows require provenance and units.",
   "common_required_fields": ["model", "task", "gpu", "run_id", "config_id", "checkpoint_sha256", "input_sha256", "source_revision_or_hash", "precision", "boundary", "measurement_kind", "status", "source_path", "missing_reason"],
   "statuses": ["measured", "measured_scalar_sample", "derived", "derived_qualified", "partial", "pending", "unsupported", "invalid", "not_applicable"],
   "measurement_kinds": ["whole_call", "in_call_stage", "isolated_component", "counter_replay", "hypothetical_bound"],

@@ -74,7 +74,7 @@ is `outputs/reach-v3-continuation-v1/model/checkpoints/model_best.pth`; use
    Later pass explicitly reviewed packages from the other three workloads to the
    same command. The import registry preserves earlier packages, rejects changed
    imports and duplicate identities, and keeps H200 out of the unified A40 table.
-   Moving packages across machines requires updating their capture metadata paths or
+   Moving packages across machines requires updating their provenance paths or
    preserving the original directory layout; the raw sources must accompany them.
 
 ## Measurements and budget
@@ -153,7 +153,7 @@ and [NVIDIA profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGui
 
 The other three A40 workloads are **import-only**: TD-MPC2 Cheetah, TD-MPC2 Reach
 and DINO-WM PushT. Their packages use the same `scope`, `tables`, `acceptance` and
-capture metadata structure as `analysis/evidence-package.json`; required table fields
+provenance structure as `analysis/evidence-package.json`; required table fields
 are documented in `characterization_final_results/schema.json`. Unknown values
 must remain null. Importing a package never automatically certifies all four
 deliverables. Review task versions, shapes, math modes, input/output boundaries,

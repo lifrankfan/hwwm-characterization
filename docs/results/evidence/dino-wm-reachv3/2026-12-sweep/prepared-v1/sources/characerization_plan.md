@@ -14,7 +14,7 @@ Resolve these inputs through repository and environment discovery; record missin
 | `<SCHEDULER>`, `<ACCOUNT>`, `<BILLING_RULES>` | Resource manager or direct execution, applicable account/budget and charging rules |
 | `<ARTIFACT_ROOT>` | Writable, persistent output location selected for this deployment |
 
-Discover existing harnesses and results in each source location. Reuse them only after checking their scope, capture metadata and equivalence to the intended workload. This template does not require any companion document or pre-existing profiling implementation.
+Discover existing harnesses and results in each source location. Reuse them only after checking their scope, provenance and equivalence to the intended workload. This template does not require any companion document or pre-existing profiling implementation.
 
 ## 1. Establish the four workloads before requesting GPUs
 
@@ -101,7 +101,7 @@ Initial history length and context capacity are distinct. At predictor call `j` 
 
 | Priority | Collect | Minimum useful output |
 | --- | --- | --- |
-| P0 | capture metadata, correctness, native boundary and task quality baseline | Manifest; exact shapes/settings; equivalence results; quality status, including pending |
+| P0 | Provenance, correctness, native boundary and task quality baseline | Manifest; exact shapes/settings; equivalence results; quality status, including pending |
 | P0 | Clean latency/startup and independent repetitions | Raw call wall times; warmup convergence; p50/p95; sample count and run/block uncertainty; separate first-call/setup cost |
 | P0 | Short execution timeline and operator/shape census | CPU launches/waits, device kernels/copies, stage-range attribution, launch count/duration distribution, busy/idle overlap, unmapped work; operator shapes/strides/dtypes |
 | P0 | Capacity and hardware state | Resident weights/buffers, peak allocated/reserved and device memory, live activations/workspace; GPU SKU, clocks/power cap, CPU threads/affinity, software versions |
@@ -114,7 +114,7 @@ Record GEMM `(M_gemm,N_gemm,K_gemm,batch)`, attention `(batch,heads,tokens,head_
 
 On NVIDIA hardware, use Nsight Systems with NVTX for timelines and Nsight Compute for counters. Otherwise use supported vendor/framework equivalents. Discover tool versions, counter availability, permissions and metric definitions before capture. Missing tools/counters remain explicit limitations; do not assume NVIDIA metric names or arithmetic units apply to other devices.
 
-Keep clean timing, stage instrumentation, shape tracing, counter replay, memory and power passes separate. Warm distinct shapes before timing. Target 100 clean TD calls and 10–30 expensive DINO calls where budget permits; repeat selected comparisons in three independent blocks/processes. A three-call smoke test is not a tail-latency study; do not claim reliable p99 from small samples. Existing results can save reruns only when capture metadata and boundary match.
+Keep clean timing, stage instrumentation, shape tracing, counter replay, memory and power passes separate. Warm distinct shapes before timing. Target 100 clean TD calls and 10–30 expensive DINO calls where budget permits; repeat selected comparisons in three independent blocks/processes. A three-call smoke test is not a tail-latency study; do not claim reliable p99 from small samples. Existing results can save reruns only when provenance and boundary match.
 
 ## 4. Roofline and bottleneck analysis rules
 
@@ -201,7 +201,7 @@ For every slide, write three short speaker-note sentences: **observation with nu
 
 Store each new study under `<ARTIFACT_ROOT>/<model>/<task>/<device>/<run_id>/`, or an equivalent documented layout; preserve existing raw results. Minimum artifacts:
 
-- `manifest.json`: capture metadata, resolved workload with explicit field names/horizon semantics, timing endpoints, measurement modes, validation status, job IDs, raw artifact paths/checksums and reasons for pending/failed/unsupported work.
+- `manifest.json`: provenance, resolved workload with explicit field names/horizon semantics, timing endpoints, measurement modes, validation status, job IDs, raw artifact paths/checksums and reasons for pending/failed/unsupported work.
 - `budget.csv`: phase, task, GPU, requested/actual elapsed time, GPU count, physical GPU-hours, charge amount/unit, remaining balance and reserve.
 - `calls.jsonl`, `stages.csv`, `operators.csv`: raw repetitions, `measurement_kind`, `group_id`/display name, `leaf_stage_id`, call/iteration/step identifiers, exclusive intervals, shapes, counts and instrumentation overhead. Map each leaf to one top-level execution group; preserve parent intervals separately.
 - Raw timeline/counter reports, stage-to-launch mapping, metric conversion recipes, cache/replay settings, counter coverage and `roofs.json` calibration/ridge data.

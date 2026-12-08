@@ -44,7 +44,7 @@ APP=(python -u "$HERE/pusht_strict_fp32.py" profiling/dino_wm/pusht/profile_dino
      --warmup 2 --cuda-profiler-api)
 { echo "job=$SLURM_JOB_ID node=$(hostname) N=$N I=$I H=$H topk=$TOPK metrics=${METRIC_SET:-full}"
   "$NCU" --version; "$NSYS" --version; git -C "$REPO" rev-parse --abbrev-ref HEAD; git -C "$REPO" rev-parse HEAD
-  nvidia-smi --query-gpu=name,driver_version,clocks.max.sm --format=csv; } | tee "$OUT/capture-details.txt"
+  nvidia-smi --query-gpu=name,driver_version,clocks.max.sm --format=csv; } | tee "$OUT/provenance.txt"
 
 echo "== nsys $(date -u +%T)"
 timeout 600s "$NSYS" profile --trace=cuda,nvtx --sample=none --cpuctxsw=none \

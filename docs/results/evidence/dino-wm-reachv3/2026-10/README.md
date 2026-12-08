@@ -42,7 +42,7 @@ compute or bandwidth saturation.
 | [presentation_notes.md](presentation_notes.md) | Observation → interpretation → hardware implication/limit commentary |
 | [figures/](figures/) | PNG/PDF workload, latency, stage, kernel-family, timeline, scaling/energy and memory figures |
 | [tables/](tables/) | Numeric source tables, individual calls, stages, shapes, kernel ranking, transfer data and accounting |
-| [metadata/](metadata/) | Manifest, findings, model config, correctness/capture metadata references, calibration, uncertainty and completeness status |
+| [metadata/](metadata/) | Manifest, findings, model config, correctness/provenance references, calibration, uncertainty and completeness status |
 | [raw/](raw/) | Original per-job calls, stage intervals, power traces, logs, hardware metadata and trace artifacts; text paths normalized |
 | [profiler/](profiler/) | Nsight CSV exports and the derived SQLite timeline |
 | [code/](code/) | Archived measurement/analysis source snapshots |
@@ -77,7 +77,7 @@ paired closed-loop task-quality evaluation, or iteration/horizon follow-up
 scaling. There is no assembled slide deck; individual figures and notes are
 provided. Unknown counter-derived quantities remain null rather than zero.
 
-## capture metadata and portability
+## Provenance and portability
 
 [manifest.json](metadata/manifest.json) records the checkpoint/configuration,
 input and source hashes, frozen settings, jobs and validation results.
@@ -86,7 +86,7 @@ input and source hashes, frozen settings, jobs and validation results.
 Text copies replace machine-specific repository prefixes with `REPO_ROOT` or
 paths under `reach_results/`. Original raw numeric measurements are unchanged; derived summaries and classifications corrected by the audit are documented in PLAN_AUDIT.md.
 PNG/PDF and binary profiler artifacts are copied byte-for-byte; native profiler
-files may retain machine paths from capture. Code snapshots are capture metadata
+files may retain machine paths from capture. Code snapshots are provenance
 archives, not relocated executable entrypoints. Use the repository's `scripts/`
 entrypoints and configure asset paths when reproducing the experiment.
 

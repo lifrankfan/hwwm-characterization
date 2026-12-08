@@ -37,7 +37,7 @@ collected:
   - CPU process time and peak RSS
   - CUDA allocated and reserved peaks
   - NVML telemetry and integrated GPU energy
-  - environment and commit capture_metadata
+  - environment and commit provenance
 not_collected:
   - Nsight Systems stage timeline
   - Nsight Compute hardware counters

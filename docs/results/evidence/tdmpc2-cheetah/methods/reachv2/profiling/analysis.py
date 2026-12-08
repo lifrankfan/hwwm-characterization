@@ -1,4 +1,4 @@
-"""CPU-only, capture_metadata-preserving analysis for the eager planner study.
+"""CPU-only, provenance-preserving analysis for the eager planner study.
 
 No profiler counters or hardware ceilings are inferred from model sizes. NCU
 imports require an explicit metric recipe and an explicit occurrence mapping.
@@ -384,7 +384,7 @@ def import_ncu(path, spec, mapping):
     tensor_recipe_error = None
     if "tensor" in spec["arithmetic_path"].lower():
         if not spec.get("architecture") or not spec.get("operations_per_instruction_basis"):
-            tensor_recipe_error = "tensor FLOP recipe requires architecture and operations_per_instruction_basis with architecture-specific capture_metadata"
+            tensor_recipe_error = "tensor FLOP recipe requires architecture and operations_per_instruction_basis with architecture-specific provenance"
     validate_eager(mapping)
     instances = mapping.get("instances", {})
     grouped = defaultdict(dict)

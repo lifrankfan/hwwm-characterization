@@ -27,7 +27,7 @@ def validate(package):
    for field in ['model','task','gpu','run_id','config_id']:
     if row.get(field)!=scope[field]:raise ValueError('Mixed identities in package: '+field)
    for field in ['status','measurement_kind','source_path']:
-    if not row.get(field):raise ValueError('Missing row capture_metadata: '+field)
+    if not row.get(field):raise ValueError('Missing row provenance: '+field)
  return scope
 
 def main():

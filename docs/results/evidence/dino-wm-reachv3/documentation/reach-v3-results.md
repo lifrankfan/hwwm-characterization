@@ -153,7 +153,7 @@ or controls. The 93-action trajectory is played
 at 10 actions/s, with start/end holds, for a 13.3-second video. It is explicitly
 labeled as accelerated CPU replay; the original controller averaged 0.630
 s/action. `demo/reach-v3-success.png` is the final poster and
-`demo/replay-report.json` preserves validation/capture metadata. Rendering uses Mesa
+`demo/replay-report.json` preserves validation/provenance. Rendering uses Mesa
 llvmpipe and CPU libx264; it submits no GPU jobs and runs no neural inference.
 
 Recreate the demonstration in a new directory, using CPU only:

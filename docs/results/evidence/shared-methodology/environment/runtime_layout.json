@@ -1,0 +1,1787 @@
+[
+ {
+  "dest": "SETUP.md",
+  "source": "docs/results/evidence/shared-methodology/environment/SETUP.md",
+  "git_blob": "43f0e95f851ed38f41fcfecdda7befd3a6c43f29",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:SETUP.md"
+ },
+ {
+  "dest": "benchmarks/README.md",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/README.md",
+  "git_blob": "3b1e3ad2cd7591533bf93aec97b26d7621b0c469",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/README.md"
+ },
+ {
+  "dest": "benchmarks/analyze_counters.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/analyze_counters.py",
+  "git_blob": "0c9c5213f1b1bc702e7feb526ba9c59d31736604",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/analyze_counters.py"
+ },
+ {
+  "dest": "benchmarks/analyze_grid.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/analyze_grid.py",
+  "git_blob": "74ec90c1bb27fbc1aba9f3e97d7d9d984e19b551",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/analyze_grid.py"
+ },
+ {
+  "dest": "benchmarks/analyze_host_policy.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/analyze_host_policy.py",
+  "git_blob": "0127142c8722836c64ecc08cf5b4f9eec00032f2",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/analyze_host_policy.py"
+ },
+ {
+  "dest": "benchmarks/analyze_robustness.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/analyze_robustness.py",
+  "git_blob": "c9d6413d3463f5994635e81a71c67d7144a6d8d3",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/analyze_robustness.py"
+ },
+ {
+  "dest": "benchmarks/analyze_study.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/analyze_study.py",
+  "git_blob": "020abda434f601c6b425a4062b6ccce1c1eda682",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/analyze_study.py"
+ },
+ {
+  "dest": "benchmarks/artifact_provenance.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/artifact_provenance.py",
+  "git_blob": "553b037c43300e1363fecf0fbeefe64eb1394993",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/artifact_provenance.py"
+ },
+ {
+  "dest": "benchmarks/audit_study.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/audit_study.py",
+  "git_blob": "58f70ef7e6bb3a957418792532fc3d80fdcdc2d1",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/audit_study.py"
+ },
+ {
+  "dest": "benchmarks/compare_gpus.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/compare_gpus.py",
+  "git_blob": "fcdb084db7beae89d9b3cee6624652d62afbbba9",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/compare_gpus.py"
+ },
+ {
+  "dest": "benchmarks/counters.sbatch",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/counters.sbatch",
+  "git_blob": "b8bd0490f4f60ab34bfbd22c076d531c25cd2606",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/counters.sbatch"
+ },
+ {
+  "dest": "benchmarks/export_stage_maps.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/export_stage_maps.py",
+  "git_blob": "54276fcd1680ce61022fe3d199fa0ae9fb128188",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/export_stage_maps.py"
+ },
+ {
+  "dest": "benchmarks/gpu_probe.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/gpu_probe.py",
+  "git_blob": "34f68e02ecd5072420a3507e7c847404da48e9a5",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/gpu_probe.py"
+ },
+ {
+  "dest": "benchmarks/host_stability.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/host_stability.py",
+  "git_blob": "7b0c56ff93f028ffe84ae88a0cb081f49055024d",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/host_stability.py"
+ },
+ {
+  "dest": "benchmarks/host_stability.sbatch",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/host_stability.sbatch",
+  "git_blob": "8fdc23aeec1b52cd8e51e70a6f870555bd69ad89",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/host_stability.sbatch"
+ },
+ {
+  "dest": "benchmarks/package_results.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/package_results.py",
+  "git_blob": "24c41af82e3de1de7621bf52fcb7f6dd247cebdf",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/package_results.py"
+ },
+ {
+  "dest": "benchmarks/plot_host_policy.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/plot_host_policy.py",
+  "git_blob": "0cd8f12fe12cd6187b7bc871d5f0d4d9e49f1c4b",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/plot_host_policy.py"
+ },
+ {
+  "dest": "benchmarks/plot_optimization_summary.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/plot_optimization_summary.py",
+  "git_blob": "8320ff368b3196983934673a83f76793ee93952d",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/plot_optimization_summary.py"
+ },
+ {
+  "dest": "benchmarks/plot_paired.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/plot_paired.py",
+  "git_blob": "aa4f7e11c7a0ad66bf856c213228c8a7e4dc5732",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/plot_paired.py"
+ },
+ {
+  "dest": "benchmarks/profile.sbatch",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/profile.sbatch",
+  "git_blob": "da99ffe835de6ad835fbafbc523315e7b5fe2fd6",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/profile.sbatch"
+ },
+ {
+  "dest": "benchmarks/profile_inference.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/profile_inference.py",
+  "git_blob": "538d74bcfc929b33c4580116013e8c3546ee6790",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/profile_inference.py"
+ },
+ {
+  "dest": "benchmarks/status_study.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/status_study.py",
+  "git_blob": "f18d29c37161561fce9250dbffd7adffbd8c9bfa",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/status_study.py"
+ },
+ {
+  "dest": "benchmarks/study.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/study.py",
+  "git_blob": "7ac89b9571985d344c35ada78d14884c1b306de0",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/study.py"
+ },
+ {
+  "dest": "benchmarks/study.sbatch",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/study.sbatch",
+  "git_blob": "345f9566189315508552702e2cd58b98f8165c7a",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/study.sbatch"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/README.md",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/README.md",
+  "git_blob": "b867eafb809884b86c1f7644c0fefa36e2aabcc2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/README.md"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/analyze_compiled_attribution.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/analyze_compiled_attribution.py",
+  "git_blob": "ad8fabf32e56ab913d3ba31424e742d404adb589",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/analyze_compiled_attribution.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/compiled_attribution.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/compiled_attribution.py",
+  "git_blob": "8938459d466537ecae6673a3254f5128a68b6438",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/compiled_attribution.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/profile.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/profile.sbatch",
+  "git_blob": "f448501ab505c0416df88357ac837b3535bde541",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/profile.sbatch"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/profile_inference.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/profile_inference.py",
+  "git_blob": "770125477db1ccd08972d28874d5318ab9e4be96",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/profile_inference.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/roofline.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/roofline.py",
+  "git_blob": "a0ac80ddfe5952ebf98629e56b1247bb0c6070a6",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/roofline.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/roofline.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/roofline.sbatch",
+  "git_blob": "fd5afcc010c745b56336361133f47a6d1e646959",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/roofline.sbatch"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/summarize_profiles.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/summarize_profiles.py",
+  "git_blob": "b6fa649149c3d51547fc6fd50e14719b6e4dc727",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/summarize_profiles.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/summary.txt",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/summary.txt",
+  "git_blob": "90b17ce77b48db796f3f00296d8ed3a7d6d681a4",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/summary.txt"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/test_compiled_attribution.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/test_compiled_attribution.py",
+  "git_blob": "c460162b896dfddb720da0f94da927b3e46b8684",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/test_compiled_attribution.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/test_profile_inference.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/test_profile_inference.py",
+  "git_blob": "b039e33d03f181681d8e056ee26d95147dd431fb",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/test_profile_inference.py"
+ },
+ {
+  "dest": "benchmarks/tdmpc2/test_roofline.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/benchmarks/test_roofline.py",
+  "git_blob": "d63e421b8d3ec4682285eb40bde90543abf3f75e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:benchmarks/tdmpc2/test_roofline.py"
+ },
+ {
+  "dest": "benchmarks/test_host_stability.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/test_host_stability.py",
+  "git_blob": "ec0b261e50741cccac34c9500d65bea7572c36f6",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/test_host_stability.py"
+ },
+ {
+  "dest": "benchmarks/test_study.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/test_study.py",
+  "git_blob": "70d565853c7adac11cc6e24e8e3b24b6f3dc3040",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/test_study.py"
+ },
+ {
+  "dest": "benchmarks/test_study_analysis.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/test_study_analysis.py",
+  "git_blob": "845e4f91c2e0d5f88b610ab56f6cd61981d317e6",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/test_study_analysis.py"
+ },
+ {
+  "dest": "benchmarks/test_study_counters.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/test_study_counters.py",
+  "git_blob": "fbc7d5834bd5d4eedf39e31ad409b3be19ffac3c",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/test_study_counters.py"
+ },
+ {
+  "dest": "benchmarks/wake_on_slurm.py",
+  "source": "docs/results/evidence/shared-methodology/measurement-harness/wake_on_slurm.py",
+  "git_blob": "aaf38c45e4650d97e19ab61b4654b6442768d7a2",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:benchmarks/wake_on_slurm.py"
+ },
+ {
+  "dest": "environments/dino-pusht.lock.txt",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/environments/dino-pusht.lock.txt",
+  "git_blob": "7d8b67419035a52c609de14a4ee721f922e45971",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:environments/dino-pusht.lock.txt"
+ },
+ {
+  "dest": "environments/dino-pusht.txt",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/environments/dino-pusht.txt",
+  "git_blob": "7ef7d1b5b2c4bdad1b3e424a1fda23ca1b7b07f2",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:environments/dino-pusht.txt"
+ },
+ {
+  "dest": "environments/reach-v3.txt",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/environments/reach-v3.txt",
+  "git_blob": "2d3331bb218effc685a5381ad0e5eb5e0b3ab99c",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:environments/reach-v3.txt"
+ },
+ {
+  "dest": "environments/tdmpc2-cheetah.lock.txt",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/environments/tdmpc2-cheetah.lock.txt",
+  "git_blob": "a473d185c7e8268917ab7b186aefb51c6a750ecc",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:environments/tdmpc2-cheetah.lock.txt"
+ },
+ {
+  "dest": "environments/tdmpc2-cheetah.txt",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/environments/tdmpc2-cheetah.txt",
+  "git_blob": "3b5ec6cbf0ff6348e46d8704585c083416269946",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:environments/tdmpc2-cheetah.txt"
+ },
+ {
+  "dest": "experiments/reach_comparison/MEASUREMENT_SPEC.md",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/MEASUREMENT_SPEC.md",
+  "git_blob": "4d11d1cde8f7ec0a306b87bfeb2593573d78e013",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/MEASUREMENT_SPEC.md"
+ },
+ {
+  "dest": "experiments/reach_comparison/README.md",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/README.md",
+  "git_blob": "c960d95dc081be93396a9c69e570f3c167075648",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/README.md"
+ },
+ {
+  "dest": "experiments/reach_comparison/protocol.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/protocol.py",
+  "git_blob": "88cf9726d9b563e100e0bd99db2dd9c0b866c9e3",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/protocol.py"
+ },
+ {
+  "dest": "experiments/reach_comparison/report.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/report.py",
+  "git_blob": "93a34bc6a331b785fae2323b4df6f1c9da278280",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/report.py"
+ },
+ {
+  "dest": "experiments/reach_comparison/run-a40-short.sbatch",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/run-a40-short.sbatch",
+  "git_blob": "c33d12ec000cb51ade7716f3508c51b3b4d8d7d7",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/run-a40-short.sbatch"
+ },
+ {
+  "dest": "experiments/reach_comparison/run.sbatch",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/run.sbatch",
+  "git_blob": "ade606cb2dbfec18deb5782e18c437eec704e34e",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/run.sbatch"
+ },
+ {
+  "dest": "experiments/reach_comparison/study.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/study.py",
+  "git_blob": "bf5f19a4e3a373d623595f09a0e9621000dc26af",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/study.py"
+ },
+ {
+  "dest": "experiments/reach_comparison/test_protocol.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/test_protocol.py",
+  "git_blob": "2d60c134c4ce72eb29fdc37bc0cd9d21950dbbb2",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/test_protocol.py"
+ },
+ {
+  "dest": "experiments/reach_comparison/worker.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/comparison/worker.py",
+  "git_blob": "95bcfb7f178737231787099eb97ff45048c3ac95",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_comparison/worker.py"
+ },
+ {
+  "dest": "experiments/reach_final/README.md",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/README.md",
+  "git_blob": "c7e0faa69ea2b734ee978c310143f64597747a54",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/README.md"
+ },
+ {
+  "dest": "experiments/reach_final/assemble.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/assemble.py",
+  "git_blob": "a2d7e678329053cc44570fd59e62d057a3866f44",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/assemble.py"
+ },
+ {
+  "dest": "experiments/reach_final/collect.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/collect.py",
+  "git_blob": "1bbe111e18557cbe454f2771384bb868a275e9ee",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/collect.py"
+ },
+ {
+  "dest": "experiments/reach_final/common.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/common.py",
+  "git_blob": "c81ddb88de627a1f2749345cdfb6106f1dda0a51",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/common.py"
+ },
+ {
+  "dest": "experiments/reach_final/integrate.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/integrate.py",
+  "git_blob": "ed85aefaac543ef4f927f561e0a3a5598770ab57",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/integrate.py"
+ },
+ {
+  "dest": "experiments/reach_final/run-a40.sbatch",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/run-a40.sbatch",
+  "git_blob": "70f416cf724981bf1eed8615c1e8572b3249d337",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/run-a40.sbatch"
+ },
+ {
+  "dest": "experiments/reach_final/run-h200.sbatch",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/run-h200.sbatch",
+  "git_blob": "7a28392f7e3da4e18d3035671b504a02fa8ff517",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/run-h200.sbatch"
+ },
+ {
+  "dest": "experiments/reach_final/test_analysis.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/test_analysis.py",
+  "git_blob": "1997a8497a04bca5ce0dab26d7db400ab814867e",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/test_analysis.py"
+ },
+ {
+  "dest": "experiments/reach_final/worker.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/final/worker.py",
+  "git_blob": "b8483beb7f806b94dcd2ecc09f50fda3aa906f7c",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_final/worker.py"
+ },
+ {
+  "dest": "experiments/reach_sweep/README.md",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/README.md",
+  "git_blob": "5e09f258eb46f673fa18b62028c2b4a6b84c0f3c",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/README.md"
+ },
+ {
+  "dest": "experiments/reach_sweep/collect.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/collect.py",
+  "git_blob": "ad172ddefcb7eb1d20114da2f1818034884442af",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/collect.py"
+ },
+ {
+  "dest": "experiments/reach_sweep/report.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/report.py",
+  "git_blob": "415d9b4f7987e80ba626f239931ad918dbe3fc91",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/report.py"
+ },
+ {
+  "dest": "experiments/reach_sweep/run-part.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/run-part.sh",
+  "git_blob": "3491def4533447b61653e983edfedeca00174446",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/run-part.sh"
+ },
+ {
+  "dest": "experiments/reach_sweep/suite.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/suite.py",
+  "git_blob": "ffdfa592b5f1f52bf23a6669374cb3009482c85c",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/suite.py"
+ },
+ {
+  "dest": "experiments/reach_sweep/test_suite.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/test_suite.py",
+  "git_blob": "5e046db91fc154df87bd866b22b5023354dfdbb1",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/test_suite.py"
+ },
+ {
+  "dest": "experiments/reach_sweep/worker.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/sweep/worker.py",
+  "git_blob": "ce1fc6fcf3e8d1ff9ef658deaaadf91ca58e8c5e",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:experiments/reach_sweep/worker.py"
+ },
+ {
+  "dest": "patches/dinov2-pin.patch",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/patches/dinov2-pin.patch",
+  "git_blob": "edf2f55dd3ca308bb559df85d988aea3b692df72",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:patches/dinov2-pin.patch"
+ },
+ {
+  "dest": "profiling/README.md",
+  "source": "docs/results/evidence/shared-methodology/component-profiling/README.md",
+  "git_blob": "7d62fbb8c16db1087ad410e32eb46a75d8718be1",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:profiling/README.md"
+ },
+ {
+  "dest": "profiling/common/download_weights.sh",
+  "source": "docs/results/evidence/shared-methodology/component-profiling/common/download_weights.sh",
+  "git_blob": "90bceabcd43d19363ab3ca54f74ecf3f7586fb12",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/common/download_weights.sh"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/analyze_dino_pusht_results.py",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/analyze_dino_pusht_results.py",
+  "git_blob": "8738c63b670f0a30682def8b0a1a28d77141ef03",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/analyze_dino_pusht_results.py"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/characterize_dino_wm.py",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/characterize_dino_wm.py",
+  "git_blob": "5a94a3fb5cae44b33abfb402427e32309bbc4f2f",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/characterize_dino_wm.py"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/profile_dino_pusht_planner.py",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/profile_dino_pusht_planner.py",
+  "git_blob": "56fa076804f9b99db652ef259a8a23c8b6964e26",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/profile_dino_pusht_planner.py"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/profile_dino_wm.py",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/profile_dino_wm.py",
+  "git_blob": "8c1c8fbcf14bdeed7cc4355c4b4cfa9ca07086a0",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/profile_dino_wm.py"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_characterize_a100.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_characterize_a100.sbatch",
+  "git_blob": "e203e5c587b0940751cff196729e6144b14f7008",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_characterize_a100.sbatch"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_e2e_a100.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_e2e_a100.sbatch",
+  "git_blob": "3130274f5447693c6fca77210c0569dc757ede24",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_e2e_a100.sbatch"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_nsys_a100.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_nsys_a100.sbatch",
+  "git_blob": "8173013466343caa7d3a06949a908f13f22829d6",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_nsys_a100.sbatch"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_pilot_a100.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_pilot_a100.sbatch",
+  "git_blob": "aecc77aaf1a8f381c82bd6cd20ab3ebde2ac6cdc",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_pilot_a100.sbatch"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_profile.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_profile.sbatch",
+  "git_blob": "e35fd6e534eecd06e1dff796f47004da63217c65",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_profile.sbatch"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_stages_a100.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_stages_a100.sbatch",
+  "git_blob": "94f49bb7884f4f87e35ce2ce0a76adbb352a9ad8",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_stages_a100.sbatch"
+ },
+ {
+  "dest": "profiling/dino_wm/pusht/slurm/dino_pusht_sweep_array_a100.sbatch",
+  "source": "docs/results/evidence/dino-wm-pusht/methods/profiling/slurm/dino_pusht_sweep_array_a100.sbatch",
+  "git_blob": "9e385044e805e85098aed2217a9e44211029de73",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/dino_wm/pusht/slurm/dino_pusht_sweep_array_a100.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/characterize_tdmpc2_wm.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/component-profiling/characterize_tdmpc2_wm.py",
+  "git_blob": "e1cbc497d8efe3f168a547e50ee07d1aa30c3c6a",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/tdmpc2/cheetah/characterize_tdmpc2_wm.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/profile_tdmpc2_wm.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/component-profiling/profile_tdmpc2_wm.py",
+  "git_blob": "a98d9777e9ad709a9148902a0def9123cb85a7e7",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/tdmpc2/cheetah/profile_tdmpc2_wm.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/README.md",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/README.md",
+  "git_blob": "197abc31e4f70a3a2c21fa27e0996a3c1e6567c6",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/README.md"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/analyze_candidates.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_candidates.py",
+  "git_blob": "59f237626d7720cd064e7a13b61380878e6a3407",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/analyze_candidates.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/analyze_completion.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_completion.py",
+  "git_blob": "e9e0385e70c793a31e13098997e62ccfb3379883",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/analyze_completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/analyze_planner_profiles.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_planner_profiles.py",
+  "git_blob": "26ab37eee811a4ccd2e496efbc9d410353729051",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/analyze_planner_profiles.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/analyze_run.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_run.py",
+  "git_blob": "176144eabe498adfe22fb2fdc27d345d4ea74809",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/analyze_run.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/analyze_stage_energy.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_stage_energy.py",
+  "git_blob": "d509c407ab4e7bb978c3499f964e44565415c582",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/analyze_stage_energy.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/analyze_timeline.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_timeline.py",
+  "git_blob": "1e62a572352211b3f57acd6de6812baee149e4f1",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/analyze_timeline.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/candidate_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/candidate_capture.sbatch",
+  "git_blob": "fbd81c74aaeecf62268a378b822d0b99b88ebb87",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/candidate_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/capture.sbatch",
+  "git_blob": "a10c7e28d68a1ef3e79181fc3eeee274e006530a",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/completion_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/completion_capture.sbatch",
+  "git_blob": "e7736375fbf503c9f8e952edbf2d78022d17793c",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/completion_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/completion_figures.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/completion_figures.py",
+  "git_blob": "60d1edb38149c68df2c6e1ef62494536910cf5db",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/completion_figures.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/completion_metrics.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/completion_metrics.py",
+  "git_blob": "9c593c4a5cf2efbd1d7cb950d2934b88beb34332",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/completion_metrics.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/completion_report.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/completion_report.py",
+  "git_blob": "67d97ca464879392948b560fa05fe9c90b5d8f6a",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/completion_report.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/preflight_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/preflight_capture.sbatch",
+  "git_blob": "5ac55eaf703524da5c0750275a0ea71b9c257b34",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/preflight_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profile_planner.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profile_planner.py",
+  "git_blob": "bc5c9b63810892798660ce58795d87b610f26e0c",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profile_planner.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/README.md",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/README.md",
+  "git_blob": "cbb2f7c5218f5a1213df4bcf94718b574ef0e42e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/README.md"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/__init__.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/__init__.py",
+  "git_blob": "afffa909e03ec83fc533be90c2d23dba5d229019",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/__init__.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/analysis.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/analysis.py",
+  "git_blob": "97ab1624fda9538eddabff5c85c88ff1940188fc",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/analysis.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/collector.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/collector.py",
+  "git_blob": "142ab17f4bcfe195e81bff9f4345d0259dbccd7e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/collector.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/common.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/common.py",
+  "git_blob": "c6419e631060ffab85639e9c4ffbfe0a471ce369",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/common.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/completion.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/completion.py",
+  "git_blob": "d14dfd6120c25afe5cb943aedec7419a35b61b86",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/extras.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/extras.py",
+  "git_blob": "2f73be4c15ec2e9e8bf405d05b76b87c33deaa2c",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/extras.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/power.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/power.py",
+  "git_blob": "732db241dfe2d87011e54e7733ede01533da6ab2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/power.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/profilers.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/profilers.py",
+  "git_blob": "bbdb7f3f8df65e7418e0dc6edf9fa2e5d157f45e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/profilers.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/runtime.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/runtime.py",
+  "git_blob": "eddca04dd8bff3744033e9840234f2b5e04d918a",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/runtime.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/stages.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/stages.py",
+  "git_blob": "c1525a0c5f6a1c36ca92f352c9979856c6a52b39",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/stages.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_analysis.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_analysis.py",
+  "git_blob": "41e6d8bd852417023cfa88b34d63d8ab3ee75df2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_analysis.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_collector.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_collector.py",
+  "git_blob": "58cca39e4ab8bea26f3cc9e34cd10a8669c22b22",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_collector.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_completion.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_completion.py",
+  "git_blob": "76eee80cc7dd7f924c24a5e8e87141072da0cd3f",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_power_and_sweep.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_power_and_sweep.py",
+  "git_blob": "8f9371018c16019d0f86273a35486071fad69060",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_power_and_sweep.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_profilers.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_profilers.py",
+  "git_blob": "59a3da28b3a43e94e987005a70401219edae075a",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_profilers.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_stage_energy.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_stage_energy.py",
+  "git_blob": "51838e23838c6fb20bcb90d9fd05ae3478a9ab37",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_stage_energy.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_stages.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_stages.py",
+  "git_blob": "8d5454a26812323839dcc7802985d3e4838ca879",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/profiling/tests/test_stages.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/recover_captures.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/recover_captures.py",
+  "git_blob": "a6ba0ee981c59205bd2bba0760919bcf94965109",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/recover_captures.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/recovery_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/recovery_capture.sbatch",
+  "git_blob": "b06f87c64d598b17d33070ed45888fe7279d6f70",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/recovery_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_candidate_study.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_candidate_study.py",
+  "git_blob": "c41a4b8eba86cf5b250dcb6b39841bbc149158f4",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_candidate_study.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_completion.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_completion.py",
+  "git_blob": "945ef07acde2f779db4ec1fbdf45b4d15eaa6e5d",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_completion_supplement.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_completion_supplement.py",
+  "git_blob": "de18dff0af3d9fcfb78649ccf3bcca644df087af",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_completion_supplement.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_planner_sweep.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_planner_sweep.py",
+  "git_blob": "b07a62cc2d338881d991a8f1cfac86c95d11141e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_planner_sweep.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_preflight.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_preflight.py",
+  "git_blob": "d0c61bfd31caf3c4a72db2e83112b24eb5075233",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_preflight.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_stage_energy.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_stage_energy.py",
+  "git_blob": "d9bcf5147293109aefe0fbd4325a59ef9000aba1",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_stage_energy.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/run_study.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/run_study.py",
+  "git_blob": "bff7f50e37c41065daf8d3419ffa825de51b62ff",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/run_study.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/setup_capture.sh",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/setup_capture.sh",
+  "git_blob": "a83ada3b037b0af222c47db8756e50f435a565d6",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/setup_capture.sh"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/stage_energy_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/stage_energy_capture.sbatch",
+  "git_blob": "c2574018d679e6fa9f596d7ce741a74819daadd1",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/stage_energy_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/summarize_study.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/summarize_study.py",
+  "git_blob": "1686ad7283721272147f34be67056aa2c16980ad",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/summarize_study.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/supplement_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/supplement_capture.sbatch",
+  "git_blob": "47bcf8c8e317b574761aa6488c5ecad60a8ab62d",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/supplement_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/reachv2/supplement_search.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/supplement_search.py",
+  "git_blob": "2751c9c39f3e0fdde0a45235227fbe02e66c2db2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:profiling/tdmpc2/cheetah/reachv2/supplement_search.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_characterize_a100.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/component-profiling/slurm/tdmpc2_cheetah_characterize_a100.sbatch",
+  "git_blob": "0112866bd691469894717c188469a7250ac692bc",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_characterize_a100.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_profile.sbatch",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/component-profiling/slurm/tdmpc2_cheetah_profile.sbatch",
+  "git_blob": "077a063ec513125c18ed9d0868d3101e81bd3be7",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:profiling/tdmpc2/cheetah/slurm/tdmpc2_cheetah_profile.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/README.md",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/README.md",
+  "git_blob": "40671d893bf1141c1ada77124321b7a197e40fe8",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/README.md"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/analyze_candidates.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/analyze_candidates.py",
+  "git_blob": "c08396368b5d03ac7d01c01a4a5c8ca1613e3f10",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/analyze_candidates.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/analyze_completion.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/analyze_completion.py",
+  "git_blob": "d0e34f4b40aff8567e4f7a8607b8039e609792ad",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/analyze_completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/analyze_planner_profiles.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/analyze_planner_profiles.py",
+  "git_blob": "26ab37eee811a4ccd2e496efbc9d410353729051",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/analyze_planner_profiles.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/analyze_stage_energy.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/analyze_stage_energy.py",
+  "git_blob": "524c24bd22428db8c5ba264108382dfc0ff193e9",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/analyze_stage_energy.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/analyze_timeline.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/analyze_timeline.py",
+  "git_blob": "69f1cb588af7e1bd9e4b450628530f68af8a849c",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/analyze_timeline.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/candidate_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/candidate_capture.sbatch",
+  "git_blob": "4a8cfeaab244c9f28204de25523cd13cff302e1e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/candidate_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/capture.sbatch",
+  "git_blob": "6bd31e0cac401d3625fc6473008290fa9f66ba77",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/completion_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/completion_capture.sbatch",
+  "git_blob": "f68b693b0e02d3857b00f8b0ef771766174c785d",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/completion_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/completion_figures.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/completion_figures.py",
+  "git_blob": "536793d5b6af1187f061d1ac4ef0908cafa7b6d7",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/completion_figures.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/completion_metrics.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/completion_metrics.py",
+  "git_blob": "c7a01b04041df9f83d621d279f8fb7c4290243e2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/completion_metrics.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/completion_report.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/completion_report.py",
+  "git_blob": "d37ba2952e0ddfa844b17c0d1720757f4566c51f",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/completion_report.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profile_planner.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profile_planner.py",
+  "git_blob": "f5d78bc69f1ccdd662866a547e9138880c3f39d5",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profile_planner.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/README.md",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/README.md",
+  "git_blob": "eb974c8d477c5f8dbb2270738643cc822c12c173",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/README.md"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/__init__.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/__init__.py",
+  "git_blob": "afffa909e03ec83fc533be90c2d23dba5d229019",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/__init__.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/analysis.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/analysis.py",
+  "git_blob": "97ab1624fda9538eddabff5c85c88ff1940188fc",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/analysis.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/collector.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/collector.py",
+  "git_blob": "142ab17f4bcfe195e81bff9f4345d0259dbccd7e",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/collector.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/common.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/common.py",
+  "git_blob": "dc591381d3bcd593867d7a2f51418a6385676a09",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/common.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/completion.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/completion.py",
+  "git_blob": "56c6153add28a988e155abe3a2b5c25c49aa46d4",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/extras.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/extras.py",
+  "git_blob": "d88931def3c76450791c72996cc2b521792af3a9",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/extras.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/power.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/power.py",
+  "git_blob": "732db241dfe2d87011e54e7733ede01533da6ab2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/power.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/profilers.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/profilers.py",
+  "git_blob": "700d30588d71d4db0ba419364477e8d64e88b676",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/profilers.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/reach_environment.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/reach_environment.py",
+  "git_blob": "96bd63139fa8399c06076ac8d2c9173a25c55c6d",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/reach_environment.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/runtime.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/runtime.py",
+  "git_blob": "271c958b2773a57b6c6c02723a049c83adaa108c",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/runtime.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/stages.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/stages.py",
+  "git_blob": "c1525a0c5f6a1c36ca92f352c9979856c6a52b39",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/stages.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_analysis.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_analysis.py",
+  "git_blob": "41e6d8bd852417023cfa88b34d63d8ab3ee75df2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_analysis.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_collector.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/profiling/tests/test_collector.py",
+  "git_blob": "a537737e201af5590e25d88fec52d4e123e53a0b",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_collector.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_completion.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_completion.py",
+  "git_blob": "76eee80cc7dd7f924c24a5e8e87141072da0cd3f",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_power_and_sweep.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_power_and_sweep.py",
+  "git_blob": "8f9371018c16019d0f86273a35486071fad69060",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_power_and_sweep.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_profilers.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_profilers.py",
+  "git_blob": "59a3da28b3a43e94e987005a70401219edae075a",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_profilers.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_stage_energy.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_stage_energy.py",
+  "git_blob": "51838e23838c6fb20bcb90d9fd05ae3478a9ab37",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_stage_energy.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/profiling/tests/test_stages.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/profiling/tests/test_stages.py",
+  "git_blob": "8d5454a26812323839dcc7802985d3e4838ca879",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/profiling/tests/test_stages.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/run_candidate_study.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/run_candidate_study.py",
+  "git_blob": "bb12d74d70b120415b9dbeb83512f2f5092b6734",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/run_candidate_study.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/run_completion.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/run_completion.py",
+  "git_blob": "11371e525e869e0242864d2f00e3dcd0de97c91c",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/run_completion.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/run_completion_supplement.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/run_completion_supplement.py",
+  "git_blob": "1a1a4c8cd90a757b77df025395d5b7cf0a9ab012",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/run_completion_supplement.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/run_planner_sweep.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/run_planner_sweep.py",
+  "git_blob": "efd0f7afffd8d0ff382b797eaf46fb6c9670777b",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/run_planner_sweep.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/run_stage_energy.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/run_stage_energy.py",
+  "git_blob": "bee68598ed38d281041bb7dcff26d0d5023c4875",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/run_stage_energy.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/run_study.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/run_study.py",
+  "git_blob": "1b98258afabb246407c33d8dbe4ad95d42b488ad",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/run_study.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/stage_energy_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/stage_energy_capture.sbatch",
+  "git_blob": "9a317dce28043ea2ab7790e6576e90d2f66f49f9",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/stage_energy_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/summarize_study.py",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/summarize_study.py",
+  "git_blob": "98a502b7afb2357f2a3f69af47637f2eaeb5a9d7",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/summarize_study.py"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/supplement_capture.sbatch",
+  "source": "docs/results/evidence/tdmpc2-reachv2/methods/reachv2/supplement_capture.sbatch",
+  "git_blob": "d9eed1b3b9c1369c0331b2c6106f5f3ec24b92d4",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/supplement_capture.sbatch"
+ },
+ {
+  "dest": "profiling/tdmpc2/reachv2/supplement_search.py",
+  "source": "docs/results/evidence/tdmpc2-cheetah/methods/reachv2/supplement_search.py",
+  "git_blob": "2751c9c39f3e0fdde0a45235227fbe02e66c2db2",
+  "executable": false,
+  "origin": "tdmpc2-profiling-mjbove2@efa8f587858c:profiling/tdmpc2/reachv2/supplement_search.py"
+ },
+ {
+  "dest": "results/a40_2026-12/energy/scripts/README.md",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/energy/scripts/README.md",
+  "git_blob": "6a6487ebfdbdfa715070e86dc3ea5e28b808cb85",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/energy/scripts/README.md"
+ },
+ {
+  "dest": "results/a40_2026-12/energy/scripts/energy_study.py",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/energy/scripts/energy_study.py",
+  "git_blob": "ee52b0bbe817202abd2464c87853103051ff964e",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/energy/scripts/energy_study.py"
+ },
+ {
+  "dest": "results/a40_2026-12/energy/scripts/energy_study.sbatch",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/energy/scripts/energy_study.sbatch",
+  "git_blob": "9ec6ccb6a43a2b6647a52544c4bc3539bb7c773b",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/energy/scripts/energy_study.sbatch"
+ },
+ {
+  "dest": "results/a40_2026-12/energy/scripts/run_stage_energy_sweep.py",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/energy/scripts/run_stage_energy_sweep.py",
+  "git_blob": "8004d9fd92443e6fce2a6f04b77426c2d75bfd5a",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/energy/scripts/run_stage_energy_sweep.py"
+ },
+ {
+  "dest": "results/a40_2026-12/energy/scripts/stage_energy_sweep.sbatch",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/energy/scripts/stage_energy_sweep.sbatch",
+  "git_blob": "ff606631b7352c90336177816910d499e87ba352",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/energy/scripts/stage_energy_sweep.sbatch"
+ },
+ {
+  "dest": "results/a40_2026-12/energy/scripts/submit_all.sh",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/energy/scripts/submit_all.sh",
+  "git_blob": "c9ba5225d0ce0e99430920d84fb3f6ca71c9bfeb",
+  "executable": true,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/energy/scripts/submit_all.sh"
+ },
+ {
+  "dest": "results/a40_2026-12/ncu/scripts/README_reach_ncu.md",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/ncu/scripts/README_reach_ncu.md",
+  "git_blob": "1946beaba6056a6657282540989667ec64b90e35",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/ncu/scripts/README_reach_ncu.md"
+ },
+ {
+  "dest": "results/a40_2026-12/ncu/scripts/analyze_ncu.py",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/ncu/scripts/analyze_ncu.py",
+  "git_blob": "36b20cb07df85bed8beff9c8e4087e59179b13af",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/ncu/scripts/analyze_ncu.py"
+ },
+ {
+  "dest": "results/a40_2026-12/ncu/scripts/ncu_worker.py",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/ncu/scripts/ncu_worker.py",
+  "git_blob": "3cbccd4922a13d76bc4106d9ec5e85cd6f66bcd7",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/ncu/scripts/ncu_worker.py"
+ },
+ {
+  "dest": "results/a40_2026-12/ncu/scripts/pusht_strict_fp32.py",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/ncu/scripts/pusht_strict_fp32.py",
+  "git_blob": "6570bc935bf9683a8f0d32b3182e0eece7d64af5",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/ncu/scripts/pusht_strict_fp32.py"
+ },
+ {
+  "dest": "results/a40_2026-12/ncu/scripts/run-a40-ncu.sbatch",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/ncu/scripts/run-a40-ncu.sbatch",
+  "git_blob": "e36cb41a9f9ee6c1ca42f86bee50cc453bed43e5",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/ncu/scripts/run-a40-ncu.sbatch"
+ },
+ {
+  "dest": "results/a40_2026-12/ncu/scripts/run-a40-pusht-ncu.sbatch",
+  "source": "docs/results/evidence/cross-model-comparisons/a40-2026-12/ncu/scripts/run-a40-pusht-ncu.sbatch",
+  "git_blob": "11740cc74a894b9461b602cecfaca37fe7409a2c",
+  "executable": false,
+  "origin": "vpal2@985daccdb1fc:results/a40_2026-12/ncu/scripts/run-a40-pusht-ncu.sbatch"
+ },
+ {
+  "dest": "results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt",
+  "source": "docs/results/evidence/tdmpc2-cheetah/captures/2026-11-18-cheetah-run/inputs/cheetah-run.pt",
+  "git_blob": "1f478d7d5771b4f0719dc0f2d59d3482fe98364a",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt"
+ },
+ {
+  "dest": "results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt.json",
+  "source": "docs/results/evidence/tdmpc2-cheetah/captures/2026-11-18-cheetah-run/inputs/cheetah-run.pt.json",
+  "git_blob": "5fc3038a5e497294c3ab3f3c956fdaf08ab252c1",
+  "executable": false,
+  "origin": "tdmpc2-profiling-cyz4@2422de32c970:results/tdmpc2/cheetah/2026-11-18-cheetah-run/inputs/cheetah-run.pt.json"
+ },
+ {
+  "dest": "scripts/audit-reach-results.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/audit-reach-results.py",
+  "git_blob": "94717be07013dec68d18554a944acef75e84c089",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/audit-reach-results.py"
+ },
+ {
+  "dest": "scripts/cache-models.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/cache-models.py",
+  "git_blob": "784e1b807b762cd0874d19c7ad27763ce5a3a95b",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/cache-models.py"
+ },
+ {
+  "dest": "scripts/check-deps.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/check-deps.py",
+  "git_blob": "91140ffb98ff56201e77e0328c81eee2c628d734",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/check-deps.py"
+ },
+ {
+  "dest": "scripts/check-reach-model.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/check-reach-model.py",
+  "git_blob": "0f115a00c22e3ca124d38f37a9c68d7aff9c5ff8",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/check-reach-model.py"
+ },
+ {
+  "dest": "scripts/check.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/check.sh",
+  "git_blob": "00bd99b299cda51abfdd9ac6625d8c3f836421c4",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/check.sh"
+ },
+ {
+  "dest": "scripts/download-pusht.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/download-pusht.py",
+  "git_blob": "aacb96b8f8ae4434a1f851ade81589651e7e44e8",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/download-pusht.py"
+ },
+ {
+  "dest": "scripts/export-reach-results.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/export-reach-results.py",
+  "git_blob": "44b20458fbc045afc4d4e2fa8f74a369bf45cb49",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/export-reach-results.py"
+ },
+ {
+  "dest": "scripts/finish-reach-characterization.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/finish-reach-characterization.py",
+  "git_blob": "07dc93c292af4f9dd7fbc04b042129c131192a32",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/finish-reach-characterization.py"
+ },
+ {
+  "dest": "scripts/merge-reach-interactive.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/merge-reach-interactive.py",
+  "git_blob": "cdab0d92b1ea6f18740984f6e1cca41bb988c1f5",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/merge-reach-interactive.py"
+ },
+ {
+  "dest": "scripts/reach-characterize-job.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-characterize-job.sh",
+  "git_blob": "18f14f68eba1780e75ad2ee433023ca3d6fdb08b",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-characterize-job.sh"
+ },
+ {
+  "dest": "scripts/reach-characterize-srun.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-characterize-srun.sh",
+  "git_blob": "0f487285dba090b16fa467c8b7dc981fede4ba62",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-characterize-srun.sh"
+ },
+ {
+  "dest": "scripts/reach-characterize.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-characterize.py",
+  "git_blob": "bff92ac1a0fb85206d6f61f2deb4b11875481c02",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-characterize.py"
+ },
+ {
+  "dest": "scripts/reach-continuation-job.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-continuation-job.sh",
+  "git_blob": "4c7498171ca296ccd41b768947f84751e46ab4bb",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-continuation-job.sh"
+ },
+ {
+  "dest": "scripts/reach-continuation.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-continuation.py",
+  "git_blob": "d8fea666a7e2092672ca6b805f766e5e76c62af3",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-continuation.py"
+ },
+ {
+  "dest": "scripts/reach-cpu-env.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-cpu-env.sh",
+  "git_blob": "0f369dc0dee736e8014bc7dca9e4faab2097a9e1",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-cpu-env.sh"
+ },
+ {
+  "dest": "scripts/reach-goalcheck-job.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-goalcheck-job.sh",
+  "git_blob": "79038668986bd9554642a564a7e27d43d73dbe2b",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-goalcheck-job.sh"
+ },
+ {
+  "dest": "scripts/reach-gpu.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-gpu.sh",
+  "git_blob": "9ed33c538cb4dc419037f4ee14691ffbfff0d31d",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-gpu.sh"
+ },
+ {
+  "dest": "scripts/reach-interactive.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-interactive.sh",
+  "git_blob": "fbd8338e3e24662aade6ed30287462c3153d456d",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-interactive.sh"
+ },
+ {
+  "dest": "scripts/reach-learn.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-learn.py",
+  "git_blob": "cee3f1452bfc06021bd0e7e55a5870bad6a22dcf",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-learn.py"
+ },
+ {
+  "dest": "scripts/reach-learn.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-learn.sh",
+  "git_blob": "883cc5755f2747c3176fa3c00b8c4c92355eac20",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-learn.sh"
+ },
+ {
+  "dest": "scripts/reach-pilot-job.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-pilot-job.sh",
+  "git_blob": "7a53a5f798243e27389a6289edc7a1e6441baed4",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-pilot-job.sh"
+ },
+ {
+  "dest": "scripts/reach-sweep-energy.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-sweep-energy.py",
+  "git_blob": "d2435bd8884e085b97de8a10ded1e8d85330adbe",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-sweep-energy.py"
+ },
+ {
+  "dest": "scripts/reach-sweep-full-job.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-sweep-full-job.sh",
+  "git_blob": "82294bdb900a473d4640de8e370019c009f996dd",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-sweep-full-job.sh"
+ },
+ {
+  "dest": "scripts/reach-sweep-job.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-sweep-job.sh",
+  "git_blob": "abd7e799bb0acacd0faad08166d09a6dc21a8b8c",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-sweep-job.sh"
+ },
+ {
+  "dest": "scripts/reach-sweep.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-sweep.py",
+  "git_blob": "c78c202236724e696a68766012dedb3be33ba1e1",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach-sweep.py"
+ },
+ {
+  "dest": "scripts/reach-v3.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-v3.py",
+  "git_blob": "0d09a62ce0bfa08716c12f373fbe095013ec562c",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-v3.py"
+ },
+ {
+  "dest": "scripts/reach-v3.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach-v3.sh",
+  "git_blob": "c402560ba51d26e5e4f166df6d53516565e86133",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/reach-v3.sh"
+ },
+ {
+  "dest": "scripts/reach_diagnostics.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach_diagnostics.py",
+  "git_blob": "99bf226988f9e6c4db3017329d88d5c2144c1456",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach_diagnostics.py"
+ },
+ {
+  "dest": "scripts/reach_env.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach_env.py",
+  "git_blob": "5ac9b27ae358d32aa2420c5260ecb6cff2bda6a0",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach_env.py"
+ },
+ {
+  "dest": "scripts/reach_learning.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach_learning.py",
+  "git_blob": "0323e614686cb4b96b92fc8e5d45c0b642fb4720",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach_learning.py"
+ },
+ {
+  "dest": "scripts/reach_planning.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach_planning.py",
+  "git_blob": "ee7f69a3ea13c152f527b674cdaa5117536fe1be",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach_planning.py"
+ },
+ {
+  "dest": "scripts/reach_timing.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/reach_timing.py",
+  "git_blob": "c55ddd397bf03a76cc24282993105a2d235f0387",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/reach_timing.py"
+ },
+ {
+  "dest": "scripts/render-reach-demo.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/render-reach-demo.py",
+  "git_blob": "247bf796d7c7dcb8aef8bf71d3c8b73c57089dd8",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/render-reach-demo.py"
+ },
+ {
+  "dest": "scripts/render-reach-demo.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/render-reach-demo.sh",
+  "git_blob": "c458b948ff2f618445d90bdccdd4d0d2c15d131f",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/render-reach-demo.sh"
+ },
+ {
+  "dest": "scripts/report-reach-characterization.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/report-reach-characterization.py",
+  "git_blob": "62a37b674d6323598e2acbdc49e30085026c05b2",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/report-reach-characterization.py"
+ },
+ {
+  "dest": "scripts/report-reach-continuation.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/report-reach-continuation.py",
+  "git_blob": "3fe8a3762b9d5202782357fbe0ffbc6b662cc915",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/report-reach-continuation.py"
+ },
+ {
+  "dest": "scripts/review-reach-characterization.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/review-reach-characterization.py",
+  "git_blob": "859ef80dddacb97b32a94737db126e7357530e55",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/review-reach-characterization.py"
+ },
+ {
+  "dest": "scripts/run-cheetah.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/run-cheetah.sh",
+  "git_blob": "27b79d6fdb978f81f1e6c777e0a42d881863ca6d",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/run-cheetah.sh"
+ },
+ {
+  "dest": "scripts/run-pusht.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/run-pusht.sh",
+  "git_blob": "8954a3dc58d13c950f998cee77d96e5a78dfd929",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/run-pusht.sh"
+ },
+ {
+  "dest": "scripts/run-reach.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/run-reach.sh",
+  "git_blob": "b351814f41d5788e64d8bfdff4d2399542ec6f14",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/run-reach.sh"
+ },
+ {
+  "dest": "scripts/setup-reach.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/setup-reach.sh",
+  "git_blob": "4592e79e957d07b13e6bd884d4e6e72debba0947",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/setup-reach.sh"
+ },
+ {
+  "dest": "scripts/setup.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/setup.sh",
+  "git_blob": "a58134886328b6c075978553fb7a8add79e9156f",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/setup.sh"
+ },
+ {
+  "dest": "scripts/smoke.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/smoke.py",
+  "git_blob": "0d86b1fdb4c774e8ed1012fa90e3b4fac6d78111",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/smoke.py"
+ },
+ {
+  "dest": "scripts/smoke.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/smoke.sh",
+  "git_blob": "54dccacbb0775a5e795b9333ad7db889662a0ab1",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/smoke.sh"
+ },
+ {
+  "dest": "scripts/submit-check.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/submit-check.sh",
+  "git_blob": "702e8379e7ae5e650ad1a38bce895f8f9f7f209c",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/submit-check.sh"
+ },
+ {
+  "dest": "scripts/submit-reach-continuation.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/submit-reach-continuation.sh",
+  "git_blob": "80b658c45c8a1ea94fb227916b26381379f0e484",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/submit-reach-continuation.sh"
+ },
+ {
+  "dest": "scripts/submit-reach-goalcheck.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/submit-reach-goalcheck.py",
+  "git_blob": "7862fa657d171b2fca7055adf78fbd0497191c26",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/submit-reach-goalcheck.py"
+ },
+ {
+  "dest": "scripts/submit-reach-pilot.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/submit-reach-pilot.sh",
+  "git_blob": "b5606c05691c7e8032b89849955d199b21e69dfc",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/submit-reach-pilot.sh"
+ },
+ {
+  "dest": "scripts/submit-small.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/submit-small.sh",
+  "git_blob": "1ef45a59c65ba054d2ea50065e5af76bbb1e05d7",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/submit-small.sh"
+ },
+ {
+  "dest": "scripts/submit.sh",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/submit.sh",
+  "git_blob": "3a02927d7685d72b5ceca4078d048708e6dca972",
+  "executable": true,
+  "origin": "tyler@493d52839c0f:scripts/submit.sh"
+ },
+ {
+  "dest": "scripts/supervise-reach-srun.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/supervise-reach-srun.py",
+  "git_blob": "641a11684437aca6bdcf6eabd429cecb344e032a",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/supervise-reach-srun.py"
+ },
+ {
+  "dest": "scripts/test-audit-reach-results.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-audit-reach-results.py",
+  "git_blob": "0824ccaaef26bd2c9c45e0580cef303244cd8633",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-audit-reach-results.py"
+ },
+ {
+  "dest": "scripts/test-reach-budget.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-reach-budget.py",
+  "git_blob": "6f29853cbd65b3cff53306ac70cc5e909d9207c5",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-reach-budget.py"
+ },
+ {
+  "dest": "scripts/test-reach-characterize.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-reach-characterize.py",
+  "git_blob": "e6570f3505a71547de9efd936f918660b0faac1e",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-reach-characterize.py"
+ },
+ {
+  "dest": "scripts/test-reach-interactive.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-reach-interactive.py",
+  "git_blob": "90f721e5071a400a01a1ed73d7d86edd3c54fb9d",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-reach-interactive.py"
+ },
+ {
+  "dest": "scripts/test-reach-learning.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-reach-learning.py",
+  "git_blob": "1e072c35ba8d691aa4290faaab1112d117afa8c3",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-reach-learning.py"
+ },
+ {
+  "dest": "scripts/test-reach-sweep.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-reach-sweep.py",
+  "git_blob": "69646e1b0118b32bfc4f7786be9ede67fe414b6c",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-reach-sweep.py"
+ },
+ {
+  "dest": "scripts/test-reach-v3.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/test-reach-v3.py",
+  "git_blob": "d2374e2e2da895c802fe0d55902bb7ec23803626",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/test-reach-v3.py"
+ },
+ {
+  "dest": "scripts/watch-reach-characterization.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/watch-reach-characterization.py",
+  "git_blob": "22986b8a131615ddef634857c6aa2b8725a24789",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/watch-reach-characterization.py"
+ },
+ {
+  "dest": "scripts/watch-reach-continuation.py",
+  "source": "docs/results/evidence/dino-wm-reachv3/methods/scripts/watch-reach-continuation.py",
+  "git_blob": "e84bb2d179d777022bdae11a28a29f8c8fa4ad43",
+  "executable": false,
+  "origin": "tyler@493d52839c0f:scripts/watch-reach-continuation.py"
+ },
+ {
+  "dest": "setup/dino-pusht.patch",
+  "source": "docs/results/evidence/shared-methodology/environment/dino-pusht.patch",
+  "git_blob": "38697ccbf063f677febd4ab8c5ca378197987dc2",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:setup/dino-pusht.patch"
+ },
+ {
+  "dest": "setup/dino.yaml",
+  "source": "docs/results/evidence/shared-methodology/environment/dino.yaml",
+  "git_blob": "6e4849112890cb86b4f703c0b254fc63ea349eca",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:setup/dino.yaml"
+ },
+ {
+  "dest": "setup/tdmpc2.yaml",
+  "source": "docs/results/evidence/shared-methodology/environment/tdmpc2.yaml",
+  "git_blob": "8fa441463d8c1a0fdb5f267d7665830fd360121c",
+  "executable": false,
+  "origin": "architecture-lifan3@e12530b8f3f6:setup/tdmpc2.yaml"
+ }
+]
