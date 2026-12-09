@@ -1,0 +1,264 @@
+name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]
+NVIDIA A40, GPU-8424bc9e-6811-168e-2473-883c4c51b218, 595.71.05, 1740 MHz, 300.00 W
+=== tdmpc2 H=3 13:05:51
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h3/first_step-0.json", "status": "complete", "median_ms": 12.689449999015778}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h3/first_step-1.json", "status": "complete", "median_ms": 12.700445542577654}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h3/first_step-2.json", "status": "complete", "median_ms": 12.615806539542973}
+=== tdmpc2 H=5 13:08:24
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h5/first_step-0.json", "status": "complete", "median_ms": 17.608804570045322}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h5/first_step-1.json", "status": "complete", "median_ms": 17.806530522648245}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h5/first_step-2.json", "status": "complete", "median_ms": 17.573563498444855}
+=== tdmpc2 H=7 13:08:58
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h7/first_step-0.json", "status": "complete", "median_ms": 21.8741514836438}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h7/first_step-1.json", "status": "complete", "median_ms": 22.462363471277058}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/tdmpc2-n64-i3-h7/first_step-2.json", "status": "complete", "median_ms": 22.16077852062881}
+=== dino H=3 13:09:33
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h3/first_step-0.json", "status": "complete", "median_ms": 1317.983760498464}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h3/first_step-1.json", "status": "complete", "median_ms": 1322.4225004669279}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h3/first_step-2.json", "status": "complete", "median_ms": 1328.961418941617}
+=== dino H=5 13:14:57
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h5/first_step-0.json", "status": "complete", "median_ms": 3044.7508670622483}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h5/first_step-1.json", "status": "complete", "median_ms": 3049.0979144815356}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h5/first_step-2.json", "status": "complete", "median_ms": 3044.368098024279}
+=== dino H=7 13:23:09
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h7/first_step-0.json", "status": "complete", "median_ms": 4768.270526023116}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h7/first_step-1.json", "status": "complete", "median_ms": 4760.229861538392}
+Using cache found in /projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/projects/bikd/vpal/energy/arch/.cache/torch/hub/facebookresearch_dinov2_e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(10, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+Loaded 2 rollouts
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA40x4-25095687/dino-n64-i3-h7/first_step-2.json", "status": "complete", "median_ms": 4772.3437860258855}
+=== reach block 0 13:35:22
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+=== reach block 1 13:41:52
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+=== reach block 2 13:48:11
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/u/vpal/hwwm-characterization/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+num_action_repeat: 1
+num_proprio_repeat: 1
+proprio encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+action encoder: ProprioceptiveEmbedding(
+  (patch_embed): Conv1d(4, 10, kernel_size=(1,), stride=(1,))
+)
+proprio_dim: 10, after repeat: 10
+action_dim: 10, after repeat: 10
+emb_dim: 404
+Model emb_dim:  404
+ALL_DONE 13:54:31

@@ -40,3 +40,27 @@ horizon,DINO-WM,H200,PushT,64,3,7,1305.64,primary,report-derived separate scalin
 horizon,TD-MPC2,H200,cheetah-run,64,3,3,8.45,primary,reported original warmup-accepted grid; later stationarity concerns,arch-td-h200-grid-n64-i3-h3
 horizon,TD-MPC2,H200,cheetah-run,64,3,5,11.27,primary,reported original warmup-accepted grid; later stationarity concerns,arch-td-h200-grid-n64-i3-h5
 horizon,TD-MPC2,H200,cheetah-run,64,3,7,13.71,primary,reported original warmup-accepted grid; later stationarity concerns,arch-td-h200-grid-n64-i3-h7
+horizon,DINO-WM,A40,PushT,64,3,3,1323.123,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-dino-pusht-n64-i3-h3
+horizon,DINO-WM,A40,PushT,64,3,5,3046.072,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-dino-pusht-n64-i3-h5
+horizon,DINO-WM,A40,PushT,64,3,7,4766.948,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-dino-pusht-n64-i3-h7
+horizon,TD-MPC2,A40,cheetah-run,64,3,3,12.669,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-tdmpc2-cheetah-run-n64-i3-h3
+horizon,TD-MPC2,A40,cheetah-run,64,3,5,17.663,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-tdmpc2-cheetah-run-n64-i3-h5
+horizon,TD-MPC2,A40,cheetah-run,64,3,7,22.166,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-tdmpc2-cheetah-run-n64-i3-h7
+horizon,DINO-WM,A40,Reach-v3,64,3,3,3052.365,primary,measured; reach_comparison 3-process medians; warmup/drift/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-dino-reachv3-n64-i3-h3
+horizon,DINO-WM,A40,Reach-v3,64,3,5,4784.163,primary,measured; reach_comparison 3-process medians; warmup/drift/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-dino-reachv3-n64-i3-h5
+horizon,DINO-WM,A40,Reach-v3,64,3,7,6500.342,primary,measured; reach_comparison 3-process medians; warmup/drift/replay checks passed; strict FP32,vpal-hsweep-a40-25095687-dino-reachv3-n64-i3-h7
+horizon,DINO-WM,A100,PushT,64,3,3,1002.487,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-dino-pusht-n64-i3-h3
+horizon,DINO-WM,A100,PushT,64,3,5,2203.663,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-dino-pusht-n64-i3-h5
+horizon,DINO-WM,A100,PushT,64,3,7,3405.071,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-dino-pusht-n64-i3-h7
+horizon,TD-MPC2,A100,cheetah-run,64,3,3,12.64,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-tdmpc2-cheetah-run-n64-i3-h3
+horizon,TD-MPC2,A100,cheetah-run,64,3,5,17.524,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-tdmpc2-cheetah-run-n64-i3-h5
+horizon,TD-MPC2,A100,cheetah-run,64,3,7,22.206,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-tdmpc2-cheetah-run-n64-i3-h7
+horizon,DINO-WM,A100,Reach-v3,64,3,3,2201.879,reference,measured; reach_comparison 3-process medians; warmup/drift/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-dino-reachv3-n64-i3-h3
+horizon,DINO-WM,A100,Reach-v3,64,3,5,3403.754,reference,measured; reach_comparison 3-process medians; warmup/drift/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-dino-reachv3-n64-i3-h5
+horizon,DINO-WM,A100,Reach-v3,64,3,7,4605.983,reference,measured; reach_comparison 3-process medians; warmup/drift/replay checks passed; strict FP32,vpal-hsweep-a100-25095689-dino-reachv3-n64-i3-h7
+horizon,TD-MPC2,A40,Reach-v2,64,3,3,12.713,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32; fixed real Reach obs,vpal-hsweep-a40-25104048-tdmpc2-reachv2-n64-i3-h3
+horizon,TD-MPC2,A40,Reach-v2,64,3,5,17.416,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32; fixed real Reach obs,vpal-hsweep-a40-25104048-tdmpc2-reachv2-n64-i3-h5
+horizon,TD-MPC2,A40,Reach-v2,64,3,7,22.074,primary,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32; fixed real Reach obs,vpal-hsweep-a40-25104048-tdmpc2-reachv2-n64-i3-h7
+horizon,TD-MPC2,A100,Reach-v2,64,3,3,12.687,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32; fixed real Reach obs,vpal-hsweep-a100-25104049-tdmpc2-reachv2-n64-i3-h3
+horizon,TD-MPC2,A100,Reach-v2,64,3,5,17.478,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32; fixed real Reach obs,vpal-hsweep-a100-25104049-tdmpc2-reachv2-n64-i3-h5
+horizon,TD-MPC2,A100,Reach-v2,64,3,7,22.388,reference,measured; arch study.py 3-process medians; warmup/replay checks passed; strict FP32; fixed real Reach obs,vpal-hsweep-a100-25104049-tdmpc2-reachv2-n64-i3-h7

@@ -1,0 +1,2 @@
+name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]
+NVIDIA A40, GPU-8424bc9e-6811-168e-2473-883c4c51b218, 595.71.05, 1740 MHz, 300.00 W

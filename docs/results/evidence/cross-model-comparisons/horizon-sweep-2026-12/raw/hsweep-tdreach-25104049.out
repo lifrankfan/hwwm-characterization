@@ -1,0 +1,17 @@
+/projects/bikd/models/vpal/tdmpc2/mw-reach-1.pt: OK
+name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]
+NVIDIA A100-SXM4-40GB, GPU-fb27a4f7-31e5-5bea-f65d-ef6dc209bff8, 595.71.05, 1410 MHz, 400.00 W
+[0.004584200214594603, 0.6013880968093872, 0.195143461227417, 1.0, -0.05910954996943474, 0.6878117322921753, 0.019999999552965164, -0.00010047584510175511, 0.00016430405958089978, -9.370337039626975e-08, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.004584200214594603, 0.6013880968093872, 0.195143461227417, 1.0, -0.05910954996943474, 0.6878117322921753, 0.019999999552965164, -0.00010047584510175511, 0.00016430405958089978, -9.370337039626975e-08, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.034093502908945084, 0.8417304754257202, 0.18967245519161224]
+=== tdmpc2 mw-reach H=3 16:29:05
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h3/first_step-0.json", "status": "complete", "median_ms": 12.733357027173042}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h3/first_step-1.json", "status": "complete", "median_ms": 12.594085652381182}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h3/first_step-2.json", "status": "complete", "median_ms": 12.73410813882947}
+=== tdmpc2 mw-reach H=5 16:31:27
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h5/first_step-0.json", "status": "complete", "median_ms": 17.69485091790557}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h5/first_step-1.json", "status": "complete", "median_ms": 17.448127968236804}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h5/first_step-2.json", "status": "complete", "median_ms": 17.2923831269145}
+=== tdmpc2 mw-reach H=7 16:32:03
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h7/first_step-0.json", "status": "complete", "median_ms": 22.13251474313438}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h7/first_step-1.json", "status": "complete", "median_ms": 22.50742190517485}
+{"output": "/projects/bikd/runs/vpal/hsweep/gpuA100x4-25104049/tdmpc2-reach-n64-i3-h7/first_step-2.json", "status": "complete", "median_ms": 22.52302085980773}
+ALL_DONE 16:32:39

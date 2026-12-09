@@ -1,0 +1,2 @@
+name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]
+NVIDIA A100-SXM4-40GB, GPU-fb27a4f7-31e5-5bea-f65d-ef6dc209bff8, 595.71.05, 1410 MHz, 400.00 W
