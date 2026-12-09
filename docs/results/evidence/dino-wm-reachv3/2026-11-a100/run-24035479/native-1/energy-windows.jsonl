@@ -1,0 +1,2 @@
+{"kind": "idle_before", "start_unix_ns": 1794830663991658032, "end_unix_ns": 1794830668991769973, "settled": false, "reason": "Five-second sample only; steady idle not established"}
+{"kind": "idle_after", "start_unix_ns": 1794830720861805843, "end_unix_ns": 1794830725861920607, "settled": false}

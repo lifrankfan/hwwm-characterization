@@ -1,0 +1,9 @@
+job,block,samples,measurement_context,measured_calls,total_joules,mean_joules,median_joules,time_weighted_watts,idle_before_watts,idle_after_watts,idle_caveat
+22996001,clean-0,300,primary clean baseline,10,169779.92172695007,16977.99217269501,16984.417067192873,327.6240474935157,82.96619521117252,86.11146584249812,Five-second endpoint windows; thermal/clock settling not established.
+22996001,clean-1,300,primary clean baseline,10,169618.58735636013,16961.858735636015,16951.491860418213,327.3045161590848,83.33743717450204,90.29741894391823,Five-second endpoint windows; thermal/clock settling not established.
+22996001,clean-2,300,primary clean baseline,10,170043.57013974662,17004.35701397466,17011.173649157055,328.1332951176412,83.351566278107,88.81703617289101,Five-second endpoint windows; thermal/clock settling not established.
+22996465,scaling,150,clean candidate sweep,10,96444.04636705252,9644.404636705252,9656.16082378597,371.8520850565849,114.62675676034694,120.57746016835603,Five-second endpoint windows; thermal/clock settling not established. Two candidate points share the same idle windows.
+22996465,scaling,450,clean candidate sweep,10,287255.58560692903,28725.558560692905,28725.126008443105,369.76802419405084,114.62675676034694,120.57746016835603,Five-second endpoint windows; thermal/clock settling not established. Two candidate points share the same idle windows.
+22996465,stages,300,paired clean reference in instrumented process,10,190079.8608372929,19007.986083729287,18964.284283177738,366.9456062492019,,,Idle not recorded for this phase
+22997072,counter-input,300,Nsight Compute process diagnostic,1,1939.8768833680099,1939.8768833680099,1939.8768833680099,363.5546392216108,,,Idle not recorded for this phase
+22997072,trace,300,Nsight process diagnostic,1,18791.079053893478,18791.079053893478,18791.079053893478,362.73915603182337,,,Idle not recorded for this phase

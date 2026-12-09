@@ -1,0 +1,15 @@
+REPO_ROOT/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+REPO_ROOT/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+REPO_ROOT/data/torch/hub/facebookresearch_dinov2_85a24602099d397264d5b30461ad7f3bfd726ca1/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+==PROF== Connected to process 1219128 (REPO_ROOT/.venv/tdmpc2/bin/python3.11)
+==PROF== Connected to process 1219146 (/usr/bin/nvidia-smi)
+==PROF== Disconnected from process 1219146
+
+==ERROR== An error was reported by the driver:
+==ERROR== Profiling failed because a driver resource was unavailable. Ensure that no other tool (like DCGM) is concurrently collecting profiling data. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#faq for more details.
+==ERROR== Failed to profile "implicit_convolve_sgemm" in process 1219128
+==PROF== Trying to shutdown target application
+==ERROR== The application returned an error code (9).

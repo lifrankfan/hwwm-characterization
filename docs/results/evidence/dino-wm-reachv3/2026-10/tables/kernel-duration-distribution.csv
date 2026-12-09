@@ -1,0 +1,8 @@
+stage,count,min_us,median_us,p95_us,max_us,scope
+Encode goal,216,1.824,3.616,43.168,1048.41,Kernel invocations within one traced decision; not decision tail latency
+Initialize search,2,1.6,1.6,1.6,1.6,Kernel invocations within one traced decision; not decision tail latency
+Sample candidates,50,2.112,2.8,4.704,4.864,Kernel invocations within one traced decision; not decision tail latency
+Encode candidate histories,2440,2.176,597.6769999999999,11006.051300000001,11078.413,Kernel invocations within one traced decision; not decision tail latency
+Rollout assembly (unresolved split),160,4.544,9.536,1583.3114,1587.992,Kernel invocations within one traced decision; not decision tail latency
+Predict candidate futures,8920,3.04,2400.0685,23261.91045,24470.095,Kernel invocations within one traced decision; not decision tail latency
+Score and refit,200,1.888,4.16,129.8933999999997,145.919,Kernel invocations within one traced decision; not decision tail latency

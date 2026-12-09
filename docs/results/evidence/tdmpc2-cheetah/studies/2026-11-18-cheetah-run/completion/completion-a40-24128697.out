@@ -1,0 +1,109 @@
+=====================================================
+Conda-Forge PyTorch 2.8 Environment Loaded Successfully!
+=====================================================
+
+To activate the environment:
+  conda activate base
+
+If 'conda activate' fails, use:
+  source $CONDA_PREFIX/etc/profile.d/conda.sh && conda activate base
+
+To verify PyTorch installation:
+  python -c "import torch; print(f'PyTorch {torch.__version__} CUDA:
+{torch.cuda.is_available()}')"
+
+Environment includes:
+  - PyTorch 2.8 with CUDA 12.8 support
+  - Scientific Python stack (numpy, scipy, pandas)
+  - ML libraries (transformers, lightning, timm)
+  - Cray PE integration with optimized MPI
+
+For Jupyter notebook support:
+  setup-kernel (creates Jupyter kernel for this environment)
+
+For distributed training, load:
+  module load aws-ofi-nccl/1.14.2
+
+Ready for single-node and distributed training!
+=====================================================
+
+counters/probe complete
+warmup/n256 complete
+warmup/n512 complete
+warmup/n1024 complete
+warmup/i3 complete
+warmup/i12 complete
+warmup/inference_mode complete
+boundaries/block0 complete
+optimization/block0 complete
+iterations/i3/clean0 complete
+iterations/i3/stages0 complete
+iterations/i6/clean0 complete
+iterations/i6/stages0 complete
+iterations/i12/clean0 complete
+iterations/i12/stages0 complete
+boundaries/block1 complete
+optimization/block1 complete
+iterations/i3/clean1 complete
+iterations/i3/stages1 complete
+iterations/i6/clean1 complete
+iterations/i6/stages1 complete
+iterations/i12/clean1 complete
+iterations/i12/stages1 complete
+boundaries/block2 complete
+optimization/block2 complete
+iterations/i3/clean2 complete
+iterations/i3/stages2 complete
+iterations/i6/clean2 complete
+iterations/i6/stages2 complete
+iterations/i12/clean2 complete
+iterations/i12/stages2 complete
+census/n256 complete
+capacity/n256 complete
+census/n512 complete
+capacity/n512 complete
+census/n1024 complete
+capacity/n1024 complete
+iterations/i3/shapes complete
+iterations/i3/nsys complete
+iterations/i6/shapes complete
+iterations/i6/nsys complete
+iterations/i12/shapes complete
+iterations/i12/nsys complete
+roofs/strict_fp32 complete
+precision/strict_fp32/power complete
+counters/n512/encode complete
+counters/n512/planner_init complete
+counters/n512/prior_policy complete
+counters/n512/prior_dynamics complete
+counters/n512/sample_actions complete
+counters/n512/rollout_reward complete
+counters/n512/reward_decode complete
+counters/n512/rollout_dynamics complete
+counters/n512/return_accumulate complete
+counters/n512/terminal_policy complete
+counters/n512/terminal_q complete
+counters/n512/elite_select complete
+counters/n512/distribution_update complete
+counters/n512/action_select complete
+counters/n256/encode complete
+counters/n256/planner_init complete
+counters/n256/prior_policy complete
+counters/n256/prior_dynamics complete
+counters/n256/sample_actions complete
+counters/n256/rollout_reward complete
+counters/n256/reward_decode complete
+counters/n256/rollout_dynamics complete
+counters/n256/return_accumulate complete
+counters/n256/terminal_policy complete
+counters/n256/terminal_q complete
+counters/n256/elite_select complete
+counters/n256/distribution_update complete
+counters/n256/action_select complete
+counters/n1024/encode complete
+counters/n1024/planner_init complete
+counters/n1024/prior_policy complete
+counters/n1024/prior_dynamics complete
+counters/n1024/sample_actions complete
+counters/n1024/rollout_reward complete
+counters/n1024/reward_decode complete

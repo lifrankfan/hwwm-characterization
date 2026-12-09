@@ -1,0 +1,764 @@
+[
+  {
+    "device": 0,
+    "address": 139904633798656,
+    "total_size": 20971520,
+    "allocated_size": 0,
+    "active_size": 0,
+    "requested_size": 0,
+    "stream": 0,
+    "segment_type": "large",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904633798656,
+        "size": 20971520,
+        "requested_size": 10485760,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904667353088,
+    "total_size": 20971520,
+    "allocated_size": 19066880,
+    "active_size": 19066880,
+    "requested_size": 19066880,
+    "stream": 0,
+    "segment_type": "large",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904667353088,
+        "size": 5304320,
+        "requested_size": 5304320,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904672657408,
+        "size": 5242880,
+        "requested_size": 5242880,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904677900288,
+        "size": 8519680,
+        "requested_size": 8519680,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904686419968,
+        "size": 1904640,
+        "requested_size": 5242880,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904688324608,
+    "total_size": 2097152,
+    "allocated_size": 0,
+    "active_size": 0,
+    "requested_size": 0,
+    "stream": 0,
+    "segment_type": "small",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904688324608,
+        "size": 2097152,
+        "requested_size": 827392,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904700907520,
+    "total_size": 20971520,
+    "allocated_size": 0,
+    "active_size": 0,
+    "requested_size": 0,
+    "stream": 0,
+    "segment_type": "large",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904700907520,
+        "size": 20971520,
+        "requested_size": 10485760,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904721879040,
+    "total_size": 2097152,
+    "allocated_size": 1044480,
+    "active_size": 1044480,
+    "requested_size": 1044480,
+    "stream": 0,
+    "segment_type": "small",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904721879040,
+        "size": 1034240,
+        "requested_size": 72000,
+        "state": "inactive",
+        "frames": []
+      },
+      {
+        "address": 139904722913280,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904722923520,
+        "size": 1034240,
+        "requested_size": 1034240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904723957760,
+        "size": 18432,
+        "requested_size": 72,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904723976192,
+    "total_size": 10485760,
+    "allocated_size": 0,
+    "active_size": 0,
+    "requested_size": 0,
+    "stream": 0,
+    "segment_type": "large",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904723976192,
+        "size": 10485760,
+        "requested_size": 2097152,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904734461952,
+    "total_size": 20971520,
+    "allocated_size": 12668928,
+    "active_size": 12668928,
+    "requested_size": 12668928,
+    "stream": 0,
+    "segment_type": "large",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904734461952,
+        "size": 1060864,
+        "requested_size": 1060864,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904735522816,
+        "size": 1060864,
+        "requested_size": 1060864,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904736583680,
+        "size": 5304320,
+        "requested_size": 5304320,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904741888000,
+        "size": 5242880,
+        "requested_size": 5242880,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904747130880,
+        "size": 8302592,
+        "requested_size": 2097152,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904755433472,
+    "total_size": 2097152,
+    "allocated_size": 2097152,
+    "active_size": 2097152,
+    "requested_size": 2097152,
+    "stream": 0,
+    "segment_type": "small",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904755433472,
+        "size": 1048576,
+        "requested_size": 1048576,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904756482048,
+        "size": 1048576,
+        "requested_size": 1048576,
+        "state": "active_allocated",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904757530624,
+    "total_size": 2097152,
+    "allocated_size": 2097152,
+    "active_size": 2097152,
+    "requested_size": 2097152,
+    "stream": 0,
+    "segment_type": "small",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904757530624,
+        "size": 1048576,
+        "requested_size": 1048576,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904758579200,
+        "size": 1048576,
+        "requested_size": 1048576,
+        "state": "active_allocated",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139904759627776,
+    "total_size": 2097152,
+    "allocated_size": 1038336,
+    "active_size": 1038336,
+    "requested_size": 1036288,
+    "stream": 0,
+    "segment_type": "small",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139904759627776,
+        "size": 1034240,
+        "requested_size": 1034240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904760662016,
+        "size": 1058816,
+        "requested_size": 827392,
+        "state": "inactive",
+        "frames": []
+      },
+      {
+        "address": 139904761720832,
+        "size": 512,
+        "requested_size": 8,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904761721344,
+        "size": 512,
+        "requested_size": 8,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904761721856,
+        "size": 2048,
+        "requested_size": 2020,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904761723904,
+        "size": 512,
+        "requested_size": 4,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139904761724416,
+        "size": 512,
+        "requested_size": 8,
+        "state": "active_allocated",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139905122435072,
+    "total_size": 2097152,
+    "allocated_size": 1990144,
+    "active_size": 1990144,
+    "requested_size": 1989104,
+    "stream": 0,
+    "segment_type": "small",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139905122435072,
+        "size": 1024,
+        "requested_size": 1024,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122436096,
+        "size": 1024,
+        "requested_size": 1024,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122437120,
+        "size": 17408,
+        "requested_size": 17408,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122454528,
+        "size": 1024,
+        "requested_size": 1024,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122455552,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122457600,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122459648,
+        "size": 524288,
+        "requested_size": 524288,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122983936,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122985984,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122988032,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122990080,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122992128,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122994176,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905122996224,
+        "size": 1048576,
+        "requested_size": 1048576,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124044800,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124046848,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124048896,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124050944,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124052992,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124055040,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124057088,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124059136,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124061184,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124063232,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124065280,
+        "size": 206848,
+        "requested_size": 206848,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124272128,
+        "size": 512,
+        "requested_size": 404,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124272640,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124274688,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124276736,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124278784,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124280832,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124282880,
+        "size": 2048,
+        "requested_size": 2048,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124284928,
+        "size": 24576,
+        "requested_size": 24576,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124309504,
+        "size": 512,
+        "requested_size": 48,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124310016,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124320256,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124330496,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124340736,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124350976,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124361216,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124371456,
+        "size": 2048,
+        "requested_size": 2020,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124373504,
+        "size": 102400,
+        "requested_size": 24,
+        "state": "inactive",
+        "frames": []
+      },
+      {
+        "address": 139905124475904,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124486144,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124496384,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124506624,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124516864,
+        "size": 10240,
+        "requested_size": 10240,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124527104,
+        "size": 512,
+        "requested_size": 72,
+        "state": "active_allocated",
+        "frames": []
+      },
+      {
+        "address": 139905124527616,
+        "size": 4608,
+        "requested_size": 68,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  },
+  {
+    "device": 0,
+    "address": 139905124532224,
+    "total_size": 10485760,
+    "allocated_size": 0,
+    "active_size": 0,
+    "requested_size": 0,
+    "stream": 0,
+    "segment_type": "large",
+    "segment_pool_id": [
+      0,
+      0
+    ],
+    "is_expandable": false,
+    "frames": [],
+    "blocks": [
+      {
+        "address": 139905124532224,
+        "size": 10485760,
+        "requested_size": 10485760,
+        "state": "inactive",
+        "frames": []
+      }
+    ]
+  }
+]

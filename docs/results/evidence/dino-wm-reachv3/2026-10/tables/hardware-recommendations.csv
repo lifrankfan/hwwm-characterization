@@ -1,0 +1,5 @@
+stage,evidence,shape_or_execution,candidate,confidence_limit
+Prediction,88.42% of instrumented time,Dense GEMM + materialized attention,Attention/copy or precision investigation,Limiting resource and quality unverified
+History encoding,11.39%; repeated 10 times,900-frame batch per iteration,Correctness-preserving reuse,Whole-group elimination ≤1.129×
+Host / transfer,Copies occupy most kernel-only gaps,5 H2D / 11 D2H crossings,Preserve endpoint; inspect source copies,CPU API waiting is not CPU compute
+Hardware choice,"One A100, FP32 only",No valid DRAM/counter roofline,No cross-device winner selected,Requires matched device and quality evidence

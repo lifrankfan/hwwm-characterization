@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profile_planner.py", line 109, in execute
+    result = collect_inputs(cfg, output_dir, options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/czhu3/hwwm-characterization/profiling/tdmpc2/cheetah/reachv2/profiling/runtime.py", line 457, in collect_inputs
+    env.close()
+  File "/u/czhu3/.conda/envs/tdmpc2/lib/python3.11/site-packages/gymnasium/core.py", line 475, in close
+    return self.env.close()
+           ^^^^^^^^^^^^^^^^
+  File "/u/czhu3/.conda/envs/tdmpc2/lib/python3.11/site-packages/gymnasium/core.py", line 475, in close
+    return self.env.close()
+           ^^^^^^^^^^^^^^
+AttributeError: 'DMControlWrapper' object has no attribute 'close'

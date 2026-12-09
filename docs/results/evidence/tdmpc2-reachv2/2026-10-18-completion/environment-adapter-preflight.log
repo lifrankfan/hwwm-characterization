@@ -1,0 +1,38 @@
+/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/glfw/__init__.py:914: GLFWError: (65544) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/gym/spaces/box.py:73: UserWarning: [33mWARN: Box bound precision lowered by casting to float64[0m
+  logger.warn(
+/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/site-packages/gym/spaces/box.py:73: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(
+reset torch.Size([39])
+torch.Size([39]) 2.4772026538848877 False {'success': 0.0, 'near_object': 0.3184574538272951, 'grasp_success': 1.0, 'grasp_reward': 0.3184574538272951, 'in_place_reward': 0.12336974818842081, 'obj_to_target': 0.3184574538272951, 'unscaled_reward': 1.2336974818842081, 'terminated': tensor(0.)}
+torch.Size([39]) 2.402566432952881 False {'success': 0.0, 'near_object': 0.32449631719587524, 'grasp_success': 1.0, 'grasp_reward': 0.32449631719587524, 'in_place_reward': 0.11863814909316683, 'obj_to_target': 0.32449631719587524, 'unscaled_reward': 1.1863814909316683, 'terminated': tensor(0.)}
+torch.Size([39]) 2.298412561416626 False {'success': 0.0, 'near_object': 0.3305272336396985, 'grasp_success': 1.0, 'grasp_reward': 0.3305272336396985, 'in_place_reward': 0.11416801671875328, 'obj_to_target': 0.3305272336396985, 'unscaled_reward': 1.1416801671875327, 'terminated': tensor(0.)}
+{
+  "environment_id": "reach-v2-goal-observable",
+  "versions": {
+    "mujoco-py": "2.1.2.14",
+    "mujoco": "3.1.2",
+    "metaworld": "0.1.0",
+    "gym": "0.21.0",
+    "gymnasium": "0.29.1"
+  },
+  "source_hashes": {
+    "/u/mbove/CS598_HSA/hwwm-characterization/tdmpc2/tdmpc2/envs/metaworld.py": "d90a0ad93dd32054c2c9a80569449680905821b7c50a6e530cf5f012f5b8f9f0",
+    "/u/mbove/miniconda3/envs/tdmpc2/lib/python3.11/abc.py": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287",
+    "/u/mbove/CS598_HSA/hwwm-characterization/profiling/tdmpc2/reachv2/profiling/reach_environment.py": "4e39cc7a93852b6eed2a1bca2863347fd6c116f4ab6645ddc62afbea5b38415c"
+  },
+  "adapter_change": "Omit redundant assignment to read-only Timeout.max_episode_steps; original failure recorded in environment-preflight.log.",
+  "observation_shape": [
+    39
+  ],
+  "action_shape": [
+    4
+  ],
+  "action_repeat": 2,
+  "timeout_decisions": 100,
+  "rendering": "disabled; state observation",
+  "camera": "corner2 (native wrapper; not rendered)",
+  "action_delivery": "CPU float32 tensor.numpy(), native MetaWorldWrapper copies action twice and steps simulator",
+  "action_normalization": "native planner clamps [-1,1]; environment uses normalized action directly"
+}

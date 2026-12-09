@@ -1,0 +1,12 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2152072 (/u/czhu3/.conda/envs/tdmpc2/bin/python3.11)
+Episode length: 500
+Discount factor: 0.99
+==PROF== Profiling "distribution_elementwise_grid..." - 0 (1/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 1 (2/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 2 (3/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 3 (4/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 4 (5/128): 0%....50%....100% - 9 passes
+complete: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n1024/sample_actions/summary.json
+==PROF== Disconnected from process 2152072
+==PROF== Report: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n1024/sample_actions/capture.ncu-rep

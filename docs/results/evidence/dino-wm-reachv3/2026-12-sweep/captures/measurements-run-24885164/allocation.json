@@ -1,0 +1,48 @@
+{
+  "part": "measurements",
+  "job": "24885164",
+  "gpu": "NVIDIA A40",
+  "cap_seconds": 3600,
+  "start_unix": 1796289039.08286,
+  "prepared_manifest_sha256": "d36d943c96219f91759865f21c1a711e7ab9fc0766401fa71733211680b304eb",
+  "tools": {
+    "ncu": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/profilers/13.2/Nsight_Compute/ncu",
+    "nsys": "/usr/local/bin/nsys",
+    "versions": {
+      "ncu": {
+        "argv": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/profilers/13.2/Nsight_Compute/ncu",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2026 NVIDIA Corporation\nVersion 2026.1.0.0 (build 37603112) (public-release)\n",
+        "stderr": ""
+      },
+      "nsys": {
+        "argv": [
+          "/usr/local/bin/nsys",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0\n",
+        "stderr": ""
+      }
+    },
+    "ready": true,
+    "ncu_cli_check": {
+      "exit_code": 0,
+      "print_units_supported": true
+    }
+  },
+  "scheduler": {
+    "argv": [
+      "scontrol",
+      "show",
+      "job",
+      "24885164"
+    ],
+    "exit_code": 0,
+    "stdout": "JobId=24885164 JobName=reach-sweep-meas\n   UserId=tandreas(92239) GroupId=grp_202(202) MCS_label=N/A\n   Priority=2112 Nice=0 Account=bikd-delta-gpu QOS=bikd-delta-gpu-tandreas\n   JobState=RUNNING Reason=None Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=0 Reboot=0 ExitCode=0:0\n   RunTime=00:00:25 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-12-03T04:55:57 EligibleTime=2026-12-03T04:55:57\n   AccrueTime=2026-12-03T04:55:57\n   StartTime=2026-12-03T09:10:15 EndTime=2026-12-03T10:10:15 Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T09:10:15 Scheduler=Backfill\n   Partition=gpuA40x4-interactive AllocNode:Sid=dt-login03:3972089\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=gpub077\n   BatchHost=gpub077\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=1000,gres/gpu=1\n   AllocTRES=cpu=4,mem=32G,node=1,billing=1000,gres/gpu=1\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=bash\n   SubmitLine=srun --account=bikd-delta-gpu --partition=gpuA40x4-interactive --nodes=1 --ntasks=1 --gpus-per-node=1 --cpus-per-task=4 --mem=32G --time=01:00:00 --job-name=reach-sweep-meas bash experiments/reach_sweep/run-part.sh measurements\n   WorkDir=/u/tandreas/hwwm-characterization\n   TresPerNode=gres/gpu:1\n   TresPerTask=cpu=4\n\n",
+    "stderr": ""
+  }
+}

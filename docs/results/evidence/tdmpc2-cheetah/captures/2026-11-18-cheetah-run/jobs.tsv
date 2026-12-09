@@ -1,0 +1,13 @@
+baseline	a100	24128692
+candidate-scaling	a100	24128693
+completion	a100	24128694
+baseline	a40	24128695
+candidate-scaling	a40	24128696
+completion	a40	24128697
+stage-energy	a40	24128698
+preflight	a100	24128609
+preflight	a100	24128629
+recovery-baseline	a100	24128929
+recovery-baseline	a40	24128930
+supplement	a100	24128931
+supplement	a40	24128932

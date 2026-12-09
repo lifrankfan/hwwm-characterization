@@ -1,0 +1,1 @@
+{"config": "comparison", "seed": 2000, "experiment": "stage_instrumentation", "status": "passed", "rtol": 0, "atol": 0, "checks": ["full plan/physical action", "costs/elites/mu/std", "terminal latents", "RNG state"], "history_frames": 3, "predictor_calls": 3}

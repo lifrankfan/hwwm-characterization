@@ -1,0 +1,11 @@
+{
+  "paths_relative_to": "this_directory",
+  "evidence": [
+    {"id": "reach_a40", "path": "../reach_a40/run-24054897", "scope": "A40 fixed replay, paired reuse, memory, one native energy pass, raw timeline and diagnostic stages/shapes", "limitations": "No counters or live quality; one native process, three supplementary processes."},
+    {"id": "reach_a100", "path": "../reach_new_results/run-24035479", "scope": "A100 replay, paired reuse, energy and quality pilot", "limitations": "Counters unavailable; not an A40 or H200 substitute."},
+    {"id": "historical_reach", "path": "../reach_results", "scope": "Earlier A100 Reach exported stage, shape and kernel tables", "limitations": "Separate run/protocol; must not relabel as A40."},
+    {"id": "original_characterization_report", "path": "../../characterization_graphs/source_results_report.md", "scope": "Saved PushT/TD-MPC2 Cheetah study report and two intervention families", "limitations": "External workspace file; may not exist on cluster. Raw underlying captures require discovery/import."},
+    {"id": "pusht_other_study_handoff", "path": "../DINO_WM_PushT_measurement_handoff.md", "scope": "Inventory transcribed from a separate PushT A100 presentation, including energy", "limitations": "Not raw reanalysis; different study, boundary and precision metadata. Do not merge into A40 rows."},
+    {"id": "four_task_plan", "path": "../characerization_plan.md", "scope": "Task/stage definitions and measurement requirements", "limitations": "Protocol document, not measured evidence."}
+  ]
+}

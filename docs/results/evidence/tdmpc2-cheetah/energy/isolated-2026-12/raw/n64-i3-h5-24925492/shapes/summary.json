@@ -1,0 +1,299 @@
+{
+  "status": "complete",
+  "unique_operator_contexts": 1113,
+  "equivalence": {
+    "status": "complete",
+    "t0": false,
+    "eval_mode": true,
+    "atol": 1e-06,
+    "rtol": 1e-05,
+    "checks": [
+      {
+        "name": "action",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "prev_mean",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "0:encode",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "1:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "2:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "3:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "4:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "5:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "6:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "7:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "8:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "9:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "10:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "11:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "12:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "13:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "14:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "15:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "16:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "17:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "18:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "19:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "20:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "21:Q",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "22:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "23:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "24:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "25:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "26:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "27:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "28:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "29:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "30:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "31:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "32:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "33:Q",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "34:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "35:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "36:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "37:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "38:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "39:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "40:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "41:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "42:reward",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "43:next",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "44:pi",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "45:Q",
+        "passed": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "name": "cpu_rng",
+        "passed": true
+      },
+      {
+        "name": "python_rng",
+        "passed": true
+      },
+      {
+        "name": "numpy_rng",
+        "passed": true
+      },
+      {
+        "name": "cuda_rng",
+        "passed": true
+      },
+      {
+        "name": "logical_call_counts",
+        "passed": true
+      }
+    ],
+    "expected_counts": {
+      "encode": 1,
+      "prior_policy": 5,
+      "prior_dynamics": 4,
+      "rollout_reward": 15,
+      "rollout_dynamics": 15,
+      "rollout_termination": 0,
+      "terminal_policy": 3,
+      "terminal_q": 3,
+      "sample_actions": 3,
+      "elite_select": 3,
+      "distribution_update": 3
+    },
+    "observed_counts": {
+      "encode": 1,
+      "prior_policy": 5,
+      "prior_dynamics": 4,
+      "sample_actions": 3,
+      "rollout_reward": 15,
+      "rollout_dynamics": 15,
+      "terminal_policy": 3,
+      "terminal_q": 3,
+      "elite_select": 3,
+      "distribution_update": 3
+    }
+  },
+  "scope": "All ATen dispatch inputs/outputs and scalar arguments, including reduction extents, top-k/gather indices, strides and dtypes. Execution times come from separate Nsight pass. Accumulation follows installed operator/backend; kernel instruction counters establish arithmetic separately."
+}

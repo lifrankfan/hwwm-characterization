@@ -1,0 +1,50 @@
+[
+  {
+    "check": "a100 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a100 clean 0",
+    "passed": true
+  },
+  {
+    "check": "a100 clean 1",
+    "passed": true
+  },
+  {
+    "check": "a100 clean 2",
+    "passed": true
+  },
+  {
+    "check": "a100 full Q and module counts",
+    "passed": true
+  },
+  {
+    "check": "a40 native/staged cases",
+    "passed": true
+  },
+  {
+    "check": "a40 clean 0",
+    "passed": true
+  },
+  {
+    "check": "a40 clean 1",
+    "passed": true
+  },
+  {
+    "check": "a40 clean 2",
+    "passed": true
+  },
+  {
+    "check": "a40 full Q and module counts",
+    "passed": true
+  },
+  {
+    "check": "matched device configuration",
+    "passed": true
+  },
+  {
+    "check": "branch based directly on main",
+    "passed": true
+  }
+]

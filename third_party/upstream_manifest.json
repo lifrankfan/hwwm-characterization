@@ -1,0 +1,73 @@
+[
+  {
+    "project": "dino-wm",
+    "repository": "https://github.com/gaoyuezhou/dino_wm",
+    "commit": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+    "license_url": "https://github.com/gaoyuezhou/dino_wm/blob/0a9492fa12044b852ae9e001cc74604b79c8bb0c/LICENSE",
+    "role": "model implementation; pinned submodule revision",
+    "files": {
+      "LICENSE": "31ee2e6efe0d638e9685d06f6267ae69c9456bbaf1fea7b3c716dee6b79c7ab5",
+      "UPSTREAM_CITATIONS.bib": "e8a19d72d093ab8cc2f3105c3b5a61277309e9f03ed0c08c86cc1a1874ad98d7"
+    },
+    "retrieved_utc": "2026-12-07T03:36:57.842487+00:00"
+  },
+  {
+    "project": "td-mpc2",
+    "repository": "https://github.com/nicklashansen/tdmpc2",
+    "commit": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
+    "license_url": "https://github.com/nicklashansen/tdmpc2/blob/e9f59321933cbc8e11a002b842adc7d4ffae8ff1/LICENSE",
+    "role": "model implementation; pinned submodule revision",
+    "files": {
+      "LICENSE": "440d4088a83d19c522dff58918bd92ccb9701c278a35295b92db2456373c4759",
+      "UPSTREAM_CITATIONS.bib": "302992290fa99e811463ff7c2556c9144c9a769ecf949693f9d708028e1e3b1e"
+    },
+    "retrieved_utc": "2026-12-07T03:36:57.842509+00:00"
+  },
+  {
+    "project": "dinov2",
+    "repository": "https://github.com/facebookresearch/dinov2",
+    "commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "license_url": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/LICENSE",
+    "role": "visual feature backbone; license/reference snapshot, runtime revision not established by this lookup",
+    "files": {
+      "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+      "UPSTREAM_CITATIONS.bib": "0a3f541a84850d3f43416d0b78302e03275f32c5686b784a925ede065bc4902e"
+    },
+    "retrieved_utc": "2026-12-07T03:36:57.842512+00:00"
+  },
+  {
+    "project": "pytorch",
+    "repository": "https://github.com/pytorch/pytorch",
+    "commit": "186c856b7a68774f495510be1cf2e55344c17009",
+    "license_url": "https://github.com/pytorch/pytorch/blob/186c856b7a68774f495510be1cf2e55344c17009/LICENSE",
+    "role": "dependency attribution/license reference; not a claim of measured runtime revision",
+    "files": {
+      "LICENSE": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "UPSTREAM_CITATIONS.bib": "a4f39a7a8b601c08c9541751a00782c9af685d1e5e9d1e1d2e39056afcb2fdc4"
+    },
+    "retrieved_utc": "2026-12-07T03:36:57.842514+00:00"
+  },
+  {
+    "project": "dm-control",
+    "repository": "https://github.com/google-deepmind/dm_control",
+    "commit": "58198ba6ca55c8b797a5834b480234083c8bb85b",
+    "license_url": "https://github.com/google-deepmind/dm_control/blob/58198ba6ca55c8b797a5834b480234083c8bb85b/LICENSE",
+    "role": "dependency attribution/license reference; not a claim of measured runtime revision",
+    "files": {
+      "LICENSE": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "UPSTREAM_CITATIONS.bib": "eca708fec33b79939e8ea50fc322b144819d9b93a6639854073938a9717af151"
+    },
+    "retrieved_utc": "2026-12-07T03:36:57.842516+00:00"
+  },
+  {
+    "project": "metaworld",
+    "repository": "https://github.com/Farama-Foundation/Metaworld",
+    "commit": "72e9f672f7055ba839e7606fbe3f0b5d01e2373c",
+    "license_url": "https://github.com/Farama-Foundation/Metaworld/blob/72e9f672f7055ba839e7606fbe3f0b5d01e2373c/LICENSE",
+    "role": "dependency attribution/license reference; not a claim of measured runtime revision",
+    "files": {
+      "LICENSE": "a85291ff6ec82ee24b4218644df5d62522562e06acb8f17437513ef2136a3393"
+    },
+    "retrieved_utc": "2026-12-07T03:36:57.842517+00:00"
+  }
+]

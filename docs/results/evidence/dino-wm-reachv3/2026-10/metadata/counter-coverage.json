@@ -1,0 +1,12 @@
+{
+  "status": "failed",
+  "phase_exit_code": 9,
+  "reason": "Nsight Compute driver resource unavailable; concurrent profiling (for example DCGM) suggested by the tool, not proven.",
+  "failed_kernel": "implicit_convolve_sgemm",
+  "usable_counter_capture": false,
+  "kernel_time_coverage": null,
+  "stage_coverage": null,
+  "DRAM_bytes": null,
+  "hardware_FLOPs": null,
+  "source": "reach_results/raw/22997072/counters.log"
+}

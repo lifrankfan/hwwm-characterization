@@ -1,0 +1,10 @@
+stage,kernel_count,kernel_seconds,copy_count,copy_seconds,copy_payload_bytes
+Encode goal,216,0.003534765,0,0.0,0
+Initialize search,2,3.2e-06,1,1.056e-06,32
+Sample candidates,50,0.000153087,10,1.8848e-05,800
+Encode candidate histories,2440,5.905419374,0,0.0,0
+Rollout assembly (unresolved split),160,0.0659603,0,0.0,0
+Predict candidate futures,8920,42.964899777,300,2.874673491,1991485440000
+Score and refit,200,0.004402894,10,1.8496e-05,10
+Prepare inputs,0,0.0,4,0.000129983,2408512
+Return action,0,0.0,1,1.824e-06,80

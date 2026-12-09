@@ -1,0 +1,37 @@
+device,phase,status,reason,archived_attempt
+a100,calibrate,complete,,False
+a100,calibrate-before-24128929,complete,,True
+a100,candidates_1024,complete,,False
+a100,candidates_256,complete,,False
+a100,clean_0,complete,,False
+a100,clean_1,complete,,False
+a100,clean_2,complete,,False
+a100,first_step,complete,,False
+a100,iterations_12,complete,,False
+a100,iterations_3,complete,,False
+a100,memory,complete,,False
+a100,ncu_probe,failed,Profiler subprocess exited 9; see profiler_stderr.log.,False
+a100,nsys,complete,,False
+a100,nsys-before-24128929,unavailable,Could not inspect nsys options; see profiler_discovery.json,True
+a100,power,complete,,False
+a100,shapes,complete,,False
+a100,stages,complete,,False
+a100,validate,complete,,False
+a40,calibrate,complete,,False
+a40,calibrate-before-24128930,complete,,True
+a40,candidates_1024,complete,,False
+a40,candidates_256,complete,,False
+a40,clean_0,complete,,False
+a40,clean_1,complete,,False
+a40,clean_2,complete,,False
+a40,first_step,complete,,False
+a40,iterations_12,complete,,False
+a40,iterations_3,complete,,False
+a40,memory,complete,,False
+a40,ncu_probe,complete,,False
+a40,nsys,complete,,False
+a40,nsys-before-24128930,unavailable,Could not inspect nsys options; see profiler_discovery.json,True
+a40,power,complete,,False
+a40,shapes,complete,,False
+a40,stages,complete,,False
+a40,validate,complete,,False

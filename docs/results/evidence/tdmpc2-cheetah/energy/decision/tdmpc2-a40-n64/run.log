@@ -1,0 +1,62 @@
+{"case": "first_step", "block": 0, "arm": "native", "calls": 553, "J_per_decision": 1.6190813743184316, "mean_power_W": 89.38703440246275, "median_ms": 17.936163116246462}
+{"case": "first_step", "block": 1, "arm": "optimized", "calls": 2759, "J_per_decision": 0.48163247553495964, "mean_power_W": 132.84261986576445, "median_ms": 3.4991512075066566}
+{"case": "first_step", "block": 2, "arm": "optimized", "calls": 2759, "J_per_decision": 0.4891471547594793, "mean_power_W": 134.93282031686252, "median_ms": 3.4989509731531143}
+{"case": "first_step", "block": 3, "arm": "native", "calls": 552, "J_per_decision": 1.6758423913000287, "mean_power_W": 92.48252576385607, "median_ms": 17.953430535271764}
+{"case": "first_step", "block": 4, "arm": "native", "calls": 541, "J_per_decision": 1.6978558225904947, "mean_power_W": 91.76741523427752, "median_ms": 18.347156699746847}
+{"case": "first_step", "block": 5, "arm": "optimized", "calls": 2755, "J_per_decision": 0.4925938294068006, "mean_power_W": 135.68462872461924, "median_ms": 3.500229213386774}
+{"case": "warm_start", "block": 0, "arm": "native", "calls": 546, "J_per_decision": 1.676655677648691, "mean_power_W": 91.51236008429414, "median_ms": 18.141931388527155}
+{"case": "warm_start", "block": 1, "arm": "optimized", "calls": 2760, "J_per_decision": 0.4883630434672038, "mean_power_W": 134.75346044704222, "median_ms": 3.4951483830809593}
+{"case": "warm_start", "block": 2, "arm": "optimized", "calls": 2761, "J_per_decision": 0.49765664615392774, "mean_power_W": 137.3607090308652, "median_ms": 3.494015894830227}
+{"case": "warm_start", "block": 3, "arm": "native", "calls": 555, "J_per_decision": 1.6805225225182268, "mean_power_W": 93.26431459645131, "median_ms": 17.87337800487876}
+{"case": "warm_start", "block": 4, "arm": "native", "calls": 553, "J_per_decision": 1.6779186256755325, "mean_power_W": 92.73798688215385, "median_ms": 17.914925701916218}
+{"case": "warm_start", "block": 5, "arm": "optimized", "calls": 2762, "J_per_decision": 0.4923363504722272, "mean_power_W": 135.9443674096353, "median_ms": 3.493668045848608}
+{
+ "first_step": {
+  "native": {
+   "J_per_decision": 1.6642598627363183,
+   "above_idle_J_per_decision": 0.26688849676676246,
+   "mean_power_W": 91.21232513353212,
+   "median_ms": 18.078916783755023,
+   "J_per_decision_range": [
+    1.6190813743184316,
+    1.6978558225904947
+   ]
+  },
+  "optimized": {
+   "J_per_decision": 0.4877911532337465,
+   "above_idle_J_per_decision": 0.21000104840124392,
+   "mean_power_W": 134.48668963574875,
+   "median_ms": 3.499443798015515,
+   "J_per_decision_range": [
+    0.48163247553495964,
+    0.4925938294068006
+   ]
+  },
+  "energy_reduction_pct": 70.69020504816254,
+  "latency_reduction_pct": 80.6435095649095
+ },
+ "warm_start": {
+  "native": {
+   "J_per_decision": 1.67836560861415,
+   "above_idle_J_per_decision": 0.257963344874848,
+   "mean_power_W": 92.5048871876331,
+   "median_ms": 17.976745031774044,
+   "J_per_decision_range": [
+    1.676655677648691,
+    1.6805225225182268
+   ]
+  },
+  "optimized": {
+   "J_per_decision": 0.49278534669778623,
+   "above_idle_J_per_decision": 0.20917504513537574,
+   "mean_power_W": 136.01951229584756,
+   "median_ms": 3.494277441253265,
+   "J_per_decision_range": [
+    0.4883630434672038,
+    0.49765664615392774
+   ]
+  },
+  "energy_reduction_pct": 70.63897495464734,
+  "latency_reduction_pct": 80.5622350704919
+ }
+}

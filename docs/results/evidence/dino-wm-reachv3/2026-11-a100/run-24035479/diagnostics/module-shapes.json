@@ -1,0 +1,6666 @@
+[
+  {
+    "module": "encoder.base_model.patch_embed.proj",
+    "type": "Conv2d",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          3,
+          196,
+          196
+        ],
+        "stride": [
+          115248,
+          38416,
+          196,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          1,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.patch_embed.proj",
+    "type": "Conv2d",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          3,
+          196,
+          196
+        ],
+        "stride": [
+          115248,
+          38416,
+          196,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.0.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.1.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.2.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.3.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.4.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.5.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.6.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.7.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.8.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.9.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.10.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.norm1",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.attn.qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.attn.proj",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.norm2",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.mlp.fc1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.blocks.11.mlp.fc2",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          1536
+        ],
+        "stride": [
+          302592,
+          1536,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "encoder.base_model.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          900,
+          197,
+          384
+        ],
+        "stride": [
+          75648,
+          384,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.0.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.1.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.2.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.3.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.4.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_qkv",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.0.to_out.0",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          1024
+        ],
+        "stride": [
+          602112,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.0",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.1",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.layers.5.1.net.4",
+    "type": "Linear",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          2048
+        ],
+        "stride": [
+          1204224,
+          2048,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  },
+  {
+    "module": "predictor.transformer.norm",
+    "type": "LayerNorm",
+    "inputs": [
+      {
+        "shape": [
+          300,
+          588,
+          404
+        ],
+        "stride": [
+          237552,
+          404,
+          1
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ]
+  }
+]

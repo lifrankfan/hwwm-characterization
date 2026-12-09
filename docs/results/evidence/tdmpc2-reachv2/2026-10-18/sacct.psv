@@ -1,0 +1,3 @@
+JobID|JobName|Partition|State|ElapsedRaw|AllocTRES|Start|End
+22994226|reachv2-profile|gpuA100x4|COMPLETED|236|billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1|2026-10-18T16:32:00|2026-10-18T16:35:56
+22994227|reachv2-profile|gpuA40x4|COMPLETED|231|billing=500,cpu=4,gres/gpu=1,mem=16G,node=1|2026-10-18T16:32:00|2026-10-18T16:35:51

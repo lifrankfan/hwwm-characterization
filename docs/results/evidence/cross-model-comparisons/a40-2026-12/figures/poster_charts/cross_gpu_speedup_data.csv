@@ -1,0 +1,18 @@
+comparison,model,task,config,slow_gpu,slow_latency_ms,fast_gpu,fast_latency_ms,speedup,slow_id,fast_id
+H200 vs A40,DINO-WM,PushT,N=64 I=3 (baseline),A40,3071.08,H200,840.03,3.656,arch-dino-a40-baseline,arch-dino-h200-baseline
+H200 vs A40,DINO-WM,PushT,N=16 I=3,A40,786.93,H200,224.56,3.504,arch-dino-a40-grid-n16-i3-h5,arch-dino-h200-grid-n16-i3-h5
+H200 vs A40,DINO-WM,PushT,N=64 I=6,A40,6107.67,H200,1697.15,3.599,arch-dino-a40-grid-n64-i6-h5,arch-dino-h200-grid-n64-i6-h5
+H200 vs A40,TD-MPC2,cheetah-run,N=64 I=3 (baseline),A40,17.56,H200,9.73,1.805,arch-td-a40-baseline,arch-td-h200-baseline
+H200 vs A40,TD-MPC2,cheetah-run,N=1024 I=3,A40,17.34,H200,11.37,1.525,arch-td-a40-grid-n1024-i3-h5,arch-td-h200-grid-n1024-i3-h5
+H200 vs A40,TD-MPC2,cheetah-run,N=64 I=6,A40,31.27,H200,20.02,1.562,arch-td-a40-grid-n64-i6-h5,arch-td-h200-grid-n64-i6-h5
+A100 vs A40,DINO-WM,Reach-v3,N=16 I=3,A40,797.6179406784164,A100,569.0688072936609,1.402,tyler-a40-nov17-candidates16,tyler-a100-nov16-candidates16
+A100 vs A40,DINO-WM,Reach-v3,N=64 I=3,A40,3082.4129249861776,A100,2201.33971349181,1.4,tyler-a40-nov17-comparison,tyler-a100-nov16-comparison
+A100 vs A40,DINO-WM,Reach-v3,N=256 I=3,A40,12422.853458983203,A100,8588.283970796814,1.446,tyler-a40-nov17-candidates256,tyler-a100-nov16-candidates256
+A100 vs A40,DINO-WM,Reach-v3,N=64 I=1,A40,1041.4074023525852,A100,739.1366879843796,1.409,tyler-a40-nov17-iterations1,tyler-a100-nov16-iterations1
+A100 vs A40,DINO-WM,Reach-v3,N=64 I=6,A40,6216.793617466465,A100,4397.5188648328185,1.414,tyler-a40-nov17-iterations6,tyler-a100-nov16-iterations6
+A100 vs A40,DINO-WM,Reach-v3,N=300 I=10 H=5 native,A40,76016.78446296137,A100,51870.183164137416,1.466,tyler-a40-nov17-native,tyler-a100-nov16-native
+A100 vs A40,TD-MPC2,cheetah-run,N=256 I=6,A40,25.3674105,A100,25.1758115,1.008,cyz4-cheetah-a40-n256-i6-h3,cyz4-cheetah-a100-n256-i6-h3
+A100 vs A40,TD-MPC2,cheetah-run,N=512 I=6,A40,25.713346666666666,A100,25.07791316666667,1.025,cyz4-cheetah-a40-n512-i6-h3,cyz4-cheetah-a100-n512-i6-h3
+A100 vs A40,TD-MPC2,cheetah-run,N=1024 I=6,A40,25.741244,A100,25.38449333333333,1.014,cyz4-cheetah-a40-n1024-i6-h3,cyz4-cheetah-a100-n1024-i6-h3
+A100 vs A40,TD-MPC2,cheetah-run,N=512 I=3,A40,14.3405335,A100,14.155152,1.013,cyz4-cheetah-a40-n512-i3-h3,cyz4-cheetah-a100-n512-i3-h3
+A100 vs A40,TD-MPC2,cheetah-run,N=512 I=12,A40,49.19512,A100,47.672564,1.032,cyz4-cheetah-a40-n512-i12-h3,cyz4-cheetah-a100-n512-i12-h3

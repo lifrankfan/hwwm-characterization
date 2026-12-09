@@ -1,0 +1,8 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 3217589 (/u/czhu3/.conda/envs/tdmpc2/bin/python3.11)
+Episode length: 500
+Discount factor: 0.99
+==PROF== Profiling "CatArrayBatchedCopy_aligned16..." - 0 (1/1): 0%....50%....100% - 18 passes
+complete: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/baseline/a40/ncu_probe/summary.json
+==PROF== Disconnected from process 3217589
+==PROF== Report: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/baseline/a40/ncu_probe/capture.ncu-rep

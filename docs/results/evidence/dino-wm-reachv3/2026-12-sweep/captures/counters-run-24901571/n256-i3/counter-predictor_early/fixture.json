@@ -1,0 +1,34 @@
+{
+  "target": "predictor_early",
+  "path": "predict",
+  "invocation": 0,
+  "stage": "Predict candidate futures",
+  "family": "all_predictor_kernels",
+  "arguments": [
+    {
+      "shape": [
+        256,
+        3,
+        196,
+        404
+      ],
+      "stride": [
+        237552,
+        79184,
+        404,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  ],
+  "kwargs": {},
+  "config": {
+    "samples": 256,
+    "elites": 8,
+    "iterations": 3,
+    "horizon": 3
+  },
+  "scope": "one selected invocation inside native CEM",
+  "nested_overlap": "predictor includes attention and GEMM; never sum parent and child captures"
+}

@@ -1,0 +1,7 @@
+api,count,total_seconds,median_seconds,p95_seconds,scope
+cudaStreamSynchronize_v3020,16,47.625569302,4.762341025,4.76279744225,API duration overlaps GPU execution; synchronization duration is not CPU compute time
+cudaLaunchKernel_v7000,11988,3.7747321919999948,7.164e-06,0.0012012320499999948,API duration overlaps GPU execution; synchronization duration is not CPU compute time
+cudaMemcpyAsync_v3020,326,0.13791343500000003,1.2338e-05,0.0012051182500000001,API duration overlaps GPU execution; synchronization duration is not CPU compute time
+cudaDeviceSynchronize_v3020,1,3.6028e-05,3.6028e-05,3.6028e-05,API duration overlaps GPU execution; synchronization duration is not CPU compute time
+cudaStreamIsCapturing_v10000,22,3.2382e-05,1.082e-06,2.881e-06,API duration overlaps GPU execution; synchronization duration is not CPU compute time
+cuProfilerStart,1,3.0557e-05,3.0557e-05,3.0557e-05,API duration overlaps GPU execution; synchronization duration is not CPU compute time

@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-15",
+  "raw_artifacts_unchanged": true,
+  "raw_artifact_count": 46,
+  "stage_counts_verified": 10,
+  "per_stage_coverage": [
+    {
+      "stage": "Encode goal",
+      "kernel_seconds": 0.003534765,
+      "kernel_names": 20,
+      "global_top8_stage_time_share": 0.15927650070089525,
+      "names_needed_for_stage_95_percent": 11,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    },
+    {
+      "stage": "Initialize search",
+      "kernel_seconds": 3.2e-06,
+      "kernel_names": 1,
+      "global_top8_stage_time_share": 0.0,
+      "names_needed_for_stage_95_percent": 1,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    },
+    {
+      "stage": "Sample candidates",
+      "kernel_seconds": 0.000153087,
+      "kernel_names": 5,
+      "global_top8_stage_time_share": 0.0,
+      "names_needed_for_stage_95_percent": 5,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    },
+    {
+      "stage": "Encode candidate histories",
+      "kernel_seconds": 5.905419374,
+      "kernel_names": 16,
+      "global_top8_stage_time_share": 0.8459233344195684,
+      "names_needed_for_stage_95_percent": 7,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    },
+    {
+      "stage": "Rollout assembly (unresolved split)",
+      "kernel_seconds": 0.0659603,
+      "kernel_names": 2,
+      "global_top8_stage_time_share": 0.011392519439723591,
+      "names_needed_for_stage_95_percent": 1,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    },
+    {
+      "stage": "Predict candidate futures",
+      "kernel_seconds": 42.964899777,
+      "kernel_names": 14,
+      "global_top8_stage_time_share": 0.9664345498654694,
+      "names_needed_for_stage_95_percent": 8,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    },
+    {
+      "stage": "Score and refit",
+      "kernel_seconds": 0.004402894,
+      "kernel_names": 16,
+      "global_top8_stage_time_share": 0.0050507688806498635,
+      "names_needed_for_stage_95_percent": 9,
+      "counter_coverage": null,
+      "status": "Timeline coverage only; counter probe failed"
+    }
+  ],
+  "weights_bytes": 168717104,
+  "buffers_bytes": 8297856,
+  "scaling_450_over_150": 2.9953083739621116,
+  "gemm_time_share": 0.7319192850918335,
+  "ideal_history_speedup": 1.1285419447022005,
+  "ideal_prediction_2x_speedup": 1.7925004422571533,
+  "tests_scope": "No new inference, GPU allocation or counter capture. CPU-only analysis of saved data."
+}

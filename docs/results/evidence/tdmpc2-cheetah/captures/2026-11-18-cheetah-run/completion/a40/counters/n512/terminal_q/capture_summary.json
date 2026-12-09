@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "tool": "ncu",
+  "compile": false,
+  "execution_mode": "eager",
+  "calls": 1,
+  "capture_stage": "terminal_q",
+  "capture_iteration": 0,
+  "capture_step": null,
+  "q_instrumentation": "unsplit terminal_q includes original full Q and return assembly",
+  "roofline_status": "pending_export_matching_and_counter_validation",
+  "raw_report_status": "parent_profiler_finalizes_after_child_exits",
+  "nvtx_matching": "Join GPU correlationId to CUDA launch globalTid/start; choose deepest enclosing CPU NVTX leaf. Never compare GPU timestamps directly to host ranges."
+}

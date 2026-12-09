@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-05",
+  "gpu": "NVIDIA A40",
+  "dino_wm_pusht": {
+    "slurm_job_id": 22681545,
+    "slurm_elapsed_seconds": 50,
+    "job_script_wall_seconds": 46,
+    "python_process_seconds": 31.476576075016055,
+    "checkpoint_and_model_load_seconds": 11.276543887972366,
+    "world_model_region": "batch-1 encoding of three 224x224 history frames plus five-step latent rollout",
+    "warmup_iterations": 10,
+    "measured_iterations": 100,
+    "mean_ms": 25.61302532196045,
+    "median_ms": 25.571327209472656,
+    "p95_ms": 25.672704696655273,
+    "peak_cuda_memory_bytes": 616942080,
+    "parameter_count": 52319499
+  },
+  "tdmpc2_cheetah": {
+    "slurm_job_id": 22681492,
+    "slurm_elapsed_seconds": 128,
+    "job_script_wall_seconds": 123,
+    "python_process_seconds": 28.891118658997584,
+    "checkpoint_and_model_load_seconds": 3.7706537850317545,
+    "world_model_region": "batch-1 state encoding plus three-step dynamics and reward rollout",
+    "warmup_iterations": 50,
+    "measured_iterations": 1000,
+    "mean_ms": 1.374942209839821,
+    "median_ms": 1.3701119422912598,
+    "p95_ms": 1.385472059249878,
+    "peak_cuda_memory_bytes": 73417728,
+    "parameter_count": 4958826
+  }
+}

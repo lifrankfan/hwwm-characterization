@@ -1,0 +1,16 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2143622 (/u/czhu3/.conda/envs/tdmpc2/bin/python3.11)
+Episode length: 500
+Discount factor: 0.99
+==PROF== Profiling "elementwise_kernel_with_index" - 0 (1/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_warp_forward" - 1 (2/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "elementwise_kernel" - 2 (3/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "reduce_kernel" - 3 (4/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 4 (5/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 5 (6/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 6 (7/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 7 (8/128): 0%....50%....100% - 9 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 8 (9/128): 0%....50%....100% - 9 passes
+complete: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n256/reward_decode/summary.json
+==PROF== Disconnected from process 2143622
+==PROF== Report: /u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n256/reward_decode/capture.ncu-rep

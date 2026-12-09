@@ -1,0 +1,3 @@
+phase,task,job_id,partition,state,requested_seconds,actual_seconds,gpu_count,physical_gpu_hours,account_hours,charge_unit,reserve_gpu_hours
+candidate_scaling_entire_allocation,tdmpc2-reachv2,22994882,gpuA100x4,COMPLETED,1200,300,1,0.08333333333333333,0.08333333333333333,account hours; 1000 expanded billing units,2
+candidate_scaling_entire_allocation,tdmpc2-reachv2,22994883,gpuA40x4,COMPLETED,1200,303,1,0.08416666666666667,0.042083333333333334,account hours; 1000 expanded billing units,2

@@ -1,0 +1,1 @@
+{"config": "comparison", "cached": false, "block": 1, "baseline_allocated_bytes": 186717696, "peak_allocated_bytes": 4259764736, "incremental_peak_allocated_bytes": 4073047040, "peak_reserved_bytes": 4890558464, "max_cpu_rss_kib": 1379260, "scope": "separate call after timing; resident fixture/model; reserved allocator may retain prior shapes", "device_memory_used_bytes": null}

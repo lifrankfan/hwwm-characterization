@@ -1,0 +1,163 @@
+device,variant,iterations,block,group_id,display_name,mean_ms,share_pct,measurement_kind
+a100,strict_fp32,3,stages0,observation_h2d,Observation H2D,0.05536426703135173,0.3426802368636797,in_call_stage
+a100,strict_fp32,3,stages0,encode_observation,Encode observation,0.22610026746988296,1.399460290292389,in_call_stage
+a100,strict_fp32,3,stages0,prepare_proposals,Prepare proposals,2.6086570599426824,16.1464292246667,in_call_stage
+a100,strict_fp32,3,stages0,sample_candidates,Sample candidates,0.31270400087038674,1.9354989568597232,in_call_stage
+a100,strict_fp32,3,stages0,rollout_and_score,Roll out and score,6.861319472889106,42.468521814540686,in_call_stage
+a100,strict_fp32,3,stages0,estimate_tail,Estimate tail,4.771517852942149,29.53357744480864,in_call_stage
+a100,strict_fp32,3,stages0,update_distribution,Update distribution,1.09964586297671,6.806319761763207,in_call_stage
+a100,strict_fp32,3,stages0,select_action,Select action,0.1768149331212044,1.0944059483113626,in_call_stage
+a100,strict_fp32,3,stages0,action_d2h,Action D2H,0.044123733167847,0.2731063218936007,in_call_stage
+a100,strict_fp32,3,stages1,observation_h2d,Observation H2D,0.05553493313491344,0.3495838604983571,in_call_stage
+a100,strict_fp32,3,stages1,encode_observation,Encode observation,0.22862293471892675,1.4391462023254105,in_call_stage
+a100,strict_fp32,3,stages1,prepare_proposals,Prepare proposals,2.5777013350278137,16.226233346165287,in_call_stage
+a100,strict_fp32,3,stages1,sample_candidates,Sample candidates,0.3118858662744363,1.9632735471603036,in_call_stage
+a100,strict_fp32,3,stages1,rollout_and_score,Roll out and score,6.74289066431423,42.44545939441103,in_call_stage
+a100,strict_fp32,3,stages1,estimate_tail,Estimate tail,4.6756576081117,29.432545332166985,in_call_stage
+a100,strict_fp32,3,stages1,update_distribution,Update distribution,1.0737813353538512,6.759288313756702,in_call_stage
+a100,strict_fp32,3,stages1,select_action,Select action,0.17516266753276188,1.1026220448043864,in_call_stage
+a100,strict_fp32,3,stages1,action_d2h,Action D2H,0.04477439982195695,0.28184795871152996,in_call_stage
+a100,strict_fp32,3,stages2,observation_h2d,Observation H2D,0.05392426662147045,0.3401212254890048,in_call_stage
+a100,strict_fp32,3,stages2,encode_observation,Encode observation,0.2214944009979566,1.3970509350679372,in_call_stage
+a100,strict_fp32,3,stages2,prepare_proposals,Prepare proposals,2.5585546673585973,16.137794790075706,in_call_stage
+a100,strict_fp32,3,stages2,sample_candidates,Sample candidates,0.30928959970672926,1.9508092418149223,in_call_stage
+a100,strict_fp32,3,stages2,rollout_and_score,Roll out and score,6.71386240174373,42.34692933100406,in_call_stage
+a100,strict_fp32,3,stages2,estimate_tail,Estimate tail,4.682321055730184,29.533211583332495,in_call_stage
+a100,strict_fp32,3,stages2,update_distribution,Update distribution,1.0959829337894917,6.912788655471414,in_call_stage
+a100,strict_fp32,3,stages2,select_action,Select action,0.17602666715780893,1.1102683356405845,in_call_stage
+a100,strict_fp32,3,stages2,action_d2h,Action D2H,0.04296959998706976,0.2710259021038859,in_call_stage
+a100,strict_fp32,6,stages0,observation_h2d,Observation H2D,0.05766720026731491,0.19887813432017487,in_call_stage
+a100,strict_fp32,6,stages0,encode_observation,Encode observation,0.22147840062777202,0.763817402351558,in_call_stage
+a100,strict_fp32,6,stages0,prepare_proposals,Prepare proposals,2.5932586688548325,8.943427866807435,in_call_stage
+a100,strict_fp32,6,stages0,sample_candidates,Sample candidates,0.625837866216898,2.158340731701543,in_call_stage
+a100,strict_fp32,6,stages0,rollout_and_score,Roll out and score,13.59145387460788,46.87314412267002,in_call_stage
+a100,strict_fp32,6,stages0,estimate_tail,Estimate tail,9.486299745241801,32.715609327143845,in_call_stage
+a100,strict_fp32,6,stages0,update_distribution,Update distribution,2.1984394644697507,7.581806244847305,in_call_stage
+a100,strict_fp32,6,stages0,select_action,Select action,0.17712426632642747,0.6108523296872352,in_call_stage
+a100,strict_fp32,6,stages0,action_d2h,Action D2H,0.04469013350705306,0.15412384047088545,in_call_stage
+a100,strict_fp32,6,stages1,observation_h2d,Observation H2D,0.05666026696562767,0.19549484216304175,in_call_stage
+a100,strict_fp32,6,stages1,encode_observation,Encode observation,0.23427199920018513,0.8083083606832258,in_call_stage
+a100,strict_fp32,6,stages1,prepare_proposals,Prepare proposals,2.616568532710274,9.027942854933743,in_call_stage
+a100,strict_fp32,6,stages1,sample_candidates,Sample candidates,0.6215370669960976,2.1444884981673855,in_call_stage
+a100,strict_fp32,6,stages1,rollout_and_score,Roll out and score,13.63489493727684,47.04445948497949,in_call_stage
+a100,strict_fp32,6,stages1,estimate_tail,Estimate tail,9.440155722697575,32.57135646965538,in_call_stage
+a100,strict_fp32,6,stages1,update_distribution,Update distribution,2.157314134389162,7.443378028104854,in_call_stage
+a100,strict_fp32,6,stages1,select_action,Select action,0.1741664007306099,0.6009260959111062,in_call_stage
+a100,strict_fp32,6,stages1,action_d2h,Action D2H,0.04742933362722397,0.1636453654017774,in_call_stage
+a100,strict_fp32,6,stages2,observation_h2d,Observation H2D,0.05766400036712487,0.19838276698394516,in_call_stage
+a100,strict_fp32,6,stages2,encode_observation,Encode observation,0.24048533290624619,0.8273471395889395,in_call_stage
+a100,strict_fp32,6,stages2,prepare_proposals,Prepare proposals,2.6277322702109815,9.04024686699776,in_call_stage
+a100,strict_fp32,6,stages2,sample_candidates,Sample candidates,0.627836799621582,2.159961166937755,in_call_stage
+a100,strict_fp32,6,stages2,rollout_and_score,Roll out and score,13.59323840389649,46.76512606945012,in_call_stage
+a100,strict_fp32,6,stages2,estimate_tail,Estimate tail,9.483668273687362,32.626878837989295,in_call_stage
+a100,strict_fp32,6,stages2,update_distribution,Update distribution,2.2145706616342067,7.618837623810268,in_call_stage
+a100,strict_fp32,6,stages2,select_action,Select action,0.17725760042667388,0.6098233389583932,in_call_stage
+a100,strict_fp32,6,stages2,action_d2h,Action D2H,0.04458773334821065,0.15339618928351828,in_call_stage
+a100,strict_fp32,12,stages0,observation_h2d,Observation H2D,0.06069866654773553,0.10945486306478154,in_call_stage
+a100,strict_fp32,12,stages0,encode_observation,Encode observation,0.2361077328523,0.4257612405300631,in_call_stage
+a100,strict_fp32,12,stages0,prepare_proposals,Prepare proposals,2.6527530790617067,4.783576666960718,in_call_stage
+a100,strict_fp32,12,stages0,sample_candidates,Sample candidates,1.2569269326825936,2.2665533383837033,in_call_stage
+a100,strict_fp32,12,stages0,rollout_and_score,Roll out and score,27.554934410750867,49.68843212257175,in_call_stage
+a100,strict_fp32,12,stages0,estimate_tail,Estimate tail,19.035949820280074,34.326574196621124,in_call_stage
+a100,strict_fp32,12,stages0,update_distribution,Update distribution,4.434468266616265,7.996454362072147,in_call_stage
+a100,strict_fp32,12,stages0,select_action,Select action,0.17885013421376547,0.3225114827537479,in_call_stage
+a100,strict_fp32,12,stages0,action_d2h,Action D2H,0.04474239982664585,0.08068172704195803,in_call_stage
+a100,strict_fp32,12,stages1,observation_h2d,Observation H2D,0.06111253313720226,0.11266415859940357,in_call_stage
+a100,strict_fp32,12,stages1,encode_observation,Encode observation,0.2349301353096962,0.43310602041135865,in_call_stage
+a100,strict_fp32,12,stages1,prepare_proposals,Prepare proposals,2.5741845248887936,4.745644120578151,in_call_stage
+a100,strict_fp32,12,stages1,sample_candidates,Sample candidates,1.256942934046189,2.3172401928398045,in_call_stage
+a100,strict_fp32,12,stages1,rollout_and_score,Roll out and score,26.877593623722593,49.550252875216174,in_call_stage
+a100,strict_fp32,12,stages1,estimate_tail,Estimate tail,18.71375786860784,34.49979368006593,in_call_stage
+a100,strict_fp32,12,stages1,update_distribution,Update distribution,4.297540266315142,7.922740775029473,in_call_stage
+a100,strict_fp32,12,stages1,select_action,Select action,0.17925440073013305,0.330464884971471,in_call_stage
+a100,strict_fp32,12,stages1,action_d2h,Action D2H,0.047784533351659775,0.08809329228823304,in_call_stage
+a100,strict_fp32,12,stages2,observation_h2d,Observation H2D,0.05565119994183381,0.1006976456377819,in_call_stage
+a100,strict_fp32,12,stages2,encode_observation,Encode observation,0.2258687987923622,0.4086966010651536,in_call_stage
+a100,strict_fp32,12,stages2,prepare_proposals,Prepare proposals,2.6117536024500927,4.725817934341084,in_call_stage
+a100,strict_fp32,12,stages2,sample_candidates,Sample candidates,1.265901864071687,2.29057661746256,in_call_stage
+a100,strict_fp32,12,stages2,rollout_and_score,Roll out and score,27.48755518607795,49.737150222630824,in_call_stage
+a100,strict_fp32,12,stages2,estimate_tail,Estimate tail,18.965588279565175,34.31714122757139,in_call_stage
+a100,strict_fp32,12,stages2,update_distribution,Update distribution,4.429432539393504,8.014803430914304,in_call_stage
+a100,strict_fp32,12,stages2,select_action,Select action,0.17959680010875065,0.3249700806798918,in_call_stage
+a100,strict_fp32,12,stages2,action_d2h,Action D2H,0.04429333359003067,0.0801462396970195,in_call_stage
+a40,strict_fp32,3,stages0,observation_h2d,Observation H2D,0.05373439975082874,0.32915974453687924,in_call_stage
+a40,strict_fp32,3,stages0,encode_observation,Encode observation,0.22388053288062412,1.3714205304513536,in_call_stage
+a40,strict_fp32,3,stages0,prepare_proposals,Prepare proposals,2.6241024137785036,16.074411999821752,in_call_stage
+a40,strict_fp32,3,stages0,sample_candidates,Sample candidates,0.31549439479907354,1.932617743501987,in_call_stage
+a40,strict_fp32,3,stages0,rollout_and_score,Roll out and score,6.987776022652785,42.80488069398871,in_call_stage
+a40,strict_fp32,3,stages0,estimate_tail,Estimate tail,4.790203736225764,29.34325581763587,in_call_stage
+a40,strict_fp32,3,stages0,update_distribution,Update distribution,1.108070403834184,6.787684848927923,in_call_stage
+a40,strict_fp32,3,stages0,select_action,Select action,0.17766400078932446,1.0883128384124552,in_call_stage
+a40,strict_fp32,3,stages0,action_d2h,Action D2H,0.043791999792059264,0.2682557827230773,in_call_stage
+a40,strict_fp32,3,stages1,observation_h2d,Observation H2D,0.05443093317250411,0.3357685294908484,in_call_stage
+a40,strict_fp32,3,stages1,encode_observation,Encode observation,0.21944319953521094,1.3536810067391105,in_call_stage
+a40,strict_fp32,3,stages1,prepare_proposals,Prepare proposals,2.6104490657647452,16.103097871659433,in_call_stage
+a40,strict_fp32,3,stages1,sample_candidates,Sample candidates,0.31218345935146014,1.925768583566312,in_call_stage
+a40,strict_fp32,3,stages1,rollout_and_score,Roll out and score,6.954083218425512,42.89770834550438,in_call_stage
+a40,strict_fp32,3,stages1,estimate_tail,Estimate tail,4.72098134358724,29.122355085596112,in_call_stage
+a40,strict_fp32,3,stages1,update_distribution,Update distribution,1.1172522641718388,6.892002909860104,in_call_stage
+a40,strict_fp32,3,stages1,select_action,Select action,0.17455786764621734,1.0767965036512734,in_call_stage
+a40,strict_fp32,3,stages1,action_d2h,Action D2H,0.047468800097703934,0.2928211639324323,in_call_stage
+a40,strict_fp32,3,stages2,observation_h2d,Observation H2D,0.05372586684922377,0.3331124848137467,in_call_stage
+a40,strict_fp32,3,stages2,encode_observation,Encode observation,0.22145706713199614,1.3730837348596412,in_call_stage
+a40,strict_fp32,3,stages2,prepare_proposals,Prepare proposals,2.5727317252506814,15.951516616056129,in_call_stage
+a40,strict_fp32,3,stages2,sample_candidates,Sample candidates,0.3073706584672133,1.90576736692207,in_call_stage
+a40,strict_fp32,3,stages2,rollout_and_score,Roll out and score,6.967569089184205,43.200498912808854,in_call_stage
+a40,strict_fp32,3,stages2,estimate_tail,Estimate tail,4.70855680902799,29.194113571843864,in_call_stage
+a40,strict_fp32,3,stages2,update_distribution,Update distribution,1.0797343994180362,6.694596659341143,in_call_stage
+a40,strict_fp32,3,stages2,select_action,Select action,0.17421653618415198,1.0801817944941237,in_call_stage
+a40,strict_fp32,3,stages2,action_d2h,Action D2H,0.04308373344441255,0.2671288588604455,in_call_stage
+a40,strict_fp32,6,stages0,observation_h2d,Observation H2D,0.0558869332075119,0.19267761725519206,in_call_stage
+a40,strict_fp32,6,stages0,encode_observation,Encode observation,0.22039893468221028,0.759854569626716,in_call_stage
+a40,strict_fp32,6,stages0,prepare_proposals,Prepare proposals,2.570990943660339,8.863832394771084,in_call_stage
+a40,strict_fp32,6,stages0,sample_candidates,Sample candidates,0.6271999858319759,2.162355167421352,in_call_stage
+a40,strict_fp32,6,stages0,rollout_and_score,Roll out and score,13.741806970040004,47.376702778391305,in_call_stage
+a40,strict_fp32,6,stages0,estimate_tail,Estimate tail,9.392640014489492,32.382372656017466,in_call_stage
+a40,strict_fp32,6,stages0,update_distribution,Update distribution,2.1816319954892,7.521465761196007,in_call_stage
+a40,strict_fp32,6,stages0,select_action,Select action,0.1717930679519971,0.5922793950966154,in_call_stage
+a40,strict_fp32,6,stages0,action_d2h,Action D2H,0.04306133339802424,0.1484596602242529,in_call_stage
+a40,strict_fp32,6,stages1,observation_h2d,Observation H2D,0.055406933277845384,0.18891582933949333,in_call_stage
+a40,strict_fp32,6,stages1,encode_observation,Encode observation,0.22691839933395386,0.7737024062962405,in_call_stage
+a40,strict_fp32,6,stages1,prepare_proposals,Prepare proposals,2.5975808072835207,8.856727912074035,in_call_stage
+a40,strict_fp32,6,stages1,sample_candidates,Sample candidates,0.6259370550513268,2.1341989327646806,in_call_stage
+a40,strict_fp32,6,stages1,rollout_and_score,Roll out and score,13.878938715656599,47.32171702541535,in_call_stage
+a40,strict_fp32,6,stages1,estimate_tail,Estimate tail,9.49944321711858,32.38936153759217,in_call_stage
+a40,strict_fp32,6,stages1,update_distribution,Update distribution,2.2228309333324434,7.57897837705968,in_call_stage
+a40,strict_fp32,6,stages1,select_action,Select action,0.17783786803483964,0.6063571170650354,in_call_stage
+a40,strict_fp32,6,stages1,action_d2h,Action D2H,0.04400533338387807,0.15004086239330475,in_call_stage
+a40,strict_fp32,6,stages2,observation_h2d,Observation H2D,0.05466239973902702,0.1852659105060992,in_call_stage
+a40,strict_fp32,6,stages2,encode_observation,Encode observation,0.2283178652326266,0.7738320562046429,in_call_stage
+a40,strict_fp32,6,stages2,prepare_proposals,Prepare proposals,2.624102411419153,8.8938049707635,in_call_stage
+a40,strict_fp32,6,stages2,sample_candidates,Sample candidates,0.6341290565828482,2.149237823569548,in_call_stage
+a40,strict_fp32,6,stages2,rollout_and_score,Roll out and score,14.0007051145037,47.4522412691298,in_call_stage
+a40,strict_fp32,6,stages2,estimate_tail,Estimate tail,9.516168552637101,32.252913151470835,in_call_stage
+a40,strict_fp32,6,stages2,update_distribution,Update distribution,2.220987739910682,7.527538450963004,in_call_stage
+a40,strict_fp32,6,stages2,select_action,Select action,0.18155520111322404,0.6153405229544743,in_call_stage
+a40,strict_fp32,6,stages2,action_d2h,Action D2H,0.04420586700240771,0.149825844438098,in_call_stage
+a40,strict_fp32,12,stages0,observation_h2d,Observation H2D,0.05459306674698989,0.09742777987303844,in_call_stage
+a40,strict_fp32,12,stages0,encode_observation,Encode observation,0.22626986453930537,0.4038053157263448,in_call_stage
+a40,strict_fp32,12,stages0,prepare_proposals,Prepare proposals,2.655027197425564,4.738209827019299,in_call_stage
+a40,strict_fp32,12,stages0,sample_candidates,Sample candidates,1.260851177573204,2.250137944266276,in_call_stage
+a40,strict_fp32,12,stages0,rollout_and_score,Roll out and score,28.05241180708011,50.06284433725679,in_call_stage
+a40,strict_fp32,12,stages0,estimate_tail,Estimate tail,19.090397864580154,34.06907125146235,in_call_stage
+a40,strict_fp32,12,stages0,update_distribution,Update distribution,4.47225174754858,7.9812618114368705,in_call_stage
+a40,strict_fp32,12,stages0,select_action,Select action,0.1788586676120758,0.31919443135982245,in_call_stage
+a40,strict_fp32,12,stages0,action_d2h,Action D2H,0.04373333305120468,0.07804730159919028,in_call_stage
+a40,strict_fp32,12,stages1,observation_h2d,Observation H2D,0.05925866663455963,0.107239227759627,in_call_stage
+a40,strict_fp32,12,stages1,encode_observation,Encode observation,0.23900159895420076,0.43251642942328633,in_call_stage
+a40,strict_fp32,12,stages1,prepare_proposals,Prepare proposals,2.603315212453405,4.7111676460768726,in_call_stage
+a40,strict_fp32,12,stages1,sample_candidates,Sample candidates,1.240337039033572,2.244613214939426,in_call_stage
+a40,strict_fp32,12,stages1,rollout_and_score,Roll out and score,27.622572899858156,49.98801955471644,in_call_stage
+a40,strict_fp32,12,stages1,estimate_tail,Estimate tail,18.907033584515254,34.21568178934129,in_call_stage
+a40,strict_fp32,12,stages1,update_distribution,Update distribution,4.365943466126919,7.900960860914574,in_call_stage
+a40,strict_fp32,12,stages1,select_action,Select action,0.17766400029261906,0.32151499981532106,in_call_stage
+a40,strict_fp32,12,stages1,action_d2h,Action D2H,0.04325973329444726,0.07828627701316526,in_call_stage
+a40,strict_fp32,12,stages2,observation_h2d,Observation H2D,0.05870293316741784,0.10490029614988851,in_call_stage
+a40,strict_fp32,12,stages2,encode_observation,Encode observation,0.23067306528488796,0.4122055160885531,in_call_stage
+a40,strict_fp32,12,stages2,prepare_proposals,Prepare proposals,2.639018659417828,4.715843382621028,in_call_stage
+a40,strict_fp32,12,stages2,sample_candidates,Sample candidates,1.2655274440844855,2.261457758706292,in_call_stage
+a40,strict_fp32,12,stages2,rollout_and_score,Roll out and score,27.979674768447875,49.998799225535365,in_call_stage
+a40,strict_fp32,12,stages2,estimate_tail,Estimate tail,19.12384857137998,34.17371620838932,in_call_stage
+a40,strict_fp32,12,stages2,update_distribution,Update distribution,4.440439481536547,7.934925761211846,in_call_stage
+a40,strict_fp32,12,stages2,select_action,Select action,0.1790293370683988,0.31991979726861286,in_call_stage
+a40,strict_fp32,12,stages2,action_d2h,Action D2H,0.043779199942946434,0.07823205402910313,in_call_stage

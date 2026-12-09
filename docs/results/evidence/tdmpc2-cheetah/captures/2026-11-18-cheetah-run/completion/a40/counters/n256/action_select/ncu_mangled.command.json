@@ -1,0 +1,10 @@
+[
+  "/usr/local/cuda-12.9/bin/ncu",
+  "--import",
+  "/u/czhu3/hwwm-characterization/results/tdmpc2/cheetah/2026-11-18-cheetah-run/completion/a40/counters/n256/action_select/capture.ncu-rep",
+  "--page",
+  "raw",
+  "--csv",
+  "--print-kernel-base",
+  "mangled"
+]

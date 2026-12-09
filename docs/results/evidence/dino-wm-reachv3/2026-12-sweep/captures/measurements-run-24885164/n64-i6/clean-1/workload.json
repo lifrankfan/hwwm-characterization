@@ -1,0 +1,17 @@
+{
+  "config": {
+    "samples": 64,
+    "elites": 8,
+    "iterations": 6,
+    "horizon": 3
+  },
+  "config_id": "N64-E8-I6-futureH3",
+  "gpu": "a40",
+  "model": "dino_wm",
+  "task": "reach-v3",
+  "expected_predictor_calls": 18,
+  "measurement_boundary": "CPU observations to first physical CPU action",
+  "history_frames": 3,
+  "horizon_semantics": "additional future controls; supplied action length=5",
+  "precision": "FP32; TF32 disabled"
+}

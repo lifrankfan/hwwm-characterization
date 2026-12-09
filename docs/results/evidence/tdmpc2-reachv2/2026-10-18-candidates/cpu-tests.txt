@@ -1,0 +1,42 @@
+test_compiled_and_unknown_execution_are_rejected (test_analysis.AnalysisTests.test_compiled_and_unknown_execution_are_rejected) ... ok
+test_failed_and_pending_runs_survive_empty_analysis (test_analysis.AnalysisTests.test_failed_and_pending_runs_survive_empty_analysis) ... ok
+test_manual_roofline_and_zero_missing_counters (test_analysis.AnalysisTests.test_manual_roofline_and_zero_missing_counters) ... ok
+test_missing_stage_invalidates_that_call_not_zero (test_analysis.AnalysisTests.test_missing_stage_invalidates_that_call_not_zero) ... ok
+test_mixed_first_and_subsequent_calls_are_never_pooled (test_analysis.AnalysisTests.test_mixed_first_and_subsequent_calls_are_never_pooled) ... ok
+test_ncu_fma_units_and_missing_tensor_conversion (test_analysis.AnalysisTests.test_ncu_fma_units_and_missing_tensor_conversion) ... ok
+test_nsys_uses_launch_correlation_not_gpu_inside_cpu_range (test_analysis.AnalysisTests.test_nsys_uses_launch_correlation_not_gpu_inside_cpu_range) ... ok
+test_selection_bound_reports_unmet_coverage_and_shape_distinction (test_analysis.AnalysisTests.test_selection_bound_reports_unmet_coverage_and_shape_distinction) ... ok
+test_sum_within_call_before_median_and_ignore_parent (test_analysis.AnalysisTests.test_sum_within_call_before_median_and_ignore_parent) ... ok
+test_weighted_work_not_average_intensity_and_mixed_paths (test_analysis.AnalysisTests.test_weighted_work_not_average_intensity_and_mixed_paths) ... ok
+test_original_call_is_between_synchronizations_and_no_events (test_collector.CleanBoundaryTests.test_original_call_is_between_synchronizations_and_no_events) ... ok
+test_checkpoint_identity_is_enforced (test_collector.FixtureContractTests.test_checkpoint_identity_is_enforced) ... ok
+test_compatible_fixture_dimensions_and_planner_sweep (test_collector.FixtureContractTests.test_compatible_fixture_dimensions_and_planner_sweep) ... ok
+test_modified_fixture_rejected (test_collector.FixtureContractTests.test_modified_fixture_rejected) ... ok
+test_synthetic_fixture_cannot_masquerade_as_real (test_collector.FixtureContractTests.test_synthetic_fixture_cannot_masquerade_as_real) ... ok
+test_compiled_override_rejected_before_runtime_build (test_collector.OutputSafetyTests.test_compiled_override_rejected_before_runtime_build) ... failed: This benchmark requires compile=false; compiled runs are rejected.
+ok
+test_empty_output_allowed_but_existing_results_protected (test_collector.OutputSafetyTests.test_empty_output_allowed_but_existing_results_protected) ... ok
+test_boundary_interpolation_on_linear_power (test_power_and_sweep.EnergyAccountingTests.test_boundary_interpolation_on_linear_power) ... ok
+test_constant_power_block_and_idle_units (test_power_and_sweep.EnergyAccountingTests.test_constant_power_block_and_idle_units) ... ok
+test_missing_boundaries_and_long_gaps_are_not_extrapolated (test_power_and_sweep.EnergyAccountingTests.test_missing_boundaries_and_long_gaps_are_not_extrapolated) ... ok
+test_negative_dynamic_energy_remains_visible (test_power_and_sweep.EnergyAccountingTests.test_negative_dynamic_energy_remains_visible) ... ok
+test_main_sweeps_and_deduplication (test_power_and_sweep.SweepContractTests.test_main_sweeps_and_deduplication) ... ok
+test_nearest_rank_small_sample_tail (test_power_and_sweep.SweepContractTests.test_nearest_rank_small_sample_tail) ... ok
+test_no_compiled_workload_or_silent_candidate_clamping (test_power_and_sweep.SweepContractTests.test_no_compiled_workload_or_silent_candidate_clamping) ... ok
+test_resume_identity_tracks_precision_and_state_protocol (test_power_and_sweep.SweepContractTests.test_resume_identity_tracks_precision_and_state_protocol) ... ok
+test_unexecuted_sweep_jobs_are_visible_to_report (test_power_and_sweep.SweepContractTests.test_unexecuted_sweep_jobs_are_visible_to_report) ... ok
+test_compile_guard_precedes_discovery (test_profilers.ProfilerCommandTests.test_compile_guard_precedes_discovery) ... ok
+test_missing_gate_is_unavailable (test_profilers.ProfilerCommandTests.test_missing_gate_is_unavailable) ... ok
+test_ncu_is_gated_filtered_and_bounded (test_profilers.ProfilerCommandTests.test_ncu_is_gated_filtered_and_bounded) ... ok
+test_ncu_requires_stage (test_profilers.ProfilerCommandTests.test_ncu_requires_stage) ... ok
+test_nsys_excludes_initialization_and_cpu_sampling_permissions (test_profilers.ProfilerCommandTests.test_nsys_excludes_initialization_and_cpu_sampling_permissions) ... ok
+test_actual_source_equivalence_all_cohorts_and_edges (test_stages.StageTests.test_actual_source_equivalence_all_cohorts_and_edges) ... ok
+test_compile_guard (test_stages.StageTests.test_compile_guard) ... ok
+test_cuda_events_preallocated_no_stage_synchronization (test_stages.StageTests.test_cuda_events_preallocated_no_stage_synchronization) ... ok
+test_exclusive_leaf_taxonomy_and_inactive_stages (test_stages.StageTests.test_exclusive_leaf_taxonomy_and_inactive_stages) ... ok
+test_source_value_estimation_independent_of_planning (test_stages.StageTests.test_source_value_estimation_independent_of_planning) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.829s
+
+OK

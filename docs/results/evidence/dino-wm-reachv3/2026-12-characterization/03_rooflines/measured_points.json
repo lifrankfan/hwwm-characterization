@@ -1,0 +1,8 @@
+﻿{
+    "schema_version":  1,
+    "status":  "pending",
+    "rows":  [
+
+             ],
+    "note":  "No new measurements imported or collected. See ../schema.json and ../collection_status.json."
+}

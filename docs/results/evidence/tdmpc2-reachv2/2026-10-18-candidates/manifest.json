@@ -1,0 +1,3160 @@
+{
+  "account_hours": 0.12541666666666668,
+  "aggregate_gpu_hours": 0.16749999999999998,
+  "analysis_command": [
+    "python",
+    "profiling/tdmpc2/reachv2/analyze_candidates.py"
+  ],
+  "analysis_source_sha256": "c5e62618663bbb3ffa4d43e292eed9bb087ca6fab3a0ac9a072354da3f1c6926",
+  "baseline_study_gpu_hours": 0.1297222222222222,
+  "boundary": "CPU state to CPU physical action; includes H2D/D2H, excludes simulator and NumPy delivery",
+  "budget": [
+    {
+      "account_hours": 0.08333333333333333,
+      "actual_seconds": 300,
+      "charge_unit": "account hours; 1000 expanded billing units",
+      "gpu_count": 1,
+      "job_id": "22994882",
+      "partition": "gpuA100x4",
+      "phase": "candidate_scaling_entire_allocation",
+      "physical_gpu_hours": 0.08333333333333333,
+      "requested_seconds": 1200,
+      "reserve_gpu_hours": 2,
+      "state": "COMPLETED",
+      "task": "tdmpc2-reachv2"
+    },
+    {
+      "account_hours": 0.042083333333333334,
+      "actual_seconds": 303,
+      "charge_unit": "account hours; 1000 expanded billing units",
+      "gpu_count": 1,
+      "job_id": "22994883",
+      "partition": "gpuA40x4",
+      "phase": "candidate_scaling_entire_allocation",
+      "physical_gpu_hours": 0.08416666666666667,
+      "requested_seconds": 1200,
+      "reserve_gpu_hours": 2,
+      "state": "COMPLETED",
+      "task": "tdmpc2-reachv2"
+    }
+  ],
+  "clean_blocks": 3,
+  "clean_calls_per_block": 100,
+  "compile": false,
+  "counter_status": "No new hardware counters; stage and kernel timing/shape attribution only",
+  "device_metadata": {
+    "a100": {
+      "allocator_configuration": null,
+      "boundary": "cpu_observation_to_cpu_action",
+      "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+      "checkpoint_sha256": "e8e638d163d67da3d7d28d23efff56d797a0d73a9f7cdb7940493c0db50b9ab7",
+      "compile": false,
+      "config_id": "90bd3d1d048ee3ab",
+      "configuration": {
+        "action_dim": 4,
+        "action_dims": "???",
+        "batch_size": 256,
+        "bin_size": 0.2,
+        "buffer_size": 1000000,
+        "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "compile": false,
+        "consistency_coef": 20,
+        "data_dir": "???",
+        "discount_denom": 5,
+        "discount_max": 0.995,
+        "discount_min": 0.95,
+        "dropout": 0.01,
+        "enable_wandb": true,
+        "enc_dim": 256,
+        "enc_lr_scale": 0.3,
+        "entropy_coef": 0.0001,
+        "episode_length": 100,
+        "episode_lengths": "???",
+        "episodic": false,
+        "eval_episodes": 10,
+        "eval_freq": 50000,
+        "exp_name": "default",
+        "grad_clip_norm": 20,
+        "horizon": 3,
+        "iterations": 6,
+        "latent_dim": 512,
+        "log_std_max": 2,
+        "log_std_min": -10,
+        "lr": 0.0003,
+        "max_std": 2,
+        "min_std": 0.05,
+        "mlp_dim": 512,
+        "model_size": 5,
+        "mpc": true,
+        "multitask": false,
+        "num_bins": 101,
+        "num_channels": 32,
+        "num_elites": 64,
+        "num_enc_layers": 2,
+        "num_pi_trajs": 24,
+        "num_q": 5,
+        "num_samples": 256,
+        "obs": "state",
+        "obs_shape": {
+          "state": [
+            39
+          ]
+        },
+        "obs_shapes": "???",
+        "reward_coef": 0.1,
+        "rho": 0.5,
+        "save_agent": true,
+        "save_csv": true,
+        "save_video": false,
+        "seed": 1,
+        "seed_steps": 1000,
+        "simnorm_dim": 8,
+        "steps": 10000000,
+        "task": "mw-reach",
+        "task_dim": 0,
+        "task_title": "Mw Reach",
+        "tasks": [
+          "mw-reach"
+        ],
+        "tau": 0.01,
+        "temperature": 0.5,
+        "termination_coef": 1,
+        "value_coef": 0.1,
+        "vmax": 10,
+        "vmin": -10,
+        "wandb_entity": "???",
+        "wandb_project": "???",
+        "wandb_silent": false,
+        "work_dir": "/u/mbove/CS598_HSA/hwwm-characterization/logs/mw-reach/1/default"
+      },
+      "cpu": {
+        "affinity": [
+          48,
+          49,
+          50,
+          51
+        ],
+        "logical_count": 64,
+        "torch_interop_threads": 64,
+        "torch_threads": 4
+      },
+      "cuda_version": "12.6",
+      "cudnn_version": 90501,
+      "effective_iterations": 6,
+      "eval_mode": true,
+      "evaluation_seed": 1,
+      "execution_mode": "eager",
+      "git_revision": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
+      "git_status": "",
+      "gpu": {
+        "compute_capability": [
+          8,
+          0
+        ],
+        "cuda_visible_devices": "0",
+        "logical_device": 0,
+        "model": "NVIDIA A100-SXM4-40GB",
+        "nvidia_smi_inventory": [
+          "GPU-454d8a50-c446-08c0-b2a8-20fe492a268f, NVIDIA A100-SXM4-40GB, 400.00, 595.71.05"
+        ],
+        "total_memory_bytes": 42405855232,
+        "uuid": "454d8a50-c446-08c0-b2a8-20fe492a268f"
+      },
+      "input_bank": "/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+      "input_collection_seed": 1,
+      "input_fixture": {
+        "architecture": {
+          "enc_dim": 256,
+          "episodic": false,
+          "latent_dim": 512,
+          "mlp_dim": 512,
+          "model_size": 5,
+          "num_bins": 101,
+          "num_channels": 32,
+          "num_enc_layers": 2,
+          "num_q": 5,
+          "obs": "state",
+          "simnorm_dim": 8
+        },
+        "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "checkpoint_sha256": "e8e638d163d67da3d7d28d23efff56d797a0d73a9f7cdb7940493c0db50b9ab7",
+        "collection_configuration": {
+          "action_dim": 4,
+          "action_dims": "???",
+          "batch_size": 256,
+          "bin_size": 0.2,
+          "buffer_size": 1000000,
+          "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+          "compile": false,
+          "consistency_coef": 20,
+          "data_dir": "???",
+          "discount_denom": 5,
+          "discount_max": 0.995,
+          "discount_min": 0.95,
+          "dropout": 0.01,
+          "enable_wandb": true,
+          "enc_dim": 256,
+          "enc_lr_scale": 0.3,
+          "entropy_coef": 0.0001,
+          "episode_length": 100,
+          "episode_lengths": "???",
+          "episodic": false,
+          "eval_episodes": 10,
+          "eval_freq": 50000,
+          "exp_name": "default",
+          "grad_clip_norm": 20,
+          "horizon": 3,
+          "iterations": 6,
+          "latent_dim": 512,
+          "log_std_max": 2,
+          "log_std_min": -10,
+          "lr": 0.0003,
+          "max_std": 2,
+          "min_std": 0.05,
+          "mlp_dim": 512,
+          "model_size": 5,
+          "mpc": true,
+          "multitask": false,
+          "num_bins": 101,
+          "num_channels": 32,
+          "num_elites": 64,
+          "num_enc_layers": 2,
+          "num_pi_trajs": 24,
+          "num_q": 5,
+          "num_samples": 512,
+          "obs": "state",
+          "obs_shape": {
+            "state": [
+              39
+            ]
+          },
+          "obs_shapes": "???",
+          "reward_coef": 0.1,
+          "rho": 0.5,
+          "save_agent": true,
+          "save_csv": true,
+          "save_video": false,
+          "seed": 1,
+          "seed_steps": 1000,
+          "simnorm_dim": 8,
+          "steps": 10000000,
+          "task": "mw-reach",
+          "task_dim": 0,
+          "task_title": "Mw Reach",
+          "tasks": [
+            "mw-reach"
+          ],
+          "tau": 0.01,
+          "temperature": 0.5,
+          "termination_coef": 1,
+          "value_coef": 0.1,
+          "vmax": 10,
+          "vmin": -10,
+          "wandb_entity": "???",
+          "wandb_project": "???",
+          "wandb_silent": false,
+          "work_dir": "/u/mbove/CS598_HSA/tdmpc2/tdmpc2/logs/mw-reach/1/default"
+        },
+        "collection_policy": "original agent.act eval_mode=true strict_fp32 compile=false",
+        "collection_seed": 1,
+        "compile": false,
+        "count": 64,
+        "environment": {
+          "action_dim": 4,
+          "action_repeat": 2,
+          "action_repeat_source": "local envs/metaworld.py MetaWorldWrapper.step",
+          "episode_length": 100,
+          "obs_shape": {
+            "state": [
+              39
+            ]
+          },
+          "timeout_steps": 100
+        },
+        "execution_mode": "eager",
+        "file_sha256": "6c414a5fbce473ed2acaf092b9498af0d1da7f8477da6a4f2bb524cb27b8fc59",
+        "git_revision": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
+        "git_status": " M tdmpc2/config.yaml\n M tdmpc2/envs/metaworld.py\n?? benchmark_results/\n?? checkpoints/\n?? tdmpc2/README.md\n?? tdmpc2/analyze_planner_profiles.py\n?? tdmpc2/benchmark_reach.py\n?? tdmpc2/core.nano.1791183554.98276.817920.gpua027.delta.ncsa.illinois.edu\n?? tdmpc2/evaluate_latency.py\n?? tdmpc2/output.txt\n?? tdmpc2/plot_reach_latency.py\n?? tdmpc2/profile_planner.py\n?? tdmpc2/profiling/\n?? tdmpc2/run_benchmarks.sh\n?? tdmpc2/run_planner_sweep.py\n?? tdmpc2/run_reach_all.slurm\n?? tdmpc2/run_tdmpc2_benchmarks.py",
+        "input_kind": "real_environment_trajectory",
+        "obs": "state",
+        "observation_content_sha256": "f090661a0e917fd77543fdc9afd337b09104ad2ccd6e8e4a553dcb0afcdaac6c",
+        "observation_dtype": "torch.float32",
+        "observation_order": [
+          {
+            "episode": 0,
+            "input_id": 0,
+            "step": 0,
+            "t0": true
+          },
+          {
+            "episode": 0,
+            "input_id": 1,
+            "step": 1,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 2,
+            "step": 2,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 3,
+            "step": 3,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 4,
+            "step": 4,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 5,
+            "step": 5,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 6,
+            "step": 6,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 7,
+            "step": 7,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 8,
+            "step": 8,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 9,
+            "step": 9,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 10,
+            "step": 10,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 11,
+            "step": 11,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 12,
+            "step": 12,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 13,
+            "step": 13,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 14,
+            "step": 14,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 15,
+            "step": 15,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 16,
+            "step": 16,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 17,
+            "step": 17,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 18,
+            "step": 18,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 19,
+            "step": 19,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 20,
+            "step": 20,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 21,
+            "step": 21,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 22,
+            "step": 22,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 23,
+            "step": 23,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 24,
+            "step": 24,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 25,
+            "step": 25,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 26,
+            "step": 26,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 27,
+            "step": 27,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 28,
+            "step": 28,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 29,
+            "step": 29,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 30,
+            "step": 30,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 31,
+            "step": 31,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 32,
+            "step": 32,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 33,
+            "step": 33,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 34,
+            "step": 34,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 35,
+            "step": 35,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 36,
+            "step": 36,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 37,
+            "step": 37,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 38,
+            "step": 38,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 39,
+            "step": 39,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 40,
+            "step": 40,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 41,
+            "step": 41,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 42,
+            "step": 42,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 43,
+            "step": 43,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 44,
+            "step": 44,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 45,
+            "step": 45,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 46,
+            "step": 46,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 47,
+            "step": 47,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 48,
+            "step": 48,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 49,
+            "step": 49,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 50,
+            "step": 50,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 51,
+            "step": 51,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 52,
+            "step": 52,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 53,
+            "step": 53,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 54,
+            "step": 54,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 55,
+            "step": 55,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 56,
+            "step": 56,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 57,
+            "step": 57,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 58,
+            "step": 58,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 59,
+            "step": 59,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 60,
+            "step": 60,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 61,
+            "step": 61,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 62,
+            "step": 62,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 63,
+            "step": 63,
+            "t0": false
+          }
+        ],
+        "observation_shape": [
+          39
+        ],
+        "schema_version": 1,
+        "source_sha256": {
+          "tdmpc2/README.md": "3ac052ff0daa542fc9a506ea7f9b5dd737853aa66eb168853305533073c10489",
+          "tdmpc2/analyze_planner_profiles.py": "f1a4d47ffc0edf80a8b824dc861b0a94bf996698f99505300c62a0dee8f2038f",
+          "tdmpc2/benchmark_reach.py": "60be60e8753d4c0f0d34a16e9ef79654994c71bad15c469335f8ce808fc41c0a",
+          "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+          "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+          "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+          "tdmpc2/config.yaml": "d04eaad63058154a337d51f06b631b63ad77574e9d6d053b7d3f73221c97fed8",
+          "tdmpc2/core.nano.1791183554.98276.817920.gpua027.delta.ncsa.illinois.edu": "8c78813c70afbd7023e0d5e22f522aa3043a077ea4e44d93ee62a0769451017c",
+          "tdmpc2/envs/metaworld.py": "d40f1ed210129e7236d08735060e1b923add14a1a10524b8f324bbe20afaa209",
+          "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+          "tdmpc2/evaluate_latency.py": "f777bb48f6f959221a3f3bca2c1e13e9134b1027f3f2394d21f7f8d91ed09acd",
+          "tdmpc2/output.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tdmpc2/plot_reach_latency.py": "548a8b7012eff9387fcc700b24237d6305056c9f7e50ab5e7f0b078f996f7350",
+          "tdmpc2/profile_planner.py": "d47303dce56fa9fc18990c1114d5486ba8dcf035b2f23acacddf55a1eb847265",
+          "tdmpc2/profiling/__init__.py": "342163b65fb3b1dd11a06077e695699743e5e94e2166a7a87d800df6ccb44684",
+          "tdmpc2/profiling/analysis.py": "389a388cef9ba6b3c4f1e7f9ec851c684c7c4942169da88c0caa47d81a46bc8a",
+          "tdmpc2/profiling/collector.py": "7ecc03e44fc9ec21d144b7c90c02032070421f3e1cbc6b53ac6f1facca0d26f2",
+          "tdmpc2/profiling/common.py": "bfe5f4e64b1224782908a7bd883725401fe1d6f804e334899a327d708201d112",
+          "tdmpc2/profiling/power.py": "f9ece30c604cc9c9836c6d66b58d1736e33c123df0bf530d604622220f42ddf7",
+          "tdmpc2/profiling/profilers.py": "c62f4870775bae2182027ca828ff1da201b7ddb2d4b96b30e79c2998745f5b7a",
+          "tdmpc2/profiling/runtime.py": "bcca8892812d433de724089ed8ff8aa8bde6ba397ad29fec5b210f3e9dc91ba0",
+          "tdmpc2/profiling/stages.py": "95c51a7901a1a8514106c9cfbf7e1ad3bec25cd60b4593dda8a40b68b4532bf4",
+          "tdmpc2/run_benchmarks.sh": "8042398776d123a935cb3921c9467ec48c49f6e5941426ff167d8f0e75d981fa",
+          "tdmpc2/run_planner_sweep.py": "32dd4b38fbee78ab937ef50fb9ad57db7f6c2eafa7b1316fc42144fcc0291e82",
+          "tdmpc2/run_reach_all.slurm": "6c54ab0ea3ccf6220089332d6e084ee6cee61e7f20c7734f810042b043314a34",
+          "tdmpc2/run_tdmpc2_benchmarks.py": "a42eda5d0bdfc720c8c25922d7ff5ec05a7396914f14a66c43d793b940725abb",
+          "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+        },
+        "task": "mw-reach"
+      },
+      "input_sha256": "6c414a5fbce473ed2acaf092b9498af0d1da7f8477da6a4f2bb524cb27b8fc59",
+      "launch_command": [
+        "/u/mbove/CS598_HSA/hwwm-characterization/profiling/tdmpc2/reachv2/profile_planner.py",
+        "task=mw-reach",
+        "model_size=5",
+        "compile=false",
+        "save_video=false",
+        "seed=1",
+        "iterations=6",
+        "horizon=3",
+        "num_pi_trajs=24",
+        "num_elites=64",
+        "checkpoint=/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "+profile_input_bank=/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+        "+profile_precision=strict_fp32",
+        "+profile_warmup_calls=20",
+        "hydra.run.dir=.",
+        "hydra.output_subdir=null",
+        "hydra/job_logging=disabled",
+        "hydra/hydra_logging=disabled",
+        "num_samples=256",
+        "+profile_mode=clean",
+        "+profile_output_dir=/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0",
+        "+profile_measured_calls=100",
+        "hydra/launcher=basic",
+        "hydra.job.chdir=false"
+      ],
+      "memory_post_load": {
+        "allocated_bytes": 31448576,
+        "cpu_peak_rss_bytes": 799707136,
+        "cpu_rss_scope": "process_lifetime_high_water_mark",
+        "reserved_bytes": 96468992
+      },
+      "memory_post_warmup": {
+        "allocated_bytes": 39968256,
+        "cpu_peak_rss_bytes": 1360707584,
+        "cpu_rss_scope": "process_lifetime_high_water_mark",
+        "reserved_bytes": 98566144
+      },
+      "numerical_validation": {
+        "compile": false,
+        "components": [
+          {
+            "actual_dtype": "torch.float32",
+            "component": "encode",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              1,
+              512
+            ],
+            "tensor": "output"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "dynamics",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              512
+            ],
+            "tensor": "output"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "reward_logits",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              101
+            ],
+            "tensor": "output"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              4
+            ],
+            "tensor": "output.0"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              4
+            ],
+            "tensor": "output.1.mean"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              4
+            ],
+            "tensor": "output.1.log_std"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [],
+            "tensor": "output.1.action_prob"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              1
+            ],
+            "tensor": "output.1.entropy"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              1
+            ],
+            "tensor": "output.1.scaled_entropy"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "terminal_q",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              1
+            ],
+            "tensor": "output"
+          }
+        ],
+        "finite": true,
+        "interpretation": "Fixed-input module error/dtype diagnostics; no action-similarity or task-success claim. Nonfinite outputs reject this precision cohort.",
+        "planner_action_max_abs_error": 0.0,
+        "reference_precision": "strict_fp32",
+        "status": "complete",
+        "tested_precision": "strict_fp32"
+      },
+      "observation_order": "cycle_in_saved_order_starting_at_zero",
+      "percentile_method": "nearest_rank",
+      "platform": "Linux-5.14.0-570.144.1.el9_6.x86_64-x86_64-with-glibc2.34",
+      "precision": {
+        "autocast_dtype": null,
+        "cudnn_benchmark": false,
+        "name": "strict_fp32",
+        "parameter_dtype": "float32",
+        "tf32_settings": {
+          "api": "allow_tf32",
+          "cudnn_allow_tf32": false,
+          "float32_matmul_precision": "highest",
+          "matmul_allow_tf32": false
+        }
+      },
+      "profile_options": {
+        "capture_calls": 1,
+        "capture_iteration": null,
+        "capture_stage": null,
+        "capture_step": null,
+        "dry_run": false,
+        "eval_mode": true,
+        "event_timing": false,
+        "input_bank": "/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+        "input_count": 64,
+        "input_seed": 1,
+        "measured_calls": 100,
+        "mode": "clean",
+        "ncu_kernel_regex": null,
+        "ncu_launch_count": 200,
+        "output_dir": "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0",
+        "overwrite": false,
+        "power_block_seconds": 10.0,
+        "power_blocks": 3,
+        "power_idle_seconds": 10.0,
+        "power_interval_ms": 100,
+        "power_max_calls": 100000,
+        "precision": "strict_fp32",
+        "profiler_child": false,
+        "t0": false,
+        "warmup_calls": 20
+      },
+      "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+      "requested_configuration": {
+        "action_dim": "???",
+        "action_dims": "???",
+        "batch_size": 256,
+        "bin_size": 0.2,
+        "buffer_size": 1000000,
+        "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "compile": false,
+        "consistency_coef": 20,
+        "data_dir": "???",
+        "discount_denom": 5,
+        "discount_max": 0.995,
+        "discount_min": 0.95,
+        "dropout": 0.01,
+        "enable_wandb": true,
+        "enc_dim": 256,
+        "enc_lr_scale": 0.3,
+        "entropy_coef": 0.0001,
+        "episode_length": "???",
+        "episode_lengths": "???",
+        "episodic": false,
+        "eval_episodes": 10,
+        "eval_freq": 50000,
+        "exp_name": "default",
+        "grad_clip_norm": 20,
+        "horizon": 3,
+        "iterations": 6,
+        "latent_dim": 512,
+        "log_std_max": 2,
+        "log_std_min": -10,
+        "lr": 0.0003,
+        "max_std": 2,
+        "min_std": 0.05,
+        "mlp_dim": 512,
+        "model_size": 5,
+        "mpc": true,
+        "multitask": false,
+        "num_bins": 101,
+        "num_channels": 32,
+        "num_elites": 64,
+        "num_enc_layers": 2,
+        "num_pi_trajs": 24,
+        "num_q": 5,
+        "num_samples": 256,
+        "obs": "state",
+        "obs_shape": "???",
+        "obs_shapes": "???",
+        "reward_coef": 0.1,
+        "rho": 0.5,
+        "save_agent": true,
+        "save_csv": true,
+        "save_video": false,
+        "seed": 1,
+        "seed_steps": "???",
+        "simnorm_dim": 8,
+        "steps": 10000000,
+        "task": "mw-reach",
+        "task_dim": 0,
+        "task_title": "Mw Reach",
+        "tasks": [
+          "mw-reach"
+        ],
+        "tau": 0.01,
+        "temperature": 0.5,
+        "termination_coef": 1,
+        "value_coef": 0.1,
+        "vmax": 10,
+        "vmin": -10,
+        "wandb_entity": "???",
+        "wandb_project": "???",
+        "wandb_silent": false,
+        "work_dir": "/u/mbove/CS598_HSA/hwwm-characterization/logs/mw-reach/1/default"
+      },
+      "requested_iterations": 6,
+      "run_id": "clean_0",
+      "schema_version": 1,
+      "slurm": {
+        "SLURM_CLUSTER_NAME": "delta",
+        "SLURM_CONF": "/var/spool/slurmd/conf-cache/slurm.conf",
+        "SLURM_CPUS_ON_NODE": "4",
+        "SLURM_CPUS_PER_TASK": "4",
+        "SLURM_GPUS_ON_NODE": "1",
+        "SLURM_GPUS_PER_NODE": "1",
+        "SLURM_GTIDS": "0",
+        "SLURM_JOBID": "22994882",
+        "SLURM_JOB_ACCOUNT": "bikd-delta-gpu",
+        "SLURM_JOB_CPUS_PER_NODE": "4",
+        "SLURM_JOB_END_TIME": "1792361831",
+        "SLURM_JOB_GID": "202",
+        "SLURM_JOB_GPUS": "0",
+        "SLURM_JOB_ID": "22994882",
+        "SLURM_JOB_NAME": "reachv2-candidates",
+        "SLURM_JOB_NODELIST": "gpua004",
+        "SLURM_JOB_NUM_NODES": "1",
+        "SLURM_JOB_PARTITION": "gpuA100x4",
+        "SLURM_JOB_QOS": "bikd-delta-gpu-mbove",
+        "SLURM_JOB_START_TIME": "1792360631",
+        "SLURM_JOB_UID": "98276",
+        "SLURM_JOB_USER": "mbove",
+        "SLURM_LOCALID": "0",
+        "SLURM_MEM_PER_NODE": "16384",
+        "SLURM_MPI_TYPE": "cray_shasta",
+        "SLURM_NNODES": "1",
+        "SLURM_NODEID": "0",
+        "SLURM_NODELIST": "gpua004",
+        "SLURM_NPROCS": "1",
+        "SLURM_NTASKS": "1",
+        "SLURM_OOM_KILL_STEP": "0",
+        "SLURM_PRIO_PROCESS": "0",
+        "SLURM_PROCID": "0",
+        "SLURM_SUBMIT_DIR": "/u/mbove/CS598_HSA/hwwm-characterization",
+        "SLURM_SUBMIT_HOST": "dt-login04.delta.ncsa.illinois.edu",
+        "SLURM_TASKS_PER_NODE": "1",
+        "SLURM_TASK_PID": "779269",
+        "SLURM_TOPOLOGY_ADDR": "ss00.ss05.gpua004",
+        "SLURM_TOPOLOGY_ADDR_PATTERN": "switch.switch.node",
+        "SLURM_TRES_PER_TASK": "cpu=4"
+      },
+      "source_sha256": {
+        "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+        "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+        "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+        "tdmpc2/config.yaml": "6faefd9e920df68449edaa4213f807b889a92060451c8eeaa4d283170396d328",
+        "tdmpc2/envs/metaworld.py": "d90a0ad93dd32054c2c9a80569449680905821b7c50a6e530cf5f012f5b8f9f0",
+        "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+        "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+      },
+      "state_policy": "carry",
+      "t0": false,
+      "versions": {
+        "gym": "0.21.0",
+        "gymnasium": "0.29.1",
+        "hydra-core": "1.3.2",
+        "metaworld": "0.1.0",
+        "numpy": "1.26.4",
+        "tensordict": "0.8.3",
+        "torch": "2.7.1"
+      }
+    },
+    "a40": {
+      "allocator_configuration": null,
+      "boundary": "cpu_observation_to_cpu_action",
+      "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+      "checkpoint_sha256": "e8e638d163d67da3d7d28d23efff56d797a0d73a9f7cdb7940493c0db50b9ab7",
+      "compile": false,
+      "config_id": "90bd3d1d048ee3ab",
+      "configuration": {
+        "action_dim": 4,
+        "action_dims": "???",
+        "batch_size": 256,
+        "bin_size": 0.2,
+        "buffer_size": 1000000,
+        "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "compile": false,
+        "consistency_coef": 20,
+        "data_dir": "???",
+        "discount_denom": 5,
+        "discount_max": 0.995,
+        "discount_min": 0.95,
+        "dropout": 0.01,
+        "enable_wandb": true,
+        "enc_dim": 256,
+        "enc_lr_scale": 0.3,
+        "entropy_coef": 0.0001,
+        "episode_length": 100,
+        "episode_lengths": "???",
+        "episodic": false,
+        "eval_episodes": 10,
+        "eval_freq": 50000,
+        "exp_name": "default",
+        "grad_clip_norm": 20,
+        "horizon": 3,
+        "iterations": 6,
+        "latent_dim": 512,
+        "log_std_max": 2,
+        "log_std_min": -10,
+        "lr": 0.0003,
+        "max_std": 2,
+        "min_std": 0.05,
+        "mlp_dim": 512,
+        "model_size": 5,
+        "mpc": true,
+        "multitask": false,
+        "num_bins": 101,
+        "num_channels": 32,
+        "num_elites": 64,
+        "num_enc_layers": 2,
+        "num_pi_trajs": 24,
+        "num_q": 5,
+        "num_samples": 256,
+        "obs": "state",
+        "obs_shape": {
+          "state": [
+            39
+          ]
+        },
+        "obs_shapes": "???",
+        "reward_coef": 0.1,
+        "rho": 0.5,
+        "save_agent": true,
+        "save_csv": true,
+        "save_video": false,
+        "seed": 1,
+        "seed_steps": 1000,
+        "simnorm_dim": 8,
+        "steps": 10000000,
+        "task": "mw-reach",
+        "task_dim": 0,
+        "task_title": "Mw Reach",
+        "tasks": [
+          "mw-reach"
+        ],
+        "tau": 0.01,
+        "temperature": 0.5,
+        "termination_coef": 1,
+        "value_coef": 0.1,
+        "vmax": 10,
+        "vmin": -10,
+        "wandb_entity": "???",
+        "wandb_project": "???",
+        "wandb_silent": false,
+        "work_dir": "/u/mbove/CS598_HSA/hwwm-characterization/logs/mw-reach/1/default"
+      },
+      "cpu": {
+        "affinity": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "logical_count": 64,
+        "torch_interop_threads": 64,
+        "torch_threads": 4
+      },
+      "cuda_version": "12.6",
+      "cudnn_version": 90501,
+      "effective_iterations": 6,
+      "eval_mode": true,
+      "evaluation_seed": 1,
+      "execution_mode": "eager",
+      "git_revision": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
+      "git_status": "",
+      "gpu": {
+        "compute_capability": [
+          8,
+          6
+        ],
+        "cuda_visible_devices": "0",
+        "logical_device": 0,
+        "model": "NVIDIA A40",
+        "nvidia_smi_inventory": [
+          "GPU-8424bc9e-6811-168e-2473-883c4c51b218, NVIDIA A40, 300.00, 595.71.05"
+        ],
+        "total_memory_bytes": 47699722240,
+        "uuid": "8424bc9e-6811-168e-2473-883c4c51b218"
+      },
+      "input_bank": "/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+      "input_collection_seed": 1,
+      "input_fixture": {
+        "architecture": {
+          "enc_dim": 256,
+          "episodic": false,
+          "latent_dim": 512,
+          "mlp_dim": 512,
+          "model_size": 5,
+          "num_bins": 101,
+          "num_channels": 32,
+          "num_enc_layers": 2,
+          "num_q": 5,
+          "obs": "state",
+          "simnorm_dim": 8
+        },
+        "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "checkpoint_sha256": "e8e638d163d67da3d7d28d23efff56d797a0d73a9f7cdb7940493c0db50b9ab7",
+        "collection_configuration": {
+          "action_dim": 4,
+          "action_dims": "???",
+          "batch_size": 256,
+          "bin_size": 0.2,
+          "buffer_size": 1000000,
+          "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+          "compile": false,
+          "consistency_coef": 20,
+          "data_dir": "???",
+          "discount_denom": 5,
+          "discount_max": 0.995,
+          "discount_min": 0.95,
+          "dropout": 0.01,
+          "enable_wandb": true,
+          "enc_dim": 256,
+          "enc_lr_scale": 0.3,
+          "entropy_coef": 0.0001,
+          "episode_length": 100,
+          "episode_lengths": "???",
+          "episodic": false,
+          "eval_episodes": 10,
+          "eval_freq": 50000,
+          "exp_name": "default",
+          "grad_clip_norm": 20,
+          "horizon": 3,
+          "iterations": 6,
+          "latent_dim": 512,
+          "log_std_max": 2,
+          "log_std_min": -10,
+          "lr": 0.0003,
+          "max_std": 2,
+          "min_std": 0.05,
+          "mlp_dim": 512,
+          "model_size": 5,
+          "mpc": true,
+          "multitask": false,
+          "num_bins": 101,
+          "num_channels": 32,
+          "num_elites": 64,
+          "num_enc_layers": 2,
+          "num_pi_trajs": 24,
+          "num_q": 5,
+          "num_samples": 512,
+          "obs": "state",
+          "obs_shape": {
+            "state": [
+              39
+            ]
+          },
+          "obs_shapes": "???",
+          "reward_coef": 0.1,
+          "rho": 0.5,
+          "save_agent": true,
+          "save_csv": true,
+          "save_video": false,
+          "seed": 1,
+          "seed_steps": 1000,
+          "simnorm_dim": 8,
+          "steps": 10000000,
+          "task": "mw-reach",
+          "task_dim": 0,
+          "task_title": "Mw Reach",
+          "tasks": [
+            "mw-reach"
+          ],
+          "tau": 0.01,
+          "temperature": 0.5,
+          "termination_coef": 1,
+          "value_coef": 0.1,
+          "vmax": 10,
+          "vmin": -10,
+          "wandb_entity": "???",
+          "wandb_project": "???",
+          "wandb_silent": false,
+          "work_dir": "/u/mbove/CS598_HSA/tdmpc2/tdmpc2/logs/mw-reach/1/default"
+        },
+        "collection_policy": "original agent.act eval_mode=true strict_fp32 compile=false",
+        "collection_seed": 1,
+        "compile": false,
+        "count": 64,
+        "environment": {
+          "action_dim": 4,
+          "action_repeat": 2,
+          "action_repeat_source": "local envs/metaworld.py MetaWorldWrapper.step",
+          "episode_length": 100,
+          "obs_shape": {
+            "state": [
+              39
+            ]
+          },
+          "timeout_steps": 100
+        },
+        "execution_mode": "eager",
+        "file_sha256": "6c414a5fbce473ed2acaf092b9498af0d1da7f8477da6a4f2bb524cb27b8fc59",
+        "git_revision": "e9f59321933cbc8e11a002b842adc7d4ffae8ff1",
+        "git_status": " M tdmpc2/config.yaml\n M tdmpc2/envs/metaworld.py\n?? benchmark_results/\n?? checkpoints/\n?? tdmpc2/README.md\n?? tdmpc2/analyze_planner_profiles.py\n?? tdmpc2/benchmark_reach.py\n?? tdmpc2/core.nano.1791183554.98276.817920.gpua027.delta.ncsa.illinois.edu\n?? tdmpc2/evaluate_latency.py\n?? tdmpc2/output.txt\n?? tdmpc2/plot_reach_latency.py\n?? tdmpc2/profile_planner.py\n?? tdmpc2/profiling/\n?? tdmpc2/run_benchmarks.sh\n?? tdmpc2/run_planner_sweep.py\n?? tdmpc2/run_reach_all.slurm\n?? tdmpc2/run_tdmpc2_benchmarks.py",
+        "input_kind": "real_environment_trajectory",
+        "obs": "state",
+        "observation_content_sha256": "f090661a0e917fd77543fdc9afd337b09104ad2ccd6e8e4a553dcb0afcdaac6c",
+        "observation_dtype": "torch.float32",
+        "observation_order": [
+          {
+            "episode": 0,
+            "input_id": 0,
+            "step": 0,
+            "t0": true
+          },
+          {
+            "episode": 0,
+            "input_id": 1,
+            "step": 1,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 2,
+            "step": 2,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 3,
+            "step": 3,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 4,
+            "step": 4,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 5,
+            "step": 5,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 6,
+            "step": 6,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 7,
+            "step": 7,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 8,
+            "step": 8,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 9,
+            "step": 9,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 10,
+            "step": 10,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 11,
+            "step": 11,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 12,
+            "step": 12,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 13,
+            "step": 13,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 14,
+            "step": 14,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 15,
+            "step": 15,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 16,
+            "step": 16,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 17,
+            "step": 17,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 18,
+            "step": 18,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 19,
+            "step": 19,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 20,
+            "step": 20,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 21,
+            "step": 21,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 22,
+            "step": 22,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 23,
+            "step": 23,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 24,
+            "step": 24,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 25,
+            "step": 25,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 26,
+            "step": 26,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 27,
+            "step": 27,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 28,
+            "step": 28,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 29,
+            "step": 29,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 30,
+            "step": 30,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 31,
+            "step": 31,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 32,
+            "step": 32,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 33,
+            "step": 33,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 34,
+            "step": 34,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 35,
+            "step": 35,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 36,
+            "step": 36,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 37,
+            "step": 37,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 38,
+            "step": 38,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 39,
+            "step": 39,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 40,
+            "step": 40,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 41,
+            "step": 41,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 42,
+            "step": 42,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 43,
+            "step": 43,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 44,
+            "step": 44,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 45,
+            "step": 45,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 46,
+            "step": 46,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 47,
+            "step": 47,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 48,
+            "step": 48,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 49,
+            "step": 49,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 50,
+            "step": 50,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 51,
+            "step": 51,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 52,
+            "step": 52,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 53,
+            "step": 53,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 54,
+            "step": 54,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 55,
+            "step": 55,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 56,
+            "step": 56,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 57,
+            "step": 57,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 58,
+            "step": 58,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 59,
+            "step": 59,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 60,
+            "step": 60,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 61,
+            "step": 61,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 62,
+            "step": 62,
+            "t0": false
+          },
+          {
+            "episode": 0,
+            "input_id": 63,
+            "step": 63,
+            "t0": false
+          }
+        ],
+        "observation_shape": [
+          39
+        ],
+        "schema_version": 1,
+        "source_sha256": {
+          "tdmpc2/README.md": "3ac052ff0daa542fc9a506ea7f9b5dd737853aa66eb168853305533073c10489",
+          "tdmpc2/analyze_planner_profiles.py": "f1a4d47ffc0edf80a8b824dc861b0a94bf996698f99505300c62a0dee8f2038f",
+          "tdmpc2/benchmark_reach.py": "60be60e8753d4c0f0d34a16e9ef79654994c71bad15c469335f8ce808fc41c0a",
+          "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+          "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+          "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+          "tdmpc2/config.yaml": "d04eaad63058154a337d51f06b631b63ad77574e9d6d053b7d3f73221c97fed8",
+          "tdmpc2/core.nano.1791183554.98276.817920.gpua027.delta.ncsa.illinois.edu": "8c78813c70afbd7023e0d5e22f522aa3043a077ea4e44d93ee62a0769451017c",
+          "tdmpc2/envs/metaworld.py": "d40f1ed210129e7236d08735060e1b923add14a1a10524b8f324bbe20afaa209",
+          "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+          "tdmpc2/evaluate_latency.py": "f777bb48f6f959221a3f3bca2c1e13e9134b1027f3f2394d21f7f8d91ed09acd",
+          "tdmpc2/output.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tdmpc2/plot_reach_latency.py": "548a8b7012eff9387fcc700b24237d6305056c9f7e50ab5e7f0b078f996f7350",
+          "tdmpc2/profile_planner.py": "d47303dce56fa9fc18990c1114d5486ba8dcf035b2f23acacddf55a1eb847265",
+          "tdmpc2/profiling/__init__.py": "342163b65fb3b1dd11a06077e695699743e5e94e2166a7a87d800df6ccb44684",
+          "tdmpc2/profiling/analysis.py": "389a388cef9ba6b3c4f1e7f9ec851c684c7c4942169da88c0caa47d81a46bc8a",
+          "tdmpc2/profiling/collector.py": "7ecc03e44fc9ec21d144b7c90c02032070421f3e1cbc6b53ac6f1facca0d26f2",
+          "tdmpc2/profiling/common.py": "bfe5f4e64b1224782908a7bd883725401fe1d6f804e334899a327d708201d112",
+          "tdmpc2/profiling/power.py": "f9ece30c604cc9c9836c6d66b58d1736e33c123df0bf530d604622220f42ddf7",
+          "tdmpc2/profiling/profilers.py": "c62f4870775bae2182027ca828ff1da201b7ddb2d4b96b30e79c2998745f5b7a",
+          "tdmpc2/profiling/runtime.py": "bcca8892812d433de724089ed8ff8aa8bde6ba397ad29fec5b210f3e9dc91ba0",
+          "tdmpc2/profiling/stages.py": "95c51a7901a1a8514106c9cfbf7e1ad3bec25cd60b4593dda8a40b68b4532bf4",
+          "tdmpc2/run_benchmarks.sh": "8042398776d123a935cb3921c9467ec48c49f6e5941426ff167d8f0e75d981fa",
+          "tdmpc2/run_planner_sweep.py": "32dd4b38fbee78ab937ef50fb9ad57db7f6c2eafa7b1316fc42144fcc0291e82",
+          "tdmpc2/run_reach_all.slurm": "6c54ab0ea3ccf6220089332d6e084ee6cee61e7f20c7734f810042b043314a34",
+          "tdmpc2/run_tdmpc2_benchmarks.py": "a42eda5d0bdfc720c8c25922d7ff5ec05a7396914f14a66c43d793b940725abb",
+          "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+        },
+        "task": "mw-reach"
+      },
+      "input_sha256": "6c414a5fbce473ed2acaf092b9498af0d1da7f8477da6a4f2bb524cb27b8fc59",
+      "launch_command": [
+        "/u/mbove/CS598_HSA/hwwm-characterization/profiling/tdmpc2/reachv2/profile_planner.py",
+        "task=mw-reach",
+        "model_size=5",
+        "compile=false",
+        "save_video=false",
+        "seed=1",
+        "iterations=6",
+        "horizon=3",
+        "num_pi_trajs=24",
+        "num_elites=64",
+        "checkpoint=/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "+profile_input_bank=/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+        "+profile_precision=strict_fp32",
+        "+profile_warmup_calls=20",
+        "hydra.run.dir=.",
+        "hydra.output_subdir=null",
+        "hydra/job_logging=disabled",
+        "hydra/hydra_logging=disabled",
+        "num_samples=256",
+        "+profile_mode=clean",
+        "+profile_output_dir=/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0",
+        "+profile_measured_calls=100",
+        "hydra/launcher=basic",
+        "hydra.job.chdir=false"
+      ],
+      "memory_post_load": {
+        "allocated_bytes": 31448576,
+        "cpu_peak_rss_bytes": 772796416,
+        "cpu_rss_scope": "process_lifetime_high_water_mark",
+        "reserved_bytes": 96468992
+      },
+      "memory_post_warmup": {
+        "allocated_bytes": 39968256,
+        "cpu_peak_rss_bytes": 1330896896,
+        "cpu_rss_scope": "process_lifetime_high_water_mark",
+        "reserved_bytes": 98566144
+      },
+      "numerical_validation": {
+        "compile": false,
+        "components": [
+          {
+            "actual_dtype": "torch.float32",
+            "component": "encode",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              1,
+              512
+            ],
+            "tensor": "output"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "dynamics",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              512
+            ],
+            "tensor": "output"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "reward_logits",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              101
+            ],
+            "tensor": "output"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              4
+            ],
+            "tensor": "output.0"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              4
+            ],
+            "tensor": "output.1.mean"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              4
+            ],
+            "tensor": "output.1.log_std"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [],
+            "tensor": "output.1.action_prob"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              1
+            ],
+            "tensor": "output.1.entropy"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "policy",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              1
+            ],
+            "tensor": "output.1.scaled_entropy"
+          },
+          {
+            "actual_dtype": "torch.float32",
+            "component": "terminal_q",
+            "finite": true,
+            "max_abs_error": 0.0,
+            "max_rel_error_floor_1e_6": 0.0,
+            "reference_dtype": "torch.float32",
+            "rms_error": 0.0,
+            "shape": [
+              256,
+              1
+            ],
+            "tensor": "output"
+          }
+        ],
+        "finite": true,
+        "interpretation": "Fixed-input module error/dtype diagnostics; no action-similarity or task-success claim. Nonfinite outputs reject this precision cohort.",
+        "planner_action_max_abs_error": 0.0,
+        "reference_precision": "strict_fp32",
+        "status": "complete",
+        "tested_precision": "strict_fp32"
+      },
+      "observation_order": "cycle_in_saved_order_starting_at_zero",
+      "percentile_method": "nearest_rank",
+      "platform": "Linux-5.14.0-570.144.1.el9_6.x86_64-x86_64-with-glibc2.34",
+      "precision": {
+        "autocast_dtype": null,
+        "cudnn_benchmark": false,
+        "name": "strict_fp32",
+        "parameter_dtype": "float32",
+        "tf32_settings": {
+          "api": "allow_tf32",
+          "cudnn_allow_tf32": false,
+          "float32_matmul_precision": "highest",
+          "matmul_allow_tf32": false
+        }
+      },
+      "profile_options": {
+        "capture_calls": 1,
+        "capture_iteration": null,
+        "capture_stage": null,
+        "capture_step": null,
+        "dry_run": false,
+        "eval_mode": true,
+        "event_timing": false,
+        "input_bank": "/u/mbove/CS598_HSA/tdmpc2/benchmark_results/tdmpc2_characterization/inputs/reach.pt",
+        "input_count": 64,
+        "input_seed": 1,
+        "measured_calls": 100,
+        "mode": "clean",
+        "ncu_kernel_regex": null,
+        "ncu_launch_count": 200,
+        "output_dir": "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0",
+        "overwrite": false,
+        "power_block_seconds": 10.0,
+        "power_blocks": 3,
+        "power_idle_seconds": 10.0,
+        "power_interval_ms": 100,
+        "power_max_calls": 100000,
+        "precision": "strict_fp32",
+        "profiler_child": false,
+        "t0": false,
+        "warmup_calls": 20
+      },
+      "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+      "requested_configuration": {
+        "action_dim": "???",
+        "action_dims": "???",
+        "batch_size": 256,
+        "bin_size": 0.2,
+        "buffer_size": 1000000,
+        "checkpoint": "/u/mbove/CS598_HSA/tdmpc2/checkpoints/mw-reach-1.pt",
+        "compile": false,
+        "consistency_coef": 20,
+        "data_dir": "???",
+        "discount_denom": 5,
+        "discount_max": 0.995,
+        "discount_min": 0.95,
+        "dropout": 0.01,
+        "enable_wandb": true,
+        "enc_dim": 256,
+        "enc_lr_scale": 0.3,
+        "entropy_coef": 0.0001,
+        "episode_length": "???",
+        "episode_lengths": "???",
+        "episodic": false,
+        "eval_episodes": 10,
+        "eval_freq": 50000,
+        "exp_name": "default",
+        "grad_clip_norm": 20,
+        "horizon": 3,
+        "iterations": 6,
+        "latent_dim": 512,
+        "log_std_max": 2,
+        "log_std_min": -10,
+        "lr": 0.0003,
+        "max_std": 2,
+        "min_std": 0.05,
+        "mlp_dim": 512,
+        "model_size": 5,
+        "mpc": true,
+        "multitask": false,
+        "num_bins": 101,
+        "num_channels": 32,
+        "num_elites": 64,
+        "num_enc_layers": 2,
+        "num_pi_trajs": 24,
+        "num_q": 5,
+        "num_samples": 256,
+        "obs": "state",
+        "obs_shape": "???",
+        "obs_shapes": "???",
+        "reward_coef": 0.1,
+        "rho": 0.5,
+        "save_agent": true,
+        "save_csv": true,
+        "save_video": false,
+        "seed": 1,
+        "seed_steps": "???",
+        "simnorm_dim": 8,
+        "steps": 10000000,
+        "task": "mw-reach",
+        "task_dim": 0,
+        "task_title": "Mw Reach",
+        "tasks": [
+          "mw-reach"
+        ],
+        "tau": 0.01,
+        "temperature": 0.5,
+        "termination_coef": 1,
+        "value_coef": 0.1,
+        "vmax": 10,
+        "vmin": -10,
+        "wandb_entity": "???",
+        "wandb_project": "???",
+        "wandb_silent": false,
+        "work_dir": "/u/mbove/CS598_HSA/hwwm-characterization/logs/mw-reach/1/default"
+      },
+      "requested_iterations": 6,
+      "run_id": "clean_0",
+      "schema_version": 1,
+      "slurm": {
+        "SLURM_CLUSTER_NAME": "delta",
+        "SLURM_CONF": "/var/spool/slurmd/conf-cache/slurm.conf",
+        "SLURM_CPUS_ON_NODE": "4",
+        "SLURM_CPUS_PER_TASK": "4",
+        "SLURM_GPUS_ON_NODE": "1",
+        "SLURM_GPUS_PER_NODE": "1",
+        "SLURM_GTIDS": "0",
+        "SLURM_JOBID": "22994883",
+        "SLURM_JOB_ACCOUNT": "bikd-delta-gpu",
+        "SLURM_JOB_CPUS_PER_NODE": "4",
+        "SLURM_JOB_END_TIME": "1792361831",
+        "SLURM_JOB_GID": "202",
+        "SLURM_JOB_GPUS": "2",
+        "SLURM_JOB_ID": "22994883",
+        "SLURM_JOB_NAME": "reachv2-candidates",
+        "SLURM_JOB_NODELIST": "gpub072",
+        "SLURM_JOB_NUM_NODES": "1",
+        "SLURM_JOB_PARTITION": "gpuA40x4",
+        "SLURM_JOB_QOS": "bikd-delta-gpu-mbove",
+        "SLURM_JOB_START_TIME": "1792360631",
+        "SLURM_JOB_UID": "98276",
+        "SLURM_JOB_USER": "mbove",
+        "SLURM_LOCALID": "0",
+        "SLURM_MEM_PER_NODE": "16384",
+        "SLURM_MPI_TYPE": "cray_shasta",
+        "SLURM_NNODES": "1",
+        "SLURM_NODEID": "0",
+        "SLURM_NODELIST": "gpub072",
+        "SLURM_NPROCS": "1",
+        "SLURM_NTASKS": "1",
+        "SLURM_OOM_KILL_STEP": "0",
+        "SLURM_PRIO_PROCESS": "0",
+        "SLURM_PROCID": "0",
+        "SLURM_SUBMIT_DIR": "/u/mbove/CS598_HSA/hwwm-characterization",
+        "SLURM_SUBMIT_HOST": "dt-login04.delta.ncsa.illinois.edu",
+        "SLURM_TASKS_PER_NODE": "1",
+        "SLURM_TASK_PID": "1971583",
+        "SLURM_TOPOLOGY_ADDR": "ss00.ss11.gpub072",
+        "SLURM_TOPOLOGY_ADDR_PATTERN": "switch.switch.node",
+        "SLURM_TRES_PER_TASK": "cpu=4"
+      },
+      "source_sha256": {
+        "tdmpc2/common/layers.py": "3f453053f3a5abf459667b5270e4bd6c564d40966afd2b9e3510368857628696",
+        "tdmpc2/common/parser.py": "fad3282dc4f1a655dd988e91b52e634b1052d41b660fd1ee044fdf80cf8ad22b",
+        "tdmpc2/common/world_model.py": "55b85a9481d131b6b42265e15ece17bcc05f4ddf83dfd12c5be74e3a04f0d737",
+        "tdmpc2/config.yaml": "6faefd9e920df68449edaa4213f807b889a92060451c8eeaa4d283170396d328",
+        "tdmpc2/envs/metaworld.py": "d90a0ad93dd32054c2c9a80569449680905821b7c50a6e530cf5f012f5b8f9f0",
+        "tdmpc2/envs/wrappers/tensor.py": "8b0a3a667f2aafab3aaa4affbd56652361c0a75ad143cc8bd70dfcb1f95def6b",
+        "tdmpc2/tdmpc2.py": "de4531ce18fc1dd459f91a664c011a2db14324d34d1fc7b52e058db050c07ab8"
+      },
+      "state_policy": "carry",
+      "t0": false,
+      "versions": {
+        "gym": "0.21.0",
+        "gymnasium": "0.29.1",
+        "hydra-core": "1.3.2",
+        "metaworld": "0.1.0",
+        "numpy": "1.26.4",
+        "tensordict": "0.8.3",
+        "torch": "2.7.1"
+      }
+    }
+  },
+  "horizon": 3,
+  "horizon_semantics": "latent transitions per candidate",
+  "iterations_executed": 6,
+  "iterations_requested": 6,
+  "launch_script": "profiling/tdmpc2/reachv2/candidate_capture.sbatch",
+  "nsys_calls_per_configuration": 3,
+  "num_elites": 64,
+  "num_environments": 1,
+  "num_pi_trajs": 24,
+  "num_samples": [
+    256,
+    512,
+    1024
+  ],
+  "ordering": "Clean and stage blocks rotate N order 256/512/1024,512/1024/256,1024/256/512",
+  "per_run_capture_metadata": "Every mode stores metadata.json and summary.json; per-device source_hashes.json and phases.json preserve capture-time modified source hashes and exact commands.",
+  "precision": "strict_fp32",
+  "quality": "not evaluated in this follow-up",
+  "raw_hashes": {
+    "results/tdmpc2/reachv2/candidate-scaling/a100-22994882.out": "19f28bbdabe3cf684ed697f01f09917afc14390ad73b5650f2c632da3b563698",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/allocation.json": "238a58a97236c0000cd6ba4bf85b9c93694c3594f5a775775748121f68ea3822",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/lscpu.txt": "1fdef0d1081a8b77dceec46b82c80c26c2ae963ef0a2d3abbbd44b90427ff5bc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_0.log": "e7440d02d27a71f43fa1b311676c4c31ab00f598eb3a34d49f07d033694c901a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_0/calls.csv": "cab7c1ab11d47e654b4e6556f788a9818302cc3e6258fc2dec8238b39e671a56",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_0/cold_start.json": "7f4c5d450acf33f906dbed9b5b9b40d9623961b9824d626509190b4a0a84aee9",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_0/metadata.json": "d52b84ca7a65297f78ed4f260b777af0cf4397a3e7ac3a9877394d58536f3a1f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_0/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_0/summary.json": "b7c21b77e688825cc12d4a61554c46711855fc44430d7152519a2a79acc9c9fe",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_1.log": "5247de0c6ddedf7e6275d7a759b49891676dea812f9df0a68ef801b247b66ddc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_1/calls.csv": "761315a6384fff4ee1dfc2e54e9152eaa3905003c6b2df237e575abebfdd4ba0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_1/cold_start.json": "43a5364f092c963cd4fe8d5e714d75b97b65e3730343636b95ea0c7f599f0ba1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_1/metadata.json": "90170d6f16b7bf505955bffe632180f1d25189ffcc95dfa6ac11952ac0cc17a9",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_1/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_1/summary.json": "2a754824ff4d9fc731dd65116f52865adfdc9cd7ef249f4d34584a6d3931ac31",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_2.log": "d1b37104ec4c5ef22cbff2f49ebc4afc7ad3ebf4ae1481162dceb6a6a5678d82",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_2/calls.csv": "e6f2c6b3de7854ee223276f8220467465e73298efe2eada50e1aa7baaa1beea3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_2/cold_start.json": "5f4f24a5f17f1026fea29582b86fe068edb454db05cb3ba01fcad44a421a4fb2",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_2/metadata.json": "e60eb6e61cbfdb13f5cc4605b22d644d602ee25cb327c3f9c8fe7fe80e3ad824",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_2/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/clean_2/summary.json": "e01e90d0976623ba617a51dde897e54899d9957ba5e73eee1663e535d96f0010",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory.log": "6ab2eb6478bdbf59a702bce0d4681f17e500daeb6d573bf74232e909fcac11b6",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory/cold_start.json": "38cdc8d1871c8b48e197f4ce484681df420f2bd0411e98c6ccc2c354307f5a19",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory/memory.json": "5db7235c832e6aa0d582de866fb5ec3eb5a6af9e6805dea6b7131a24678ba4d2",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory/memory_calls.csv": "3c812dac4c9ccbec7e6981e17f201602448730cce5e9583b81de071eca407f29",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory/metadata.json": "13ba02ebab08381372cca152814a395e3adc8faf5bfe76fc5d76f778d3f1e669",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/memory/summary.json": "052d92359fe2e1b560ac1ff8001b58ea248c22ec2d23a8449bfaf020290948d4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys.log": "2fdffca299979a7bb4e65c46ac6058cc8dbd0c842da339054038f5e785abe6cd",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/capture.nsys-rep": "e0ea5ee596c4a68ca6bc60ba6679c8965d534d2f5e3c2737f8f42b01484c955d",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/capture.sqlite": "b2689cbeb34ccbad0cd6441640413e1df472059258dabe9b74870948942aa2a8",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/capture_calls.csv": "87a3795d475264fc7c9c32a1c7d63a0aaa305e7b5e47ecbe3f22684609de86c9",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/capture_stages.csv": "2083f9d7aec69a9435237f50fc05c3ebce46a7391dd405d1480fd4324c0ecec3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/capture_summary.json": "8cf2d44300b6a6797e189a6ab7880873693625bc50dc8256ab9083d08f3959da",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/capture_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/cold_start.json": "05eccaaca184e8a45fb1fee1bef52457c7b421dc6232bf0f89a34b97e8061d45",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/dry_run.json": "8b65a371b9d960ceb7f016abc12c968f94644d7fc39181a21eb8fb54b21bbc1a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/metadata.json": "52fe380c2fdc905f0c2d3655fef80d23cd0d6e5d605b45053b20a8bd7a4744e0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_api_stats.csv": "52f1b234993109dc481d51cf22d2559d2767f35d81f8191e019bd539f3e942cf",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_api_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_copy_stats.csv": "b46afd7f202401beaaeceff6f0d358cbabdd89f121bfc15de8781b51523c8eb9",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_copy_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_export.csv": "74e945272f99f356da84e06337f0a09f328e33d4cb113be8e9cdf9c9d27fe71f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_export.stderr.log": "bf337555c08b0328fe6c451394af14c27aed740841cf774137f2cb4309c54116",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_kernel_stats.csv": "92e4946c16e4d0ce4273d09774b1b6c42e4dda0787e492bba3c5dad86d95ddc5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/nsys_kernel_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/profiler_discovery.json": "065e072c1c6c2881b23099bbdb785816260b362769020eb1afb197127746b030",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/profiler_exports.json": "8d92991546241998ecd57ee64396465befa180f57b704934181bd93dc415141d",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/profiler_setup.json": "73b289bc73f7dc4c0442c9ce3ff870fbd7c085d61fe889c88b0a5eceb5cbc1d6",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/profiler_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/profiler_stdout.log": "2586b397f981875246e84e5310ef589e56f0c5bf1d9a10ae75ccc1b34dfd10e7",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/nsys/summary.json": "803e093bab88251c77d4df69c18a9024b0c9ccfbcacc419ad07be9c5fd16c9f4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes.log": "43d0c8bf970555673788d107478cc0bddf4114611fef2cc96707e109eee8c142",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes/cold_start.json": "c9d6321b633d852b8b650f522a3ea87c23bf25efe80c8ab4f61891708a7cec18",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes/metadata.json": "971195bd844b0594e901e54329f20b7784fb8ecb17ffa94b751337c5f0a1d606",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes/operators.csv": "a7bb026782dfa0c3d1b7847b4dcd16e535ebd9551848ecdae3b198e1a9bc8050",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes/summary.json": "68721997f5a55cd77983306c6dc1c663ddcd08b7afb50b9ba205b42dd712c92e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/shapes/trace.json": "24f64fcdb13ce407d066e04030f3aadb70f84b45ad8a47383a411473d7848fb1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0.log": "53c7307a1114d811adc858753474e3c434e01dbb9bc130ff11a36f3078180c64",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/cold_start.json": "e3aeae39c7199b63340109eddeeb130e70e6a32f95d4dfac32ab93fa6452e1a3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/metadata.json": "c2fb227d8a6bf11d6c7e33f77242dfbcb7de981bc8ac406d90725cfd479960bd",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/stage_calls.csv": "47509d464b1553ed7122b7865ac9068da5e6741b22b902093d196d823398a88e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/stages.csv": "2d36f13c06b75c027fe432408353422487fa16b4a64b3e0c11fe7a1ccadbd7e1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/stages_summary.json": "b606898c72c76d7a3d9bc7bf0e38f6a0e2ec505e544d7af71aa235adeba524cc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_0/summary.json": "ca07eef29fd2ee17ebb3bdc7e75466cdfdc95873f56d1d412b16954d79b444d3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1.log": "da4b699ed33ab355109c06f7dc742ce1b50e8b571a63a38e5594cf062970ddc0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/cold_start.json": "cc18e3eb385f3695189316409e440e193559a677af97ec10e0bd12851db7d8f6",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/metadata.json": "38b62e83762d66e8cd404382890063ed7be471df6ffdc5315cffc29b2cb3a2ce",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/stage_calls.csv": "9b25a6bbfab42863a0a2eed82f74265773213aab63102fc38d5a0a906a0df5e5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/stages.csv": "9253c4957d66c8e03158af88f1d109fc47199cd60f030c92c6acd7cfac744b8a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/stages_summary.json": "bc90d2ccc6dd92928b43563fada32849a8be1df6a184ed3b3252641f3adf4501",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_1/summary.json": "414d335dc9e61cdf3f8b52095bccaa61874f824e147725bb21ed085f23f8cf78",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2.log": "8bc29ec654365ea3b20e32bc85f8ebc4844228869f9eebc1f25a2c56d799daa2",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/cold_start.json": "28491c2dcbb997f062e26ceae7d1fd22c98aac59078cfcd096920eafb44682af",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/metadata.json": "7b34ac0508ba73a906999014cc6d45cc39ec6c64e275e5914666363cc841ab0d",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/stage_calls.csv": "50cddedbe2ce410dd97fde4ff81fb0ea1b191eaea286ccabd3d819563aad5808",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/stages.csv": "7ea4a168493b219ddc532ed625afa732cd38350e55ade19dbe3500acead27dc4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/stages_summary.json": "a9f52aeed3b90837e49ea9977e702158fa2377f7a317445e883a20b8e35547ca",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/stages_2/summary.json": "b0e31b5463e46ce67cfa4291ecae5e736acd55f6ccc77a3f72cf578fc9df329d",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate.log": "b3c57a0e0d4f0cec2e9db564321312ddb1610da1ff589415b7753268c0a90716",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/cold_start.json": "724661f2b3af6e87c5c39ae8175e8270c0ec8bf8691175025c3b4c20dcb59dc4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/metadata.json": "b1550510e9b884928437f759718e0107f911e528b2292bd1537ebba7d23f705a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/summary.json": "cc96e90fa183b79517060f10d6ba0571905b506cebbf141b137f4579ac1e391c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation.json": "d6d0a42d2ab62771c70fb4a4437798b3b0f3c85671b8883d38e9fbe73be7d347",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation_cases/horizon-1/cold_start.json": "e738b5ef689eb3d7d9775b78a9549680c78375f671172d24149367b9880d3c08",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation_cases/horizon-1/metadata.json": "3f64c6d6c8d0b45a60535b6e013348eb6d5b929bb84100354850c1f0be4f4576",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation_cases/horizon-1_num_pi_trajs-0/cold_start.json": "ade14f5fd782a727f65d8f6c3794d562b5c6f59dc0547534f3d9b18c6b3a47c3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation_cases/horizon-1_num_pi_trajs-0/metadata.json": "8b83ccc9936c2f8faafb38cfd400d32edc30df42eea94a403a0b66c72503d537",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation_cases/num_pi_trajs-0/cold_start.json": "a6476ccda2048989a1b12062a7f16afd073168d476120e17f87d0c27a3430723",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n1024/validate/validation_cases/num_pi_trajs-0/metadata.json": "8d4be01f1046a2e3a08ea8f318b7113f78a391697b607642ab2b51abe79c2c3f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0.log": "268bba744c2134f69574837cc5acdaa1f31e675f6ac23d1f0fea76185dac77f6",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0/calls.csv": "adc68ad29c20c0396b5eac3e93a38e9add8b692e2df12d6418f98510b0da5e1f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0/cold_start.json": "063f34c29adec77ba8fddd69ae200c2f9ee6d564c90c6bff361fa57badb324f8",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0/metadata.json": "e9ac6131c7e71ddd0b06e13c3f7d652ff7161574c80a750600afa54ba33afb32",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_0/summary.json": "c0375e6ebb93b9899fda8129c0da20485194caf378af3b3ca67c67fa9bca8018",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_1.log": "078cab56c4c707fcab62e6ab35735f01159110405de69324b368b70619ec99e5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_1/calls.csv": "373ea6fd33a180e1db3b5a5007c6d080381ea19f50a5cfe7c74f6fc19d3b6986",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_1/cold_start.json": "6c32b36d38c943db28c8728e2caba419ef3dfc844160c12ad50b60c56de6c8fd",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_1/metadata.json": "dfa032d886031a2b4c310b8cd1b2f832fd3c6a65317192c6b5eb72c2f5b49f92",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_1/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_1/summary.json": "50ab81f665d804a28c64eb0bba113801e691ca47527c6c07b663a6182cefae8f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_2.log": "af50dc2bb7c8611ccaf73f4a81f3604dcaa2b794fed37dcc511fe1b2f9d884c1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_2/calls.csv": "adf0be95d0039b37ef66536cf2f77e22eb11ae2909a4d9b08289f99866cca279",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_2/cold_start.json": "64005dd55e18611ff553713450f66b1f0a70d78a5f6849d8913658d9bff22bfa",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_2/metadata.json": "954ead978010e50e5f68ed499626ee2a25ca146e0da11b4aa7119e66b5a41a33",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_2/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/clean_2/summary.json": "e6c9e6d2803c9136b49f1ada4788f863c9f2c9413804ca9369f75694b77b9e8e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory.log": "d2489b6f0708a3395c49d957f6fd974bce3265069f8a9ed02094a291188f3f04",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory/cold_start.json": "14d0bed0487df62601bf5dd4b13ce6a0164a0074f099b8b288da924d92c564d4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory/memory.json": "c5e70e21bf1e466f4b5b027db1655fdbd3aa8d53a9a61ebfdd66462d815747f7",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory/memory_calls.csv": "0376df18ffadc8993d157a39544b0f67926c3a8f668a3f0708e1eea5530af915",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory/metadata.json": "bccf13fcaefb90b72bbbd9b4fadd5e555a9c1e6c4ceab7feedeee3721e79f433",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/memory/summary.json": "8b8955559f6a87d24be5dbd17897e7c26098d583e415771d0a31b372c633c4ef",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys.log": "3b86cdec8bef05135db96a92ea8c845c136ba49070a39160d1a254fb6ad2ce8f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/capture.nsys-rep": "794382307edb9c97e79b5b53834bedda169273ca85d061df785302fd00080450",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/capture.sqlite": "16ea1123bded08d55746c740d29a1794cb036ea5e9b5faed84210fe8459b5055",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/capture_calls.csv": "0297a09a38a8c20367e5e6322a6e2eaedc9ccf7c8c0416170e3d814d405099d0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/capture_stages.csv": "d8bf18a1bcf4ff97816789dcefe1bae88b183bb53385e8edd5c6da97a47573e9",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/capture_summary.json": "8cf2d44300b6a6797e189a6ab7880873693625bc50dc8256ab9083d08f3959da",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/capture_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/cold_start.json": "4f32ddb6403460431dd2eb6790804e42b6d6b885eec083b77ee0730422ce1cf7",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/dry_run.json": "b400c601c6aa411e8907fffefc710d08a0f8ff1123c68be0472e2bb2a4858706",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/metadata.json": "3f94df75a0daf66dc67caba7128217f9bed680c8c6081bcdbddf7656cd289734",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_api_stats.csv": "7460ba3172a080d322303351e62d67c3b266e7094b0e6b8135230752c24493fc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_api_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_copy_stats.csv": "0bb75985843a3092da44ae96486b30e4c5f5a45a77b62444ccc6035e4091dd91",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_copy_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_export.csv": "6cb0d9a3e5530c0200bcc9c8a612638c6f9f33c07ad25e0de48fe5d5daa4ee8c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_export.stderr.log": "bf337555c08b0328fe6c451394af14c27aed740841cf774137f2cb4309c54116",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_kernel_stats.csv": "4e12cdf3f54030dabdf58424c0ff8be10ee8f2f0b979bebd58dfcef440451643",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/nsys_kernel_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/profiler_discovery.json": "065e072c1c6c2881b23099bbdb785816260b362769020eb1afb197127746b030",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/profiler_exports.json": "00b4dc5b79d95a73d8e7afc23d805eba1b17b3a323d7f2d79c98710b43911d17",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/profiler_setup.json": "56c41d2d95f7ff9eb90dfeefac13696a9ea0bd608979a72b5815890c34b83953",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/profiler_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/profiler_stdout.log": "b8433a738e11bb02e65614e6eb2c7eb242da9480f05552903be7d485f0356e0a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/nsys/summary.json": "2cf03596a862a337472caa8eaec2accd29880c0fe6000eba5168f900dfb64aa1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes.log": "500afa25d1f75e71aec6544f0d04ec61aad8f66b941fc0db650be574c13f3731",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes/cold_start.json": "a02fa833ccec01f43ba0293286303b810618391642c47d347cc4b12ea930c37b",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes/metadata.json": "ae7f99e786d9f4143d6d3da91c94a0be6fbd9cbcd03142d816f69e7acd215982",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes/operators.csv": "3168564995e9d4d1b9c3bd83bc3d2d5a59055ba58aad6532ce1fa4114cc7e05c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes/summary.json": "11654d2da085b92d363297a2b30508adc642bd949480f217ed7225498dedd6a7",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/shapes/trace.json": "2c80a6e04f3b8b2458c2a3f14456f6e26036fe4db6aa36678b33086d91d1ed75",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0.log": "b58fdbf01f03211fbf84112afa7bb1142835301ea8c806d3eec167f0cd10e110",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/cold_start.json": "b22971b56b349a428c53ebeca42ff60eb71b00be1233b6e3d5df0dc34430dbb1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/metadata.json": "179d624297bc81282598e53556069165c9653d203932949e93178d78c8e3993b",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/stage_calls.csv": "facc42652ba3b258aaf49004221b5ca821be57b2e5bdc69fc1d6cb3416a62e8f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/stages.csv": "9e791337780d2e74e978cc9e4cc1f83a690737fcc4a7b179d4950c356e6ed30f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/stages_summary.json": "aa9bd08e09c1799565b00ca9bff09011ff5f0b72ce830237c21a5fdb671bbad4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_0/summary.json": "46cd2e040150b6233ab1d7ce6f4b066049968fe7cd28e16849ff3ac98dd1a6d7",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1.log": "354a03f2ea82b18fecc19ab8c4dd88220716c67a902510c0978d705b4ceffdc5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/cold_start.json": "72655549dc78d0328185e9fee765ebf2e79c384819c635cb8216476deb7f60ab",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/metadata.json": "53b9dfbb7d8991a41a4872079d28e64639d6b1e80bfa908569157600b0e969ba",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/stage_calls.csv": "b07b42e72336dc428ca1a5598fc2c47674b3915ea31d396ef308a03feb04c865",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/stages.csv": "d780ed44e7384724fd7ba2eebe01420724b42f4f9911491d453fc6d8e7ec591e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/stages_summary.json": "0e2f91e104d1427edf3ca46e1fdb2ec0e0053191e4f9bdada4ec638dddbcbec3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_1/summary.json": "f2411ca19e7c50e628de54183ccab27b4f0be67b486f0af9198f4c083eee53f0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2.log": "68aed0da9366dd4ee059a58f638cb1a3a51f1ceb9b3682475c071dc64a5b05e1",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/cold_start.json": "5dc60da58d752dc62d7f3373a029b21c74f03324aac156c848eaec48cdbbe45c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/metadata.json": "9857d2265b5e9f862adc2b429ee240891ff3c6e9a5f58c7e38ff0b5a1bbbee6c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/stage_calls.csv": "2d3cbf269ca846adff669f0b8162fd59c8bb04d1658ca05e1da8134f2557a6c8",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/stages.csv": "009f0a15e31631ec5b90341cf303eea86215d42be051abd5cd244c2e0c92b08f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/stages_summary.json": "429147bd54a2d1b10feb23b0e7db6c0d9b61c7f82d74cfca05aca8fbdff784e0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/stages_2/summary.json": "2f487e70cd4bda5fac14b38ab96ee5ad1c5b2c90248133febbe818f0e36ddb9c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate.log": "2619ae3ca9c018349b96334f2da64380bf1e622c4d6819e16541f7708f009351",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/cold_start.json": "ca14b91f75b3a171b11372faa2607f47a6088b5b0c306b0ba95350a9bbd07403",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/metadata.json": "8f10225c60a046a8842ffa4d73657c07b60a0d8f89346f24d42cf801e16840d4",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/summary.json": "ad01a6b1bd8271249e613fc8b9c8b27319452e1447987d878f8b7989e6293cbe",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation.json": "d6d0a42d2ab62771c70fb4a4437798b3b0f3c85671b8883d38e9fbe73be7d347",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation_cases/horizon-1/cold_start.json": "cd475e007720ad0da1c013e0698b65472036b83afb14e475e5b405a5cddd604f",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation_cases/horizon-1/metadata.json": "314079f1f55641b75e60bc23c2878329d2d3bff4de874ba3560d9b0d0cf3d9a5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation_cases/horizon-1_num_pi_trajs-0/cold_start.json": "a01577a09757c38dded99184a2dd5ac35cb6369ac56f9cdce7c2448ab4a29250",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation_cases/horizon-1_num_pi_trajs-0/metadata.json": "1c96023bb661c05a7b0595766d35f74256cc780ae3af811e2b83c03f4de37d04",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation_cases/num_pi_trajs-0/cold_start.json": "efed05f404ec91909c4284bcf2e06bf4c464afa0c908b476a300df5feaf765eb",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n256/validate/validation_cases/num_pi_trajs-0/metadata.json": "813c0d065f19272d86a6422a3a45a76130bbde9b7095625e8438060b3f3a1068",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_0.log": "b5498acbbaa681fd7c5be073b4bd74d903d19ce30013ead77e484846baacc365",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_0/calls.csv": "590e0d1e9fc2fe05dfeff6b5f63b99109e5d953656f07b901b488ffb8bc59edf",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_0/cold_start.json": "8ea53818b265a8452a8f80a0f7cd9499c05fb88648860afafd051420492948c5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_0/metadata.json": "8ac540731280b7c57e42175a76e3fdcae880a273ddf4b464717e0a82515f5ee5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_0/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_0/summary.json": "62f76e88d4a804e8d02eb3b4915b4008864d924c8f97dbef8700b354b1a2667e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_1.log": "3a06bffbecfcc4bf4a498cd12d2d3670370a6c52803fc1c0f936d0d7a02a1190",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_1/calls.csv": "65bf9f36569c56cbaa25a9a8bef9cab8ffcc00684dc58716b06020d4bbc804cb",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_1/cold_start.json": "24e017b84d95a815f158dd1c7741a2c1cffbd0866c41fee4a23d26f7ba46bc57",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_1/metadata.json": "bc73046961960fea03d0fc3ea4bc5789aff30391a2860bb46076d93903423a94",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_1/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_1/summary.json": "68b233af834bee6721239432936dc20105f7e03af7bff5918db2f3af23128d3d",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_2.log": "0cccbd8c4c484f597b1ed9c21c3f4dfc67bdf235a02e0b65dbcd8cac26ceb143",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_2/calls.csv": "a6fd15e37ecf49e56cb11c00ebf272aebee0a6364843c6cf131d3fa2a0e845ab",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_2/cold_start.json": "21a525e207feb3513aa3c03aed9563a639464635d86e13c3addf6ea112af00f3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_2/metadata.json": "d05045ad8a9cf93d16f008f830b5b5477b8e7af24c27f22b8c3d7bbe15fb3695",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_2/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/clean_2/summary.json": "0284b53a466c940005dff8e79983b1ae5ee8486f3b51dd64dbf7a4b8666d71e0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory.log": "25b2b074b0947aaf9c9c25ae523e756cf3c78c4b66d033cd5162cf4b076bbbac",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory/cold_start.json": "fc20833efba7a7d68954702d1d0c3338b1336e7be6a540cc11e1b15528359875",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory/memory.json": "683eb2436c35aa957b4222ad09eb8e185c4016d5cea76228333b7cda38f4f930",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory/memory_calls.csv": "45fac1ef1618b749eb037e5ff1b89eacc9d3d6c82302bf2fe24d28c5567afdc5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory/metadata.json": "dd19bd743be4a46d57ccd9fdca5f80523dd89ce757677dc390e2570dbaebafff",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/memory/summary.json": "6e8242390f74e0fea45df77a41bab74ac6ece58674faacad9881d0b4480a8eba",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys.log": "b5afb6447e8dde2bb265a1d439e32b310a02f7f201e4498e734ac58759ae44a0",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture.nsys-rep": "ebab53b5156572338bfd98c8eb28e205bf21c48b503fcb30dd2030cafc302bcc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture.sqlite": "86d27770b053cbf5be03bf82051d61e5b670538df24e26aacc5d868f10a25e4c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture_calls.csv": "4c24457d8b7466c4991de94004bd4efab7351ab52b17b7ae78cc72f953874103",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture_stages.csv": "b7c0f5b4b6af8e204c3d2d84538d5c572bb191bfaa68bc81ce40ac00bfefdf8c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture_summary.json": "8cf2d44300b6a6797e189a6ab7880873693625bc50dc8256ab9083d08f3959da",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/capture_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/cold_start.json": "ee530ead49be22a1cea2a0948dc821dacc8b97859c6dce9548cff315f5b76fb5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/dry_run.json": "6a7c6515332f83b4d33fc122126abdae2ca0aaa7f76c32d0b79b2a69a870f166",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/metadata.json": "7030e6929357e5b3d5e7ce9d72f3432c60f01e4240414f7b4a10cc5a70f53c72",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_api_stats.csv": "6086dcb5fdce41cddbe17bda23d8e7aa66366cbd143abbf3a9cc35dc840f0416",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_api_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_copy_stats.csv": "9191fd4ced41812ddddc53fda6a6ad07a9da26ae25074c47b5dc40a5602aeedc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_copy_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_export.csv": "909abfb802f40bef1d899d21123545cc6fec5365c93ac21267d3cbe6fcfa4373",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_export.stderr.log": "bf337555c08b0328fe6c451394af14c27aed740841cf774137f2cb4309c54116",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_kernel_stats.csv": "8b3346a667d76b3f419caed997bd7a08ca36bffcce780117aeac1c0dc3b0383b",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/nsys_kernel_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/profiler_discovery.json": "065e072c1c6c2881b23099bbdb785816260b362769020eb1afb197127746b030",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/profiler_exports.json": "2a2c65faf07a6d2151aaddeec3837b582653f5056adb1b8164f2db0274f1ac67",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/profiler_setup.json": "ef2a369bdd4fba66abfad74fbe6070332ead53810bac8c9149f53c03fa8d7ceb",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/profiler_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/profiler_stdout.log": "adcbc2dab9bdfb9ca5528c4c365e13ae4f7cb89fe0be29ae806ce309ab884055",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/nsys/summary.json": "4c8cde09c0704f016c809594d483f391e5f5dd800a76aa0709c67a75ba752104",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes.log": "b0b56987a78370e61a179ef62143ff6aa2eecd4922a2dc00389e2418e2dc0d38",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes/cold_start.json": "916e8dcdb6e667600f97ea2878773ad6b79d73be09e8edbf9ba14f8e1a453c6b",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes/metadata.json": "346552e84867fc11d2a020309cedeb1635df14d3e111e0c350f980597f316d30",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes/operators.csv": "21f7c33719e10d1107421ef45c51d001ed75d06835527af8d393b9ea601b05ff",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes/summary.json": "0402b7bc600156e030992a0dff8b5c70ef743dfe019421b059c46a6ecb681336",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/shapes/trace.json": "976ea5a60328d2094087966f5ffc3e81aae600c23816c2a8c5dd92454b5e3df5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0.log": "344de2af2dbed191eafc7572e5a2f15c8671f03f3dc36827e086a5bb5db771ce",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/cold_start.json": "49721599d6f39c8ca4d3f3af4569ff9d6431de0a922bc648a309b3613e9e4043",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/metadata.json": "abafd6142f3a9464a4731d4037822808ed98cadc7c070ef631158de3f48ca521",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/stage_calls.csv": "9aa121775a0f28aa46256bd5b0970e59abcbf24c38572f702f37303f21accd24",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/stages.csv": "78293ca188503098626d467044802b1baa801e444eeac081fee51de814db01f2",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/stages_summary.json": "29f1fd9611dcc2d593fd783c402fbf0c74e40da6bc43ccbaa8a7be3475ec84c8",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_0/summary.json": "dcc2cb6fa387abe26f1aa00670d5bd7cab759529f988d8cdad8e03c791bceefd",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1.log": "a9d88fc54190adfe7bf2459d18782fc9c0a6325c6c45dbe9c1d1f7766c62c7c6",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/cold_start.json": "62c2c9d1a57ce1cf89a4935c3dc62918b6fbbf27825b70cf24bf82b44cc1720c",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/metadata.json": "9731789fc9c8a10a00794fac09181d7eb7d04b156f928bcf336adc4561b4f7d8",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/stage_calls.csv": "ee8bb7623417778ca4f271cddc0af4ff7f7e3d0192152d7401e15e195da46c8a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/stages.csv": "54636622bee1651dd3c0dd043f7c331de41246036a818a02377e004cb1eec064",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/stages_summary.json": "0c60b64d802ae9a9be1711e265ee0e6e612d3e2cd3ffa88519cff76c2ab7a05e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_1/summary.json": "d479e88194fde687ce38c129950aa92e03c2ac5c1c1081eb5dea26eb1c1c4e18",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2.log": "89f6f8d5a06110c437c283b3ddf70b2264d04fdeefbd2321d8d541dd194fa487",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/cold_start.json": "98ecd206adfa0701649a30eb81a1001697e52019bdd793ae54fe764d5cbc0f2e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/metadata.json": "867afc5339f8092f54dde45f3718b2bd31391a43bab6216977d52ba76f60bea8",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/stage_calls.csv": "63b7cbe3f533f2caffb6d2d51eba7cac119a463eb4c5aad6cb255c759fd6c990",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/stages.csv": "5cea19c89d2d87039e15407c136bda01b12ddb51f33724ea626b98660d4b22c5",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/stages_summary.json": "35ef1a91be94349795d523b27568e065156db597f3227c9ea370132b27194086",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/stages_2/summary.json": "9163f567403349451adc11e2800bad336376ac9b6bdd3c3d72b6a709420bc678",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate.log": "5db519e31f788bcce638b059cc6e33d8769ce814720bb80fdb2da1c00d46436b",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/cold_start.json": "05610cb9f351078b10c507358deb38348a18fdd2d5e61f12f87ad592ef3ddb87",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/metadata.json": "5a3aaf59ec68732399c567e65a6159d841de0f4d48028fe4c738d98bab214c1b",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/summary.json": "8ad376a5dfbfb9d334d5213252654f0bbf458ba5f9bfc8de482d80b8dca5dd36",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation.json": "d6d0a42d2ab62771c70fb4a4437798b3b0f3c85671b8883d38e9fbe73be7d347",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation_cases/horizon-1/cold_start.json": "6996d787d203a116c2f53057bea8dc5224906e45b5483ad28cc7f4d1f249402a",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation_cases/horizon-1/metadata.json": "9148c2d1a1e772847dc0ceda43e2cf0a97e102b78e4339d5d0f82dd312b63202",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation_cases/horizon-1_num_pi_trajs-0/cold_start.json": "26cb232b4eeb2ed9374fb073751bd5a02e65f394cc45817a1d348b1729df3306",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation_cases/horizon-1_num_pi_trajs-0/metadata.json": "45b26af21aad67af9a3a6a0f28eaa5494fe98b0463f03017a1aff3f8ac22e230",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation_cases/num_pi_trajs-0/cold_start.json": "2dc0c905254778abad6cb12bfb5f474cdf4e7379c4fa1ea21ab1d698165f02cd",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/n512/validate/validation_cases/num_pi_trajs-0/metadata.json": "75e0c01a5b42354b9b6fcd6f01cfc9425d261dc8172299518c7053b3adce7095",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/nvidia-smi-end.txt": "beec103fe38cd74354fcf3420faa48b4c2cd063792480816446fb0abc0ff4e0e",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/phases.json": "8c1a17d4398ef00aedc18ed04046d214082b4dc2ec405cb205e09d0a8ceaaeda",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/source_hashes.json": "aff755f75a8ea7f7bf93fd385a520e60a98ed1fccca242c6f359589e535a867d",
+    "results/tdmpc2/reachv2/candidate-scaling/a100/workflow.json": "f43076f7f6839e56e24601747e9b7fee78890e9a1214ec9cd9209d2f2640796a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40-22994883.out": "19f28bbdabe3cf684ed697f01f09917afc14390ad73b5650f2c632da3b563698",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/allocation.json": "d0c6b2074c19cc13cfb1fd84e1400c9098714d24cf5c9c1d331347492edafc54",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/lscpu.txt": "bdc95d6579a0913f1929b2514dec0c89dd2b94438851aaac5cbbe4ea6b4b36cc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_0.log": "a62bf9c5a7d55cd12b0b35e352b63e2b56af0397402e52ad3679e584e8a50b45",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_0/calls.csv": "d873357cef22d62943f94cf651f385df473e42c9fb298a865b81b070489c48b2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_0/cold_start.json": "5c5a5c5183d436209bff8a561a05031b32147adbcc18b7ed068c9f0b2875b364",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_0/metadata.json": "b05478cd0a5c7017828731acdebe5c75b37690798a722ebffd1368dbc05ec86b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_0/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_0/summary.json": "0499900267fa2d7bc10b5e41ae34ff3eed3d7624e260935a747b6af7707ce93b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_1.log": "5613d876e08eb084d3542fe526b6af38e8da35722fe707def1652db6dbc88d5e",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_1/calls.csv": "196b0d530d59ac92d3fe0ab5fe86118eddde2d0476447662781613ebbe51ebc2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_1/cold_start.json": "0ba997c06266bc419df1dfb5c578fff61b3256ce83fef25bbda783592b902238",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_1/metadata.json": "1d054583a879ee1a532a1d3d7601dd13a85c5bab2df713ae5aa55814b8540e05",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_1/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_1/summary.json": "36b9d019f7429134ad53d8792f8e660fe8a9d427a7e6c1f498e1cc6a2bcda67f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_2.log": "98a7aaeee6383610e3e0418e2475993c0664a0fbf9703f285487a3cb388bd4dd",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_2/calls.csv": "30f9389e6315327ee948b66c2bcbc8011108ed8f068d33de0e19ed6ba6ed15f0",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_2/cold_start.json": "4a69f64fe4d97a38ea26700906d428e41f4fe0573e5124e5e314cecf4fc3a1ae",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_2/metadata.json": "5f63430fbbdb425f64b89a8299d90cd7ebf55f1e9f747d0eb228cce862b129bd",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_2/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/clean_2/summary.json": "1072503adc6fb1e63348dd55bd2b189c0429d59f3d93886a106327120890fab3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory.log": "360de0749c9f8d983ac2037ac8e624b0da433f5986c5afab2cb3a2558be38b49",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory/cold_start.json": "da865d36602793c6bc8c4ae25f195131c0d1134e6e17fcaf26e966e08d92742a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory/memory.json": "76ccc985e5b771281be23e8f76efd0c1142604cd432b77924c10f5b2ace9badd",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory/memory_calls.csv": "3c812dac4c9ccbec7e6981e17f201602448730cce5e9583b81de071eca407f29",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory/metadata.json": "c4d9af8fe7ed6581b7b8781df3269cdfdee3d96a3ba64e4e94ca174b9847db3c",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/memory/summary.json": "64644d2b96966a9531c6efab36938880d7a4d447de4127d146060536f7f2bb11",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys.log": "d4e3512234404c2ca91c6667f9b7eaadb79974e394a83e1ec4e1dc80f7ceec32",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture.nsys-rep": "d51810728df0e4e305d3382dbafc81588e7e51d18104e3433c2f5def6310ce37",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture.sqlite": "dd4743e8407ce6f848795fde09906cc09b8aaa76a20312a7481bd206cc398f37",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture_calls.csv": "183f57c9be4640cb52d4590d1b4fb7957fcabdf6b8e96e4797ae3219cbb06cd7",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture_stages.csv": "65ea0a3a2041ef18804704f3e23dfeb41d9b7e712498cfacb1f939e7bc5c2f90",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture_summary.json": "8cf2d44300b6a6797e189a6ab7880873693625bc50dc8256ab9083d08f3959da",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/capture_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/cold_start.json": "631bbff7b024cec8e32b01aa99c343ba7d0409494157444cf350693dcf01f748",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/dry_run.json": "6295d4d1b7cd11bdb5accb7bf0d7b0a59c6d6600f3120fd8d779c3b0c77dc2a3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/metadata.json": "00147318d932cc203ab6ef6044b399d2d3900fb5bf0562d9a0f5a951ee985898",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_api_stats.csv": "39e212e7a9c76c03a0e9c88a10208d9b2a7b957f8166e6cbc2d77a3f1b7f19c1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_api_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_copy_stats.csv": "260f169935c59cbaaaa1538350036aa4db5d3fbd08f0dba90b98d56c6557474f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_copy_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_export.csv": "671d6d7d9a23e4f3af62e8ff37a6550c7381b4b9a7b1a7997b7baf95532407d6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_export.stderr.log": "bf337555c08b0328fe6c451394af14c27aed740841cf774137f2cb4309c54116",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_kernel_stats.csv": "288d25e4eb5253d920f7dcde59cfb86f2d5b3920028004d98e15609410ee45e2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/nsys_kernel_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/profiler_discovery.json": "065e072c1c6c2881b23099bbdb785816260b362769020eb1afb197127746b030",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/profiler_exports.json": "ec8d1768f725a8f948e61de21ad2c8beda8ec0d5a8c92c4f31937e44e1e5ee44",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/profiler_setup.json": "98ef3228a7ee76e4a9588168cd992f1ca0049cba49c604eab7d2055ee258d3c3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/profiler_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/profiler_stdout.log": "bee7a3269ded95a3a18fc3e6138b02eb370e2b51110bf94a0e807ee2216bfaa1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/nsys/summary.json": "0b84fa16818a5b45fff205bb66c48d54569cd33956e14d60e2f0caff0427c0eb",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes.log": "a63d4d222a59d8c8e4d941f343ff73d63f15af91ea0537d311617217faa97fb2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes/cold_start.json": "8e956998d54aa691ea797246bbe59e0dbe2f9f15192ea4877af1b22f61c6b92b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes/metadata.json": "4b462392e4561d7a42880607150e9c3f7728a33bec7cc0f7a9a3758305026ea6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes/operators.csv": "82e64953cda4e2ce0cbb9135813d4025fb9539ae8cb77d762f14e48f7083c39b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes/summary.json": "bb4e64707d44e89ee685b6f2b3708576b1caa141edf73084441387b989867444",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/shapes/trace.json": "9ae2ae113ac6a869712059333f4462d6445959f113daf2dff87d0f3fbfefc495",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0.log": "b9371e8d3d94a209b1456252d53f8cc2e8fedd036377de6ac9c3f6c8a18f1aff",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/cold_start.json": "338229d26b56ab09f872c955b318e6dcbd7a288018e0cce7472f14843eb96c95",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/metadata.json": "a8e1c6c59c17e6e84c3776b5faff86c96fef1314fcd1ed5bccb2d66e60fe4607",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/stage_calls.csv": "8cff2a90f98b031dae04af0f53449380bda875cd95a0e20ab372226b955b2ab4",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/stages.csv": "05c0f2de675e56a13d25190bb54adaf5ecf82573deb66ebd39612f7fd2f45e6d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/stages_summary.json": "72960321d1e085c60f53e8f5f6055717ef1741ab0bf9c1f9d3de37cb9823a9f3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_0/summary.json": "5f9f0b4470c0f9ec13a6df87e9da608828f442fdf499248d3ac63b59de52268f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1.log": "ed3eb6e981498c67d95134bd8c7b468240695ec2ed1ee8a5c6cd20db6fc0e3bc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/cold_start.json": "e92e6aa1aab91e925c0ce52492f671934feb315236fad158f610a596248651c4",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/metadata.json": "8e25a1bd3f52fc052a2808e8c9e6e19c503374e7851e93514a794df5d065b8c7",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/stage_calls.csv": "4bc1e539ff5f9ae30322dff431059fd51d70b721415355b14a42a3b9b3623be2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/stages.csv": "9129d1337fe9274f0ac19cfbc035bf59ff94004fedab4101baaf850be9256712",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/stages_summary.json": "c004a13dd190c3f948c4db55d71464d18b47c8d65e42e1240b4b414bcd82c32f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_1/summary.json": "7ca308f02643388cae7264080bee999c7770349e7cc11f8f71c49bc22a461332",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2.log": "d8e08ffb15b155ad8ea36290e08f757abb04207ef7599567a0ec09456e42a37b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/cold_start.json": "cdd2a23057132e0d8fda3066e5791d9c88dc1eb0eab9df499ff5a50aaa7a18b1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/metadata.json": "713d35dc3c2d369e47a6d7c8da212918684fadf55ab491330ba6aa708ecf6c2a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/stage_calls.csv": "b33a817b6b2e50e7c4db7e46a140bc066c6d9689dd29ef061538616c2ab6188a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/stages.csv": "4ab409a9a54269ed5c6593205b39a6fa10c2ff0b076a7b88fe45a11a759740f3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/stages_summary.json": "6ae7759242e18fad259dad1b19b8dec7b0bb7fdc2e81968c7495faf47ead08e1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/stages_2/summary.json": "605b9ce0ff074256dcd914bf6512c3339d0b0132ee87b4fa529746d1fcf25c1e",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate.log": "05f3b310debf56ba2cde3c294b302932352ee0e30cdeb8ae344c41b15b1bf130",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/cold_start.json": "20a3d826745676ebcdfa6e020e2b390971bed8d175879d91641c9d115346ce49",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/metadata.json": "df1d2db50589bb39e09046b8872328ba11dbd20381e786c4dd4af6cc25325f1d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/numerical_validation.json": "d63f3e89bbd03364c9464845b38e4c3a8a4955175f09dd61564fce89f62df488",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/summary.json": "579fb64c7e2d22268699dba1ffd4d5bc57e3bac4fca4a4e1bdaacf42f42ac21f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation.json": "d6d0a42d2ab62771c70fb4a4437798b3b0f3c85671b8883d38e9fbe73be7d347",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation_cases/horizon-1/cold_start.json": "d0236c2d1ebab7e52ad5e7047d5d88aa6a0db3d38ab9298566ba403e5fd5d799",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation_cases/horizon-1/metadata.json": "a2b5971e51a8ede34d1e9af954bffd9abdc9265bb9eedaee8f018578a6af87b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation_cases/horizon-1_num_pi_trajs-0/cold_start.json": "397757fa86c79edcf1bc65c5d6c123568891bbd5e963d2544d8c4d860abd253b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation_cases/horizon-1_num_pi_trajs-0/metadata.json": "92fc0d73a5ff032b033645d3ee7108a7cc03d1b9ab3aeff0b8a4c8594d41330d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation_cases/num_pi_trajs-0/cold_start.json": "8d081930f85d6557a067d14482da8c4be64bde1ee17f9da36c5793c3e47a48db",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n1024/validate/validation_cases/num_pi_trajs-0/metadata.json": "98289cc2a5c2c7e20372f872dbfc2ac537c90d4b7d544967ae8b0f82ad43548c",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0.log": "6a6e7879d7ecd47a03bc3f1064125ca3187e45f58a2b9dc87d38464127d8a64e",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0/calls.csv": "eeffeab5b77f1a455846e9c6bbeb473ead0d8eed6dec4c4296dfb2933b225548",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0/cold_start.json": "ff953451a24945f3be9af2db2007553a13ef5b9ad74837f10e1cd7f63e70fdb7",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0/metadata.json": "39f23da35f7e038fc06ae07f29180efd533a51d0b224a8408dd2941a45c9a23a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_0/summary.json": "e9caf341ad2eb1d151ce673327934692aaf8ced773715f83bee074cc9d500d35",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_1.log": "cd321de8402b40c47f5b8f5427c80f9fbef135e183fda539a4fe11e0707b38b9",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_1/calls.csv": "ca21b4af911e7f4a35e84fd6a24e1df7483bbf1b14d6b3e6a9223e26ad8312f6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_1/cold_start.json": "11c09095c913217f76fb5e17cf501cd799c488eef1c885f187c4fffe00e462aa",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_1/metadata.json": "39eb3692e8dc6536da54272191994500727963312aab7135f6bd40e541916582",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_1/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_1/summary.json": "4a30a377aaa2e921947ba9a3abcbec421f98978f16015dadd042ea9b5bc69d65",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_2.log": "cd4a78ca13d346ac2479315a914971a4fbe064397bb0f54d156001d2031b4d9a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_2/calls.csv": "aaba191c0332bda3a383186476d2c443714a017aadb0eebd194226ac36910666",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_2/cold_start.json": "fa350119ef9c1aaa58462831ba2eaef2f2dc2f20db5e567f8c036513640b0f17",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_2/metadata.json": "f1f9472ac06848e74b86f3f0e2001d78d941dd2aca3c4fd69dc0ecf15e76c555",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_2/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/clean_2/summary.json": "216265e597558a44d2e6bfe9bfb89a39c19805d5baa24097b97b446d622df07e",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory.log": "11722961f1a83f7eda8514b886aad2b748555ba0c4f8d2ee4a69f2342a97d9fb",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory/cold_start.json": "949cc51b819c88ca7a3fda34ccd793d39f0de9498aadce33e14dc5cd8af1bae2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory/memory.json": "b0bb7e7df2c8e1925e9f6d1b2d0905f6008c8f3150d9637e29ec3f01b612b11d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory/memory_calls.csv": "0376df18ffadc8993d157a39544b0f67926c3a8f668a3f0708e1eea5530af915",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory/metadata.json": "d8d7808c46787e172dbc4843da34f0abe8c0314dee0ec717a506bb89340a923a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/memory/summary.json": "1870e37a951b7bfb59d054342325142f0eee4852f2158cc537918f7881426b2b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys.log": "2211f13d9b45c1574bc94660f1b51f0d1bd046c01107434e27ae614b5dd81b03",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/capture.nsys-rep": "bf0492f185a43b687e838f35ab9991bdbd25df93c2582defe0b6e3747acc6d55",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/capture.sqlite": "794bb506d83925b12c5d7950b096b9dc3cfbf3a44b1b09e0c558683c8baa7302",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/capture_calls.csv": "7c3bc929ef2146b3ed62177f73e6b28deeefb19be0dd24eee91a6ddf049185a2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/capture_stages.csv": "72c759925634a2b899c20ac21d988436096490c0e0711a993bad3f3dfa329d8c",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/capture_summary.json": "8cf2d44300b6a6797e189a6ab7880873693625bc50dc8256ab9083d08f3959da",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/capture_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/cold_start.json": "027f94f1e2cd3f7fbcfe19313eb50d6619347945f8b80bd82529f2cbecd91256",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/dry_run.json": "19419bfd78d6e765a89843220c0eb48e8742649cd1c7f81be2ee4bdcca30e9c9",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/metadata.json": "a62a29cef5fa9ce9c603e10652405e7c2f516c4ffd184d41cf8e32f0cc482e8d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_api_stats.csv": "2d9ad7d8833751fc3e1679c50a5620973e68f893652f8680dd95002357eccaea",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_api_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_copy_stats.csv": "d2cea9520a96512a3d2e8628cfc9729f7f4d92e2e8148959999bddf1394c7c9e",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_copy_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_export.csv": "3844b7c57ac239290ab0db5d2a1e10c52951ba4e30f39c6f67f034537aa4c22b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_export.stderr.log": "bf337555c08b0328fe6c451394af14c27aed740841cf774137f2cb4309c54116",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_kernel_stats.csv": "67ba81a490f74c0db9107d74092a3313a0c6ec2e048d5df551bab5d3c9f33dee",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/nsys_kernel_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/profiler_discovery.json": "065e072c1c6c2881b23099bbdb785816260b362769020eb1afb197127746b030",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/profiler_exports.json": "6932641dbf14bc8ab21fea4574f09de0d76e0d5004c163817c70ac60b2d3fb9c",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/profiler_setup.json": "a04c1cd7bf373e8eae32c606263e727a607df4dae3959422a843c9fbb55cf22d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/profiler_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/profiler_stdout.log": "6ba652fb683da338d3e11e1b308b057935264264ceeb0a591e87c70a25ca7708",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/nsys/summary.json": "e54a507e5c4435277ed9be75a5008057441497673b5145a1c60c5fbddabc93ca",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes.log": "a60752f94f5dfbc94ba1c1f9eb2395a3870ac1196a0ec72266afe491677aea8b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes/cold_start.json": "7a0f493792232d730755befaf52c675e1d5fc4bd815d27bb8b55915ae60f4851",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes/metadata.json": "4fc03cfa5677a45e0c5fde2bc64c9432774cbd7d20bba97630d349897e47a054",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes/operators.csv": "14e2fd5fb1bead04ebaa9227c7c54e05eed62bf1dd930c62b4ab2812a18cd9f2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes/summary.json": "0f31b74e30e88feeadba236ef1729ae9ed1517a339807c0d15ba14bfd23d594d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/shapes/trace.json": "eb88b167f019ac0a53c9a3b2a4fe6e7a02814c866e1441ca30d1c133aaf25193",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0.log": "4faa4492ea23bd8ba90b7a710536b60b40cfa7f9798c6dc501dd5d09ae573bf7",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/cold_start.json": "4e895ba1dacbbaae2dc4582b25f58a87de31871cc187054740307fe7f68e28f8",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/metadata.json": "fe3780da3fcf364da398efd2ba40b8b5d31607547bb209820ef199eb5b3e345c",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/stage_calls.csv": "842140a936f8cc1c70f57df1ef4a008ebf7b935ddab1b85c5f29fc98cf303fce",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/stages.csv": "0c2fe8a84f99e18f2bc224f241b9ba1f6dfcccfb85832beeb2709a25d59efdb4",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/stages_summary.json": "24e614dfe8c56ff366de811801c847828820d5188f1d573cc446812448a039fb",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_0/summary.json": "746182855b95c6a02bff7a85445c2bfb3ff189865780ffadbaf767472224c50d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1.log": "1d317972d7b6cb8a124d32a28cfa7af4b7ec1c0ad06f17558502f9bce064f1f5",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/cold_start.json": "46998c2f71129a7a33854cda73c555fbadd950a859edc3ed6894e16da2bfc9d6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/metadata.json": "2b779ffc5fb88d1eff4cba54df1afd68a418200899593bd04f7326f0c08027a9",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/stage_calls.csv": "4e6c9926b735fda20f7a6481e2c8616106ebd51caf6b160b5b7ee945d0596169",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/stages.csv": "fe404d958371f57695a230a7defc4c16594ef9d16c272dfde2ccf6d5d23f9c00",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/stages_summary.json": "ff04efe55f4f6f08611e9dc0966dc72c40f8e02ee3f16824bf88151bc7669756",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_1/summary.json": "774e8c0d65aa6bf26b5b8a5e8b150e41ccb79021f0deeefcdbc6a243d1b04703",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2.log": "d76b55b14ae76365968c19d2a60a975f88658daf6495720b721761a0295d3662",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/cold_start.json": "a4b35ddc80fa450066dd505914725542915ea40532f67db73a9ddf56ba42f937",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/metadata.json": "bc279d487df4869421bebb7e97c0386fb844b82bd30f332aad73dba7e9ac4458",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/stage_calls.csv": "2bc654c3a706e753069d80f91d47912af5868187905f95d975571be76da9a633",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/stages.csv": "f92af6c0189a8dcc064ad02e7cfb8412ed0f83a1ff29495f49782cadde2b79ef",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/stages_summary.json": "f9e00af9eddb3331436b9ee0a16d0b09a7b43e98f8359c3dbbaa19a9aa595b38",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/stages_2/summary.json": "5c936f1733d6618184a6c341016a8a978e32fb9678616e2ccbd8154298081314",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate.log": "1dc87127dd572d7c0171fd8176c0fb6ef7a28224dc5f341ddc05a07e3654a274",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/cold_start.json": "35e6fddd8b0cf2d5571e49741ed6a79a4a25884161e9f0280cf88d75bcc6e819",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/metadata.json": "1eed5ec5ffddc4117b12cad9a9a94ae49b374bafb32f940add0119ec495f285d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/numerical_validation.json": "9b58c804c8f63acdd3fec32d1e89ffd397948068a7c0cb30d0c45e3d80fb0f06",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/summary.json": "bb4ab4e2fed16622ee636f5d44ad873594bea1cab1662f30681e4822ea35bbc1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation.json": "d6d0a42d2ab62771c70fb4a4437798b3b0f3c85671b8883d38e9fbe73be7d347",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation_cases/horizon-1/cold_start.json": "c308a09f8249ff844ddf854ef98b244e8d20b5de04e09bb37e99bedcfee612b6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation_cases/horizon-1/metadata.json": "a5f39d50e32658aaf628233c5d5e19b5f24125e1a78c70926247ecdd0c87545d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation_cases/horizon-1_num_pi_trajs-0/cold_start.json": "486ad0580fbca80492019b8b8559b7caca89e0dbbffdd29872ba0726bae21c52",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation_cases/horizon-1_num_pi_trajs-0/metadata.json": "cb3374372ca2e9558a0621797594c63b6ce8219baaca2e8d86450f6d402ff1c4",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation_cases/num_pi_trajs-0/cold_start.json": "2c9a6bb06f246dc3a7de05cab959753a9a92b3e0137c80b79af71baa2f44b52c",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n256/validate/validation_cases/num_pi_trajs-0/metadata.json": "acffabc0a09830e2da683278b253eb4daef81f5238a6ea049db2b196d80727c4",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_0.log": "a63898ea9d2af115a797ab255f215fa704da629925bee3546ad14585bb424685",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_0/calls.csv": "60d50fb9f24fe5e3ee3a8d0cfafe6fd01fa81662841ae47324d45be0c58cb4e6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_0/cold_start.json": "8532a7518c8175bab7dc2647da240dc48cb86ed4c77b5b6c9184fb680a8ae5ed",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_0/metadata.json": "868297731eccb7c53caacb9d96f37bd6ad5aa8be0bd4f192858a8ab6739f6bd9",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_0/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_0/summary.json": "04db8f5b53599736cea56d07156982b390c96261457d2e39fcd876dc0abe60ef",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_1.log": "f85c1b94f08dc0398053984d72b3eafb67332513144711a10f7fdf9ce93c196f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_1/calls.csv": "c58626859700e978a501c07b7ffb4495a5f6dfaf9201209c2a9e5e10726f267d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_1/cold_start.json": "4c0c08378e6422ab84bb9179cbe80134ba5642ec684f56f101419156342c8c16",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_1/metadata.json": "63d20790c7244786d29cef2d9ef1a0599079982566f44dddc5f824d1d5596936",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_1/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_1/summary.json": "b97f130eb65cb8d1dcd5fdc74f8a2ed0e833de14758605f70c9a20b43aa30c04",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_2.log": "08f7ed4ed14550d3cacb42c71a02a77929d26ffcc8fb96d1bc54f355b331f549",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_2/calls.csv": "f4c4838986a519124bcd7251d893053bd34421e979d2e554fcb066fac9391738",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_2/cold_start.json": "c4106d5e98aa43f39ed6c187d88eb96d92aa71501085c3e256e1fbb3c56cb4f2",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_2/metadata.json": "4dba8aa531fbd153ee536016e667bfd34dc1468f4b258d4139f74a5087df0afe",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_2/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/clean_2/summary.json": "a1c73f9cb5de468464b9e6bc1cc38e2d1993debb01784c59f908758496c73698",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory.log": "f4b68c973731c39bc6efcd5e179be487a7960b0897b00343ffa587da7ce1c9de",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory/cold_start.json": "565d745d9ce52c9364673ded25ef6c468c7d891d33d58b5494d860660c84154b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory/memory.json": "9c35f55775287d6affe6debfe823aef002dbcbfbfc3064df3b9ea3ea89cf3e32",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory/memory_calls.csv": "45fac1ef1618b749eb037e5ff1b89eacc9d3d6c82302bf2fe24d28c5567afdc5",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory/metadata.json": "c1ba05842056872e03158f360774af908e812baba5956ef68f5941f9860d4c01",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/memory/summary.json": "5a5b778d4359d844891aa4de4b2919bd2d5a87a91921d8ad2404402583293cc1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys.log": "f9070e92343eb24a40d9b68dd2561fbfd0ee861c18d10b07b721a86e6985c991",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/capture.nsys-rep": "5c23380af72dedafb520e7f22f5a6bc9899aaa6a9a85097436f8ade3d33183c8",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/capture.sqlite": "d85643e07da8890dac28104e770bae70fa90b0e20b8cf4666d7253c5e379ec60",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/capture_calls.csv": "443e8ca05cbca572e1300482099a573b1c11805dd24fcc2d66badd95c245c005",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/capture_stages.csv": "118ee05715b234596ea47f3b296ea6dc7d2e94e9ac5b04ae784b55d4cb9c532a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/capture_summary.json": "8cf2d44300b6a6797e189a6ab7880873693625bc50dc8256ab9083d08f3959da",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/capture_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/cold_start.json": "5da0ccfb85d58dcd7dce16efb505d0a57730e369ec647090a1b2ac0752115211",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/dry_run.json": "a405bf752fa2fc1176547aebc969f1cc687ecac2259a23fdfeafd9df88b60085",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/metadata.json": "00bd3d94b42e452db01cfe2015cabd0187c86caca74cd79fe241161842212339",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_api_stats.csv": "41a7a140561ea5755490e58cd2c5db3546dbf8ce26049f4ac2128e0bef4455ad",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_api_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_copy_stats.csv": "b56083e7083e81d697bbb932eb621bf1d4d4b959738bbd73088bb2b8da0f2621",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_copy_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_export.csv": "1c6194bad568597cb2794008417eb1221ab4f51adbe5c9551c18129380d1b49b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_export.stderr.log": "bf337555c08b0328fe6c451394af14c27aed740841cf774137f2cb4309c54116",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_kernel_stats.csv": "e948c48a274f0471a791830afcb5051b825735c7f327c90c8e65d14e232d9b19",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/nsys_kernel_stats.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/profiler_discovery.json": "065e072c1c6c2881b23099bbdb785816260b362769020eb1afb197127746b030",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/profiler_exports.json": "206af6c213f846e9701e76ae9b08b10755059c03ce481611aae48be308ea6129",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/profiler_setup.json": "d0629d8921e3a66da3fdb64bcaf89521a5b93e05318e300d90b42eb1a1f49808",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/profiler_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/profiler_stdout.log": "0051814587fc1db3cc2f7b54b30ba43929f1d6753b7c3c0d678be2954b3adff3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/nsys/summary.json": "2b7f9ff472913b1c89cfdb5281f2f3391c4bffffc176b73deac91fb92af5d607",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes.log": "0ad7af72e318d1fa578c5b6ce116daa114c52e1a6207568ca1755f0f811d2057",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes/cold_start.json": "a7eca093e2fa11469ecb6523ca1bc389e8ae34f034bd6cabdccd79213cfd0c9b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes/metadata.json": "ff761cd884f2f055fbe0433f3960746846de467cfb2ac8cd978267251dfc230b",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes/operators.csv": "75836044bbd2f72288d57d94b2d22656f6e6a6f2d57f11ed31f7b0658b3bec34",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes/summary.json": "1c2a412833e0d43482f885c5d2f6c0bae7c20d09c692d70f781b56db30b34c46",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/shapes/trace.json": "2721e5b06e5d026f1e344ae7828798e23581ad993cc6d2689511a4e4c475f103",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0.log": "c3b5e00ff5b6ee1aa31ddb685c7fa118ac19a88274b01bc3275051a24485bd6a",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/cold_start.json": "861fe1bb7bcbc89e3a8da91b0aeb28d68fac167a4751c9f43a4b02e382ba9718",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/metadata.json": "a3f3e69e47c2b7629c73a5f5deaaaf4039cc3bd25bb7145fe095948e3e4249a1",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/stage_calls.csv": "13d3a5c4a24b5cc59eb6050b192b8406c7db60cb6825483cf37b9b93c72499dc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/stages.csv": "f2e6ac01f5b2142ca42271377a9a0ffd47b87d5391e1c4b330c45a4cd0a5a8bf",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/stages_summary.json": "c1e7789fc953676b04d4b4b4598184d08ab0eb99d956aa3dcf4e0624b2e0b40d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_0/summary.json": "fa73b6bf2ff8ba14ecb9e88232777bbcd2ac247c54ce651c728dd75526a62911",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1.log": "579d99b48e2f6af43721333181742209b5eb1f7cc3d5fa4877b812d4b65e2bc3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/cold_start.json": "684c927d8db3bd3e07c8ea71bd191d98367433f5515b13230cf5031862416f0f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/metadata.json": "ecab1e808b283f6957d42e935548973bca99b9c06d7216a8ab8409137430e20d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/stage_calls.csv": "8c54a6610d95517fa7179ea24435501a2990f44238dbb78dafc714de58429167",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/stages.csv": "2daf337c7db118fcaeee07b890815e8fbfa5269b54c55d4acdd712a00a9b3124",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/stages_summary.json": "b59ec2165ef9cf2ae07404995913a3b1f26b9eddcc5eb77bd5b5a805ec2f66f0",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_1/summary.json": "cfef3f8979b029406b270f9b8195f5c89f122157a91815729fa521d469ad0de3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2.log": "f5dee0fa309495dca912531bed731610e16934ee9aff126eb85a8c4228560e43",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/cold_start.json": "373e9cccfa7f1ddc2ea4696102161dbfc40efe109ebdc6be81fbc605b95dd95f",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/metadata.json": "5bd65e0ea8d0543582c1f6ff8556d2788468d153aeaaccd92241784721c93326",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/stage_calls.csv": "a8bc84f6950f30b82ed436383fd51f858f1c1cc35a5433eeab1d7fae7e511ac3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/stage_validation.json": "92053a549c694f42fd675c3563596571b8d0515733aed59cccab3c1ee57fa0b3",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/stages.csv": "37ea09876412cd386efee5fc45d3ab544085767049ccc160d505cddae405c224",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/stages_summary.json": "042325ea448fea0559c5f3f11d7903ff98bc99d4d2d33de5f01c47ef2b955873",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/stages_2/summary.json": "1433896b8a9c6616325bbc265e82a9b0ea915ed6e3535be126bb2fb236c97bca",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate.log": "e223f0f0cd51e9c55adc790fb57cba63edefd467c32f2cb85f05f5eeecd881d5",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/cold_start.json": "026e2eb585aa8c5dec8380661f85155333292b63c8574d49b6da4cbdbfa5cd22",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/metadata.json": "e3ab646c793ad7ae90a04016ec56a0459e529c3461988fe496432cd6841821bf",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/numerical_validation.json": "342cd249e5fe86cf1a3e8d32a6ceafbde89cdfb529902d761943f2969544fccc",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/summary.json": "8c8f36a071a561fde6acb8b92e679e7addc7d6913c34b7fadc2a68da005cb251",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation.json": "d6d0a42d2ab62771c70fb4a4437798b3b0f3c85671b8883d38e9fbe73be7d347",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation_cases/horizon-1/cold_start.json": "68f6b4d18546745a7266edb242cf2f8aa6f0a326979318d92ddb765d318e9841",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation_cases/horizon-1/metadata.json": "55c3178f3f857ccac1f7f599b5694050b46b944aa255485d460625fc27a9d7ec",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation_cases/horizon-1_num_pi_trajs-0/cold_start.json": "26f0d04c960f338e69f61e1382d595454f3e3501748ca2787ee455c2ad15dfbb",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation_cases/horizon-1_num_pi_trajs-0/metadata.json": "897ac02fae1bc6055bb5b7cb06e54384368992d32ff0322db57b97993b2f9a0e",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation_cases/num_pi_trajs-0/cold_start.json": "d97acd221bdd64bb5d2dffac19aad8aa1982368fda8c4b7f73abed7c129d0255",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/n512/validate/validation_cases/num_pi_trajs-0/metadata.json": "c031c256282ec2a2f7ab0efc286c11e87bcea7d347f17329e29217c739086995",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/nvidia-smi-end.txt": "d01a06f188c54e546faf189538d3d8c266d066290df83748beb3a6c63f70e208",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/phases.json": "75c42c15de1b5b881040c82f7c64d7429e724a694c7bcded0692a0ddb6ed71c6",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/source_hashes.json": "aff755f75a8ea7f7bf93fd385a520e60a98ed1fccca242c6f359589e535a867d",
+    "results/tdmpc2/reachv2/candidate-scaling/a40/workflow.json": "3acf6dd16fa972a91547bf436b883a7631ed6b64dfaaac1db24270a1bcbf042e"
+  },
+  "raw_root": "/u/mbove/CS598_HSA/hwwm-characterization/results/tdmpc2/reachv2/candidate-scaling",
+  "seed": 1,
+  "source_revision": "d8e0b3b33aa1d2bc25e212ec715fedaa758af0ab",
+  "stage_blocks": 3,
+  "stage_calls_per_block": 30,
+  "status": "complete",
+  "task": "TD-MPC2 Reach-v2 candidate scaling",
+  "uncertainty": "min/max independent block summaries, not confidence intervals; three Nsight calls share one process",
+  "validation": [
+    {
+      "check": "a100 N=256: 16 native/staged cases",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 0: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 0: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 0: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 0: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 1: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 1: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 1: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 1: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 2: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 2: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 2: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256 block 2: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256: candidate dimension in shape trace",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256: separate memory capture",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256: timeline native/staged equivalence",
+      "passed": true
+    },
+    {
+      "check": "a100 N=256: three mapped timeline calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512: 16 native/staged cases",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 0: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 0: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 0: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 0: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 1: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 1: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 1: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 1: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 2: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 2: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 2: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512 block 2: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512: candidate dimension in shape trace",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512: separate memory capture",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512: timeline native/staged equivalence",
+      "passed": true
+    },
+    {
+      "check": "a100 N=512: three mapped timeline calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024: 16 native/staged cases",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 0: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 0: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 0: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 0: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 1: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 1: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 1: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 1: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 2: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 2: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 2: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024 block 2: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024: candidate dimension in shape trace",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024: separate memory capture",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024: timeline native/staged equivalence",
+      "passed": true
+    },
+    {
+      "check": "a100 N=1024: three mapped timeline calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256: 16 native/staged cases",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 0: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 0: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 0: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 0: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 1: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 1: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 1: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 1: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 2: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 2: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 2: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256 block 2: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256: candidate dimension in shape trace",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256: separate memory capture",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256: timeline native/staged equivalence",
+      "passed": true
+    },
+    {
+      "check": "a40 N=256: three mapped timeline calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512: 16 native/staged cases",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 0: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 0: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 0: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 0: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 1: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 1: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 1: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 1: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 2: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 2: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 2: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512 block 2: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512: candidate dimension in shape trace",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512: separate memory capture",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512: timeline native/staged equivalence",
+      "passed": true
+    },
+    {
+      "check": "a40 N=512: three mapped timeline calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024: 16 native/staged cases",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 0: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 0: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 0: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 0: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 1: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 1: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 1: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 1: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 2: executed candidates",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 2: 100 finite clean calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 2: stage equivalence/counts",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024 block 2: 30 complete stage calls",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024: candidate dimension in shape trace",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024: separate memory capture",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024: timeline native/staged equivalence",
+      "passed": true
+    },
+    {
+      "check": "a40 N=1024: three mapped timeline calls",
+      "passed": true
+    },
+    {
+      "check": "All 18 clean configs match except num_samples",
+      "passed": true
+    },
+    {
+      "check": "Identical checkpoint_sha256 across clean captures",
+      "passed": true
+    },
+    {
+      "check": "Identical input_sha256 across clean captures",
+      "passed": true
+    },
+    {
+      "check": "Identical precision across clean captures",
+      "passed": true
+    },
+    {
+      "check": "Identical t0 across clean captures",
+      "passed": true
+    },
+    {
+      "check": "Identical eval_mode across clean captures",
+      "passed": true
+    },
+    {
+      "check": "Identical state_policy across clean captures",
+      "passed": true
+    },
+    {
+      "check": "Identical source_sha256 across clean captures",
+      "passed": true
+    }
+  ],
+  "warmup": "20 per first-step and warm-start branch; convergence not independently proven"
+}

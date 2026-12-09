@@ -1,0 +1,7 @@
+{
+  "status": "unavailable",
+  "raw_reports": [],
+  "operations": [],
+  "reason": "No raw report or an export failed; inspect profiler diagnostics. Raw artifacts are preserved.",
+  "roofline_status": "pending_counter_import_and_nsys_matching"
+}

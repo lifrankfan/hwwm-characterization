@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "precision": "strict_fp32",
+  "gemm": [
+    {
+      "M_gemm": 4096,
+      "N_gemm": 4096,
+      "K_gemm": 4096,
+      "seconds": 0.007259925079345703,
+      "flops": 137438953472,
+      "flops_per_second": 18931180689868.305
+    },
+    {
+      "M_gemm": 1,
+      "N_gemm": 512,
+      "K_gemm": 39,
+      "seconds": 1.3123199343681335e-05,
+      "flops": 39936,
+      "flops_per_second": 3043160357.0229015
+    },
+    {
+      "M_gemm": 24,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "seconds": 1.1959999799728393e-05,
+      "flops": 12681216,
+      "flops_per_second": 1060302358892.0115
+    },
+    {
+      "M_gemm": 512,
+      "N_gemm": 512,
+      "K_gemm": 516,
+      "seconds": 2.96752005815506e-05,
+      "flops": 270532608,
+      "flops_per_second": 9116454234455.727
+    }
+  ],
+  "streaming_copy": {
+    "buffer_bytes": 268435456,
+    "seconds": 0.0003908495903015137,
+    "algorithmic_read_write_bytes_per_second": 1373599781915.7002
+  },
+  "caveat": "Empirical copy ceiling uses analytic read+write bytes, not hardware counters. No workload DRAM AI is inferred.",
+  "dram_workload_bytes": null
+}

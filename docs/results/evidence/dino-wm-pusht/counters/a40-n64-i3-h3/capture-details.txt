@@ -1,0 +1,9 @@
+job=24884572 node=gpub001.delta.ncsa.illinois.edu N=64 I=3 H=3 topk=30 metrics=full
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Version 2026.1.0.0 (build 37603112) (public-release)
+NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0
+vpal2
+d9e41bf972ccd0ce2c29e0e9d269f7a4c9f769b8
+name, driver_version, clocks.max.sm [MHz]
+NVIDIA A40, 595.71.05, 1740 MHz

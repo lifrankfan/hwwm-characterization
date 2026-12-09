@@ -1,0 +1,30 @@
+{
+  "gpu": "NVIDIA A40",
+  "device_properties": "_CudaDeviceProperties(name='NVIDIA A40', major=8, minor=6, total_memory=45490MB, multi_processor_count=84, uuid=a41ca0f9-27ac-2818-4c12-e61867e59f91, L2_cache_size=6MB)",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "job": "24795404",
+  "block": 1,
+  "phase": "clean",
+  "cpu_affinity": [
+    48,
+    49,
+    50,
+    51
+  ],
+  "startup_and_load_seconds": 3.117147648241371,
+  "weights_bytes": 168717104,
+  "buffers_bytes": 8297856,
+  "precision": "FP32; TF32 disabled",
+  "fixture": "/u/tandreas/hwwm-characterization/data/reach-v3-pilot-v1/val/episode_00000.npz",
+  "indices": [
+    0,
+    1,
+    2,
+    64
+  ],
+  "encoder_image_size": 196,
+  "patch_size": 14,
+  "encoder_width": 384,
+  "conditioning_width": 404
+}

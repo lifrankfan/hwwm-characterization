@@ -1,0 +1,14 @@
+{
+  "kernel_invocations": 11988,
+  "kernel_sum_seconds": 48.944373397,
+  "kernel_busy_union_seconds": 48.944373397,
+  "first_to_last_kernel_span_seconds": 51.847703406,
+  "busy_fraction_of_kernel_envelope": 0.9440027268659307,
+  "caveat": "Envelope excludes planner work before first and after last kernel; concurrent kernels unioned. Not full-call occupancy or SM utilization.",
+  "all_device_activity_union_seconds": 51.819217095,
+  "all_device_activity_envelope_seconds": 51.90152951,
+  "device_busy_fraction_of_envelope": 0.9984140657168082,
+  "uncovered_device_envelope_seconds": 0.082312415,
+  "attribution_method": "Correlate each GPU launch/copy to its CPU CUDA API and choose the innermost same-thread enclosing NVTX range; each event assigned exactly once.",
+  "unmapped_kernel_count": 0
+}
